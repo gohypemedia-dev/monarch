@@ -1,0 +1,92 @@
+import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
+import { Plus_Jakarta_Sans, Playfair_Display, Antonio, Bebas_Neue } from "next/font/google";
+import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import ScrollToTop from "@/components/ScrollToTop";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const antonio = Antonio({
+  variable: "--font-antonio",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
+
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+export const metadata: Metadata = {
+  title: "Monarch Flavor™ | The Regal Taste of Bharat — Premium Indian Spices",
+  description:
+    "Monarch Flavor™ premium Indian spices in glass jars, refill pouches and boxes, for customers, retailers, wholesalers and exporters. Regal Heritage and Organic collections. FSSAI Registered.",
+  keywords: [
+    "Monarch Flavor",
+    "Indian spices",
+    "organic spices",
+    "turmeric powder",
+    "red chilli powder",
+    "garam masala",
+    "whole spices",
+    "spice wholesaler India",
+    "spice exporter India",
+    "private label spices",
+  ],
+  applicationName: "Monarch Flavor",
+  icons: {
+    icon: [
+      { url: "/favicon.png?v=3", type: "image/png" },
+      { url: "/favicon.ico?v=3" },
+    ],
+    shortcut: "/favicon.ico?v=3",
+    apple: "/favicon.png?v=3",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#3d0a17",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${playfair.variable} ${antonio.variable} ${bebasNeue.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="64x64" />
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+        <link rel="shortcut icon" href="/favicon.ico?v=3" />
+        <link rel="apple-touch-icon" href="/favicon.png?v=3" />
+      </head>
+      <body
+        className="min-h-screen bg-[#fcfcf9] text-[#192a20] antialiased selection:bg-[#2e6f40] selection:text-white font-sans"
+        suppressHydrationWarning
+      >
+        <Suspense fallback={null}>
+          <ScrollToTop />
+          <SmoothScroll />
+        </Suspense>
+        {children}
+      </body>
+    </html>
+  );
+}

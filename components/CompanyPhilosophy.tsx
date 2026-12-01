@@ -1,0 +1,75 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import OriginJourney from "./OriginJourney";
+import styles from "./CompanyPhilosophy.module.css";
+
+export default function CompanyPhilosophy() {
+  const founderNote = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = founderNote.current;
+    if (!root) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const letter = root.querySelector<HTMLElement>("blockquote");
+    if (!letter) return;
+    const words = Array.from(letter.querySelectorAll<HTMLElement>("[data-note-word]"));
+    let frame = 0;
+    let disposed = false;
+    const update = () => {
+      frame = 0;
+      if (disposed) return;
+      const bounds = letter.getBoundingClientRect();
+      const scrollProgress = Math.max(0, Math.min(1,
+        (window.innerHeight * .85 - bounds.top) / (bounds.height + window.innerHeight * .3)));
+      const revealedWords = scrollProgress * (words.length + 3);
+      words.forEach((word, index) => {
+        const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (revealedWords - index) / 3));
+        word.style.opacity = String(.18 + progress * .82);
+      });
+    };
+    const schedule = () => { if (!frame && !disposed) frame = requestAnimationFrame(update); };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(root);
+    schedule();
+    document.fonts.ready.then(schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
+    return () => {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
+      root.querySelectorAll<HTMLElement>("[data-note-word]").forEach(word => {
+        word.style.removeProperty("opacity");
+      });
+    };
+  }, []);
+  return (
+    <section id="philosophy" className={styles.section} aria-labelledby="origin-heading">
+      <div className={styles.container}>
+        <header ref={founderNote} className={styles.founderIntro}>
+          <p className={styles.founderBadge}><span aria-hidden="true" />A Note from Our Founders</p>
+          <h2 id="origin-heading" className={styles.founderTitle}>Pure spices.<br /><span className={styles.founderAccent}>A regal promise.</span></h2>
+          <figure className={styles.founderCard}>
+            <span className={styles.quoteMark} aria-hidden="true">&ldquo;</span>
+            <blockquote className={styles.founderLetter}>
+              <p data-note-text className={styles.revealParagraph}>{"We started Monarch Flavor because we believe food should be pure, flavourful and nourishing. India’s spice tradition is one of the world’s oldest and richest culinary heritages, and it deserves to reach every kitchen exactly as it should taste.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
+              <p data-note-text className={styles.revealParagraph}>{"So we combine that centuries-old heritage with modern standards of quality, hygiene and packaging. We select spices for their aroma, colour, texture and flavour, with no added fillers or artificial colours.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
+              <p data-note-text className={styles.revealParagraph}>{"Whether it is a Regal Heritage masala or an Organic whole spice, our approach stays the same: preserve the essential oils, check every batch, and pack it fresh in a glass jar, refill pouch or box.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
+              <p data-note-text className={styles.revealParagraph}>{"From home cooks to retailers, wholesalers and export partners, thank you for bringing Monarch Flavor into your kitchen and onto your shelves. We look forward to sharing the taste of Bharat with you.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
+            </blockquote>
+            <figcaption className={styles.founderFooter}>
+              <div className={styles.founderSignature}><strong>With gratitude,</strong><span>The Founders, Monarch Flavor</span></div>
+              <span className={styles.founderPromise}><span aria-hidden="true" />Rooted in Heritage. Defined by Excellence.</span>
+            </figcaption>
+          </figure>
+        </header>
+      </div>
+      <OriginJourney />
+    </section>
+  );
+}

@@ -1,0 +1,48 @@
+.section {
+  --paper: #f6efe6;
+  --ink: #30241e;
+  --muted: #75675d;
+  --accent: #740707;
+  --photo-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(80px, 9vw, 150px) 0 90px;
+  scroll-margin-top: 90px;
+}
+
+.container {
+  width: min(1440px, 84%);
+  margin: 0 auto;
+}
+
+/* Founder's letter: warm paper, maroon accents, and the site's own typeface. */
+.founderIntro { max-width: 1120px; margin: 0 auto clamp(48px, 6vw, 88px); }
+.founderBadge { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 22px; padding: 7px 14px; border: 1px solid #dfd0bc; border-radius: 100px; color: var(--accent); background: #efe5d7; font-size: 12px; font-weight: 600; }
+.founderBadge > span, .founderPromise > span { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #b48b39; }
+.founderTitle { margin: 0 0 34px; color: var(--ink); font-size: clamp(30px, 3.5vw, 50px); font-weight: 500; line-height: 1.2; letter-spacing: -.04em; }
+.founderTitle em { color: var(--accent); font-weight: 500; font-style: normal; }
+.founderAccent { color: var(--accent); font-weight: 500; font-style: normal; }
+.founderCard { position: relative; margin: 0; padding: 64px clamp(26px, 3.5vw, 48px) clamp(26px, 3.5vw, 48px); border: 1px solid #dfd0bc; border-radius: 24px; background: #fcf8f2; box-shadow: 0 14px 40px #60451e06; }
+.quoteMark { position: absolute; top: -45px; left: 22px; color: #c5a366; font-family: Georgia, serif; font-size: 140px; line-height: 1; pointer-events: none; }
+.founderLetter { margin: 0; color: #594b40; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.85; }
+.founderLetter p { margin: 0 0 18px; }
+.founderLetter p:last-child { margin-bottom: 0; }
+.founderFooter { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 22px; margin-top: 30px; padding-top: 24px; border-top: 1px solid #e9dece; }
+.founderSignature { display: grid; gap: 6px; }
+.founderSignature strong { color: var(--accent); font-size: 18px; font-weight: 500; }
+.founderSignature > span { font-size: 13px; color: var(--muted); }
+.founderPromise { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #dfd0bc; border-radius: 100px; color: var(--accent); font-size: 11px; }
+@media (max-width: 767px) {
+  .founderCard { border-radius: 18px; padding: 54px 22px 28px; }
+  .founderBadge { font-size: 11px; }
+  .founderTitle { margin-bottom: 30px; }
+  .founderFooter { align-items: start; flex-direction: column; }
+  .quoteMark { left: 16px; font-size: 116px; top: -37px; }
+}
+
+/* Scroll progressively reveals words in reading order without moving the text. */
+.revealParagraph { position: relative; }
+.revealWord { display: inline-block; transition: opacity 140ms linear; }
+@media (prefers-reduced-motion: reduce) {
+  .revealWord { opacity: 1 !important; transform: none !important; transition: none; }
+}
