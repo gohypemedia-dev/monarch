@@ -76,7 +76,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           <p
             data-reveal
             data-delay="80"
-            className="text-xs sm:text-base lg:text-[17px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.25em] text-[#740707] font-sans mt-3 sm:mt-4"
+            className="text-xs sm:text-base lg:text-[17px] font-medium uppercase tracking-[0.18em] text-[#740707] font-sans mt-3 sm:mt-4"
           >
             The Regal Taste of Bharat
           </p>
@@ -214,7 +214,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             className="p-6 sm:p-7 rounded-2xl bg-white/[0.08] border border-white/20 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-5"
           >
             <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#e3b873] font-bold font-sans mr-2">
+              <span className="text-xs uppercase tracking-[0.18em] text-[#e3b873] font-medium font-sans mr-2">
                 Serving:
               </span>
               {["Home Cooks", "Restaurants", "Retailers", "Wholesalers", "Distributors", "Exporters"].map((partner) => (
@@ -282,7 +282,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
                 <div className="absolute inset-[-12px] rounded-full border border-dashed border-[#740707]/20 transition-all duration-700 group-hover:border-[#740707]/40" />
               </div>
 
-              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#740707] font-sans block">
+              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-[#740707] font-sans block">
                 Monarch Flavor&trade; &bull; Crest
               </span>
               <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-1.5">

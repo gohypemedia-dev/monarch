@@ -85,7 +85,7 @@ function CategoriesContent() {
             {/* Catalog Section Header with Interactive Filters */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 sm:mb-10 pb-5 border-b border-[#dfd5c6]">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#740707]">
+                <span className="text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#740707]">
                   {`${BRAND.name} Spice Catalogue`}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight mt-0.5">
@@ -250,7 +250,7 @@ function CategoriesContent() {
         <section className="py-14 sm:py-20 bg-[#FAF9F6] border-t border-b border-neutral-200/70">
           <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#740707]">
+              <span className="text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#740707]">
                 One brand. Three formats.
               </span>
               <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-neutral-900 tracking-tight">

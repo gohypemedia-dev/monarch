@@ -38,10 +38,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, sans-serif;
+  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
   font-size: 11px;
-  letter-spacing: 0.22em;
-  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-weight: 500;
   color: #e9cfaa;
   text-transform: uppercase;
   margin: 0;
@@ -85,7 +85,7 @@
 }
 
 .heading h2 {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(32px, 3.8vw, 58px);
   font-weight: 500;
   line-height: 1.05;
@@ -197,7 +197,7 @@
 }
 
 .number {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(38px, 3.6vw, 56px);
   font-weight: 600;
   line-height: 0.9;
@@ -215,7 +215,7 @@
 }
 
 .titleMeta h3 {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(22px, 1.9vw, 30px);
   font-weight: 600;
   letter-spacing: -0.02em;

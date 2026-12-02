@@ -202,7 +202,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
 
             {/* Contact details — flat, no card */}
             <div className="w-full space-y-5">
-              <p className="text-[11px] font-bold tracking-[0.28em] text-[#740707] uppercase font-sans">
+              <p className="text-[11px] font-medium tracking-[0.18em] text-[#740707] uppercase font-sans">
                 Contact Monarch Flavor
               </p>
               {[
@@ -236,7 +236,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               {/* Card header bar */}
               <div className="bg-gradient-to-r from-[#FAF1EB] to-[#FDF8F5] border-b border-[#EDE0D4] px-8 sm:px-10 py-5 flex items-center justify-between">
                 <div>
-                  <p className="text-[11.5px] font-bold tracking-[0.22em] text-[#740707] uppercase font-sans">
+                  <p className="text-[11.5px] font-medium tracking-[0.18em] text-[#740707] uppercase font-sans">
                     Spice Enquiry Form
                   </p>
                   <p className="text-[12.5px] text-[#8A7E76] font-sans mt-0.5">

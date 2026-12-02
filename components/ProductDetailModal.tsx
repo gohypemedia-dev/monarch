@@ -88,13 +88,13 @@ export default function ProductDetailModal({
 
             <div>
               {product.kicker ? (
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#740707] block">
+                <span className="text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#740707] block">
                   {product.kicker}
                 </span>
               ) : null}
               <h3
                 id="product-detail-modal-title"
-                className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#262820] tracking-tight leading-snug mt-1"
+                className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#262820] tracking-tight leading-snug mt-1"
               >
                 {product.name}
                 {product.hi ? <span className="block text-base sm:text-lg font-semibold text-[#740707] mt-1">{product.hi}</span> : null}

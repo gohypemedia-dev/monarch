@@ -379,7 +379,7 @@ export default function Testimonials() {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <FiveStarsMaroon />
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#740707] bg-[#740707]/8 px-2.5 py-1 rounded-full border border-[#740707]/15">
+                      <span className="text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#740707] bg-[#740707]/8 px-2.5 py-1 rounded-full border border-[#740707]/15">
                         {review.category}
                       </span>
                     </div>

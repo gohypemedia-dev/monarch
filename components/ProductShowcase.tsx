@@ -45,14 +45,14 @@ export default function ProductShowcase({ onOpenQuoteModal }: ProductShowcasePro
         {/* Eyebrow + Headline + View All link */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
-            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6b5e54] mb-4">
+            <p className="flex items-center gap-3 text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#6b5e54] mb-4">
               <span className="text-[#740707] tabular-nums">04</span>
               <span className="w-7 h-px bg-[#c7b8a6]" aria-hidden="true" />
               <span>Our Products</span>
             </p>
             <h2
               id="showcase-heading"
-              style={{ fontFamily: 'var(--font-serif), "Playfair Display", Georgia, serif' }}
+              style={{ fontFamily: 'var(--font-serif), "Cormorant Garamond", Georgia, serif' }}
               className="text-3xl sm:text-5xl font-medium text-[#18231e] tracking-tight leading-[1.08]"
             >
               Signature spices,{" "}
@@ -151,7 +151,7 @@ export default function ProductShowcase({ onOpenQuoteModal }: ProductShowcasePro
               <div className="flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#740707]">
+                    <span className="text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#740707]">
                       {product.kicker}
                     </span>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#faf5ec] text-[#5e4d41] border border-[#e6dccb]">
@@ -161,7 +161,7 @@ export default function ProductShowcase({ onOpenQuoteModal }: ProductShowcasePro
 
                   <h3
                     onClick={() => setSelectedProduct(product)}
-                    style={{ fontFamily: 'var(--font-serif), "Playfair Display", Georgia, serif' }}
+                    style={{ fontFamily: 'var(--font-serif), "Cormorant Garamond", Georgia, serif' }}
                     className="text-xl sm:text-2xl font-semibold text-[#18231e] group-hover:text-[#740707] transition-colors tracking-tight leading-snug cursor-pointer"
                   >
                     {product.name}{" "}

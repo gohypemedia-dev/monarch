@@ -1,15 +1,15 @@
-.guide { background:#fcfbf7; color:#262820; font-family:var(--font-sans),sans-serif; }
+.guide { background:#fcfbf7; color:#262820; font-family:var(--font-sans),"Manrope",sans-serif; }
 .nav { display:flex; justify-content:center; flex-wrap:wrap; gap:12px 32px; padding:25px 5%; border-block:1px solid #deded4; }
 .nav a { font-size:14px; color:#740707; padding:7px 0; }
 .nav a:hover { text-decoration:underline; text-underline-offset:6px; }
 .section { padding:100px max(5vw,calc((100vw - 1400px)/2)); scroll-margin-top:110px; }
 .heading { max-width:850px; margin-bottom:48px; }
-.eyebrow { display:block; color:#740707; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:18px; }
-.guide h2 { font-size:clamp(36px,4.5vw,72px); line-height:1.08; letter-spacing:-.055em; font-weight:600; }
+.eyebrow { display:block; color:#740707; font-family:var(--font-sans),"Manrope",sans-serif; font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; margin-bottom:18px; }
+.guide h2 { font-family:var(--font-serif), "Cormorant Garamond", Georgia, serif; font-size:clamp(36px,4.5vw,72px); line-height:1.08; letter-spacing:-.025em; font-weight:600; }
 .guide h2 em { color:#740707; font-style:normal; }
 .guide p { font-size:16px; line-height:1.8; color:#686e61; }
 .heading p { max-width:630px; margin-top:18px; }
-.guide h3 { font-size:26px; line-height:1.2; letter-spacing:-.035em; font-weight:600; margin-bottom:16px; }
+.guide h3 { font-family:var(--font-serif), "Cormorant Garamond", Georgia, serif; font-size:26px; line-height:1.2; letter-spacing:-.02em; font-weight:600; margin-bottom:16px; }
 .basics { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
 .basics article { border-top:1px solid #cfd1c5; padding-top:26px; }
 .story { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:65px; margin-top:100px; }

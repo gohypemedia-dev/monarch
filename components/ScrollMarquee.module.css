@@ -31,7 +31,7 @@
 }
 
 .rowTop {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(44px, 6.8vw, 102px);
   line-height: 1.06;
   letter-spacing: -0.02em;
@@ -39,7 +39,7 @@
 }
 
 .rowBottom {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-size: clamp(32px, 4.8vw, 72px);
   line-height: 1.1;
   letter-spacing: -0.015em;

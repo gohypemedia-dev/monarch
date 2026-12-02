@@ -2,7 +2,7 @@
   background: #fbf8f3;
   color: #30241e;
   padding: clamp(72px, 7vw, 112px) 6%;
-  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-sans), "Manrope", sans-serif;
   scroll-margin-top: 90px;
 }
 

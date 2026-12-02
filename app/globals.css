@@ -29,6 +29,9 @@
   --color-gold-dark: #a47e27;
   --color-navy: #0e2439;
   --color-cream: #fbfbf7;
+  --font-sans: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-serif), "Cormorant Garamond", Georgia, serif;
 }
 
 * {
@@ -36,7 +39,7 @@
 }
 
 body {
-  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-cream);
   color: #1a2920;
   overflow-x: clip;
@@ -56,7 +59,7 @@ html.lenis, html.lenis body { height: auto; }
 
 .font-serif,
 .font-serif-luxury {
-  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif !important;
 }
 
 h1 em, h2 em, h3 em, h4 em {
@@ -80,6 +83,13 @@ h1, h2, h3, h4 {
   font-stretch: ultra-condensed;
   text-transform: uppercase;
   letter-spacing: 0.015em;
+}
+
+.font-label {
+  font-family: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 500;
 }
 
 /* Animations */

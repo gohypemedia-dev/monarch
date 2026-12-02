@@ -68,10 +68,10 @@ export default function PremiumCommodityPage({
         <section id="category-collection" className="py-16 sm:py-24 bg-[#fcfbf7] border-b border-[#dfd5c6]">
           <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
             <header className="text-center mb-12 sm:mb-16">
-              <span className="block text-sm sm:text-base font-bold tracking-[0.25em] uppercase text-[#740707] mb-2.5">
+              <span className="block text-sm sm:text-base font-sans font-medium tracking-[0.18em] uppercase text-[#740707] mb-2.5">
                 {`THE ${BRAND.name.toUpperCase()} ${categoryNames[category].toUpperCase()} COLLECTION`}
               </span>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold text-[#262820] tracking-tight leading-tight">
+              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-[#262820] tracking-tight leading-tight">
                 {categoryNames[category]}, chosen with care.
               </h2>
             </header>
@@ -108,7 +108,7 @@ export default function PremiumCommodityPage({
                       {/* Title in Elegant Bold Font */}
                       <h3
                         onClick={() => setSelectedProductForDetails(product)}
-                        className="text-xl sm:text-2xl font-bold text-[#262820] group-hover:text-[#740707] transition-colors duration-300 tracking-tight leading-snug cursor-pointer"
+                        className="font-serif text-xl sm:text-2xl font-bold text-[#262820] group-hover:text-[#740707] transition-colors duration-300 tracking-tight leading-snug cursor-pointer"
                       >
                         {product.name}
                       </h3>
