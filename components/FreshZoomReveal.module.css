@@ -51,13 +51,13 @@
   gap: 0.04em;
   font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-weight: 800;
-  font-size: clamp(82px, 20.5vw, 310px);
+  font-size: clamp(54px, 14.5vw, 240px);
   line-height: 0.95;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
-  /* Anchor inside the vertical stem of "E" so scaling zooms cleanly into the full photo */
-  transform-origin: 48.2% 52%;
+  /* Anchor inside the center of "A" so scaling zooms cleanly into the full photo */
+  transform-origin: 50% 54%;
   will-change: transform;
 }
 
@@ -133,8 +133,8 @@
   }
 
   .word {
-    font-size: clamp(58px, 19vw, 120px);
-    letter-spacing: 0.03em;
+    font-size: clamp(40px, 13vw, 96px);
+    letter-spacing: 0.02em;
   }
 
   .caption {

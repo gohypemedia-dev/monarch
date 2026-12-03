@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { loadHeroMotion } from "./heroMotion";
 import styles from "./FreshZoomReveal.module.css";
 
-const LETTERS = ["F", "R", "E", "S", "H"];
+const LETTERS = ["O", "R", "G", "A", "N", "I", "C"];
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -157,7 +157,7 @@ export default function FreshZoomReveal() {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-label="Fresh Indian Spices">
+    <section ref={sectionRef} className={styles.section} aria-label="Organic Indian Spices">
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.photoLayer}>
           <video
