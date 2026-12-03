@@ -286,14 +286,14 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
   return (
     <section id="home" ref={root} className={styles.hero} style={{ "--glow": activeProducts[0].glow, "--backdrop": "#ffffff", "--accent": activeProducts[0].colour, background: "#ffffff" } as CSSProperties} aria-label="Discover Monarch Flavor spices">
       <svg className={styles.definitions} aria-hidden="true"><defs>
-        <radialGradient id="mf-sheen" cx="32%" cy="28%"><stop stopColor="#fff" stopOpacity=".55"/><stop offset=".55" stopColor="#fff" stopOpacity="0"/></radialGradient>
+        <radialGradient id="mf-sheen" cx="32%" cy="28%"><stop stopColor="#fff" stopOpacity=".55" /><stop offset=".55" stopColor="#fff" stopOpacity="0" /></radialGradient>
         {/* Spice particles: powder specks, chilli, star anise, cardamom pod, peppercorn, seed. Coloured via currentColor. */}
-        <symbol id="mf-dust" viewBox="0 0 60 60"><circle cx="30" cy="30" r="13" fill="currentColor" opacity=".9"/><circle cx="14" cy="20" r="6" fill="currentColor" opacity=".7"/><circle cx="46" cy="40" r="7" fill="currentColor" opacity=".75"/><circle cx="42" cy="14" r="3.5" fill="currentColor" opacity=".6"/><circle cx="16" cy="45" r="4" fill="currentColor" opacity=".6"/><circle cx="30" cy="30" r="13" fill="url(#mf-sheen)"/></symbol>
-        <symbol id="mf-chilli" viewBox="0 0 60 60"><path d="M10 44C18 50 38 46 50 22c2-4 1-9-3-9-3 0-4 3-6 7C34 33 22 39 12 38c-4 0-5 4-2 6z" fill="currentColor"/><path d="M47 13c1-5 4-7 8-8" stroke="#3f6b22" strokeWidth="3.5" fill="none" strokeLinecap="round"/><path d="M16 41c10 0 20-6 27-19" stroke="#fff" strokeOpacity=".35" strokeWidth="2" fill="none" strokeLinecap="round"/></symbol>
-        <symbol id="mf-star" viewBox="0 0 60 60"><g fill="currentColor">{Array.from({ length: 8 }, (_, i) => <ellipse key={i} cx="30" cy="15" rx="5.5" ry="13" transform={`rotate(${i * 45} 30 30)`}/>)}</g><circle cx="30" cy="30" r="6" fill="#2a1206"/>{Array.from({ length: 8 }, (_, i) => <circle key={i} cx="30" cy="12" r="2.2" fill="#f1c27d" transform={`rotate(${i * 45} 30 30)`}/>)}</symbol>
-        <symbol id="mf-pod" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="12" ry="24" fill="currentColor" transform="rotate(28 30 30)"/><path d="M42 9C30 22 30 38 18 51" stroke="#000" strokeOpacity=".22" strokeWidth="2" fill="none"/><ellipse cx="30" cy="30" rx="12" ry="24" fill="url(#mf-sheen)" transform="rotate(28 30 30)"/></symbol>
-        <symbol id="mf-pepper" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="currentColor"/><path d="M14 24c6 4 10 2 14 6s10 6 18 2M18 40c5-3 10 1 16-2" stroke="#000" strokeOpacity=".35" strokeWidth="2.5" fill="none"/><circle cx="30" cy="30" r="22" fill="url(#mf-sheen)"/></symbol>
-        <symbol id="mf-seed" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="9" ry="24" fill="currentColor" transform="rotate(25 30 30)"/><path d="M39 8L21 51" stroke="#000" strokeOpacity=".25" strokeWidth="1.6"/><ellipse cx="30" cy="30" rx="9" ry="24" fill="url(#mf-sheen)" transform="rotate(25 30 30)"/></symbol>
+        <symbol id="mf-dust" viewBox="0 0 60 60"><circle cx="30" cy="30" r="13" fill="currentColor" opacity=".9" /><circle cx="14" cy="20" r="6" fill="currentColor" opacity=".7" /><circle cx="46" cy="40" r="7" fill="currentColor" opacity=".75" /><circle cx="42" cy="14" r="3.5" fill="currentColor" opacity=".6" /><circle cx="16" cy="45" r="4" fill="currentColor" opacity=".6" /><circle cx="30" cy="30" r="13" fill="url(#mf-sheen)" /></symbol>
+        <symbol id="mf-chilli" viewBox="0 0 60 60"><path d="M10 44C18 50 38 46 50 22c2-4 1-9-3-9-3 0-4 3-6 7C34 33 22 39 12 38c-4 0-5 4-2 6z" fill="currentColor" /><path d="M47 13c1-5 4-7 8-8" stroke="#3f6b22" strokeWidth="3.5" fill="none" strokeLinecap="round" /><path d="M16 41c10 0 20-6 27-19" stroke="#fff" strokeOpacity=".35" strokeWidth="2" fill="none" strokeLinecap="round" /></symbol>
+        <symbol id="mf-star" viewBox="0 0 60 60"><g fill="currentColor">{Array.from({ length: 8 }, (_, i) => <ellipse key={i} cx="30" cy="15" rx="5.5" ry="13" transform={`rotate(${i * 45} 30 30)`} />)}</g><circle cx="30" cy="30" r="6" fill="#2a1206" />{Array.from({ length: 8 }, (_, i) => <circle key={i} cx="30" cy="12" r="2.2" fill="#f1c27d" transform={`rotate(${i * 45} 30 30)`} />)}</symbol>
+        <symbol id="mf-pod" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="12" ry="24" fill="currentColor" transform="rotate(28 30 30)" /><path d="M42 9C30 22 30 38 18 51" stroke="#000" strokeOpacity=".22" strokeWidth="2" fill="none" /><ellipse cx="30" cy="30" rx="12" ry="24" fill="url(#mf-sheen)" transform="rotate(28 30 30)" /></symbol>
+        <symbol id="mf-pepper" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="currentColor" /><path d="M14 24c6 4 10 2 14 6s10 6 18 2M18 40c5-3 10 1 16-2" stroke="#000" strokeOpacity=".35" strokeWidth="2.5" fill="none" /><circle cx="30" cy="30" r="22" fill="url(#mf-sheen)" /></symbol>
+        <symbol id="mf-seed" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="9" ry="24" fill="currentColor" transform="rotate(25 30 30)" /><path d="M39 8L21 51" stroke="#000" strokeOpacity=".25" strokeWidth="1.6" /><ellipse cx="30" cy="30" rx="9" ry="24" fill="url(#mf-sheen)" transform="rotate(25 30 30)" /></symbol>
       </defs></svg>
       <div ref={stage} className={styles.stage}>
         <div className={styles.grain} aria-hidden="true" />
@@ -337,7 +337,7 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
             </div>
             <div className={styles.copy}>
               <p className={styles.eyebrow}><span /> THE REGAL TASTE OF BHARAT</p>
-              <h2>{product.title[0]}<br/><em>{product.title[1]}</em></h2>
+              <h2>{product.title[0]}<br /><em>{product.title[1]}</em></h2>
               <button className={styles.quote} onClick={() => onOpenQuoteModal(activeQuoteNames[index])} onPointerMove={event => {
                 if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) return;
                 const bounds = event.currentTarget.getBoundingClientRect();
@@ -346,12 +346,11 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
             </div>
             <div className={styles.productStage}>
               <div className={styles.halo} aria-hidden="true" />
-              <svg data-orbit className={styles.orbit} viewBox="0 0 500 500" aria-hidden="true"><defs><path id={`mf-orbit-${index}`} d="M250,250 m-220,0 a220,220 0 1,1 440,0 a220,220 0 1,1 -440,0"/></defs><text><textPath href={`#mf-orbit-${index}`} textLength="1382">PURE · AROMATIC · NATURAL · THE REGAL TASTE OF BHARAT · MONARCH FLAVOR · </textPath></text></svg>
-              <div className={styles.mouseLayer}><div data-pack className={styles.mainPack}><div className={styles.ingredientEntrance}><Image src={product.jar} alt={`${BRAND.name} ${product.name} in a 200 g glass jar`} fill sizes="(max-width: 767px) 90vw, 43vw" priority={index === 0} unoptimized className={styles.packImage}/></div></div></div>
-              <div className={styles.productShadow} aria-hidden="true"/>
+              <svg data-orbit className={styles.orbit} viewBox="0 0 500 500" aria-hidden="true"><defs><path id={`mf-orbit-${index}`} d="M250,250 m-220,0 a220,220 0 1,1 440,0 a220,220 0 1,1 -440,0" /></defs><text><textPath href={`#mf-orbit-${index}`} textLength="1382">PURE · AROMATIC · NATURAL · THE REGAL TASTE OF BHARAT · MONARCH FLAVOR · </textPath></text></svg>
+              <div className={styles.mouseLayer}><div data-pack className={styles.mainPack}><div className={styles.ingredientEntrance}><Image src={product.jar} alt={`${BRAND.name} ${product.name} in a 200 g glass jar`} fill sizes="(max-width: 767px) 90vw, 43vw" priority={index === 0} unoptimized className={styles.packImage} /></div></div></div>
+              <div className={styles.productShadow} aria-hidden="true" />
             </div>
             <div className={`${styles.ingredientCluster} ${styles.clusterLeft}`} style={{ backgroundImage: `url(${product.leftIngredient})`, backgroundSize: "contain", backgroundPosition: "center" }} aria-hidden="true"/>
-            <div className={`${styles.ingredientCluster} ${styles.clusterRight}`} style={{ backgroundImage: `url(${product.rightIngredient})`, backgroundSize: "contain", backgroundPosition: "center" }} aria-hidden="true"/>
             <button id={filterProduct ? `${filterProduct}-hero-pack` : undefined} data-side className={styles.sidePack} onClick={() => onOpenQuoteModal(activeQuoteNames[index])} aria-label={`Get a quote for ${BRAND.name} ${product.name}`}><span className={styles.packEntrance}><Image src={product.pouch} alt={`${BRAND.name} ${product.name}, ${product.size} refill pouch`} fill sizes="(max-width: 767px) 30vw, 21vw" priority={index === 0} className={styles.packImage}/></span></button>
             <div className={styles.productInfo}>
               <h3>{product.name}</h3>

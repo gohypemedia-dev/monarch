@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import OriginJourney from "./OriginJourney";
+import { loadHeroMotion } from "./heroMotion";
 import styles from "./CompanyPhilosophy.module.css";
 
 export default function CompanyPhilosophy() {
   const founderNote = useRef<HTMLElement>(null);
+  const spoonRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const root = founderNote.current;
@@ -16,6 +19,7 @@ export default function CompanyPhilosophy() {
     const words = Array.from(letter.querySelectorAll<HTMLElement>("[data-note-word]"));
     let frame = 0;
     let disposed = false;
+    let spoonTween: { kill: () => void } | undefined;
     const update = () => {
       frame = 0;
       if (disposed) return;
@@ -36,9 +40,31 @@ export default function CompanyPhilosophy() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     reduced.addEventListener("change", schedule);
+
+    loadHeroMotion()
+      .then(({ gsap, ScrollTrigger }) => {
+        if (disposed || reduced.matches || !spoonRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        spoonTween = gsap.to(spoonRef.current, {
+          x: "70%",
+          ease: "power1.out",
+          scrollTrigger: {
+            trigger: root,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+        ScrollTrigger.refresh();
+      })
+      .catch(() => {
+        /* Content remains visible if GSAP fails to load. */
+      });
+
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
+      spoonTween?.kill();
       resize.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -52,8 +78,22 @@ export default function CompanyPhilosophy() {
     <section id="philosophy" className={styles.section} aria-labelledby="origin-heading">
       <div className={styles.container}>
         <header ref={founderNote} className={styles.founderIntro}>
-          <p className={styles.founderBadge}><span aria-hidden="true" />A Note from Our Founders</p>
-          <h2 id="origin-heading" className={styles.founderTitle}>Pure spices.<br /><span className={styles.founderAccent}>A regal promise.</span></h2>
+          <div className={styles.founderTop}>
+            <div>
+              <p className={styles.founderBadge}><span aria-hidden="true" />A Note from Our Founders</p>
+              <h2 id="origin-heading" className={styles.founderTitle}>Pure spices.<br /><span className={styles.founderAccent}>A regal promise.</span></h2>
+            </div>
+            <div className={styles.spoonWrap} aria-hidden="true">
+              <Image
+                ref={spoonRef}
+                src="/spices/ingredients/Gemini_Generated_Image_spoon.png"
+                alt=""
+                width={3759}
+                height={1048}
+                className={styles.spoonImage}
+              />
+            </div>
+          </div>
           <figure className={styles.founderCard}>
             <span className={styles.quoteMark} aria-hidden="true">&ldquo;</span>
             <blockquote className={styles.founderLetter}>
