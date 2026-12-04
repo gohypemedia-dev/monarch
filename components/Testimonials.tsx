@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { loadHeroMotion } from "./heroMotion";
 import { TESTIMONIALS, spiceImg } from "@/data/spices";
 
 interface ReviewItem {
@@ -35,8 +34,8 @@ const REVIEWS: ReviewItem[] = TESTIMONIALS.map((item, index) => ({
   rating: 5,
 }));
 
-// Tripled list for infinite horizontal seamless wrap
-const DISPLAY_REVIEWS: ReviewItem[] = [...REVIEWS, ...REVIEWS, ...REVIEWS];
+// Quadrupled list for infinite horizontal seamless wrap across 5-card desktop view
+const DISPLAY_REVIEWS: ReviewItem[] = [...REVIEWS, ...REVIEWS, ...REVIEWS, ...REVIEWS];
 const TOTAL_BASE = REVIEWS.length;
 
 // Five stars in Vivid Maroon (#740707)
@@ -63,11 +62,7 @@ function FiveStarsMaroon() {
 
 export default function Testimonials() {
   const containerRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-
-  // Parallel scroll delta offset (in px) applied to heading and center card
-  const [parallelOffset, setParallelOffset] = useState(0);
 
   // Horizontal auto-scrolling carousel state
   // Start at index TOTAL_BASE (middle set) for seamless infinite wrapping
@@ -93,79 +88,6 @@ export default function Testimonials() {
     handleResize();
     window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  // Scroll dynamics: Center Card & Heading glide in parallel with vertical page flow
-  useEffect(() => {
-    let cancelled = false;
-    let cleanupMotion: (() => void) | undefined;
-
-    const applyOffset = (offsetY: number) => {
-      setParallelOffset(offsetY);
-      if (headingRef.current) {
-        headingRef.current.style.transform = `translate3d(0, ${offsetY}px, 0)`;
-      }
-    };
-
-    loadHeroMotion()
-      .then(({ gsap, ScrollTrigger }) => {
-        if (cancelled || !containerRef.current) return;
-        gsap.registerPlugin(ScrollTrigger);
-
-        const media = gsap.matchMedia();
-        media.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-          const container = containerRef.current!;
-          const driver = { value: 0 };
-
-          const tween = gsap.to(driver, {
-            value: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: container,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.3,
-              invalidateOnRefresh: true,
-              onUpdate: (self: { progress: number }) => {
-                const currentY = (0.5 - self.progress) * 130;
-                applyOffset(currentY);
-              },
-            },
-          });
-
-          return () => {
-            tween.kill();
-            applyOffset(0);
-          };
-        });
-
-        cleanupMotion = () => media.revert();
-      })
-      .catch(() => {
-        const handleNativeScroll = () => {
-          if (!containerRef.current || window.innerWidth < 768) {
-            applyOffset(0);
-            return;
-          }
-          const rect = containerRef.current.getBoundingClientRect();
-          const winH = window.innerHeight;
-          const totalDistance = rect.height + winH;
-          if (totalDistance <= 0) return;
-
-          const progress = Math.max(0, Math.min(1, (winH - rect.top) / totalDistance));
-          const currentY = (0.5 - progress) * 130;
-          applyOffset(currentY);
-        };
-
-        window.addEventListener("scroll", handleNativeScroll, { passive: true });
-        handleNativeScroll();
-        cleanupMotion = () => window.removeEventListener("scroll", handleNativeScroll);
-      });
-
-    return () => {
-      cancelled = true;
-      cleanupMotion?.();
-    };
   }, []);
 
   // Horizontal auto-scroll interval (advances every 4s, pauses on hover/touch)
@@ -238,10 +160,10 @@ export default function Testimonials() {
     return `translate3d(calc(-${currentIndex} * (100% / 3 + 0.5rem)), 0, 0)`;
   };
 
-  // Active review index in original base array (0 to 4)
-  const activeBaseIndex = cardsPerView === 1
-    ? ((currentIndex % TOTAL_BASE) + TOTAL_BASE) % TOTAL_BASE
-    : (((currentIndex + 1) % TOTAL_BASE) + TOTAL_BASE) % TOTAL_BASE;
+  const centerOffset = Math.floor(cardsPerView / 2);
+
+  // Active review index in original base array
+  const activeBaseIndex = (((currentIndex + centerOffset) % TOTAL_BASE) + TOTAL_BASE) % TOTAL_BASE;
 
   return (
     <section
@@ -270,21 +192,14 @@ export default function Testimonials() {
       </div>
 
       {/* Main Section Content Wrapper */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col justify-center">
+      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
         
         {/* ========================================================
             TOP HEADER: Rating Display (4.8 + Reviews Text in Vivid Maroon)
             Moves parallel with the Center Card on vertical scroll!
             ======================================================== */}
         <div className="mb-6 sm:mb-8 lg:mb-10 flex items-center justify-between">
-          <div
-            ref={headingRef}
-            style={{
-              transform: `translate3d(0, ${parallelOffset}px, 0)`,
-              willChange: "transform",
-            }}
-            className="flex items-center gap-4 sm:gap-5"
-          >
+          <div className="flex items-center gap-4 sm:gap-5">
             {/* 4.8 Rating in Vivid Maroon (#740707) */}
             <span
               style={{
@@ -334,7 +249,7 @@ export default function Testimonials() {
             - Highlighted card moves subtly in parallel with vertical page scroll
             ======================================================== */}
         <div 
-          className="relative w-full overflow-hidden py-18 sm:py-20 -my-12 sm:-my-14 px-1 touch-pan-y"
+          className="relative w-full max-w-[1040px] mx-auto overflow-hidden py-20 sm:py-24 -my-14 sm:-my-16 px-1 touch-pan-y"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -350,25 +265,20 @@ export default function Testimonials() {
             className="flex items-start gap-6 will-change-transform"
           >
             {DISPLAY_REVIEWS.map((review, idx) => {
-              // Highlighted card: on mobile it is current card (idx === currentIndex), on tablet/desktop it is the center card (idx === currentIndex + 1)
-              const isHighlighted = cardsPerView === 1 
-                ? idx === currentIndex 
-                : idx === currentIndex + 1;
-              const cardYOffset = isHighlighted 
-                ? (cardsPerView === 1 ? parallelOffset * 0.35 : parallelOffset) 
-                : 0;
+              const isHighlighted = idx === currentIndex + centerOffset;
+              const cardScale = isHighlighted ? (cardsPerView === 1 ? 1 : 1.05) : 0.94;
 
               return (
                 <div
                   key={`${review.id}-${idx}`}
                   style={{
-                    transform: `translate3d(0, ${cardYOffset}px, 0)`,
-                    willChange: "transform",
+                    transform: `scale(${cardScale})`,
+                    willChange: "transform, opacity",
                   }}
-                  className={`w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7 flex flex-col justify-between min-h-[250px] sm:min-h-[270px] lg:min-h-[290px] backdrop-blur-xl transition-colors duration-300 relative group ${
+                  className={`w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-6 flex flex-col justify-between min-h-[360px] sm:min-h-[410px] lg:min-h-[460px] backdrop-blur-xl transition-[transform,opacity,colors,box-shadow] duration-500 ease-out relative group ${
                     isHighlighted
-                      ? "bg-white/95 border border-stone-200/90 shadow-[0_16px_40px_rgba(116,7,7,0.12)] hover:shadow-[0_24px_50px_rgba(116,7,7,0.18)] hover:border-[#740707]/60"
-                      : "bg-white/90 border border-stone-200/80 shadow-[0_10px_28px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_40px_rgba(116,7,7,0.12)] hover:border-[#740707]/40"
+                      ? "z-20 opacity-100 bg-white/95 border border-stone-200/90 shadow-[0_20px_48px_rgba(116,7,7,0.16)] hover:shadow-[0_26px_54px_rgba(116,7,7,0.22)] hover:border-[#740707]/60"
+                      : "z-10 opacity-65 hover:opacity-90 bg-white/85 border border-stone-200/80 shadow-[0_10px_28px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_40px_rgba(116,7,7,0.12)] hover:border-[#740707]/40"
                   }`}
                 >
                   {/* Subtle top vivid maroon accent highlight for center card */}
@@ -425,7 +335,7 @@ export default function Testimonials() {
               type="button"
               onClick={() => {
                 setIsTransitioning(true);
-                setCurrentIndex(cardsPerView === 1 ? TOTAL_BASE + dotIdx : TOTAL_BASE + dotIdx - 1);
+                setCurrentIndex(TOTAL_BASE + dotIdx - centerOffset);
               }}
               title={`Jump to review ${dotIdx + 1}`}
               aria-label={`Jump to review ${dotIdx + 1}`}

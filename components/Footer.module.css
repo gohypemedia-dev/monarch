@@ -1,140 +1,209 @@
-@media (max-width: 639px) {
-  .footer {
-    padding: 16px 12px 12px;
-  }
+.footer {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #740707 0%, #5b0606 100%);
+  color: #fbf7f0;
+  overflow: clip;
+  border-top: 1px solid rgba(233, 207, 170, 0.22);
+  font-family: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
 
-  .card {
-    border-radius: 28px;
-    padding: 24px 20px 12px;
-  }
+.inner {
+  width: min(1440px, 92%);
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(20px, 2.5vw, 32px);
+}
 
-  .content {
-    gap: 20px;
-  }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px);
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  .brand > div:first-child {
-    text-align: center;
-  }
+.footer[data-entered="true"] .grid {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
 
-  .brand h2 {
-    margin-inline: auto;
-  }
+.col {
+  min-width: 0;
+}
 
-  .brand p {
-    margin-top: 10px;
-  }
+.logoLink {
+  display: inline-block;
+  margin-bottom: 16px;
+}
 
-  .contacts {
-    margin-top: 16px;
-    padding-top: 12px;
-  }
+.logoImage {
+  height: 98px;
+  width: auto;
+  object-fit: contain;
+  object-position: left;
+  display: block;
+}
 
-  .contacts > div {
-    margin-block: 0;
-    min-height: 30px;
-  }
+.goldDivider {
+  border: 0;
+  height: 1px;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 0 16px;
+  background: linear-gradient(90deg, #f2b872 0%, rgba(233, 207, 170, 0.28) 100%);
+}
 
-  .footer a:focus-visible,
-  .footer button:focus-visible {
-    outline: 2px solid #740707;
-    outline-offset: 4px;
-  }
+.label {
+  margin: 0 0 16px;
+  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e9cfaa;
+}
 
-  .footer a[href^="tel:"],
-  .footer a[href^="mailto:"] {
-    display: inline-flex;
-    align-items: center;
-    min-height: 30px;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-  }
+.value {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #fbf7f0;
+}
 
-  .links {
-    gap: 20px;
-    padding-top: 16px;
-    border-top: 1px solid #74070720;
-  }
+.muted {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(251, 247, 240, 0.8);
+}
 
-  .links > div {
-    min-width: 0;
-  }
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-  .links h3 {
-    margin-bottom: 10px;
-    font-size: 11px;
-  }
+.link,
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(251, 247, 240, 0.94);
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
 
-  .links ul {
-    font-size: 13px;
-  }
+.link:hover,
+.linkButton:hover {
+  color: #f2b872;
+  transform: translateX(3px);
+}
 
-  .links li + li {
-    margin-top: 0;
-  }
+.link:focus-visible,
+.linkButton:focus-visible {
+  outline: 2px solid #f2b872;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
 
-  .links li {
-    margin-block: 0;
-  }
+.wordmarkStage {
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(14px, 2vw, 24px);
+  overflow: hidden;
+  user-select: none;
+}
 
-  .links a,
-  .links button {
-    display: flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 5px 0;
-    line-height: 1.45;
-    text-align: left;
-  }
+.wordmark {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(40px, 9.6vw, 152px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
 
-  .newsletter {
-    padding-top: 16px;
-    border-top: 1px solid #74070720;
-  }
+.wordSpace {
+  display: inline-block;
+  width: 0.28em;
+}
 
-  .newsletter h3 {
-    line-height: 1.6;
-    letter-spacing: .08em;
-  }
+.letterSlot {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.005em;
+}
 
-  .newsletter form {
-    display: grid;
+.letter {
+  display: inline-block;
+  background: linear-gradient(180deg, #fbf7f0 0%, #f2b872 58%, #c89d3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translate3d(0, 120%, 0);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 65ms);
+  will-change: transform;
+}
+
+.footer[data-entered="true"] .letter {
+  transform: translate3d(0, 0%, 0);
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(233, 207, 170, 0.22);
+  font-size: 12px;
+  color: rgba(251, 247, 240, 0.72);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    gap: 26px;
   }
 
-  .newsletter input {
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 16px;
-    border: 1px solid #74070740;
-    border-radius: 12px;
-    background: #fff;
-    font-size: 16px;
+  .wordmark {
+    font-size: clamp(32px, 10.6vw, 56px);
   }
+}
 
-  .newsletter input:focus-visible {
-    outline: 2px solid #740707;
-    outline-offset: 2px;
-  }
-
-  .newsletter button {
-    min-height: 44px;
-    justify-content: center;
-  }
-
-  .newsletter form button {
-    min-height: 48px;
-    border-radius: 12px;
-    font-size: 14px;
-  }
-
-  .newsletter a[aria-label] {
-    width: 44px;
-    height: 44px;
+@media (prefers-reduced-motion: reduce) {
+  .grid,
+  .letter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
