@@ -67,6 +67,23 @@ export function homeLinkClick(event: ReactMouseEvent<HTMLAnchorElement>) {
   smoothScrollTo(0);
 }
 
+/* ---------- Page-ready signal from the first-load preloader ---------- */
+type ReadyWindow = Window & { __mfReady?: boolean };
+
+/** Called by the preloader as it starts to fade out. */
+export function markPageReady() {
+  (window as ReadyWindow).__mfReady = true;
+  window.dispatchEvent(new Event("mf:ready"));
+}
+
+/** Resolves once the preloader is lifting, or straight away if none is showing,
+    so entrance animations play where visitors can see them. */
+export function whenPageReady(): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  if ((window as ReadyWindow).__mfReady || !document.querySelector("[data-preloader]")) return Promise.resolve();
+  return new Promise(resolve => window.addEventListener("mf:ready", () => resolve(), { once: true }));
+}
+
 const loads = new Map<string, Promise<void>>();
 function script(src: string) {
   if (!loads.has(src)) {

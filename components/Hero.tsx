@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { loadHeroMotion, smoothScrollTo } from "./heroMotion";
+import { loadHeroMotion, smoothScrollTo, whenPageReady } from "./heroMotion";
 import { BRAND, HERO_SPICES, SPICE_BY_ID, SPICE_CATEGORIES, categoryHref, spiceImg, type SpiceCategoryKey } from "@/data/spices";
 import { getProductById } from "@/data/commodityData";
 import styles from "./Hero.module.css";
@@ -192,7 +192,8 @@ export default function Hero({ filterProduct }: HeroProps) {
     const images = [bowl, pack].map(element => element?.querySelector("img"));
 
     // Start together after both images decode, including images from cache.
-    Promise.all(images.map(image => image?.decode().catch(() => undefined))).then(() => {
+    // Also wait for the first-load preloader to lift, so the entrance is seen.
+    Promise.all([...images.map(image => image?.decode().catch(() => undefined)), whenPageReady()]).then(() => {
       if (cancelled || motion.matches || window.scrollY > window.innerHeight * .25) return;
       if (bowl) animations.push(bowl.animate([
         { opacity: 0, transform: "translateY(55px) scale(.82) rotate(-7deg)" },

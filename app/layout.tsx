@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
+import Preloader from "@/components/Preloader";
 
 const manrope = Manrope({
   variable: "--font-sans",
@@ -85,6 +86,7 @@ export default function RootLayout({
         className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#740707] selection:text-white font-sans"
         suppressHydrationWarning
       >
+        <Preloader />
         <Suspense fallback={null}>
           <ScrollToTop />
           <SmoothScroll />

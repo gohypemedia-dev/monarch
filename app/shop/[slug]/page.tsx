@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoreShell from "@/components/shop/StoreShell";
 import ProductDetail from "@/components/shop/ProductDetail";
+import { DotsLoader } from "@/components/ui/3-dots-loader";
 import { DEFAULT_FORMAT, DEFAULT_SIZE, formatINR, priceOf } from "@/data/shop";
 import { BRAND, SPICES } from "@/data/spices";
 
@@ -39,19 +40,11 @@ async function ProductBody({ params }: { params: PageProps<"/shop/[slug]">["para
   return <ProductDetail spiceId={spice.id} />;
 }
 
+// Holds the product's space (no jump when it arrives) with the brand loader.
 function ProductSkeleton() {
   return (
-    <section className="pt-8 sm:pt-12 pb-[var(--section-space)]" aria-busy="true" aria-label="Loading product">
-      <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-16">
-        <div className="aspect-square rounded-3xl bg-[#e7e4df] animate-pulse" />
-        <div className="space-y-4 pt-4">
-          <div className="h-3 w-32 rounded bg-[#e7e4df]" />
-          <div className="h-12 w-3/4 rounded bg-[#e7e4df]" />
-          <div className="h-4 w-full rounded bg-[#e7e4df]" />
-          <div className="h-4 w-5/6 rounded bg-[#e7e4df]" />
-          <div className="h-10 w-40 rounded bg-[#e7e4df] mt-6" />
-        </div>
-      </div>
+    <section className="grid min-h-[78svh] place-items-center" aria-busy="true" aria-label="Loading product">
+      <DotsLoader size={96} label="Loading product" />
     </section>
   );
 }

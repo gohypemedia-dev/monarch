@@ -1,0 +1,48 @@
+/* Full-screen brand loader for first loads and reloads. It is in the server
+   HTML, so it paints immediately; JavaScript fades it out once the page has
+   loaded. If JavaScript never runs, the failsafe animation hides it anyway. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #faf8f5;
+  animation: failsafe 0.6s ease 8s forwards;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #740707;
+}
+
+.preloader[data-leaving] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.55s ease, visibility 0s linear 0.55s;
+}
+.preloader[data-leaving] .inner {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.96);
+}
+
+@keyframes failsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transition: none; }
+}

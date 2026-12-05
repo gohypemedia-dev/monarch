@@ -1,0 +1,112 @@
+/* Three maroon dots that split, orbit and merge back; an SVG "goo" filter
+   blends them like liquid where they touch. Geometry is drawn on a 200px
+   stage and scaled to the requested size (--k). */
+
+.loader {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--size, 120px);
+  height: var(--size, 120px);
+}
+
+.scaler {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  margin: -100px 0 0 -100px;
+  transform: scale(var(--k, 0.6));
+}
+
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  filter: url("#mf-goo-loader");
+  animation: rotateMove 2s ease-in-out infinite;
+}
+
+.dot {
+  position: absolute;
+  inset: 0;
+  width: 70px;
+  height: 70px;
+  margin: auto;
+  border-radius: 50%;
+}
+
+/* Theme reds: brand maroon, a brighter chilli red and a deep wine. */
+.dot1 {
+  background: #740707;
+  animation: dot1Move 2s ease infinite, stackIndex 6s -2s ease infinite;
+}
+.dot2 {
+  background: #b3141f;
+  animation: dot2Move 2s ease infinite, stackIndex 6s -4s ease infinite;
+}
+.dot3 {
+  background: #3d0613;
+  animation: dot3Move 2s ease infinite, stackIndex 6s ease infinite;
+}
+
+.filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@keyframes dot3Move {
+  20% { transform: scale(1); }
+  45% { transform: translateY(-18px) scale(0.45); }
+  60% { transform: translateY(-90px) scale(0.45); }
+  80% { transform: translateY(-90px) scale(0.45); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes dot2Move {
+  20% { transform: scale(1); }
+  45% { transform: translate(-16px, 12px) scale(0.45); }
+  60% { transform: translate(-80px, 60px) scale(0.45); }
+  80% { transform: translate(-80px, 60px) scale(0.45); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes dot1Move {
+  20% { transform: scale(1); }
+  45% { transform: translate(16px, 12px) scale(0.45); }
+  60% { transform: translate(80px, 60px) scale(0.45); }
+  80% { transform: translate(80px, 60px) scale(0.45); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+@keyframes rotateMove {
+  55% { transform: translate(-50%, -50%) rotate(0deg); }
+  80% { transform: translate(-50%, -50%) rotate(360deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes stackIndex {
+  0%, 100% { z-index: 3; }
+  33.3% { z-index: 2; }
+  66.6% { z-index: 1; }
+}
+
+/* Reduced motion: the dots stay apart in a row and only breathe. */
+@media (prefers-reduced-motion: reduce) {
+  .stage { animation: none; }
+  .dot { animation: breathe 1.4s ease-in-out infinite alternate; }
+  .dot1 { transform: translateX(-62px) scale(0.6); }
+  .dot2 { transform: scale(0.6); animation-delay: 0.2s; }
+  .dot3 { transform: translateX(62px) scale(0.6); animation-delay: 0.4s; }
+}
+
+@keyframes breathe {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
