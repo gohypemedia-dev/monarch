@@ -1,353 +1,118 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TESTIMONIALS, spiceImg } from "@/data/spices";
+import styles from "./Testimonials.module.css";
 
-interface ReviewItem {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  location: string;
-  category: string;
-  avatar: string;
-  rating?: number;
+// Who said it and what they buy, one voice per buyer type.
+const META = [
+  { role: "Customer", product: "Turmeric Powder", spice: "m01" },
+  { role: "Restaurant", product: "Kashmiri Chilli Powder", spice: "m09" },
+  { role: "Retailer", product: "Retail Boxes", spice: "m05" },
+  { role: "Wholesaler", product: "Master Cartons", spice: "m02" },
+];
+
+const REVIEWS = TESTIMONIALS.map((item, index) => ({ ...item, ...META[index % META.length] }));
+type Review = (typeof REVIEWS)[number];
+
+const TITLE = [
+  { text: "Customer", accent: false },
+  { text: "reviews", accent: true },
+];
+
+function Stars() {
+  return (
+    <span className={styles.stars} aria-label="Rated 5 out of 5">
+      {Array.from({ length: 5 }, (_, i) => (
+        <svg key={i} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12l-2.8-2.03c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z" />
+        </svg>
+      ))}
+    </span>
+  );
 }
 
-// What buyers say about Monarch Flavor, one voice per buyer type.
-const REVIEW_META = [
-  { role: "Customer", category: "Turmeric Powder", spice: "m01" },
-  { role: "Customer", category: "Kashmiri Chilli Powder", spice: "m09" },
-  { role: "Retailer", category: "Retail Boxes", spice: "m05" },
-  { role: "Wholesaler", category: "Master Cartons", spice: "m02" },
-];
-const REVIEWS: ReviewItem[] = TESTIMONIALS.map((item, index) => ({
-  id: `review-${index}`,
-  author: item.name,
-  role: REVIEW_META[index % REVIEW_META.length].role,
-  location: item.place,
-  category: REVIEW_META[index % REVIEW_META.length].category,
-  quote: `“${item.quote}”`,
-  avatar: spiceImg.jar(REVIEW_META[index % REVIEW_META.length].spice),
-  rating: 5,
-}));
-
-// Quadrupled list for infinite horizontal seamless wrap across 5-card desktop view
-const DISPLAY_REVIEWS: ReviewItem[] = [...REVIEWS, ...REVIEWS, ...REVIEWS, ...REVIEWS];
-const TOTAL_BASE = REVIEWS.length;
-
-// Five stars in Vivid Maroon (#740707)
-function FiveStarsMaroon() {
+function Card({ review, hidden }: { review: Review; hidden?: boolean }) {
   return (
-    <div
-      className="flex items-center gap-1.5 text-[#740707] text-sm tracking-wider mb-4 select-none"
-      aria-label="5 stars rating"
-    >
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg
-          key={i}
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          className="w-4 h-4 drop-shadow-[0_1px_3px_rgba(116,7,7,0.25)]"
-          aria-hidden="true"
-        >
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
+    <figure className={styles.card} aria-hidden={hidden || undefined}>
+      <div className={styles.cardTop}>
+        <Stars />
+        <span className={styles.tag}>{review.product}</span>
+      </div>
+      <blockquote className={styles.quote}>&ldquo;{review.quote}&rdquo;</blockquote>
+      <figcaption className={styles.author}>
+        <span className={styles.avatar}>
+          <Image src={spiceImg.jar(review.spice)} alt="" fill sizes="36px" unoptimized />
+        </span>
+        <span>
+          <b>{review.name}</b>
+          <small>{review.role} · {review.place}</small>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** One endless row. Two identical halves slide by exactly half their width, so the loop is seamless. */
+function MarqueeRow({ reviews, reverse, duration }: { reviews: Review[]; reverse?: boolean; duration: number }) {
+  // Repeat the set so each half is wider than the widest screens.
+  const half = [...reviews, ...reviews];
+  return (
+    <div className={`${styles.track} ${reverse ? styles.reverse : ""}`} style={{ animationDuration: `${duration}s` }}>
+      {[0, 1].map(copy => (
+        <div key={copy} className={styles.group}>
+          {half.map((review, index) => (
+            <Card key={`${copy}-${index}`} review={review} hidden={reverse || copy === 1 || index >= reviews.length} />
+          ))}
+        </div>
       ))}
     </div>
   );
 }
 
 export default function Testimonials() {
-  const containerRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
 
-  // Horizontal auto-scrolling carousel state
-  // Start at index TOTAL_BASE (middle set) for seamless infinite wrapping
-  const [currentIndex, setCurrentIndex] = useState(TOTAL_BASE);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
-
-  // Screen size detection for responsive transform step: 1 (mobile < 640), 2 (tablet 640-1023), 3 (desktop >= 1024)
-  const [cardsPerView, setCardsPerView] = useState(3);
-  const touchStartX = useRef<number | null>(null);
-  const touchStartY = useRef<number | null>(null);
-
+  // Words blur in once the heading scrolls into view.
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 640) {
-        setCardsPerView(1);
-      } else if (window.innerWidth < 1024) {
-        setCardsPerView(2);
-      } else {
-        setCardsPerView(3);
-      }
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize, { passive: true });
-    return () => window.removeEventListener("resize", handleResize);
+    const node = headerRef.current;
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setInView(true);
+        observer.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
-  // Horizontal auto-scroll interval (advances every 4s, pauses on hover/touch)
-  useEffect(() => {
-    if (isPaused) return;
-
-    const timer = setInterval(() => {
-      setIsTransitioning(true);
-      setCurrentIndex((prev) => prev + 1);
-    }, 4000);
-
-    return () => clearInterval(timer);
-  }, [isPaused]);
-
-  // Handle seamless infinite loop reset
-  const handleTransitionEnd = useCallback(() => {
-    if (currentIndex >= TOTAL_BASE * 2) {
-      // Reached near the end of duplicated array: silently reset back to middle set
-      setIsTransitioning(false);
-      setCurrentIndex(currentIndex - TOTAL_BASE);
-    } else if (currentIndex < TOTAL_BASE) {
-      // Reached start: silently reset forward
-      setIsTransitioning(false);
-      setCurrentIndex(currentIndex + TOTAL_BASE);
-    }
-  }, [currentIndex]);
-
-  const handleNext = () => {
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev + 1);
-  };
-
-  const handlePrev = () => {
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev - 1);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-    setIsPaused(true);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    const deltaY = e.changedTouches[0].clientY - touchStartY.current;
-
-    // Detect horizontal swipe if deltaX is dominant and over threshold (35px)
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 35) {
-      if (deltaX < 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-    touchStartX.current = null;
-    touchStartY.current = null;
-    setIsPaused(false);
-  };
-
-  // Dynamic CSS transform string based on active responsive breakpoint
-  const getTransform = () => {
-    if (cardsPerView === 1) {
-      return `translate3d(calc(-${currentIndex} * (100% + 1.5rem)), 0, 0)`;
-    }
-    if (cardsPerView === 2) {
-      return `translate3d(calc(-${currentIndex} * (50% + 0.75rem)), 0, 0)`;
-    }
-    return `translate3d(calc(-${currentIndex} * (100% / 3 + 0.5rem)), 0, 0)`;
-  };
-
-  const centerOffset = Math.floor(cardsPerView / 2);
-
-  // Active review index in original base array
-  const activeBaseIndex = (((currentIndex + centerOffset) % TOTAL_BASE) + TOTAL_BASE) % TOTAL_BASE;
-
   return (
-    <section
-      id="testimonials"
-      ref={containerRef}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative text-neutral-900 overflow-hidden select-none py-14 sm:py-18 lg:py-24 border-b border-stone-200/80 bg-[#FAF9F6]"
-      aria-label="What our customers say"
-    >
-      {/* Background image: spices selected at source */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <Image
-          src={spiceImg.plate("source")}
-          alt="Whole Indian spices selected at source"
-          fill
-          sizes="100vw"
-          priority
-          className="object-cover object-center scale-100 opacity-65 select-none"
-        />
-        {/* Soft edge blend for smooth section transitions while preserving photographic visibility */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#FAF9F6]/50 via-transparent to-[#FAF9F6]/55"
-        />
-      </div>
-
-      {/* Main Section Content Wrapper */}
-      <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
-        
-        {/* ========================================================
-            TOP HEADER: Rating Display (4.8 + Reviews Text in Vivid Maroon)
-            Moves parallel with the Center Card on vertical scroll!
-            ======================================================== */}
-        <div className="mb-6 sm:mb-8 lg:mb-10 flex items-center justify-between">
-          <div className="flex items-center gap-4 sm:gap-5">
-            {/* 4.8 Rating in Vivid Maroon (#740707) */}
-            <span
-              style={{
-                backgroundImage: "linear-gradient(135deg, #740707 0%, #a81c3e 50%, #740707 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-              className="font-sans font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-none drop-shadow-[0_4px_16px_rgba(116,7,7,0.18)] shrink-0"
-            >
-              100%
+    <section id="testimonials" className={styles.section} data-in={inView || undefined} aria-labelledby="testimonials-heading">
+      <header ref={headerRef} className={`site-container ${styles.header}`}>
+        <h2 id="testimonials-heading" className={`section-title ${styles.title}`}>
+          {TITLE.map((word, index) => (
+            <span key={word.text} className={styles.word} style={{ transitionDelay: `${index * 80}ms` }}>
+              {word.accent ? <em>{word.text}</em> : word.text}
             </span>
-
-            {/* Text Description in Vivid Maroon (#740707) */}
-            <p className="text-xs sm:text-sm text-[#740707] font-semibold leading-snug max-w-[220px] sm:max-w-[280px] drop-shadow-xs">
-              pure, aromatic and natural spices. No fillers, no artificial colours.
-            </p>
-          </div>
-
-          {/* Navigation Controls: Stationary in header, visible & accessible on all screens */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <button
-              type="button"
-              onClick={handlePrev}
-              title="Previous reviews"
-              aria-label="Previous reviews"
-              className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-[#740707] border border-stone-200 hover:border-[#740707] flex items-center justify-center text-sm font-bold text-[#740707] hover:text-white transition-all shadow-2xs cursor-pointer active:scale-95 group"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#740707] group-hover:text-white transition-colors" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              title="Next reviews"
-              aria-label="Next reviews"
-              className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full bg-white/95 hover:bg-[#740707] border border-stone-200 hover:border-[#740707] flex items-center justify-center text-sm font-bold text-[#740707] hover:text-white transition-all shadow-2xs cursor-pointer active:scale-95 group"
-            >
-              <ArrowRight className="w-4 h-4 text-[#740707] group-hover:text-white transition-colors" />
-            </button>
-          </div>
-        </div>
-
-        {/* ========================================================
-            HORIZONTAL AUTO-SCROLLING RESPONSIVE CAROUSEL:
-            - Seamless on mobile (1 card), tablet (2 cards), desktop (3 cards)
-            - With generous vertical clearance (py-18 sm:py-20 -my-12 sm:-my-14)
-            - Touch swipe support (left/right) for natural mobile interaction
-            - Highlighted card moves subtly in parallel with vertical page scroll
-            ======================================================== */}
-        <div 
-          className="relative w-full max-w-[1040px] mx-auto overflow-hidden py-20 sm:py-24 -my-14 sm:-my-16 px-1 touch-pan-y"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div
-            ref={trackRef}
-            onTransitionEnd={handleTransitionEnd}
-            style={{
-              transform: getTransform(),
-              transition: isTransitioning
-                ? "transform 650ms cubic-bezier(0.2, 0.9, 0.3, 1)"
-                : "none",
-            }}
-            className="flex items-start gap-6 will-change-transform"
-          >
-            {DISPLAY_REVIEWS.map((review, idx) => {
-              const isHighlighted = idx === currentIndex + centerOffset;
-              const cardScale = isHighlighted ? (cardsPerView === 1 ? 1 : 1.05) : 0.94;
-
-              return (
-                <div
-                  key={`${review.id}-${idx}`}
-                  style={{
-                    transform: `scale(${cardScale})`,
-                    willChange: "transform, opacity",
-                  }}
-                  className={`w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-6 flex flex-col justify-between min-h-[360px] sm:min-h-[410px] lg:min-h-[460px] backdrop-blur-xl transition-[transform,opacity,colors,box-shadow] duration-500 ease-out relative group ${
-                    isHighlighted
-                      ? "z-20 opacity-100 bg-white/95 border border-stone-200/90 shadow-[0_20px_48px_rgba(116,7,7,0.16)] hover:shadow-[0_26px_54px_rgba(116,7,7,0.22)] hover:border-[#740707]/60"
-                      : "z-10 opacity-65 hover:opacity-90 bg-white/85 border border-stone-200/80 shadow-[0_10px_28px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_40px_rgba(116,7,7,0.12)] hover:border-[#740707]/40"
-                  }`}
-                >
-                  {/* Subtle top vivid maroon accent highlight for center card */}
-                  {isHighlighted && (
-                    <div className="absolute -top-px left-8 right-8 h-0.5 bg-linear-to-r from-transparent via-[#740707]/60 to-transparent pointer-events-none" />
-                  )}
-
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <FiveStarsMaroon />
-                      <span className="text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#740707] bg-[#740707]/8 px-2.5 py-1 rounded-full border border-[#740707]/15">
-                        {review.category}
-                      </span>
-                    </div>
-
-                    <p className="font-sans text-sm sm:text-base lg:text-[16px] text-neutral-800 font-normal leading-[1.5] tracking-tight">
-                      {review.quote}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-stone-200/80 flex items-center gap-3">
-                    <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden shrink-0 border border-stone-200 shadow-2xs">
-                      <Image
-                        src={review.avatar}
-                        alt={review.author}
-                        fill
-                        className="object-cover object-center"
-                        sizes="40px"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm sm:text-[15px] font-bold text-neutral-900 truncate tracking-tight">
-                        {review.author}
-                      </p>
-                      <p className="text-xs text-stone-500 truncate">
-                        {review.role} · {review.location}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ========================================================
-            BOTTOM PAGINATION DOTS:
-            Indicators for the 5 real customer reviews
-            ======================================================== */}
-        <div className="mt-8 flex items-center justify-center gap-2">
-          {REVIEWS.map((_, dotIdx) => (
-            <button
-              key={dotIdx}
-              type="button"
-              onClick={() => {
-                setIsTransitioning(true);
-                setCurrentIndex(TOTAL_BASE + dotIdx - centerOffset);
-              }}
-              title={`Jump to review ${dotIdx + 1}`}
-              aria-label={`Jump to review ${dotIdx + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                activeBaseIndex === dotIdx
-                  ? "w-6 bg-[#740707]"
-                  : "w-2 bg-stone-300 hover:bg-stone-400"
-              }`}
-            />
           ))}
-        </div>
+        </h2>
+        <p className={`section-lead ${styles.lead}`}>
+          100% pure, aromatic and natural, with no fillers and no artificial colours. Here is what home cooks, restaurants, retailers and distributors say.
+        </p>
+      </header>
 
+      <div className={styles.rows}>
+        <MarqueeRow reviews={REVIEWS} duration={46} />
+        <MarqueeRow reviews={[...REVIEWS].reverse()} reverse duration={52} />
       </div>
     </section>
   );

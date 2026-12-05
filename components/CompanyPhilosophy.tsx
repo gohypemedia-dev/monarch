@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import OriginJourney from "./OriginJourney";
 import { loadHeroMotion } from "./heroMotion";
 import styles from "./CompanyPhilosophy.module.css";
 
 export default function CompanyPhilosophy() {
   const founderNote = useRef<HTMLElement>(null);
   const spoonRef = useRef<HTMLImageElement>(null);
+  // The spoon illustration is optional; if the asset is missing, hide it
+  // instead of showing a broken-image box.
+  const [spoonFailed, setSpoonFailed] = useState(false);
 
   useEffect(() => {
     const root = founderNote.current;
@@ -46,13 +48,13 @@ export default function CompanyPhilosophy() {
         if (disposed || reduced.matches || !spoonRef.current) return;
         gsap.registerPlugin(ScrollTrigger);
         spoonTween = gsap.to(spoonRef.current, {
-          x: "70%",
+          x: "25%",
           ease: "power1.out",
           scrollTrigger: {
             trigger: root,
             start: "top bottom",
             end: "bottom top",
-            scrub: true,
+            scrub: 0.5,
           },
         });
         ScrollTrigger.refresh();
@@ -76,23 +78,25 @@ export default function CompanyPhilosophy() {
   }, []);
   return (
     <section id="philosophy" className={styles.section} aria-labelledby="origin-heading">
-      <div className={styles.container}>
+      <div className="site-container">
         <header ref={founderNote} className={styles.founderIntro}>
-          <div className={styles.founderTop}>
+          <div className={styles.founderTop} data-section-reveal>
             <div>
-              <p className={styles.founderBadge}><span aria-hidden="true" />A Note from Our Founders</p>
-              <h2 id="origin-heading" className={styles.founderTitle}>Pure spices.<br /><span className={styles.founderAccent}>A regal promise.</span></h2>
+              <h2 id="origin-heading" className="section-title">A note from our founders</h2>
             </div>
-            <div className={styles.spoonWrap} aria-hidden="true">
-              <Image
-                ref={spoonRef}
-                src="/spices/ingredients/Gemini_Generated_Image_spoon.png"
-                alt=""
-                width={3759}
-                height={1048}
-                className={styles.spoonImage}
-              />
-            </div>
+            {!spoonFailed && (
+              <div className={styles.spoonWrap} aria-hidden="true">
+                <Image
+                  ref={spoonRef}
+                  src="/spices/ingredients/Gemini_Generated_Image_spoon.png"
+                  alt=""
+                  width={3759}
+                  height={1048}
+                  className={styles.spoonImage}
+                  onError={() => setSpoonFailed(true)}
+                />
+              </div>
+            )}
           </div>
           <figure className={styles.founderCard}>
             <span className={styles.quoteMark} aria-hidden="true">&ldquo;</span>
@@ -109,7 +113,6 @@ export default function CompanyPhilosophy() {
           </figure>
         </header>
       </div>
-      <OriginJourney />
     </section>
   );
 }

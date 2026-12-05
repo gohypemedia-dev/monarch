@@ -14,7 +14,6 @@ import { ABOUT, PILLARS, PROMISE, spiceImg } from "@/data/spices";
 const PARTNER_PILLARS = [
   {
     id: "quality",
-    label: "Quality",
     title: "Quality First",
     description: PROMISE[0].copy,
     image: spiceImg.plate("quality"),
@@ -22,7 +21,6 @@ const PARTNER_PILLARS = [
   },
   {
     id: "purity",
-    label: "Purity",
     title: "Purity You Can Trust",
     description: PROMISE[1].copy,
     image: spiceImg.plate("clean"),
@@ -30,7 +28,6 @@ const PARTNER_PILLARS = [
   },
   {
     id: "freshness",
-    label: "Freshness",
     title: "Freshness Preserved",
     description: PROMISE[3].copy,
     image: spiceImg.plate("pack"),
@@ -38,7 +35,6 @@ const PARTNER_PILLARS = [
   },
   {
     id: "everyone",
-    label: "Every customer",
     title: "For Every Customer",
     description: PROMISE[4].copy,
     image: spiceImg.plate("source"),
@@ -133,7 +129,7 @@ export default function AboutUsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-[#740707] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-neutral-900 selection:bg-[#740707] selection:text-white">
       {/* 3D Floating CSS Keyframes */}
       <style>{`
         @keyframes float3D {
@@ -183,7 +179,6 @@ export default function AboutUsPage() {
                 <Image src={JOURNEY_STAGES[0].image} alt={JOURNEY_STAGES[0].alt} fill sizes="(max-width: 767px) 100vw, 1200px" />
               </div>
               <div className={styles.originStory}>
-                <span className={styles.storyLabel}>{JOURNEY_STAGES[0].label}</span>
                 <h3>{JOURNEY_STAGES[0].title}</h3>
                 <p>{JOURNEY_STAGES[0].description}</p>
               </div>
@@ -211,7 +206,6 @@ export default function AboutUsPage() {
                       />
                     </div>
                     <div className={styles.storyCopy}>
-                      <span className={styles.storyLabel}>{pillar.label}</span>
                       <h3>{pillar.title}</h3>
                       <p>{pillar.description}</p>
                     </div>

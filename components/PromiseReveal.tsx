@@ -44,7 +44,7 @@ const TOKENS: Token[] = (() => {
         type: "pill",
         src: "/spices/ingredients/pill_whole_spices.webp",
         alt: "Whole Indian spices flatlay",
-        bg: "#f2e5cf",
+        bg: "#e5e1dc",
       });
     }
     if (chunk.pillAfter) {
@@ -139,9 +139,10 @@ export default function PromiseReveal() {
               pin: stage,
               pinSpacing: true,
               anticipatePin: 1,
-              start: "top top",
+              // Pin just below the sticky navigation bar.
+              start: () => `top ${document.querySelector(".monarch-nav")?.getBoundingClientRect().height ?? 0}px`,
               end: () => `+=${Math.max(window.innerHeight * 1.45, 900)}`,
-              scrub: 0.8,
+              scrub: 0.5,
               invalidateOnRefresh: true,
             },
           });
@@ -170,14 +171,10 @@ export default function PromiseReveal() {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.section} aria-labelledby="promise-eyebrow">
+    <section ref={sectionRef} className={styles.section} aria-labelledby="promise-heading">
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.inner}>
-          <p id="promise-eyebrow" className={styles.eyebrow}>
-            <span className={styles.eyebrowIndex}>01</span>
-            <span className={styles.eyebrowLine} aria-hidden="true" />
-            <span>The Promise</span>
-          </p>
+          <h2 id="promise-heading" className="section-title">The promise</h2>
 
           <p className={styles.copy}>
             {TOKENS.map((token, idx) => {

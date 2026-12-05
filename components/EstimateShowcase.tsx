@@ -37,7 +37,7 @@ export default function EstimateShowcase({ selectedProduct }: { selectedProduct:
       onMouseEnter={() => { paused.current = true; }} onMouseLeave={() => { paused.current = false; }}
       onFocus={() => { paused.current = true; }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) paused.current = false; }}>
       <header className={styles.showcaseHeading}>
-        <h2 id="estimate-heading">Regal spices.<br /><em>Your next order.</em></h2>
+        <h2 id="estimate-heading" className="section-title">Bulk and trade orders</h2>
         <p>Choose your collection. Plan the details.<br />From a few cartons to private-label export.</p>
       </header>
       <div className={styles.productStage}>

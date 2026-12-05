@@ -1,10 +1,10 @@
 .section {
   position: relative;
   overflow: clip;
-  background: #f8f5ef;
-  border-top: 1px solid #e6dccb;
-  border-bottom: 1px solid #e6dccb;
-  padding: clamp(34px, 5vw, 68px) 0;
+  background: var(--bg-cream);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(18px, 2.6vw, 36px) 0;
   user-select: none;
   z-index: 11;
 }
@@ -12,7 +12,7 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.8vw, 24px);
+  gap: clamp(4px, 0.8vw, 10px);
 }
 
 .track {
@@ -25,14 +25,14 @@
 .group {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.4vw, 34px);
-  padding-right: clamp(18px, 2.4vw, 34px);
+  gap: clamp(14px, 1.8vw, 26px);
+  padding-right: clamp(14px, 1.8vw, 26px);
   flex-shrink: 0;
 }
 
 .rowTop {
   font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(44px, 6.8vw, 102px);
+  font-size: clamp(28px, 4vw, 60px);
   line-height: 1.06;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -40,7 +40,7 @@
 
 .rowBottom {
   font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(32px, 4.8vw, 72px);
+  font-size: clamp(22px, 2.8vw, 42px);
   line-height: 1.1;
   letter-spacing: -0.015em;
   white-space: nowrap;
@@ -66,25 +66,25 @@
 .bottomOutline {
   color: transparent;
   font-weight: 600;
-  -webkit-text-stroke: 1.25px #d45b16;
+  -webkit-text-stroke: 1.25px #740707;
 }
 
 .star {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #e05a17;
+  color: #740707;
   flex-shrink: 0;
 }
 
 .rowTop .star {
-  width: clamp(18px, 2vw, 28px);
-  height: clamp(18px, 2vw, 28px);
+  width: clamp(12px, 1.3vw, 18px);
+  height: clamp(12px, 1.3vw, 18px);
 }
 
 .rowBottom .star {
-  width: clamp(15px, 1.5vw, 22px);
-  height: clamp(15px, 1.5vw, 22px);
+  width: clamp(10px, 1vw, 15px);
+  height: clamp(10px, 1vw, 15px);
 }
 
 @media (max-width: 767px) {

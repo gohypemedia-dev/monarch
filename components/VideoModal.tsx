@@ -21,7 +21,7 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
         {/* Top Header */}
         <div className="px-6 py-4 flex items-center justify-between border-b border-white/10 text-white">
           <div className="flex items-center gap-2 text-sm font-bold">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#22c55e] animate-ping" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#740707] animate-ping" />
             <span>Monarch Flavor · From Source to Shelf</span>
           </div>
           <button

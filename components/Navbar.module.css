@@ -34,8 +34,8 @@
   margin: 0 auto;
   padding: 20px 24px 24px;
   border: 1px solid rgb(116 7 7 / 8%);
-  border-radius: 24px;
-  background: #fcfbf7;
+  border-radius: 0;
+  background: #faf8f5;
   box-shadow: 0 24px 70px rgb(38 10 10 / 18%);
 }
 .drawerHeader { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; }
@@ -52,7 +52,7 @@
 .accordion[data-expanded="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 .accordionInner { min-height: 0; overflow: hidden; }
 .categoryLinks { display: grid; gap: 4px; padding: 0 0 16px; }
-.categoryLinks a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 14px; border-radius: 10px; color: #67514a; font-size: 15px; text-decoration: none; transition: background 200ms, color 200ms; }
+.categoryLinks a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 14px; border-radius: 0; color: #740707; font-size: 15px; text-decoration: none; transition: background 200ms, color 200ms; }
 .categoryLinks a:hover { background: rgb(116 7 7 / 5%); color: #740707; }
 .quote { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 28px; padding: 17px 22px; border: 0; border-radius: 100px; background: #740707; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 200ms, transform 200ms; }
 .quote:hover { background: #550505; }

@@ -1,321 +1,262 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import styles from "./Navbar.module.css";
+import { useCart } from "./cart/CartProvider";
 import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/spices";
+import { CURRENCY_ORDER, ROLES, ROLE_ORDER, isCurrency, isRole } from "@/data/shop";
+import FssaiMark from "@/components/FssaiMark";
+import { homeLinkClick } from "./heroMotion";
 
 interface NavbarProps {
   onOpenQuoteModal: (productName?: string) => void;
+  /** Kept for existing callers; the bar is now always solid. */
   immersiveHero?: boolean;
   glassEffect?: boolean;
 }
 
-const CATEGORY_OPTIONS = [
+const SPICE_LINKS = [
+  { name: "All spices", href: "/shop" },
   ...CATEGORY_ORDER.map(key => ({ name: SPICE_CATEGORIES[key].navName, href: categoryHref(key) })),
-  { name: "All Spices", href: "/categories" },
 ];
 
-const SECONDARY_NAV_LINKS = [
-  { name: "About Us", href: "/about-us" },
+const NAV_LINKS = [
+  { name: "Packaging", href: "/#packaging" },
+  { name: "Who we serve", href: "/#who-we-serve" },
+  { name: "Quality", href: "/#quality" },
+  { name: "About", href: "/about-us" },
   { name: "Contact", href: "/contact" },
 ];
 
-export default function Navbar({
-  onOpenQuoteModal,
-  immersiveHero = false,
-  glassEffect = false,
-}: NavbarProps) {
-  const [isVisible, setIsVisible] = useState(true);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
-  const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
-  const [overHero, setOverHero] = useState(immersiveHero);
-  const [overCollection, setOverCollection] = useState(false);
+function Selectors({ compact = false }: { compact?: boolean }) {
+  const { role, setRole, currency, setCurrency } = useCart();
+  const select = compact
+    ? "h-11 w-full rounded-xl border border-[#740707]/15 bg-white px-3 text-sm text-[#740707]"
+    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#faf8f5] focus:outline-none focus:border-[#faf8f5] cursor-pointer [&>option]:text-[#740707]";
+  return (
+    <>
+      <label className={compact ? "block" : "inline-flex items-center gap-2"}>
+        <span className={compact ? "block text-xs font-semibold text-[#740707] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Buying as</span>
+        <select value={role} onChange={event => isRole(event.target.value) && setRole(event.target.value)} className={select} aria-label="Buying as">
+          {ROLE_ORDER.map(option => <option key={option} value={option}>{ROLES[option].name}</option>)}
+        </select>
+      </label>
+      <label className={compact ? "block" : "inline-flex items-center gap-2"}>
+        <span className={compact ? "block text-xs font-semibold text-[#740707] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Currency</span>
+        <select value={currency} onChange={event => isCurrency(event.target.value) && setCurrency(event.target.value)} className={select} aria-label="Currency">
+          {CURRENCY_ORDER.map(option => <option key={option} value={option}>{option}</option>)}
+        </select>
+      </label>
+    </>
+  );
+}
 
-  const mobileDialogRef = useRef<HTMLDialogElement>(null);
+export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
+  const cart = useCart();
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [spicesOpen, setSpicesOpen] = useState(false);
+  const [mobileSpicesOpen, setMobileSpicesOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-      const collection = document.getElementById("categories")?.getBoundingClientRect();
-      setOverCollection(Boolean(collection && collection.top <= 45 && collection.bottom > 45));
-      if (immersiveHero) {
-        const hero = document.getElementById("home");
-        setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > 80 && hero.getBoundingClientRect().top <= 80));
-      }
-
-      // Hide navbar when footer appears
-      const isHome = typeof window !== "undefined" && (window.location.pathname === "/" || window.location.pathname === "");
-      const footerEl = isHome ? document.querySelector("footer") : null;
-      if (footerEl) {
-        const rect = footerEl.getBoundingClientRect();
-        setIsVisible(rect.top > window.innerHeight);
-      } else {
-        setIsVisible(true);
-      }
-    };
-
-    const handleResize = () => {
-      handleScroll();
-      if (window.innerWidth >= 1024) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize, { passive: true });
-    handleScroll();
-
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onResize = () => { if (window.innerWidth >= 1280) setMenuOpen(false); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [immersiveHero]);
-
-  // Close desktop dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsCategoriesOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
-  // Native modal behavior keeps keyboard focus inside the menu and restores it on close.
   useEffect(() => {
-    const dialog = mobileDialogRef.current;
+    const onDown = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setSpicesOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, []);
+
+  // Native modal keeps focus inside the menu and restores it on close.
+  useEffect(() => {
+    const dialog = dialogRef.current;
     if (!dialog) return;
-    if (!isMobileMenuOpen) {
-      dialog.close();
+    if (!menuOpen) {
+      if (dialog.open) dialog.close();
       return;
     }
-    const previousOverflow = document.body.style.overflow;
+    const previous = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previousOverflow;
-      dialog.close();
+      document.body.style.overflow = previous;
+      if (dialog.open) dialog.close();
     };
-  }, [isMobileMenuOpen]);
+  }, [menuOpen]);
+
+  const isActive = (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(`${href}/`));
+  const spicesActive = pathname.startsWith("/shop") || SPICE_LINKS.some(link => pathname === link.href);
+  const linkClass = (active: boolean) =>
+    `relative py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#faf8f5] after:transition-transform after:duration-300 ${
+      active ? "text-white after:scale-x-100" : "text-[#faf8f5]/85 hover:text-white after:scale-x-0 hover:after:scale-x-100"
+    }`;
 
   return (
     <>
+      {/* Top bar: scrolls away; the main bar below stays pinned. */}
+      <div className="hidden md:block bg-black text-[#faf8f5] text-xs">
+        <div className="site-container h-9 flex items-center justify-between gap-6">
+          <p className="flex items-center gap-3 tracking-[0.06em]">
+            <FssaiMark height={17} chip showLicence licenceClassName="text-[#faf8f5]/80" />
+            <span className="font-semibold text-[#faf8f5]">Registered</span>
+            <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#faf8f5]/50" />
+            <span className="text-[#faf8f5]/80">{BRAND.legalName}, New Delhi</span>
+          </p>
+          <div className="flex items-center gap-5">
+            <Selectors />
+          </div>
+        </div>
+      </div>
+
       <header
-        data-dark={overHero ? "true" : undefined}
-        data-collection={overCollection ? "true" : undefined}
-        style={{
-          backgroundColor: (overHero || overCollection)
-            ? "transparent"
-            : glassEffect
-            ? "#fcfbf7"
-            : isScrolled
-            ? "#fcfbf7"
-            : "transparent",
-          backdropFilter: (overHero || overCollection || (!glassEffect && !isScrolled))
-            ? "none"
-            : "blur(14px) saturate(160%)",
-          WebkitBackdropFilter: (overHero || overCollection || (!glassEffect && !isScrolled))
-            ? "none"
-            : "blur(14px) saturate(160%)",
-          borderBottom: (overHero || overCollection || (!glassEffect && !isScrolled))
-            ? "none"
-            : "1px solid rgba(116, 7, 7, 0.06)",
-          boxShadow: (overHero || overCollection || (!glassEffect && !isScrolled))
-            ? "none"
-            : "0 4px 20px 0 rgba(0, 0, 0, 0.03)",
-        }}
-        className={`monarch-hero-nav fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 pointer-events-auto ${isVisible
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-full opacity-0 pointer-events-none"
-          } ${isScrolled ? "py-2 sm:py-2.5" : "py-2.5 sm:py-3.5"}`}
+        className={`monarch-nav sticky top-0 z-50 w-full text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(20,0,5,0.55)]" : ""}`}
+        style={{ background: "linear-gradient(100deg, #3a0410 0%, #4f0718 55%, #3d0613 100%)" }}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+        <div className="site-container h-[var(--nav-h)] flex items-center gap-4 xl:gap-8">
+          {/* Brand */}
+          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-3 shrink-0">
+            <Image src={BRAND.crest} alt="" width={420} height={243} priority className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]" />
+            <span className="hidden min-[380px]:flex flex-col leading-none">
+              <b className="font-serif font-semibold text-[14px] sm:text-[17px] tracking-[0.1em] sm:tracking-[0.12em] text-[#faf8f5] whitespace-nowrap">MONARCH FLAVOR<sup className="text-[0.5em] ml-0.5">™</sup></b>
+              <small className="hidden sm:block mt-1 text-[11px] italic tracking-wide text-[#faf8f5]/80 whitespace-nowrap">{BRAND.tagline}</small>
+            </span>
+          </Link>
 
-          {/* Left: Navigation Links on Desktop, 3-Bar Hamburger Icon on Mobile */}
-          <div className="flex-1 flex items-center justify-start">
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
-              {/* Categories Dropdown Nav Button */}
-              <div
-                ref={dropdownRef}
-                className="relative"
-                onMouseEnter={() => setIsCategoriesOpen(true)}
-                onMouseLeave={() => setIsCategoriesOpen(false)}
+          {/* Desktop links */}
+          <nav aria-label="Main" className="hidden xl:flex flex-1 items-center justify-center gap-7">
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setSpicesOpen(true)}
+              onMouseLeave={() => setSpicesOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setSpicesOpen(open => !open)}
+                aria-expanded={spicesOpen}
+                aria-haspopup="true"
+                className={`${linkClass(spicesActive)} inline-flex items-center gap-1 cursor-pointer`}
               >
-                <button
-                  type="button"
-                  onClick={() => setIsCategoriesOpen((prev) => !prev)}
-                  className={`font-semibold text-sm xl:text-base tracking-normal transition-colors duration-200 py-1 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${overHero
-                      ? "text-white hover:text-[#740707]"
-                      : "text-[#740707] hover:text-[#4a0404]"
-                    }`}
-                  aria-expanded={isCategoriesOpen}
-                  aria-haspopup="true"
-                >
-                  <span>Categories</span>
-                  <ChevronDown
-                    className={`w-4 h-4 lg:w-4 lg:h-4 transition-transform duration-200 ${isCategoriesOpen ? "rotate-180" : ""
-                      }`}
-                  />
-                </button>
-
-                {/* Dropdown Menu */}
-                <div
-                  className={`absolute top-full left-0 pt-2 transition-all duration-200 z-50 ${isCategoriesOpen
-                      ? "opacity-100 translate-y-0 pointer-events-auto visible"
-                      : "opacity-0 -translate-y-2 pointer-events-none invisible"
-                    }`}
-                >
-                  <div className="w-52 bg-white/95 backdrop-blur-2xl rounded-2xl border border-[#740707]/15 shadow-xl p-1.5 flex flex-col gap-0.5 text-left">
-                    {CATEGORY_OPTIONS.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setIsCategoriesOpen(false)}
-                        className="group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-150 hover:bg-[#740707]/8"
-                      >
-                        <span className="font-bold text-sm md:text-base text-[#30241e] group-hover:text-[#740707] transition-colors">
-                          {item.name}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+                Spices <ChevronDown size={15} className={`transition-transform duration-200 ${spicesOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ${spicesOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"}`}>
+                <div className="w-56 rounded-2xl bg-[#faf8f5] p-1.5 shadow-[0_20px_50px_-12px_rgba(40,5,12,0.45)] border border-[#740707]/10">
+                  {SPICE_LINKS.map(link => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setSpicesOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#740707] hover:bg-[#740707]/6 hover:text-[#740707] transition-colors"
+                    >
+                      {link.name}
+                      <ArrowUpRight size={14} className="opacity-50" />
+                    </Link>
+                  ))}
                 </div>
               </div>
+            </div>
+            {NAV_LINKS.map(link => (
+              <Link key={link.href} href={link.href} className={linkClass(isActive(link.href))}>{link.name}</Link>
+            ))}
+          </nav>
 
-              {/* Secondary Navigation Links (About Us, Contact) */}
-              {SECONDARY_NAV_LINKS.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`font-semibold text-sm xl:text-base tracking-normal transition-colors duration-200 py-1 whitespace-nowrap ${overHero
-                      ? "text-white hover:text-[#740707]"
-                      : "text-[#740707] hover:text-[#4a0404]"
-                    }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-
-            {/* Mobile Hamburger Button (Custom 3-seed icon) */}
+          {/* Actions */}
+          <div className="ml-auto xl:ml-0 flex items-center gap-1 sm:gap-2 shrink-0">
+            <Link href="/account" aria-label="My account" className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors hover:bg-white/10 ${isActive("/account") ? "text-[#faf8f5]" : "text-[#faf8f5]"}`}>
+              <UserRound size={21} strokeWidth={1.7} />
+            </Link>
             <button
               type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`lg:hidden flex items-center justify-center p-2 -ml-2 rounded-lg transition-colors duration-200 cursor-pointer ${overHero
-                  ? "text-white hover:bg-white/10 active:bg-white/20"
-                  : "text-[#740707] hover:bg-black/5 active:bg-black/10"
-                }`}
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMobileMenuOpen}
-              aria-controls="mobile-navigation"
+              onClick={cart.open}
+              aria-label={`Open ${ROLES[cart.role].quote ? "quote" : "cart"}, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
               aria-haspopup="dialog"
+              className="relative grid place-items-center w-11 h-11 rounded-full text-[#faf8f5] hover:bg-white/10 transition-colors cursor-pointer"
             >
-              <svg
-                viewBox="0 0 18 22"
-                fill="currentColor"
-                className="w-5 h-6 drop-shadow-xs"
-                aria-hidden="true"
-              >
-                {/* Left seed (height 14: y=4 to 18) */}
-                <path d="M 2.6 4.3 C 2.8 4.0 3.1 4.0 3.3 4.4 C 4.5 7.8 4.5 14.2 3.3 17.6 C 3.1 18.0 2.8 18.0 2.6 17.7 C 1.4 14.2 1.4 7.8 2.6 4.3 Z" />
-                {/* Middle seed (height 20: y=1 to 21) */}
-                <path d="M 9.0 1.3 C 9.2 1.0 9.5 1.0 9.7 1.4 C 11.0 6.5 11.0 15.5 9.7 20.6 C 9.5 21.0 9.2 21.0 9.0 20.7 C 7.7 15.5 7.7 6.5 9.0 1.3 Z" />
-                {/* Right seed (height 14: y=4 to 18) */}
-                <path d="M 15.4 4.3 C 15.6 4.0 15.9 4.0 16.1 4.4 C 17.3 7.8 17.3 14.2 16.1 17.6 C 15.9 18.0 15.6 18.0 15.4 17.7 C 14.2 14.2 14.2 7.8 15.4 4.3 Z" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Center: Monarch Flavor crest and wordmark */}
-          <div className="flex items-center justify-center shrink-0 px-2 sm:px-4">
-            <Link
-              href="/"
-              className="inline-flex items-center justify-center select-none group py-0.5"
-              aria-label={`${BRAND.name} home`}
-            >
-              <span className="inline-flex items-center gap-2 sm:gap-2.5 transition-transform duration-200 group-hover:scale-[1.03]">
-                <Image
-                  src={BRAND.crest}
-                  style={{ filter: "none" }}
-                  alt=""
-                  width={420}
-                  height={243}
-                  priority
-                  className="h-9 sm:h-10 lg:h-[46px] w-auto object-contain"
-                />
-                <span className={`hidden min-[400px]:flex flex-col leading-none text-left transition-colors duration-300 ${overHero ? "text-white" : overCollection ? "text-[#f7efe1]" : "text-[#740707]"}`}>
-                  <b className="font-serif font-bold tracking-[0.08em] text-[13px] sm:text-base lg:text-lg whitespace-nowrap">MONARCH FLAVOR<sup className="text-[0.55em]">™</sup></b>
-                  <small className="hidden sm:block mt-1 text-[10px] lg:text-[11px] font-medium italic tracking-wide opacity-80 whitespace-nowrap">{BRAND.tagline}</small>
+              <ShoppingBag size={21} strokeWidth={1.7} />
+              {cart.ready && cart.lines.length > 0 && (
+                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#faf8f5] text-[#740707] text-[10px] font-bold tabular-nums leading-none">
+                  {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
-              </span>
-            </Link>
-          </div>
-
-          {/* Right: order / enquiry CTA button with Maroon Color */}
-          <div className="flex-1 flex items-center justify-end">
+              )}
+            </button>
             <button
               type="button"
               onClick={() => onOpenQuoteModal("Monarch Flavor Spices")}
-              className="flex items-center gap-1.5 sm:gap-2.5 px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 rounded-full bg-[#740707] hover:bg-[#5e0606] active:bg-[#4a0404] text-white font-semibold text-xs sm:text-sm md:text-base border border-transparent hover:shadow-md transition-all duration-200 group shrink-0 whitespace-nowrap cursor-pointer shadow-none"
+              className="hidden sm:inline-flex items-center h-11 px-5 ml-1 rounded-full bg-[#faf8f5] text-[#740707] text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span className="tracking-wide hidden sm:inline">Order form</span>
-              <span className="tracking-wide sm:hidden">Order</span>
+              Bulk order
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-controls="mobile-navigation"
+              className="xl:hidden grid place-items-center w-11 h-11 rounded-full text-[#faf8f5] hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <Menu size={22} />
             </button>
           </div>
-
         </div>
       </header>
 
       <dialog
-        ref={mobileDialogRef}
+        ref={dialogRef}
         id="mobile-navigation"
         aria-label="Main navigation"
         className={styles.drawer}
-        onCancel={() => setIsMobileMenuOpen(false)}
-        onClose={() => {
-          setIsMobileMenuOpen(false);
-          setIsMobileCategoriesOpen(false);
-        }}
-        onClick={event => {
-          if (event.target === event.currentTarget) setIsMobileMenuOpen(false);
-        }}
+        onCancel={() => setMenuOpen(false)}
+        onClose={() => { setMenuOpen(false); setMobileSpicesOpen(false); }}
+        onClick={event => { if (event.target === event.currentTarget) setMenuOpen(false); }}
       >
         <div className={styles.panel}>
           <div className={styles.drawerHeader}>
-            <Link href="/" aria-label={`${BRAND.name} home`} onClick={() => setIsMobileMenuOpen(false)}>
+            <Link href="/" aria-label={`${BRAND.name} home`} onClick={event => { setMenuOpen(false); homeLinkClick(event); }}>
               <Image src={BRAND.lockup} alt={`${BRAND.packLine}, ${BRAND.tagline}`} width={820} height={676} className={styles.drawerLogo} />
             </Link>
-            <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setIsMobileMenuOpen(false)}><X size={22} /></button>
+            <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
           </div>
           <nav className={styles.mobileNav} aria-label="Mobile navigation">
             <div>
-              <button type="button" className={styles.navLink} aria-expanded={isMobileCategoriesOpen} aria-controls="mobile-categories" onClick={() => setIsMobileCategoriesOpen(value => !value)}>
-                Categories <ChevronDown size={20} className={styles.chevron} data-expanded={isMobileCategoriesOpen} />
+              <button type="button" className={styles.navLink} aria-expanded={mobileSpicesOpen} aria-controls="mobile-spices" onClick={() => setMobileSpicesOpen(value => !value)}>
+                Spices <ChevronDown size={20} className={styles.chevron} data-expanded={mobileSpicesOpen} />
               </button>
-              <div id="mobile-categories" className={styles.accordion} data-expanded={isMobileCategoriesOpen} inert={!isMobileCategoriesOpen}>
+              <div id="mobile-spices" className={styles.accordion} data-expanded={mobileSpicesOpen} inert={!mobileSpicesOpen}>
                 <div className={styles.accordionInner}>
                   <div className={styles.categoryLinks}>
-                    {CATEGORY_OPTIONS.map(item => <Link key={item.href} href={item.href} onClick={() => setIsMobileMenuOpen(false)}>{item.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}
+                    {SPICE_LINKS.map(link => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}
                   </div>
                 </div>
               </div>
             </div>
-            {SECONDARY_NAV_LINKS.map(link => <Link key={link.href} href={link.href} className={styles.navLink} onClick={() => setIsMobileMenuOpen(false)}>{link.name}<ArrowUpRight size={19} aria-hidden="true" /></Link>)}
+            {[...NAV_LINKS, { name: "My account", href: "/account" }].map(link => (
+              <Link key={link.href} href={link.href} className={styles.navLink} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+            ))}
           </nav>
-          <button type="button" className={styles.quote} onClick={() => {
-            setIsMobileMenuOpen(false);
-            onOpenQuoteModal("Monarch Flavor Spices");
-          }}>Order or Enquire <ArrowUpRight size={19} aria-hidden="true" /></button>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <Selectors compact />
+          </div>
+          <button type="button" className={styles.quote} onClick={() => { setMenuOpen(false); onOpenQuoteModal("Monarch Flavor Spices"); }}>
+            Bulk or trade enquiry <ArrowUpRight size={19} aria-hidden="true" />
+          </button>
         </div>
       </dialog>
     </>

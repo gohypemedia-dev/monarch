@@ -13,6 +13,8 @@ export const BRAND = {
   phone: "", // Phone and WhatsApp to be added.
   founded: "November 2026",
   compliance: "FSSAI Registered",
+  // 14-digit FSSAI licence or registration number, shown next to the FSSAI logo once filled in.
+  fssaiLicence: "",
   crest: "/spices/brand/crest.webp",
   lockup: "/spices/brand/lockup.webp",
   pdfCrest: "/spices/brand/pdf-crest.jpg",
@@ -210,9 +212,9 @@ export const BUYERS = [
 /* ---------------- Quality, process and promise ---------------- */
 
 export const PILLARS = [
-  { title: "Governance", copy: "Clear ownership of every step, from sourcing partners to dispatch, with records that can be audited.", img: spiceImg.plate("governance") },
-  { title: "Compliance", copy: "FSSAI Registered. Labelling, documentation and traceability follow the rules of the markets we serve.", img: spiceImg.plate("compliance") },
-  { title: "Quality", copy: "Moisture, purity, colour, aroma and safety are verified for each batch before it is packed.", img: spiceImg.plate("quality") },
+  { title: "Sourcing and records", copy: "We keep records for every batch, from our suppliers through to dispatch." },
+  { title: "Food safety registration", copy: "We are registered with FSSAI and follow local rules for labelling and paperwork in the markets we serve." },
+  { title: "Batch checks", copy: "Before packing, we check each batch for moisture, purity, colour, aroma and safety." },
 ];
 
 export const PROCESS = [

@@ -50,7 +50,8 @@ const COLLECTIONS = CATEGORY_ORDER.map((key) => {
       { id: right.id, name: right.name, src: spiceImg.jar(right.id) },
     ],
     cornerTopLeft: spiceImg.ingredient(center.id, "left"),
-    cornerBottomRight: spiceImg.ingredient(left.id, "right"),
+    // Ingredient cut-outs exist for each collection's hero spice only.
+    cornerBottomRight: spiceImg.ingredient(center.id, "right"),
   };
 });
 
@@ -116,13 +117,6 @@ export default function CategorySection({
           />
         </div>
 
-        {/* Top Eyebrow Bar */}
-        <div className={styles.topBar}>
-          <p className={styles.eyebrow}>
-            <span>Four Collections · One Regal Taste</span>
-          </p>
-        </div>
-
         {/* Main Catch-Style Split Showcase */}
         <div className={styles.showcase}>
           {/* Left Arrow */}
@@ -149,6 +143,10 @@ export default function CategorySection({
               <p className={styles.description}>{current.description}</p>
 
               <div className={styles.actions}>
+                <Link href={`/shop?category=${current.id}`} className={styles.primaryBtn}>
+                  <span>Shop {current.name}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
                 <Link
                   href={current.href}
                   onClick={() => onSelectCategory?.(current.id)}

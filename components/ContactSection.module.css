@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background: radial-gradient(circle at 50% 20%, #fdfbf7 0%, #f6efe6 60%, #efe4d6 100%);
+  background: radial-gradient(circle at 50% 20%, #faf8f5 0%, #f0eeec 60%, #e6e3df 100%);
   color: #30241e;
   padding: 130px 0 80px;
   overflow: hidden;
@@ -27,7 +27,7 @@
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 28px;
+  border-radius: 0;
   box-shadow: 
     0 24px 60px -15px rgba(116, 7, 7, 0.10),
     0 10px 24px -5px rgba(48, 36, 30, 0.04),
@@ -131,7 +131,7 @@
   width: 100%;
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid rgba(116, 7, 7, 0.15);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 11px 14px 11px 40px;
   font-size: 13.5px;
   color: #30241e;
@@ -207,7 +207,7 @@
 .successCard {
   background: rgba(116, 7, 7, 0.05);
   border: 1px solid rgba(116, 7, 7, 0.2);
-  border-radius: 16px;
+  border-radius: 0;
   padding: 24px;
   text-align: center;
   display: flex;
@@ -249,7 +249,7 @@
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.88);
-  border-radius: 24px;
+  border-radius: 0;
   padding: 24px 32px;
   box-shadow: 
     0 20px 50px -15px rgba(116, 7, 7, 0.06),
@@ -373,7 +373,7 @@
 
   .unifiedGlassCard {
     padding: 28px 20px;
-    border-radius: 22px;
+    border-radius: 0;
     margin-bottom: 36px;
   }
 

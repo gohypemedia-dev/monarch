@@ -1,21 +1,22 @@
 .section {
-  background: #fbf8f3;
+  background: var(--bg-cream);
   color: #30241e;
-  padding: clamp(44px, 5vw, 80px) 6%;
+  padding: var(--section-space) 0;
   scroll-margin-top: 100px;
 }
-.container { max-width: 1200px; margin: 0 auto; }
-.header { display: flex; text-align: center; align-items: center; justify-content: center; gap: 24px; margin-bottom: 34px; }
-.header h2 { margin: 0 0 10px; color: #740707; font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
-.header p { margin: 0; color: #75675d; font-size: 15px; line-height: 1.6; }
-.accordion { border: 1px solid #e3d8c9; border-radius: 22px; overflow: hidden; background: #f6efe6; }
-.item + .item { border-top: 1px solid #e3d8c9; }
+.container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--header-gap); }
+.header { min-width: 0; }
+@media (min-width: 1024px) {
+  .container { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr); align-items: start; gap: clamp(48px, 6vw, 96px); }
+  .header { position: sticky; top: 120px; }
+}
+.accordion { border: 1px solid #dcd7d0; border-radius: 0; overflow: hidden; background: #f0eeec; }
+.item + .item { border-top: 1px solid #dcd7d0; }
 .questionHeading { margin: 0; font: inherit; }
-.question { width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; display: grid; grid-template-columns: 27px minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 23px 26px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; line-height: 1.5; }
+.question { width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 23px 26px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; line-height: 1.5; }
 .question::-webkit-details-marker { display: none; }
-.question:hover { background: #efe5d7; }
-.question:focus-visible { outline: 2px solid #740707; outline-offset: -5px; border-radius: 8px; }
-.number { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #daccb8; border-radius: 50%; font-size: 12px; font-weight: 500; color: #740707; }
+.question:hover { background: #e7e4df; }
+.question:focus-visible { outline: 2px solid #740707; outline-offset: -5px; border-radius: 0; }
 .icon { position: relative; width: 18px; height: 18px; color: #740707; }
 .icon::before, .icon::after { content: ''; position: absolute; background: currentColor; border-radius: 1px; }
 .icon::before { width: 14px; height: 2px; top: 8px; left: 2px; }
@@ -28,14 +29,12 @@
 .answerClip { min-height: 0; overflow: hidden; }
 .answer { padding: 0 26px 25px; }
 .answer p { margin: 0; max-width: none; color: #75675d; font-size: 15px; line-height: 1.8; }
-.contact { margin: 22px 0 0; color: #75675d; font-size: 14px; line-height: 1.7; }
+.contact { margin: 24px 0 0; color: #75675d; font-size: 14px; line-height: 1.7; }
 .contact a { color: #740707; text-underline-offset: 4px; }
 .contact a:focus-visible { outline: 2px solid #740707; outline-offset: 4px; }
 @media (max-width: 767px) {
-  .header { align-items: center; flex-direction: column; gap: 18px; margin-bottom: 26px; }
-  .accordion { border-radius: 16px; }
-  .question { padding: 19px 16px; gap: 12px; font-size: 15px; grid-template-columns: 25px minmax(0, 1fr) 18px; }
-  .number { width: 25px; height: 25px; }
+  .accordion { border-radius: 0; }
+  .question { padding: 19px 16px; gap: 12px; font-size: 15px; grid-template-columns: minmax(0, 1fr) 18px; }
   .answer { padding: 0 16px 22px; }
   .answer p { font-size: 14px; }
 }

@@ -11,9 +11,9 @@ interface AboutHeroSectionProps {
 }
 
 const PRODUCTS = [
-  { name: "Ground spices", background: "#f6ead0", image: spiceImg.jar("m01"), description: "Turmeric, red chilli, Kashmiri chilli, coriander and cumin powders, finely milled for colour and aroma.", details: ["Powders", "Jar · Pouch · Box", "Retail & bulk"] },
-  { name: "Whole spices", background: "#efe5d8", image: spiceImg.jar("m06"), description: "Cumin, black pepper, mustard, fenugreek, carom, fennel and coriander seeds for tempering and grinding.", details: ["Whole seeds", "Jar · Pouch · Box", "Retail & bulk"] },
-  { name: "Masala blends", background: "#f2e2d6", image: spiceImg.jar("m05"), description: "Garam masala, chaat masala and asafoetida, blended to time-honoured regional recipes.", details: ["Signature blends", "Jar · Pouch · Box", "Retail & bulk"] },
+  { name: "Ground spices", background: "#e7e4df", image: spiceImg.jar("m01"), description: "Turmeric, red chilli, Kashmiri chilli, coriander and cumin powders, finely milled for colour and aroma.", details: ["Powders", "Jar · Pouch · Box", "Retail & bulk"] },
+  { name: "Whole spices", background: "#e7e4e0", image: spiceImg.jar("m06"), description: "Cumin, black pepper, mustard, fenugreek, carom, fennel and coriander seeds for tempering and grinding.", details: ["Whole seeds", "Jar · Pouch · Box", "Retail & bulk"] },
+  { name: "Masala blends", background: "#e8e5e0", image: spiceImg.jar("m05"), description: "Garam masala, chaat masala and asafoetida, blended to time-honoured regional recipes.", details: ["Signature blends", "Jar · Pouch · Box", "Retail & bulk"] },
   { name: "Organic spices", background: "#e6efdb", image: spiceImg.jar("w06"), description: "Naturally cultivated turmeric, cumin, pepper, chilli, amchur, cardamom, cinnamon and clove.", details: ["Organic range", "Jar · Pouch · Box", "Retail & bulk"] },
 ];
 const PROCESS_STEPS = [

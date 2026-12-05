@@ -4,6 +4,8 @@ import { Manrope, Cormorant_Garamond, Antonio, Bebas_Neue } from "next/font/goog
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
+import { CartProvider } from "@/components/cart/CartProvider";
+import CartDrawer from "@/components/cart/CartDrawer";
 
 const manrope = Manrope({
   variable: "--font-sans",
@@ -59,6 +61,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#3d0a17",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -79,14 +82,17 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png?v=3" />
       </head>
       <body
-        className="min-h-screen bg-[#fcfcf9] text-[#192a20] antialiased selection:bg-[#2e6f40] selection:text-white font-sans"
+        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#740707] selection:text-white font-sans"
         suppressHydrationWarning
       >
         <Suspense fallback={null}>
           <ScrollToTop />
           <SmoothScroll />
         </Suspense>
-        {children}
+        <CartProvider>
+          {children}
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

@@ -60,10 +60,10 @@ const COUNTRIES = [
 ];
 
 const INPUT_CLS =
-  "w-full px-4 py-3 rounded-2xl border border-[#E8DDD4] bg-[#FDFAF7] hover:border-[#C9B8AD] focus:bg-white focus:border-[#740707] focus:ring-2 focus:ring-[#740707]/10 outline-none transition-all duration-200 text-[#1C1A16] placeholder:text-[#B5A99E] text-[13.5px] font-sans";
+  "w-full px-4 py-3 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#740707] focus:ring-2 focus:ring-[#740707]/10 outline-none transition-all duration-200 text-[#1C1A16] placeholder:text-[#B5A99E] text-[13.5px] font-sans";
 
 const SELECT_CLS =
-  "w-full px-4 py-3 pr-11 rounded-2xl border border-[#E8DDD4] bg-[#FDFAF7] hover:border-[#C9B8AD] focus:bg-white focus:border-[#740707] focus:ring-2 focus:ring-[#740707]/10 outline-none transition-all duration-200 text-[#1C1A16] text-[13.5px] font-sans appearance-none cursor-pointer";
+  "w-full px-4 py-3 pr-11 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#740707] focus:ring-2 focus:ring-[#740707]/10 outline-none transition-all duration-200 text-[#1C1A16] text-[13.5px] font-sans appearance-none cursor-pointer";
 
 const LABEL_CLS = "block text-[12.5px] font-semibold text-[#4A3F38] mb-2 tracking-wide uppercase font-sans";
 
@@ -92,7 +92,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
   return (
     <section
       id="contact-section"
-      className="relative w-full bg-[#FBF7F3] pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-hidden"
+      className="relative w-full bg-[#faf8f4] pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-hidden"
       aria-labelledby="contact-heading"
     >
       {/* ════════════════════════════════
@@ -102,13 +102,13 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
       {/* Large ambient glow top-left */}
       <div className="absolute -top-32 -left-48 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(220,100,80,0.07)_0%,transparent_65%)] blur-3xl pointer-events-none" />
       {/* Right side warm glow */}
-      <div className="absolute top-[25%] -right-32 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(230,190,170,0.18)_0%,transparent_65%)] blur-3xl pointer-events-none" />
+      <div className="absolute top-[25%] -right-32 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(250,248,245,0.18)_0%,transparent_65%)] blur-3xl pointer-events-none" />
       {/* Bottom warm glow */}
-      <div className="absolute bottom-0 left-1/4 w-[700px] h-[400px] rounded-full bg-[radial-gradient(circle_at_center,rgba(240,215,200,0.22)_0%,transparent_65%)] blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[700px] h-[400px] rounded-full bg-[radial-gradient(circle_at_center,rgba(225,221,215,0.22)_0%,transparent_65%)] blur-3xl pointer-events-none" />
 
       {/* Decorative corner grain texture circles */}
-      <div className="absolute top-20 right-[8%] w-56 h-56 rounded-full border border-[#E4D5C8]/50 opacity-60 pointer-events-none" />
-      <div className="absolute top-24 right-[8.8%] w-40 h-40 rounded-full border border-[#E4D5C8]/30 opacity-50 pointer-events-none" />
+      <div className="absolute top-20 right-[8%] w-56 h-56 rounded-full border border-[#dcd7d0]/50 opacity-60 pointer-events-none" />
+      <div className="absolute top-24 right-[8.8%] w-40 h-40 rounded-full border border-[#dcd7d0]/30 opacity-50 pointer-events-none" />
 
       {/* Bottom-left blush wave */}
       <svg
@@ -129,11 +129,11 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
         <defs>
           <linearGradient id="cw1" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#E8C3B8" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#F5E0D8" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#eae7e3" stopOpacity="0.3" />
           </linearGradient>
           <linearGradient id="cw2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F0D0C5" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#FAF0EB" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="#e0dcd5" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#f7f3ee" stopOpacity="0.4" />
           </linearGradient>
         </defs>
       </svg>
@@ -187,9 +187,9 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               ].map(({ Icon, title, desc }, i, arr) => (
                 <div
                   key={title}
-                  className={`flex items-center gap-4${i < arr.length - 1 ? " pb-6 border-b border-[#EBE1D9]" : ""}`}
+                  className={`flex items-center gap-4${i < arr.length - 1 ? " pb-6 border-b border-[#e6e3de]" : ""}`}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#F5EDE7] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#f0eeec] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-[#740707]" strokeWidth={2} />
                   </div>
                   <div>
@@ -202,9 +202,9 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
 
             {/* Contact details — flat, no card */}
             <div className="w-full space-y-5">
-              <p className="text-[11px] font-medium tracking-[0.18em] text-[#740707] uppercase font-sans">
+              <h2 className="font-serif text-2xl font-medium text-[#30241e]">
                 Contact Monarch Flavor
-              </p>
+              </h2>
               {[
                 { Icon: MapPin, label: "Company", value: `${BRAND.legalName}, ${BRAND.city}` },
                 { Icon: Mail, label: "Email", value: BRAND.email, href: `mailto:${BRAND.email}` },
@@ -232,20 +232,20 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               RIGHT PANEL — FORM CARD
               ══════════════════════════════════════ */}
           <div>
-            <div className="bg-white rounded-[32px] border border-[#EDE0D4] shadow-[0_24px_72px_-16px_rgba(70,30,20,0.09),0_4px_16px_-4px_rgba(70,30,20,0.04)] overflow-hidden">
+            <div className="bg-white rounded-[32px] border border-[#e5e1dc] shadow-[0_24px_72px_-16px_rgba(70,30,20,0.09),0_4px_16px_-4px_rgba(70,30,20,0.04)] overflow-hidden">
               {/* Card header bar */}
-              <div className="bg-gradient-to-r from-[#FAF1EB] to-[#FDF8F5] border-b border-[#EDE0D4] px-8 sm:px-10 py-5 flex items-center justify-between">
+              <div className="bg-gradient-to-r from-[#f7f3ee] to-[#faf8f5] border-b border-[#e5e1dc] px-8 sm:px-10 py-5 flex items-center justify-between">
                 <div>
-                  <p className="text-[11.5px] font-medium tracking-[0.18em] text-[#740707] uppercase font-sans">
+                  <h2 className="font-serif text-2xl font-medium text-[#30241e]">
                     Spice Enquiry Form
-                  </p>
+                  </h2>
                   <p className="text-[12.5px] text-[#8A7E76] font-sans mt-0.5">
                     Fields marked <span className="text-[#991B1B] font-semibold">*</span> are required
                   </p>
                 </div>
                 <div className="flex gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-[#F5CABA]" />
-                  <span className="w-3 h-3 rounded-full bg-[#F5DDB5]" />
+                  <span className="w-3 h-3 rounded-full bg-[#ddd9d2]" />
+                  <span className="w-3 h-3 rounded-full bg-[#dbd6cf]" />
                   <span className="w-3 h-3 rounded-full bg-[#C5D9B5]" />
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                   <div className="text-center py-10 px-4">
                     <div className="relative mx-auto w-20 h-20 mb-6">
                       <div className="w-20 h-20 rounded-full bg-[#F0FAF2] flex items-center justify-center">
-                        <CheckCircle2 className="w-9 h-9 text-[#2D6A44]" strokeWidth={2} />
+                        <CheckCircle2 className="w-9 h-9 text-[#740707]" strokeWidth={2} />
                       </div>
                       <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#740707] text-white text-[10px] flex items-center justify-center font-bold">✓</span>
                     </div>
@@ -396,7 +396,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     </div>
 
                     {/* Divider */}
-                    <div className="border-t border-[#F0E8E0]" />
+                    <div className="border-t border-[#ebe9e5]" />
 
                     {/* Footer row: privacy note + submit */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between pt-1">

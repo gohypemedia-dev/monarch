@@ -20,7 +20,7 @@ export default function CustomerSupportPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCF8F5] text-[#30241e] selection:bg-[#740707] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-[#30241e] selection:bg-[#740707] selection:text-white">
       {/* 1. Global Navigation */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} immersiveHero={false} />
 
@@ -30,18 +30,15 @@ export default function CustomerSupportPage() {
           {/* Breadcrumb / Back Link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#740707] hover:text-[#500505] transition-colors mb-8 group"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#740707] hover:text-[#500505] transition-colors mb-8 group min-h-11 py-2"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
           </Link>
 
           {/* Page Header */}
-          <header className="mb-12 border-b border-[#e5ddd3] pb-8">
-            <p className="text-xs sm:text-sm font-bold tracking-widest text-[#740707] uppercase mb-3">
-              Monarch Flavor Support
-            </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#30241e] leading-tight">
+          <header className="mb-12 border-b border-[#e1ddd7] pb-8">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-medium tracking-tight text-[#30241e] leading-tight">
               Customer Support
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#554740] leading-relaxed max-w-2xl">
@@ -51,7 +48,7 @@ export default function CustomerSupportPage() {
 
           {/* Direct Support Channels Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
-            <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
+            <div className="p-6 rounded-3xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
                   <Phone className="w-5 h-5" />
@@ -66,7 +63,7 @@ export default function CustomerSupportPage() {
               </span>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
+            <div className="p-6 rounded-3xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
                   <Mail className="w-5 h-5" />
@@ -84,7 +81,7 @@ export default function CustomerSupportPage() {
               </a>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-[#e8e2d8] shadow-sm flex flex-col justify-between gap-4">
+            <div className="p-6 rounded-3xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
                   <Clock className="w-5 h-5" />
@@ -104,7 +101,7 @@ export default function CustomerSupportPage() {
           <section className="mb-14">
             <div className="flex items-center gap-2.5 mb-6 text-[#740707]">
               <HelpCircle className="w-6 h-6" />
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#30241e]">
+              <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#30241e]">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -112,7 +109,7 @@ export default function CustomerSupportPage() {
               {FAQS.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="bg-white p-6 sm:p-7 rounded-2xl border border-[#e8e2d8] shadow-sm space-y-2"
+                  className="bg-white p-6 sm:p-7 rounded-2xl border border-[#e4e1dc] shadow-sm space-y-2"
                 >
                   <h3 className="text-base sm:text-lg font-bold text-[#30241e]">
                     {faq.q}
@@ -136,7 +133,7 @@ export default function CustomerSupportPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 onClick={() => handleOpenQuoteModal("Full Monarch Flavor spice range")}
-                className="px-6 py-3 rounded-full bg-white text-[#740707] font-bold text-sm hover:bg-[#f5ece6] transition-colors shadow-md"
+                className="px-6 py-3 rounded-full bg-white text-[#740707] font-bold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
               >
                 Open Order Form
               </button>

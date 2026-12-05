@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/data/spices";
 import styles from "./Footer.module.css";
+import FssaiMark from "@/components/FssaiMark";
+import { homeLinkClick } from "./heroMotion";
 
 interface FooterProps {
   onOpenQuoteModal?: (topic?: string) => void;
@@ -64,7 +66,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
         <div className={styles.grid}>
           {/* Column 1: Brand Logo & Details */}
           <div className={styles.col}>
-            <Link href="/" className={styles.logoLink} aria-label="Monarch Flavor home">
+            <Link href="/" className={styles.logoLink} aria-label="Monarch Flavor home" onClick={homeLinkClick}>
               <Image
                 src={BRAND.lockup}
                 alt="Monarch Flavor Everywhere, The Regal Taste of Bharat"
@@ -76,31 +78,65 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
             <hr className={styles.goldDivider} aria-hidden="true" />
             <p className={styles.value}>{BRAND.city}</p>
             <p className={styles.muted}>{BRAND.legalName}</p>
-            <p className={styles.muted}>{BRAND.compliance}</p>
+            <p className={`${styles.muted} flex flex-wrap items-center gap-2.5`}>
+              <FssaiMark height={22} chip showLicence />
+              <span>Registered</span>
+            </p>
           </div>
 
-          {/* Column 2: Navigation */}
+          {/* Column 2: Spices and company */}
           <div className={styles.col}>
-            <p className={styles.label}>Navigation</p>
+            <p className={styles.label}>Spices</p>
             <ul className={styles.list}>
               <li>
-                <Link href="/" className={styles.link}>
-                  Home <span aria-hidden="true">↗</span>
+                <Link href="/shop" className={styles.link}>
+                  All spices <span aria-hidden="true">↗</span>
                 </Link>
               </li>
+              <li>
+                <Link href="/shop?category=organic" className={styles.link}>
+                  Organic collection <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?pack=jar" className={styles.link}>
+                  Glass jars <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?pack=pouch" className={styles.link}>
+                  Refill pouches <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/shop?pack=box" className={styles.link}>
+                  Boxes <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.col}>
+            <p className={styles.label}>Company</p>
+            <ul className={styles.list}>
               <li>
                 <Link href="/about-us" className={styles.link}>
-                  About Us <span aria-hidden="true">↗</span>
+                  About us <span aria-hidden="true">↗</span>
                 </Link>
               </li>
               <li>
-                <Link href="/categories" className={styles.link}>
-                  All Spices <span aria-hidden="true">↗</span>
+                <Link href="/#who-we-serve" className={styles.link}>
+                  Who we serve <span aria-hidden="true">↗</span>
                 </Link>
               </li>
               <li>
-                <Link href="/organic-spices" className={styles.link}>
-                  Organic Collection <span aria-hidden="true">↗</span>
+                <Link href="/#quality" className={styles.link}>
+                  Quality &amp; compliance <span aria-hidden="true">↗</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/account" className={styles.link}>
+                  My account <span aria-hidden="true">↗</span>
                 </Link>
               </li>
             </ul>

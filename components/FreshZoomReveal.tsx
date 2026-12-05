@@ -33,47 +33,41 @@ export default function FreshZoomReveal() {
 
     photo.play().catch(() => { /* Autoplay muted video when permitted. */ });
 
-    // Trigger fast bottom-up rise when the white stage enters view; reset when scrolled back above.
+    // Letters rise in sequence once the word itself is well inside the screen,
+    // so the entrance is actually seen; scrolling back above resets it to replay.
     const checkEntrance = () => {
-      const rect = section.getBoundingClientRect();
+      const rect = word.getBoundingClientRect();
       const vh = window.innerHeight;
-      if (rect.top <= vh * 0.72 && rect.bottom > 0) {
+      if (rect.top < vh * 0.8 && rect.bottom > 0) {
         stage.dataset.entered = "true";
-      } else if (rect.top > vh * 0.94) {
+      } else if (rect.top > vh) {
         delete stage.dataset.entered;
       }
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            stage.dataset.entered = "true";
-          } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
-            delete stage.dataset.entered;
-          }
-        });
-      },
-      { threshold: [0, 0.25] },
-    );
-    observer.observe(section);
+    const smooth = (t: number) => t * t * (3 - 2 * t);
 
     const paintZoom = (progress: number) => {
       const p = clamp01(progress);
-      const zoomRaw = clamp01((p - 0.14) / 0.7);
-      const zoomEase = Math.pow(zoomRaw, 2.25);
-      const scale = 1 + zoomEase * 32;
+
+      // Short hold so the word reads, then a zoom into the "A" that starts
+      // gently and builds, never jumping.
+      const zoomT = clamp01((p - 0.06) / 0.74);
+      const scale = 1 + Math.pow(zoomT, 2.6) * 38;
       word.style.transform = `scale(${scale.toFixed(3)})`;
 
-      const photoScale = 1.08 - p * 0.08;
+      // The cream veil dissolves gradually while the letters fill the screen,
+      // handing over to the video instead of cutting to it.
+      const reveal = smooth(clamp01((p - 0.5) / 0.32));
+      mask.style.opacity = (1 - reveal).toFixed(3);
+
+      // The video eases out of a slight push-in as it is revealed.
+      const photoScale = 1.14 - smooth(clamp01(p / 0.9)) * 0.14;
       photo.style.transform = `scale(${photoScale.toFixed(4)})`;
 
-      const maskFade = clamp01((p - 0.74) / 0.14);
-      mask.style.opacity = String(1 - maskFade);
-
-      const capEase = clamp01((p - 0.76) / 0.15);
-      caption.style.opacity = String(capEase);
-      caption.style.transform = `translate3d(0, ${(1 - capEase) * 18}px, 0)`;
+      const capEase = smooth(clamp01((p - 0.82) / 0.14));
+      caption.style.opacity = capEase.toFixed(3);
+      caption.style.transform = `translate3d(0, ${((1 - capEase) * 18).toFixed(2)}px, 0)`;
     };
 
     let cancelled = false;
@@ -88,7 +82,13 @@ export default function FreshZoomReveal() {
       if (gsapActive) return;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
-      const zoomProgress = (vh * 0.4 - rect.top) / (vh * 0.65 + rect.height * 0.35);
+      // Sticky stage (phones, short screens): progress runs from the moment the
+      // stage docks under the bar until the section's extra length is used up.
+      const travel = rect.height - stage.offsetHeight;
+      const navHeight = document.querySelector(".monarch-nav")?.getBoundingClientRect().height ?? 0;
+      const zoomProgress = travel > 80
+        ? (navHeight - rect.top) / travel
+        : (vh * 0.4 - rect.top) / (vh * 0.65 + rect.height * 0.35);
       paintZoom(zoomProgress);
     };
 
@@ -122,13 +122,11 @@ export default function FreshZoomReveal() {
               pin: stage,
               pinSpacing: true,
               anticipatePin: 1,
-              start: "top top",
+              // Pin just below the sticky navigation bar.
+              start: () => `top ${document.querySelector(".monarch-nav")?.getBoundingClientRect().height ?? 0}px`,
               end: () => `+=${Math.max(window.innerHeight * 1.35, 840)}`,
-              scrub: 0.75,
+              scrub: 0.5,
               invalidateOnRefresh: true,
-              onEnter: () => {
-                stage.dataset.entered = "true";
-              },
             },
           });
 
@@ -148,7 +146,6 @@ export default function FreshZoomReveal() {
 
     return () => {
       cancelled = true;
-      observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -191,12 +188,8 @@ export default function FreshZoomReveal() {
         </div>
 
         <div ref={captionRef} className={styles.caption}>
-          <p className={styles.captionEyebrow}>
-            <span>03</span>
-            <span aria-hidden="true" />
-            <span>Freshness Sealed</span>
-          </p>
-          <p className={styles.captionTitle}>
+          <h2 className={styles.captionTitle}>Freshness sealed</h2>
+          <p className={styles.captionCopy}>
             Milled fresh in small batches to lock in colour, oil and aroma.
           </p>
         </div>

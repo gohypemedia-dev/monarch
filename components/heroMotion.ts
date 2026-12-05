@@ -1,3 +1,5 @@
+import type { MouseEvent as ReactMouseEvent } from "react";
+
 // Load the exact animation versions used by the reference. Content remains visible
 // if a CDN is unavailable; no animation dependency is needed for rendering.
 type Tween = { kill: () => void; scrollTrigger?: { start: number; end: number } };
@@ -50,6 +52,19 @@ export function smoothScrollTo(
       ? target + offset
       : window.scrollY + target.getBoundingClientRect().top + offset;
   window.scrollTo({ top, left: 0, behavior: immediate ? "instant" : "smooth" });
+}
+
+/**
+ * Logo links: already on the home page, a click would do nothing (same URL),
+ * so glide back to the top and drop any #section from the address instead.
+ * Elsewhere the link navigates home as usual; modified clicks open new tabs.
+ */
+export function homeLinkClick(event: ReactMouseEvent<HTMLAnchorElement>) {
+  if (window.location.pathname !== "/") return;
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (window.location.hash) window.history.replaceState(window.history.state, "", "/");
+  smoothScrollTo(0);
 }
 
 const loads = new Map<string, Promise<void>>();

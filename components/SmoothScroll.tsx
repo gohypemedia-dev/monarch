@@ -26,10 +26,12 @@ export default function SmoothScroll() {
           gsap.registerPlugin(ScrollTrigger);
           gsap.ticker.lagSmoothing(0);
 
+          // A slightly quicker lerp keeps wheel scrolling smooth without feeling
+          // like it lags behind the hand; scroll-scrubbed scenes add their own easing.
           const lenis = new Lenis({
-            lerp: 0.075,
+            lerp: 0.1,
             smoothWheel: true,
-            wheelMultiplier: 0.92,
+            wheelMultiplier: 1,
             touchMultiplier: 1.5,
             syncTouch: false,
             prevent: (node: HTMLElement) => {
@@ -123,7 +125,22 @@ export default function SmoothScroll() {
           document.addEventListener("click", anchor);
           ScrollTrigger.refresh();
 
+          // Late-loading images and web fonts change section heights; re-measure
+          // pinned scenes once they settle so pins start and end where they should.
+          let refreshTimer = 0;
+          const refreshLayout = () => {
+            window.clearTimeout(refreshTimer);
+            refreshTimer = window.setTimeout(() => {
+              lenis.resize?.();
+              ScrollTrigger.refresh();
+            }, 120);
+          };
+          if (document.readyState !== "complete") window.addEventListener("load", refreshLayout, { once: true });
+          document.fonts?.ready.then(refreshLayout).catch(() => undefined);
+
           dispose = () => {
+            window.clearTimeout(refreshTimer);
+            window.removeEventListener("load", refreshLayout);
             gsap.ticker.remove(tick);
             document.removeEventListener("click", anchor);
             lenis.destroy();

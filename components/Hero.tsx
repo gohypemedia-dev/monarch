@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { loadHeroMotion, smoothScrollTo } from "./heroMotion";
@@ -10,7 +10,8 @@ import styles from "./Hero.module.css";
 
 interface HeroProps {
   onOpenVideoModal?: () => void;
-  onOpenQuoteModal: (productName?: string) => void;
+  /** Kept for callers; the hero now links to product pages instead. */
+  onOpenQuoteModal?: (productName?: string) => void;
   filterProduct?: SpiceCategoryKey;
 }
 
@@ -85,6 +86,7 @@ function heroScene(id: string, category?: SpiceCategoryKey) {
   return {
     id,
     name: spice.name,
+    shopHref: `/shop/${spice.slug}`,
     wordmark: copy.wordmark,
     wordmarkColor: copy.wordmarkColor,
     inkAccent: copy.inkAccent,
@@ -124,14 +126,59 @@ function blendColour(from: string, to: string, progress: number) {
   return `rgb(${channels.join(",")})`;
 }
 
-export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
+export default function Hero({ filterProduct }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   const isSingleProduct = Boolean(filterProduct);
+  // "Scroll" cue: shown at the top of the page, gone as soon as scrolling starts.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  // Desktop "Scroll" cursor: a shiny badge that trails the mouse across the hero.
+  const cursorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const host = stage.current;
+    const badge = cursorRef.current;
+    if (!host || !badge) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 768px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let x = 0, y = 0, tx = 0, ty = 0, frame = 0, inside = false;
+    const tick = () => {
+      const ease = reduce.matches ? 1 : 0.2;
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
+      badge.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !fine.matches) return;
+      const bounds = host.getBoundingClientRect();
+      tx = event.clientX - bounds.left;
+      ty = event.clientY - bounds.top;
+      if (!inside) { x = tx; y = ty; inside = true; host.dataset.cursor = "on"; }
+      // Over links and buttons the badge steps aside for the normal pointer.
+      if ((event.target as Element).closest("a, button")) badge.dataset.over = "";
+      else delete badge.dataset.over;
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const leave = () => { inside = false; delete host.dataset.cursor; };
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerleave", leave);
+    return () => {
+      host.removeEventListener("pointermove", move);
+      host.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(frame);
+      delete host.dataset.cursor;
+    };
+  }, []);
   const activeProducts = useMemo(() => filterProduct ? [heroScene(SPICE_CATEGORIES[filterProduct].heroSpice, filterProduct)] : PRODUCTS, [filterProduct]);
-  const activeQuoteNames = activeProducts.map(product => product.quoteName);
 
   useEffect(() => {
     const firstScene = stage.current?.querySelector<HTMLElement>("[data-scene]");
@@ -180,6 +227,7 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
           wordmark: scene.querySelector<HTMLElement>("[data-wordmark]")!,
           particles: Array.from(scene.querySelectorAll<HTMLElement | SVGElement>("[data-particle]")),
           sides: Array.from(scene.querySelectorAll<HTMLElement>("[data-side]")),
+          text: Array.from(scene.querySelectorAll<HTMLElement>("[data-hero-text]")),
         }));
         section.dataset.enhanced = "true";
         const driver = { value: 0 };
@@ -222,6 +270,13 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
             scene.inert = i !== index;
             scene.setAttribute("aria-hidden", String(i !== index));
             if (amount >= 1) return;
+            // Headline copy hands over cleanly: the outgoing text is gone before
+            // the incoming text appears, so two headlines never overlap.
+            const textFade = Math.max(0, 1 - amount * 2.2);
+            layers[i].text.forEach(text => {
+              text.style.opacity = textFade.toFixed(3);
+              text.style.transform = `translate3d(0, ${(distance * 28).toFixed(2)}px, 0)`;
+            });
             layers[i].pack.style.transform = `rotate(${-distance * 135}deg) scale(${1 - amount * .12})`;
             layers[i].orbit.style.transform = `rotate(${driver.value * 240}deg)`;
             if (layers[i].wordmark) {
@@ -248,9 +303,10 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
           scrollTrigger: {
             trigger: section,
             pin: isSingleProduct ? false : viewport,
+            // Full-height hero: pin at the very top; the sticky bar sits over it.
             start: "top top",
             end: () => isSingleProduct ? "bottom top" : `+=${viewport.clientHeight * 3.3}`,
-            scrub: .8,
+            scrub: .5,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -273,7 +329,7 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
           scenes.forEach(scene => {
             scene.style.removeProperty("opacity"); scene.style.removeProperty("visibility");
             scene.removeAttribute("aria-hidden"); scene.inert = false;
-            scene.querySelectorAll<HTMLElement>("[data-pack], [data-orbit], [data-side], [data-wordmark]").forEach(el => el.removeAttribute("style"));
+            scene.querySelectorAll<HTMLElement>("[data-pack], [data-orbit], [data-side], [data-wordmark], [data-hero-text]").forEach(el => el.removeAttribute("style"));
             scene.querySelectorAll<HTMLElement | SVGElement>("[data-particle]").forEach((el, j) => { el.style.transform = `rotate(${PARTICLES[j].rotation}deg)`; });
           });
         };
@@ -335,14 +391,13 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
                 </svg>
               ))}
             </div>
-            <div className={styles.copy}>
-              <p className={styles.eyebrow}><span /> THE REGAL TASTE OF BHARAT</p>
+            <div data-hero-text className={styles.copy}>
               <h2>{product.title[0]}<br /><em>{product.title[1]}</em></h2>
-              <button className={styles.quote} onClick={() => onOpenQuoteModal(activeQuoteNames[index])} onPointerMove={event => {
+              <button className={styles.quote} onClick={() => router.push(product.shopHref)} onPointerMove={event => {
                 if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) return;
                 const bounds = event.currentTarget.getBoundingClientRect();
                 event.currentTarget.style.transform = `translate(${(event.clientX - bounds.left - bounds.width / 2) * .12}px, ${(event.clientY - bounds.top - bounds.height / 2) * .18}px)`;
-              }} onPointerLeave={event => { event.currentTarget.style.transform = ""; }}>Get a Quote</button>
+              }} onPointerLeave={event => { event.currentTarget.style.transform = ""; }}>Shop now</button>
             </div>
             <div className={styles.productStage}>
               <div className={styles.halo} aria-hidden="true" />
@@ -351,8 +406,8 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
               <div className={styles.productShadow} aria-hidden="true" />
             </div>
             <div className={`${styles.ingredientCluster} ${styles.clusterLeft}`} style={{ backgroundImage: `url(${product.leftIngredient})`, backgroundSize: "contain", backgroundPosition: "center" }} aria-hidden="true"/>
-            <button id={filterProduct ? `${filterProduct}-hero-pack` : undefined} data-side className={styles.sidePack} onClick={() => onOpenQuoteModal(activeQuoteNames[index])} aria-label={`Get a quote for ${BRAND.name} ${product.name}`}><span className={styles.packEntrance}><Image src={product.pouch} alt={`${BRAND.name} ${product.name}, ${product.size} refill pouch`} fill sizes="(max-width: 767px) 30vw, 21vw" priority={index === 0} className={styles.packImage}/></span></button>
-            <div className={styles.productInfo}>
+            <button id={filterProduct ? `${filterProduct}-hero-pack` : undefined} data-side className={styles.sidePack} onClick={() => router.push(product.shopHref)} aria-label={`Shop ${BRAND.name} ${product.name}`}><span className={styles.packEntrance}><Image src={product.pouch} alt={`${BRAND.name} ${product.name}, ${product.size} refill pouch`} fill sizes="(max-width: 767px) 30vw, 21vw" priority={index === 0} className={styles.packImage}/></span></button>
+            <div data-hero-text className={styles.productInfo}>
               <h3>{product.name}</h3>
               <p>{product.detail}</p>
               <span className={styles.weight}>{product.size}</span>
@@ -361,13 +416,26 @@ export default function Hero({ onOpenQuoteModal, filterProduct }: HeroProps) {
                   const target = document.getElementById("category-collection");
                   if (target) smoothScrollTo(target);
                 } else {
-                  router.push(product.href);
+                  router.push(product.shopHref);
                 }
               }}>Explore product ↗</button>
             </div>
-            <span className={styles.sceneNumber} aria-hidden="true">{isSingleProduct ? "01 / 01" : `0${index + 1} / 0${PRODUCTS.length}`}</span>
           </article>
         ))}
+        {!isSingleProduct && (
+          <div className={styles.scrollCue} data-hidden={scrolled || undefined} aria-hidden="true">
+            <span className={styles.scrollText}>Scroll</span>
+            <span className={styles.scrollLine} />
+          </div>
+        )}
+        {!isSingleProduct && (
+          <div ref={cursorRef} className={styles.cursor} data-hidden={scrolled || undefined} aria-hidden="true">
+            <span className={styles.cursorBadge}>
+              <span className={styles.scrollText}>Scroll</span>
+              <svg className={styles.cursorArrow} viewBox="0 0 16 16" fill="none"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+          </div>
+        )}
       </div>
     </section>
   );

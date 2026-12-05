@@ -56,7 +56,7 @@ export default function ProductDetailModal({
       aria-labelledby="product-detail-modal-title"
     >
       <div
-        className="relative w-full max-w-[95vw] lg:max-w-4xl xl:max-w-5xl bg-[#FAF9F6] rounded-2xl sm:rounded-3xl border border-[#dfd5c6] shadow-2xl p-4 sm:p-6 lg:p-8 max-h-[96vh] overflow-y-auto sm:overflow-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-[95vw] lg:max-w-4xl xl:max-w-5xl bg-[#faf8f5] rounded-2xl sm:rounded-3xl border border-[#d9d4cc] shadow-2xl p-4 sm:p-6 lg:p-8 max-h-[96vh] overflow-y-auto sm:overflow-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -127,7 +127,7 @@ export default function ProductDetailModal({
                 {product.specs.map((sp) => (
                   <div
                     key={sp.label}
-                    className="p-3 rounded-xl bg-white border border-[#dfd5c6]/70 shadow-2xs"
+                    className="p-3 rounded-xl bg-white border border-[#d9d4cc]/70 shadow-2xs"
                   >
                     <p className="text-[10px] uppercase tracking-wider text-[#6b5d52] font-semibold truncate">
                       {sp.label}
@@ -142,7 +142,7 @@ export default function ProductDetailModal({
 
             {/* Packaging Availability */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-white border border-[#dfd5c6]/70">
+              <div className="p-3.5 rounded-xl bg-white border border-[#d9d4cc]/70">
                 <span className="font-bold text-xs uppercase tracking-wider text-[#740707] block mb-1">
                   Retail Packs &amp; Prices
                 </span>
@@ -158,7 +158,7 @@ export default function ProductDetailModal({
                   <p className="text-xs text-[#6b5d52]">{product.retailSizes.join(", ")}</p>
                 )}
               </div>
-              <div className="p-3.5 rounded-xl bg-white border border-[#dfd5c6]/70">
+              <div className="p-3.5 rounded-xl bg-white border border-[#d9d4cc]/70">
                 <span className="font-bold text-xs uppercase tracking-wider text-[#262820] block mb-1">
                   Wholesale &amp; Bulk
                 </span>
@@ -171,7 +171,7 @@ export default function ProductDetailModal({
 
             {/* Highlights */}
             {product.keyHighlights && product.keyHighlights.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-white/70 border border-[#dfd5c6]/70">
+              <div className="p-3.5 rounded-xl bg-white/70 border border-[#d9d4cc]/70">
                 <span className="font-bold text-[11px] uppercase tracking-wider text-neutral-500 block mb-2">
                   Why you will love it
                 </span>

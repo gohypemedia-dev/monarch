@@ -71,7 +71,7 @@ export default function QuoteModal({
   if (!isOpen) return null;
 
   const commodityOptions = COMMODITIES.includes(formData.commodity) ? COMMODITIES : [formData.commodity, ...COMMODITIES];
-  const selectClass = "w-full h-11 sm:h-12 pl-4 pr-11 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm font-semibold text-stone-900 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all cursor-pointer appearance-none shadow-2xs";
+  const selectClass = "w-full h-11 sm:h-12 pl-4 pr-11 rounded-xl border border-stone-200 bg-[#faf8f5]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm font-semibold text-stone-900 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all cursor-pointer appearance-none shadow-2xs";
   const chevronClass = "w-4 h-4 text-stone-400 group-hover:text-stone-600 group-focus-within:text-[#740707] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 transition-colors";
   const setBuyer = (buyer: BuyerKey) => setFormData({ ...formData, buyer, pack: PACKS[buyer][0], volume: VOLUMES[buyer][0] });
 
@@ -206,7 +206,7 @@ export default function QuoteModal({
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Priya Sharma"
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#faf8f5]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
@@ -219,7 +219,7 @@ export default function QuoteModal({
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="e.g. Sharma General Store"
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#faf8f5]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function QuoteModal({
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#faf8f5]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
@@ -250,7 +250,7 @@ export default function QuoteModal({
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="10-digit mobile or +country code"
-                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-xl border border-stone-200 bg-[#faf8f5]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -313,7 +313,7 @@ export default function QuoteModal({
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="e.g. Delivery to Jaipur, sizes needed, GSTIN for invoice, export destination, private-label artwork..."
-                    className="w-full min-h-[56px] py-2.5 px-4 rounded-xl border border-stone-200 bg-[#FAF9F6]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all resize-none overflow-hidden shadow-2xs"
+                    className="w-full min-h-[56px] py-2.5 px-4 rounded-xl border border-stone-200 bg-[#faf8f5]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#740707] focus:ring-4 focus:ring-[#740707]/10 outline-none transition-all resize-none overflow-hidden shadow-2xs"
                   />
                 </div>
               </div>

@@ -6,20 +6,22 @@ import Hero from "@/components/Hero";
 import ScrollMarquee from "@/components/ScrollMarquee";
 import PromiseReveal from "@/components/PromiseReveal";
 import FreshZoomReveal from "@/components/FreshZoomReveal";
-import ProductShowcase from "@/components/ProductShowcase";
-import CategorySection from "@/components/CategorySection";
 import CompanyPhilosophy from "@/components/CompanyPhilosophy";
+import RefillJar from "@/components/home/RefillJar";
+import { PackagingSection, PartnerCta, QualitySection, TrustStrip, WhoWeServe } from "@/components/home/HomeSections";
+import ProductShowcase from "@/components/ProductShowcase";
 import HomeFAQ from "@/components/HomeFAQ";
-import WholesaleCalculator from "@/components/WholesaleCalculator";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import VideoModal from "@/components/VideoModal";
 import QuoteModal from "@/components/QuoteModal";
+import { useSectionReveal } from "@/components/useSectionReveal";
 
 export default function Home() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [selectedCommodityForQuote, setSelectedCommodityForQuote] = useState("");
+  useSectionReveal();
 
   const handleOpenQuoteModal = (productName?: string) => {
     setSelectedCommodityForQuote(productName || "Monarch Flavor Spices");
@@ -27,47 +29,56 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white selection:bg-[#740707] selection:text-white">
-      {/* 1. Top Navbar */}
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#740707] selection:text-white">
+      {/* Top Navbar */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} />
 
-      {/* 2. Scroll-driven spice showcase */}
+      {/* Scroll-driven spice showcase */}
       <main className="site-sections flex-1">
         <Hero
           onOpenVideoModal={() => setIsVideoModalOpen(true)}
           onOpenQuoteModal={handleOpenQuoteModal}
         />
 
-        {/* Scroll-driven spice & brand marquee */}
+        <TrustStrip />
+
+        {/* Spice & brand ribbon, gliding continuously */}
         <ScrollMarquee />
 
-        {/* Scroll-scrubbed word & product pill reveal */}
+        {/* The Promise: scroll-scrubbed text reveal */}
         <PromiseReveal />
 
-        {/* 3. Spice collections (Ground, Whole, Blends, Organic) */}
-        <CategorySection
-          onOpenQuoteModal={handleOpenQuoteModal}
-        />
+        {/* Packaging: jar, pouch, box */}
+        <PackagingSection />
 
-        {/* Scroll-zoomed FRESH spice portal */}
-        <FreshZoomReveal />
+        {/* Refill band: turn the knob, refill your jar */}
+        <RefillJar />
 
-        {/* 4. Monarch Flavor product catalogue cards */}
+        {/* The Monarch collection */}
         <ProductShowcase onOpenQuoteModal={handleOpenQuoteModal} />
 
-        {/* 5. Founders' note and source-to-shelf journey */}
+        {/* ORGANIC: letters cut out over the spice video */}
+        <FreshZoomReveal />
+
+        {/* Who we serve */}
+        <WhoWeServe onOpenQuoteModal={handleOpenQuoteModal} />
+
+        {/* Governance, compliance and quality */}
+        <QualitySection />
+
+        {/* Founders' note */}
         <CompanyPhilosophy />
 
-        {/* 6. Buyer testimonials */}
+        {/* Customer voices */}
         <Testimonials />
 
-        {/* 7. Retail, wholesale and export estimator */}
-        <WholesaleCalculator onOpenQuoteModal={handleOpenQuoteModal} />
-
+        {/* FAQ */}
         <HomeFAQ />
+
+        <PartnerCta onOpenQuoteModal={handleOpenQuoteModal} />
       </main>
 
-      {/* 10. Premium Footer */}
+      {/* Premium Footer */}
       <Footer onOpenQuoteModal={handleOpenQuoteModal} />
 
       {/* Interactive Modals */}

@@ -1,7 +1,7 @@
 .section {
   position: relative;
   background: #3d0613;
-  color: #f7efe1;
+  color: #efede9;
   isolation: isolate;
   z-index: 10;
   overflow: clip;
@@ -9,7 +9,7 @@
 
 .stage {
   position: relative;
-  padding: clamp(56px, 6.5vw, 96px) clamp(20px, 5vw, 72px);
+  padding: var(--section-space) var(--gutter);
   background:
     radial-gradient(ellipse at 74% 38%, rgba(152, 22, 52, 0.45), transparent 58%),
     linear-gradient(155deg, #4f0718 0%, #34040f 65%, #27030b 100%);
@@ -44,48 +44,12 @@
   object-fit: contain;
 }
 
-.topBar {
-  position: relative;
-  z-index: 3;
-  max-width: 1320px;
-  margin: 0 auto clamp(28px, 4vw, 48px);
-  padding-left: clamp(56px, 6vw, 96px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  font-weight: 500;
-  color: #e9cfaa;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.eyebrowIndex {
-  color: #f2b872;
-  font-variant-numeric: tabular-nums;
-}
-
-.eyebrowLine {
-  width: 28px;
-  height: 1px;
-  background: rgba(233, 207, 170, 0.45);
-}
-
 .slideCounter {
   font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: #e9cfaa;
+  color: #faf8f5;
   font-variant-numeric: tabular-nums;
 }
 
@@ -93,7 +57,7 @@
 .showcase {
   position: relative;
   z-index: 3;
-  max-width: 1320px;
+  max-width: var(--container);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -105,9 +69,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(242, 184, 114, 0.4);
+  border: 1px solid rgba(250,248,245, 0.4);
   background: #740707;
-  color: #fbf7f0;
+  color: #f9f6f2;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -116,14 +80,14 @@
 }
 
 .navArrow:hover {
-  background: #f2b872;
+  background: #faf8f5;
   color: #27030b;
-  border-color: #f2b872;
+  border-color: #faf8f5;
   transform: scale(1.06);
 }
 
 .navArrow:focus-visible {
-  outline: 2px solid #f2b872;
+  outline: 2px solid #faf8f5;
   outline-offset: 4px;
 }
 
@@ -152,17 +116,17 @@
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #f2b872;
+  color: #faf8f5;
 }
 
 .title {
   margin: 0 0 18px;
   font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(36px, 4.2vw, 64px);
-  font-weight: 600;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.02em;
-  color: #fbf7f0;
+  color: #f9f6f2;
 }
 
 .description {
@@ -171,7 +135,7 @@
   font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
   font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.75;
-  color: rgba(247, 239, 225, 0.86);
+  color: rgba(239,237,233, 0.86);
 }
 
 .actions {
@@ -185,23 +149,23 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 26px;
-  border-radius: 6px;
-  border: 1px solid #c89d3c;
-  background: #c89d3c;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid #740707;
+  background: #740707;
   color: #27030b;
   font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
   cursor: pointer;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .primaryBtn:hover {
-  background: #f2b872;
-  border-color: #f2b872;
+  background: #faf8f5;
+  border-color: #faf8f5;
   transform: translateY(-2px);
 }
 
@@ -209,23 +173,22 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 26px;
-  border-radius: 6px;
-  border: 1px solid rgba(233, 207, 170, 0.55);
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(250,248,245, 0.55);
   background: transparent;
-  color: #fbf7f0;
+  color: #f9f6f2;
   font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .secondaryBtn:hover {
-  border-color: #f2b872;
-  color: #f2b872;
+  border-color: #faf8f5;
+  color: #faf8f5;
   transform: translateY(-2px);
 }
 
@@ -284,7 +247,7 @@
   max-width: 1320px;
   margin: clamp(32px, 4.5vw, 52px) auto 0;
   padding-top: 20px;
-  border-top: 1px solid rgba(233, 207, 170, 0.18);
+  border-top: 1px solid rgba(250,248,245, 0.18);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -297,9 +260,9 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(233, 207, 170, 0.22);
+  border: 1px solid rgba(250,248,245, 0.22);
   background: transparent;
-  color: rgba(247, 239, 225, 0.72);
+  color: rgba(239,237,233, 0.72);
   font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 500;
@@ -309,18 +272,18 @@
 }
 
 .tabBtn:hover {
-  border-color: rgba(242, 184, 114, 0.6);
-  color: #fbf7f0;
+  border-color: rgba(250,248,245, 0.6);
+  color: #f9f6f2;
 }
 
 .tabBtnActive {
   background: #740707;
-  border-color: #f2b872;
-  color: #fbf7f0;
+  border-color: #faf8f5;
+  color: #f9f6f2;
 }
 
 .tabIndex {
-  color: #f2b872;
+  color: #faf8f5;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
