@@ -1,42 +1,232 @@
-/* Full-screen brand loader for first loads and reloads. It is in the server
-   HTML, so it paints immediately; JavaScript fades it out once the page has
-   loaded. If JavaScript never runs, the failsafe animation hides it anyway. */
+/* First-load intro (see Preloader.tsx). Server-rendered so the burgundy
+   screen paints immediately. The burgundy comes from the arch's box-shadow,
+   so when the arch rises and opens, the real page shows through it. If
+   JavaScript never runs, the failsafe animation hides everything. */
 .preloader {
+  --burgundy: #2b0711;
+  --cream: #f5ede2;
+  --gold: #e3bd78;
   position: fixed;
   inset: 0;
   z-index: 200;
-  display: grid;
-  place-items: center;
-  background: #faf8f5;
+  overflow: hidden;
+  color: var(--cream);
   animation: failsafe 0.6s ease 8s forwards;
 }
+.preloader[data-leaving] {
+  pointer-events: none;
+}
 
-.inner {
+/* Arch window, parked below the screen until the intro exits. */
+.arch {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 27vw;
+  height: 70vh;
+  transform: translate(-50%, 120%);
+  border-radius: 999px 999px 0 0;
+  box-shadow: 0 0 0 200vmax var(--burgundy);
+  outline: 1px solid rgba(227, 189, 120, 0.35);
+  outline-offset: 14px;
+  will-change: width, height, transform;
+}
+
+/* three.js spice dust */
+.dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dust canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.dust[data-ready] canvas {
+  opacity: 1;
+}
+
+/* Giant faint script behind everything */
+.watermarkWrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -54%) rotate(-10deg);
+  pointer-events: none;
+  user-select: none;
+}
+.watermark {
+  display: block;
+  font-family: var(--font-script), "Pinyon Script", cursive;
+  font-size: clamp(170px, 36vw, 600px);
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(245, 225, 200, 0.045);
+  opacity: 0;
+}
+
+/* Thin inset frame */
+.frame {
+  position: absolute;
+  inset: clamp(10px, 1.3vw, 18px);
+  border: 1px solid rgba(245, 237, 226, 0.09);
+  border-radius: 18px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.crestWrap {
+  position: absolute;
+  top: clamp(26px, 4.5vh, 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  perspective: 600px;
+}
+.crest {
+  display: block;
+  width: clamp(70px, 6.4vw, 100px);
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+/* "The Regal" ... "Taste of" either side of the name */
+.side {
+  position: absolute;
+  top: 50%;
+  margin: -4vh 0 0;
+  transform: translateY(-50%);
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-size: clamp(11px, 0.95vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.62em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 237, 226, 0.86);
+}
+.sideLeft { left: 12vw; }
+.sideRight { right: 12vw; }
+
+.center {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  justify-content: center;
+  pointer-events: none;
 }
 
-.name {
-  margin: 0;
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.32em;
+.title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2vh;
+  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-size: clamp(56px, 9.2vw, 138px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: #740707;
+  color: var(--cream);
+}
+.lineTop { font-size: 0.74em; }
+.lineBottom { display: block; }
+
+/* Script word written across the name, revealed left to right */
+.script {
+  position: absolute;
+  left: 50%;
+  bottom: -0.68em;
+  transform: translateX(-12%) rotate(-8deg);
+  padding: 0.05em 0.3em 0.25em;
+  font-family: var(--font-script), "Pinyon Script", cursive;
+  font-size: 0.74em;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--gold);
+  /* A burgundy halo cuts the script out of the letters it crosses. */
+  text-shadow: 0 0 2px var(--burgundy), 0 0 6px var(--burgundy), 0 0 14px var(--burgundy), 0 6px 26px rgba(0, 0, 0, 0.45);
+  clip-path: inset(0 100% 0 0);
 }
 
-.preloader[data-leaving] {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.55s ease, visibility 0s linear 0.55s;
+/* Load line under the name */
+.progress {
+  position: relative;
+  width: 1px;
+  height: clamp(40px, 7vh, 76px);
+  margin-top: clamp(76px, 13vh, 130px);
+  overflow: hidden;
+  background: rgba(245, 237, 226, 0.12);
 }
-.preloader[data-leaving] .inner {
+.bar {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(26px, 5vh, 48px);
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans), "Manrope", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.7;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
   opacity: 0;
-  transform: translateY(-14px) scale(0.96);
+  pointer-events: none;
+}
+
+.skip {
+  position: absolute;
+  right: clamp(18px, 3vw, 40px);
+  bottom: clamp(18px, 4vh, 40px);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 237, 226, 0.7);
+}
+.skip:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 767px) {
+  .side {
+    left: 0;
+    right: 0;
+    margin: 0;
+    transform: none;
+    text-align: center;
+    letter-spacing: 0.5em;
+  }
+  .sideLeft { top: 24%; }
+  .sideRight { top: auto; bottom: 19%; }
+  .skip {
+    top: 14px;
+    bottom: auto;
+  }
 }
 
 @keyframes failsafe {
@@ -44,5 +234,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inner { transition: none; }
+  .char, .crest, .watermark, .frame, .caption { opacity: 1; }
+  .script { clip-path: none; }
 }

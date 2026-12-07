@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { FAQ } from "@/data/spices";
 import styles from "./HomeFAQ.module.css";
+import SplitReveal from "@/components/motion/SplitReveal";
+import RevealWords from "@/components/motion/RevealWords";
 
 const QUESTIONS = FAQ.map(({ q, a }) => ({ question: q, answer: a }));
 
@@ -12,10 +14,10 @@ export default function HomeFAQ() {
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-heading">
       <div className={`site-container ${styles.container}`}>
-        <header className={styles.header} data-section-reveal>
-          <h2 id="faq-heading" className="section-title">Frequently asked <em>questions.</em></h2>
-          <p className="section-lead">A little clarity before your next order.</p>
-          <p className={styles.contact}>Still have a question? <Link href="/contact">Talk to our team <span aria-hidden="true">↗</span></Link></p>
+        <header className={styles.header}>
+          <SplitReveal as="h2" id="faq-heading" className="section-title">Frequently asked <em>questions.</em></SplitReveal>
+          <RevealWords className="section-lead">A little clarity before your next order.</RevealWords>
+          <p className={styles.contact} data-section-reveal>Still have a question? <Link href="/contact">Talk to our team <span aria-hidden="true">↗</span></Link></p>
         </header>
         <div className={styles.accordion}>
           {QUESTIONS.map(({ question, answer }, index) => (

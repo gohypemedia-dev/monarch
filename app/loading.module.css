@@ -1,0 +1,108 @@
+/* Page-to-page loading screen (app/loading.tsx), styled like the first-load
+   intro in components/Preloader. Pure CSS so it animates before any script. */
+.screen {
+  --burgundy: #2b0711;
+  --cream: #f5ede2;
+  --gold: #e3bd78;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-height: 100svh;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--burgundy);
+  color: var(--cream);
+}
+
+.crest {
+  width: clamp(64px, 6vw, 92px);
+  height: auto;
+  margin-bottom: clamp(28px, 5vh, 48px);
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+.title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-size: clamp(52px, 8.4vw, 124px);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.lineTop { font-size: 0.74em; }
+.lineBottom { display: block; }
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(30%) scaleY(1.45);
+  transform-origin: 50% 100%;
+  animation: focus 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.09s);
+}
+
+.script {
+  position: absolute;
+  left: 50%;
+  bottom: -0.68em;
+  padding: 0.05em 0.3em 0.25em;
+  transform: translateX(-12%) rotate(-8deg);
+  font-family: var(--font-script), "Pinyon Script", cursive;
+  font-size: 0.74em;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--gold);
+  text-shadow: 0 0 2px var(--burgundy), 0 0 6px var(--burgundy), 0 0 14px var(--burgundy);
+  clip-path: inset(0 100% 0 0);
+  animation: write 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.7s forwards;
+}
+
+.progress {
+  position: relative;
+  width: 1px;
+  height: clamp(40px, 7vh, 72px);
+  margin-top: clamp(76px, 13vh, 120px);
+  overflow: hidden;
+  background: rgba(245, 237, 226, 0.12);
+}
+.bar {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: top;
+  animation: load 1.6s ease-in-out infinite;
+}
+
+@keyframes focus {
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes write {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes load {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.01% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crest, .char { animation: none; opacity: 1; filter: none; transform: none; }
+  .script { animation: none; clip-path: none; }
+  .bar { animation: none; }
+}

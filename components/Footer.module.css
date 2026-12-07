@@ -4,7 +4,7 @@
   /* Same deep maroon as the navigation bar, with a soft gold glow up top. */
   background:
     radial-gradient(70% 55% at 50% 0%, rgba(250,248,245, 0.10), transparent 70%),
-    linear-gradient(100deg, #3a0410 0%, #4f0718 55%, #3d0613 100%);
+    linear-gradient(100deg, #2b0711 0%, #3a0b19 55%, #2b0711 100%);
   color: #f9f6f2;
   overflow: clip;
   border-top: 1px solid rgba(250,248,245, 0.22);
@@ -12,6 +12,8 @@
 }
 
 .inner {
+  position: relative;
+  z-index: 1; /* above the sparkle layer */
   width: min(var(--container), calc(100% - 2 * var(--gutter)));
   margin: 0 auto;
   padding: clamp(56px, 7vw, 96px) 0 clamp(20px, 2.5vw, 32px);
@@ -138,7 +140,7 @@
   justify-content: center;
   align-items: baseline;
   white-space: nowrap;
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
   font-weight: 700;
   font-size: clamp(40px, 9.6vw, 152px);
   line-height: 0.95;
@@ -159,7 +161,16 @@
 
 .letter {
   display: inline-block;
-  background: linear-gradient(180deg, #f9f6f2 0%, #faf8f5 58%, #740707 100%);
+  /* Gold sparkles drifting up inside the letters: three layers of tiny glowing
+     dots on different-sized tiles (so they don't read as a grid), over the
+     cream-to-burgundy fill. Clipped to the text like the fill itself. */
+  background:
+    radial-gradient(circle at 30% 40%, rgba(240, 164, 58, 0.95) 0 1.6px, rgba(227, 189, 120, 0.5) 2.6px, transparent 4.2px) 0 0 / 0.42em 0.5em,
+    radial-gradient(circle at 70% 65%, rgba(227, 189, 120, 0.95) 0 1.2px, rgba(227, 189, 120, 0.35) 2.2px, transparent 3.4px) 0 0 / 0.61em 0.73em,
+    radial-gradient(circle at 50% 50%, rgba(255, 236, 190, 1) 0 0.9px, rgba(240, 164, 58, 0.4) 1.8px, transparent 2.8px) 0 0 / 0.29em 0.37em,
+    linear-gradient(180deg, #f9f6f2 0%, #faf8f5 58%, #2b0711 100%);
+  animation: letterSparkle 10s linear infinite;
+  animation-delay: calc(var(--i, 0) * -0.83s); /* each letter at a different point */
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -230,4 +241,12 @@
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* Moves each dot layer a whole number of tiles, so the loop is seamless. */
+@keyframes letterSparkle {
+  to { background-position: 0.42em -1em, -0.61em -1.46em, 0.29em -0.74em, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter { animation: none; }
 }

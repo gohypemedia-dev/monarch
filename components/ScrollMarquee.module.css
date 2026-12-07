@@ -31,7 +31,7 @@
 }
 
 .rowTop {
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
   font-size: clamp(28px, 4vw, 60px);
   line-height: 1.06;
   letter-spacing: -0.02em;
@@ -39,7 +39,7 @@
 }
 
 .rowBottom {
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
   font-size: clamp(22px, 2.8vw, 42px);
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -55,25 +55,25 @@
   color: transparent;
   font-style: italic;
   font-weight: 500;
-  -webkit-text-stroke: 1.4px #740707;
+  -webkit-text-stroke: 1.4px #2b0711;
 }
 
 .bottomSolid {
-  color: #740707;
+  color: #2b0711;
   font-weight: 600;
 }
 
 .bottomOutline {
   color: transparent;
   font-weight: 600;
-  -webkit-text-stroke: 1.25px #740707;
+  -webkit-text-stroke: 1.25px #2b0711;
 }
 
 .star {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #740707;
+  color: #2b0711;
   flex-shrink: 0;
 }
 

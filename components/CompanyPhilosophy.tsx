@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { loadHeroMotion } from "./heroMotion";
 import styles from "./CompanyPhilosophy.module.css";
+import SplitReveal from "@/components/motion/SplitReveal";
 
 export default function CompanyPhilosophy() {
   const founderNote = useRef<HTMLElement>(null);
@@ -80,12 +81,12 @@ export default function CompanyPhilosophy() {
     <section id="philosophy" className={styles.section} aria-labelledby="origin-heading">
       <div className="site-container">
         <header ref={founderNote} className={styles.founderIntro}>
-          <div className={styles.founderTop} data-section-reveal>
+          <div className={styles.founderTop}>
             <div>
-              <h2 id="origin-heading" className="section-title">A note from our founders</h2>
+              <SplitReveal as="h2" id="origin-heading" className="section-title">A note from our founders</SplitReveal>
             </div>
             {!spoonFailed && (
-              <div className={styles.spoonWrap} aria-hidden="true">
+              <div className={styles.spoonWrap} aria-hidden="true" data-section-reveal>
                 <Image
                   ref={spoonRef}
                   src="/spices/ingredients/Gemini_Generated_Image_spoon.png"

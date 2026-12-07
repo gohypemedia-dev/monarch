@@ -7,6 +7,7 @@ import { BRAND } from "@/data/spices";
 import styles from "./Footer.module.css";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
+import Sparkles from "@/components/motion/Sparkles";
 
 interface FooterProps {
   onOpenQuoteModal?: (topic?: string) => void;
@@ -62,6 +63,7 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
 
   return (
     <footer ref={footerRef} id="contact" className={styles.footer}>
+      <Sparkles tone="dark" density={0.25} />
       <div className={styles.inner}>
         <div className={styles.grid}>
           {/* Column 1: Brand Logo & Details */}

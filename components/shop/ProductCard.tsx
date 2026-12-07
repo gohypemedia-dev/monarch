@@ -42,7 +42,7 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: { sp
       className="product-card group relative flex flex-col bg-white border border-[#e4e0db] transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#d9c7ab] hover:shadow-[0_28px_50px_-26px_rgba(70,24,14,0.45)]"
     >
       {/* Gold line sweeps across the top on hover */}
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#740707] via-[#faf8f5] to-[#740707] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#2b0711] via-[#faf8f5] to-[#2b0711] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
 
       {/* Product stage: off-white backdrop with pouch, jar and box */}
       <Link href={href} aria-label={`${spice.name}, view pack sizes and prices`} className="relative block aspect-[5/4] overflow-hidden">
@@ -78,22 +78,22 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: { sp
         />
 
         {organic && (
-          <span className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 z-10 rounded-full bg-[#740707] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">Organic</span>
+          <span className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 z-10 rounded-full bg-[#2b0711] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">Organic</span>
         )}
 
         {/* Details bar slides up on hover */}
-        <span className="absolute inset-x-0 bottom-0 z-10 hidden [@media(hover:hover)]:flex items-center justify-center gap-1.5 bg-[#3d0613]/90 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#efede9] translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0">
+        <span className="absolute inset-x-0 bottom-0 z-10 hidden [@media(hover:hover)]:flex items-center justify-center gap-1.5 bg-[#2b0711]/90 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#efede9] translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0">
           View details <ArrowUpRight size={14} />
         </span>
       </Link>
 
       {/* Details */}
       <div className="flex flex-1 flex-col border-t border-[#eae7e2] px-3 pt-3.5 pb-3 sm:px-5 sm:pt-5 sm:pb-5">
-        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#740707] truncate">
+        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#2b0711] truncate">
           {organic ? "Organic" : "Heritage"} · {spice.type}
         </p>
         <h3 className="mt-1.5 sm:mt-2 font-serif text-[18px] sm:text-[25px] leading-[1.12] font-semibold text-[#2a0c10]">
-          <Link href={href} className="transition-colors hover:text-[#740707]">{spice.name}</Link>
+          <Link href={href} className="transition-colors hover:text-[#2b0711]">{spice.name}</Link>
         </h3>
         <p className="mt-0.5 sm:mt-1 text-[12.5px] sm:text-[14px] text-[#8b7a6c]">({spice.hi})</p>
 
@@ -107,7 +107,7 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: { sp
             type="button"
             onClick={add}
             aria-label={`Add ${min > 1 ? `${min} ${packWord(pack, min)} of ` : ""}${spice.name}, ${pack.label} ${pack.size}, to ${buyer.quote ? "quote" : "cart"}`}
-            className={`shrink-0 inline-flex items-center justify-center gap-2 h-11 w-11 sm:w-auto sm:pl-4 sm:pr-5 rounded-full text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(116,7,7,0.8)] transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_24px_-10px_rgba(116,7,7,0.9)] active:translate-y-0 active:scale-[0.97] cursor-pointer ${added ? "bg-[#740707]" : "bg-[#5a0a14] hover:bg-[#740707]"}`}
+            className={`shrink-0 inline-flex items-center justify-center gap-2 h-11 w-11 sm:w-auto sm:pl-4 sm:pr-5 rounded-full text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(43, 7, 17,0.8)] transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_24px_-10px_rgba(43, 7, 17,0.9)] active:translate-y-0 active:scale-[0.97] cursor-pointer ${added ? "bg-[#2b0711]" : "bg-[#5a0a14] hover:bg-[#2b0711]"}`}
           >
             {added ? <Check size={16} strokeWidth={2.4} /> : <ShoppingBag size={16} strokeWidth={2} />}
             <span className="sr-only sm:not-sr-only">{added ? "Added" : "Add"}</span>

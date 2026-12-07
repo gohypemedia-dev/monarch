@@ -20,7 +20,7 @@ export default function CustomerSupportPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-[#30241e] selection:bg-[#740707] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-[#30241e] selection:bg-[#2b0711] selection:text-white">
       {/* 1. Global Navigation */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} immersiveHero={false} />
 
@@ -30,7 +30,7 @@ export default function CustomerSupportPage() {
           {/* Breadcrumb / Back Link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#740707] hover:text-[#500505] transition-colors mb-8 group min-h-11 py-2"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#2b0711] hover:text-[#500505] transition-colors mb-8 group min-h-11 py-2"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
@@ -50,7 +50,7 @@ export default function CustomerSupportPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
             <div className="p-6 rounded-3xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
+                <div className="w-10 h-10 rounded-2xl bg-[#2b0711]/10 flex items-center justify-center text-[#2b0711]">
                   <Phone className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-lg text-[#30241e]">Phone &amp; WhatsApp</h3>
@@ -58,14 +58,14 @@ export default function CustomerSupportPage() {
                   A dedicated phone and WhatsApp line is coming soon. Until then, please email us.
                 </p>
               </div>
-              <span className="text-sm font-bold text-[#740707] inline-flex items-center gap-1">
+              <span className="text-sm font-bold text-[#2b0711] inline-flex items-center gap-1">
                 To be added
               </span>
             </div>
 
             <div className="p-6 rounded-3xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
+                <div className="w-10 h-10 rounded-2xl bg-[#2b0711]/10 flex items-center justify-center text-[#2b0711]">
                   <Mail className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-lg text-[#30241e]">Email</h3>
@@ -75,7 +75,7 @@ export default function CustomerSupportPage() {
               </div>
               <a
                 href={`mailto:${BRAND.email}`}
-                className="text-sm font-bold text-[#740707] hover:underline inline-flex items-center gap-1 break-all"
+                className="text-sm font-bold text-[#2b0711] hover:underline inline-flex items-center gap-1 break-all"
               >
                 {BRAND.email} <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
@@ -83,7 +83,7 @@ export default function CustomerSupportPage() {
 
             <div className="p-6 rounded-3xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col justify-between gap-4">
               <div className="space-y-2">
-                <div className="w-10 h-10 rounded-2xl bg-[#740707]/10 flex items-center justify-center text-[#740707]">
+                <div className="w-10 h-10 rounded-2xl bg-[#2b0711]/10 flex items-center justify-center text-[#2b0711]">
                   <Clock className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-lg text-[#30241e]">Based In</h3>
@@ -99,7 +99,7 @@ export default function CustomerSupportPage() {
 
           {/* FAQ Section */}
           <section className="mb-14">
-            <div className="flex items-center gap-2.5 mb-6 text-[#740707]">
+            <div className="flex items-center gap-2.5 mb-6 text-[#2b0711]">
               <HelpCircle className="w-6 h-6" />
               <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#30241e]">
                 Frequently Asked Questions
@@ -123,7 +123,7 @@ export default function CustomerSupportPage() {
           </section>
 
           {/* Action CTA Block */}
-          <div className="p-8 sm:p-10 rounded-3xl bg-[#740707] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="p-8 sm:p-10 rounded-3xl bg-[#2b0711] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
             <div>
               <h3 className="text-xl sm:text-2xl font-bold">Need help with an order or enquiry?</h3>
               <p className="mt-2 text-white/80 text-sm max-w-md">
@@ -133,7 +133,7 @@ export default function CustomerSupportPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 onClick={() => handleOpenQuoteModal("Full Monarch Flavor spice range")}
-                className="px-6 py-3 rounded-full bg-white text-[#740707] font-bold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
+                className="px-6 py-3 rounded-full bg-white text-[#2b0711] font-bold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
               >
                 Open Order Form
               </button>

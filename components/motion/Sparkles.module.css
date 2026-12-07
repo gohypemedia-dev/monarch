@@ -1,0 +1,18 @@
+/* Background sparkle layer (see Sparkles.tsx): fills its section, sits
+   behind the content and fades in once the sparkles are ready. */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.layer[data-ready] canvas {
+  opacity: 1;
+}

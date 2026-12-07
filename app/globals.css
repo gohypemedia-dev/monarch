@@ -2,16 +2,20 @@
 
 :root {
   
-  --primary: #740707;
-  --primary-hover: #5e0606;
-  --primary-light: #faeded;
-  --maroon: #740707;
-  --maroon-dark: #5b0606;
-  --maroon-hover: #640606;
-  --maroon-light: #fdf5f5;
+  --primary: #2b0711;
+  --primary-hover: #1f050c;
+  --primary-light: #f6ede4;
+  --maroon: #2b0711;
+  --maroon-dark: #1f050c;
+  --maroon-hover: #1f050c;
+  --maroon-light: #faf4ec;
   /* Palette: off-white surfaces, maroon red as the only accent. */
-  --accent-gold: #740707;
-  --accent-gold-dark: #5e0606;
+  /* Intro palette: deep burgundy with gold and cream. Gold is the accent:
+     the light gold on dark surfaces, the deep gold for large text on light. */
+  --accent-gold: #e3bd78;
+  --accent-gold-dark: #9c6d26;
+  --gold: #e3bd78;
+  --gold-deep: #9c6d26;
   --navy: #0e2439;
   --bg-cream: #faf8f5;
   --bg-paper: #faf8f5;
@@ -36,20 +40,26 @@
 section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 @theme {
-  --color-primary: #740707;
-  --color-primary-dark: #5e0606;
-  --color-primary-light: #faeded;
-  --color-maroon: #740707;
-  --color-maroon-dark: #5b0606;
-  --color-maroon-hover: #640606;
-  --color-maroon-light: #fdf5f5;
-  --color-gold: #740707;
-  --color-gold-dark: #5e0606;
+  --color-primary: #2b0711;
+  --color-primary-dark: #1f050c;
+  --color-primary-light: #f6ede4;
+  --color-maroon: #2b0711;
+  --color-maroon-dark: #1f050c;
+  --color-maroon-hover: #1f050c;
+  --color-maroon-light: #faf4ec;
+  --color-gold: #e3bd78;
+  --color-gold-dark: #9c6d26;
   --color-navy: #0e2439;
   --color-cream: #faf8f5;
+  /* shadcn/ui tokens (used by components/ui). */
+  --color-primary-foreground: #ffffff;
+  --color-foreground: #1f1a16;
+  --color-background: #faf8f5;
+  --color-ring: #2b0711;
+  --color-burgundy: #2b0711;
   --font-sans: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-display: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  --font-display: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
 }
 
 * {
@@ -71,11 +81,30 @@ html.lenis, html.lenis body { height: auto; }
 
 .font-serif,
 .font-serif-luxury {
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif !important;
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif !important;
 }
 
 h1 em, h2 em, h3 em, h4 em {
   font-style: normal;
+}
+
+/* Every main heading shares the display style of the intro and the story
+   section: condensed Antonio, bold, uppercase, evenly spaced. Weight and
+   spacing are enforced because some component styles set a lighter weight
+   or tight negative tracking that crushes condensed capitals. */
+h1,
+h2,
+.section-title {
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-weight: 700 !important;
+  letter-spacing: 0.005em !important;
+  text-transform: uppercase;
+}
+h1 em, h2 em, .section-title em {
+  font-weight: inherit !important;
+}
+h3 {
+  letter-spacing: 0.01em;
 }
 
 /* Prevent browser from synthesising italic on headings */
@@ -189,13 +218,13 @@ h1, h2, h3, h4 {
 }
 
 .luxury-gradient-text {
-  background: linear-gradient(135deg, #5e0606 0%, #740707 50%, #740707 100%);
+  background: linear-gradient(135deg, #1f050c 0%, #2b0711 50%, #2b0711 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #740707 0%, #d6d0c8 50%, #740707 100%);
+  background: linear-gradient(135deg, #9c6d26 0%, #f3d9a4 50%, #9c6d26 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -212,21 +241,21 @@ h1, h2, h3, h4 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #740707;
+  background: #2b0711;
   border: 2px solid #faf8f5;
   border-radius: 9999px;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5e0606;
+  background: #1f050c;
   background-clip: padding-box;
 }
 
 /* Firefox uses the standard properties instead. */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: #740707 #faf8f5;
+    scrollbar-color: #2b0711 #faf8f5;
   }
 }
 
@@ -269,24 +298,25 @@ h1, h2, h3, h4 {
 
 .section-title {
   margin: 0;
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
   font-size: clamp(34px, 4vw, 56px);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.005em;
   color: var(--ink);
   text-wrap: balance;
 }
 .section-title em,
 .section-title .accent {
-  color: var(--maroon);
-  font-style: italic;
-  font-weight: 500;
+  color: var(--gold-deep);
+  font-style: normal;
 }
 
 .section-lead {
   max-width: 520px;
-  margin: 16px 0 0;
+  /* Only the top margin: side margins are left to the layout (e.g. mx-auto
+     centres the lead under a centred heading). */
+  margin-top: 16px;
   font-size: 15px;
   line-height: 1.75;
   color: var(--ink-muted);
@@ -364,7 +394,7 @@ h1, h2, h3, h4 {
   background: var(--bg-cream);
   box-shadow: -24px 0 60px rgb(38 10 10 / 18%);
 }
-.cart-drawer :is(a, button):focus-visible { outline: 2px solid #740707; outline-offset: 3px; }
+.cart-drawer :is(a, button):focus-visible { outline: 2px solid #2b0711; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .cart-drawer, .cart-drawer::backdrop { transition: none; }
 }
@@ -384,3 +414,40 @@ h1, h2, h3, h4 {
   padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 
+
+/* Ingredient cut-outs (chillies, turmeric, whole spices...): a gentle,
+   endless GIF-like motion. It animates the separate `translate`, `rotate`
+   and `scale` properties, so it stacks on top of any scroll-driven
+   `transform` written by GSAP instead of fighting it. */
+.spice-sway,
+.spice-bob,
+.spice-drift {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: translate, rotate;
+}
+/* Hanging pieces swing from their top edge. */
+.spice-sway { transform-origin: 50% 0%; animation-name: spice-sway; animation-duration: 5.5s; }
+/* Resting pieces float up and settle. */
+.spice-bob { animation-name: spice-bob; animation-duration: 6.5s; }
+/* Loose pieces wander in a slow loop. */
+.spice-drift { animation-name: spice-drift; animation-duration: 9s; }
+
+@keyframes spice-sway {
+  0%, 100% { rotate: -4deg; translate: 0 0; }
+  50% { rotate: 4deg; translate: 0 8px; }
+}
+@keyframes spice-bob {
+  0%, 100% { translate: 0 0; rotate: -1.5deg; scale: 1; }
+  50% { translate: 0 -16px; rotate: 2.5deg; scale: 1.025; }
+}
+@keyframes spice-drift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  33% { translate: 8px -12px; rotate: -3deg; }
+  66% { translate: -8px -5px; rotate: 2.5deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spice-sway,
+  .spice-bob,
+  .spice-drift { animation: none; }
+}

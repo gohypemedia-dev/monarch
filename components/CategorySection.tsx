@@ -14,6 +14,7 @@ import {
   type SpiceCategoryKey,
 } from "@/data/spices";
 import styles from "./CategorySection.module.css";
+import Sparkles from "@/components/motion/Sparkles";
 
 interface CategorySectionProps {
   onSelectCategory?: (categoryId: string) => void;
@@ -93,8 +94,9 @@ export default function CategorySection({
       onMouseLeave={() => setIsPaused(false)}
     >
       <div className={styles.stage}>
+        <Sparkles tone="dark" density={0.3} />
         {/* Decorative Corner Spice Accents */}
-        <div className={styles.cornerTopLeft} aria-hidden="true">
+        <div className={`${styles.cornerTopLeft} spice-sway`} aria-hidden="true">
           <Image
             key={`tl-${current.id}`}
             src={current.cornerTopLeft}
@@ -105,7 +107,7 @@ export default function CategorySection({
             className={styles.cornerImg}
           />
         </div>
-        <div className={styles.cornerBottomRight} aria-hidden="true">
+        <div className={`${styles.cornerBottomRight} spice-drift`} aria-hidden="true">
           <Image
             key={`br-${current.id}`}
             src={current.cornerBottomRight}

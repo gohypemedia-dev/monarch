@@ -1,11 +1,13 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { gsap } from "gsap";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { loadHeroMotion, smoothScrollTo, whenPageReady } from "./heroMotion";
+import { loadHeroMotion, smoothScrollTo, whenIntroOpen, whenPageReady } from "./heroMotion";
 import { BRAND, HERO_SPICES, SPICE_BY_ID, SPICE_CATEGORIES, categoryHref, spiceImg, type SpiceCategoryKey } from "@/data/spices";
 import { getProductById } from "@/data/commodityData";
+import SplitReveal from "./motion/SplitReveal";
 import styles from "./Hero.module.css";
 
 interface HeroProps {
@@ -78,7 +80,7 @@ function heroScene(id: string, category?: SpiceCategoryKey) {
     title: ["Pure. Aromatic.", "Naturally regal."] as [string, string],
     wordmark: spice.name.split(" ")[0],
     wordmarkColor: "#f0e2d2",
-    inkAccent: "#740707",
+    inkAccent: "#2b0711",
     particle: (spice.type === "Powder" ? "dust" : "seed") as ParticleKind,
     glow: "#fffaf5",
   };
@@ -180,33 +182,44 @@ export default function Hero({ filterProduct }: HeroProps) {
   }, []);
   const activeProducts = useMemo(() => filterProduct ? [heroScene(SPICE_CATEGORIES[filterProduct].heroSpice, filterProduct)] : PRODUCTS, [filterProduct]);
 
-  useEffect(() => {
-    const firstScene = stage.current?.querySelector<HTMLElement>("[data-scene]");
-    if (!firstScene) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const bowl = firstScene.querySelector<HTMLElement>(`.${styles.ingredientEntrance}`);
-    const pack = firstScene.querySelector<HTMLElement>(`.${styles.packEntrance}`);
-    const animations: Animation[] = [];
+  // Entrance after the intro. The jar rises inside the arch while it lifts;
+  // as the arch opens to full screen, the rest of the first scene follows:
+  // wordmark, ingredients, pouch, spice particles, ring, button and details
+  // (the headline has its own letter reveal). Only inner wrappers and
+  // opacity are animated, so the scroll-driven transforms are untouched.
+  useLayoutEffect(() => {
+    const scene = stage.current?.querySelector<HTMLElement>("[data-scene]");
+    if (!scene || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const all = (selector: string) => Array.from(scene.querySelectorAll<HTMLElement>(selector));
     let cancelled = false;
-    const stop = () => animations.forEach(animation => animation.cancel());
-    const images = [bowl, pack].map(element => element?.querySelector("img"));
+    const ctx = gsap.context(() => {
+      const ease = "expo.out";
+      const jar = gsap.timeline({ paused: true })
+        .from(all(`.${styles.ingredientEntrance}`), { opacity: 0, y: 80, scale: 0.84, rotation: -6, duration: 2, ease })
+        .from(all(`.${styles.productShadow}`), { opacity: 0, duration: 1.6, ease: "sine.out" }, 0.3);
+      const scenery = gsap.timeline({ paused: true })
+        .from(all("[data-wm-char]"), { opacity: 0, yPercent: 55, filter: "blur(18px)", duration: 2, ease, stagger: { each: 0.08, from: "center" } }, 0)
+        .from(all(`.${styles.halo}`), { opacity: 0, scale: 0.6, duration: 2, ease }, 0.1)
+        .from(all("[data-orbit]"), { opacity: 0, duration: 2.2, ease: "sine.out" }, 0.3)
+        .from(all(`.${styles.ingredientCluster}`), { opacity: 0, clipPath: "circle(0% at 50% 50%)", duration: 1.8, ease: "power3.inOut" }, 0.25)
+        .from(all(`.${styles.packEntrance}`), { opacity: 0, y: 90, scale: 0.86, duration: 1.9, ease }, 0.4)
+        .from(all("[data-particle]"), { opacity: 0, duration: 1.6, ease: "sine.out", stagger: { amount: 1.4, from: "random" } }, 0.2)
+        .from(all(`.${styles.quote}`), { opacity: 0, filter: "blur(8px)", duration: 1.4, ease: "sine.out" }, 1.1)
+        .from(all(`.${styles.productInfo} > *`), { opacity: 0, y: 24, duration: 1.5, ease, stagger: 0.12 }, 0.8);
+      if (stage.current) scenery.from(stage.current.querySelectorAll(`.${styles.scrollCue} > *`), { opacity: 0, duration: 1.2, ease: "sine.out", stagger: 0.15 }, 1.4);
 
-    // Start together after both images decode, including images from cache.
-    // Also wait for the first-load preloader to lift, so the entrance is seen.
-    Promise.all([...images.map(image => image?.decode().catch(() => undefined)), whenPageReady()]).then(() => {
-      if (cancelled || motion.matches || window.scrollY > window.innerHeight * .25) return;
-      if (bowl) animations.push(bowl.animate([
-        { opacity: 0, transform: "translateY(55px) scale(.82) rotate(-7deg)" },
-        { opacity: 1, transform: "translateY(-5px) scale(1.025) rotate(1deg)", offset: .72 },
-        { opacity: 1, transform: "translateY(0) scale(1) rotate(0)" },
-      ], { duration: 1150, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }));
-      if (pack) animations.push(pack.animate([
-        { opacity: 0, transform: "translateY(65px) scale(.88)" },
-        { opacity: 1, transform: "translateY(0) scale(1)" },
-      ], { duration: 950, delay: 160, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "backwards" }));
-    });
-    motion.addEventListener("change", stop);
-    return () => { cancelled = true; stop(); motion.removeEventListener("change", stop); };
+      // Never leave the scene hidden if a signal is missed.
+      const safely = (gate: Promise<void>) => Promise.race([gate, new Promise<void>(resolve => setTimeout(resolve, 15000))]);
+      const start = (timeline: gsap.core.Timeline) => {
+        if (cancelled) return;
+        // Reloaded part-way down the page: show the scene as it is.
+        if (window.scrollY > window.innerHeight * 0.25) timeline.progress(1);
+        else timeline.play();
+      };
+      safely(whenPageReady()).then(() => start(jar));
+      safely(whenIntroOpen()).then(() => start(scenery));
+    }, scene);
+    return () => { cancelled = true; ctx.revert(); };
   }, []);
 
   useEffect(() => {
@@ -370,7 +383,7 @@ export default function Hero({ filterProduct }: HeroProps) {
             aria-label={product.name}
           >
             <div className={styles.atmosphere} aria-hidden="true" />
-            <div data-wordmark className={styles.wordmark} aria-hidden="true" style={{ "--name-size": `${Math.min(22, 165 / product.wordmark.length)}vw` } as CSSProperties}>{product.wordmark}</div>
+            <div data-wordmark className={styles.wordmark} aria-hidden="true" style={{ "--name-size": `${Math.min(22, 165 / product.wordmark.length)}vw` } as CSSProperties}>{Array.from(product.wordmark).map((char, i) => <span key={i} data-wm-char className={styles.wordmarkChar}>{char}</span>)}</div>
             <div className={styles.particles} aria-hidden="true">
               {PARTICLES.map((particle, i) => (
                 <svg
@@ -393,7 +406,12 @@ export default function Hero({ filterProduct }: HeroProps) {
               ))}
             </div>
             <div data-hero-text className={styles.copy}>
-              <h2>{product.title[0]}<br /><em>{product.title[1]}</em></h2>
+              {index === 0 ? (
+                // The first headline re-forms letter by letter as the intro opens.
+                <SplitReveal as="h2" trigger="ready" delay={0.35}>{product.title[0]}<br /><em>{product.title[1]}</em></SplitReveal>
+              ) : (
+                <h2>{product.title[0]}<br /><em>{product.title[1]}</em></h2>
+              )}
               <button className={styles.quote} onClick={() => router.push(product.shopHref)} onPointerMove={event => {
                 if (event.pointerType !== "mouse" || !window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches) return;
                 const bounds = event.currentTarget.getBoundingClientRect();
@@ -406,7 +424,7 @@ export default function Hero({ filterProduct }: HeroProps) {
               <div className={styles.mouseLayer}><div data-pack className={styles.mainPack}><div className={styles.ingredientEntrance}><Image src={product.jar} alt={`${BRAND.name} ${product.name} in a 200 g glass jar`} fill sizes="(max-width: 767px) 90vw, 43vw" priority={index === 0} unoptimized className={styles.packImage} /></div></div></div>
               <div className={styles.productShadow} aria-hidden="true" />
             </div>
-            <div className={`${styles.ingredientCluster} ${styles.clusterLeft}`} style={{ backgroundImage: `url(${product.leftIngredient})`, backgroundSize: "contain", backgroundPosition: "center" }} aria-hidden="true"/>
+            <div className={`${styles.ingredientCluster} ${styles.clusterLeft} spice-bob`} style={{ backgroundImage: `url(${product.leftIngredient})`, backgroundSize: "contain", backgroundPosition: "center" }} aria-hidden="true"/>
             <button id={filterProduct ? `${filterProduct}-hero-pack` : undefined} data-side className={styles.sidePack} onClick={() => router.push(product.shopHref)} aria-label={`Shop ${BRAND.name} ${product.name}`}><span className={styles.packEntrance}><Image src={product.pouch} alt={`${BRAND.name} ${product.name}, ${product.size} refill pouch`} fill sizes="(max-width: 767px) 30vw, 21vw" priority={index === 0} className={styles.packImage}/></span></button>
             <div data-hero-text className={styles.productInfo}>
               <h3>{product.name}</h3>

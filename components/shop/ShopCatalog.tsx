@@ -27,7 +27,7 @@ function Chips<T extends string>({ label, value, options, onChange }: { label: s
             role="radio"
             aria-checked={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`px-3.5 h-9 rounded-full text-sm font-semibold transition-colors cursor-pointer ${value === option.id ? "bg-[#740707] text-white" : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#740707]/50 hover:text-[#740707]"}`}
+            className={`px-3.5 h-9 rounded-full text-sm font-semibold transition-colors cursor-pointer ${value === option.id ? "bg-[#2b0711] text-white" : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#2b0711]/50 hover:text-[#2b0711]"}`}
           >
             {option.label}
           </button>
@@ -107,7 +107,7 @@ export default function ShopCatalog() {
               role="radio"
               aria-checked={role === option}
               onClick={() => setRole(option)}
-              className={`h-10 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${role === option ? "bg-[#740707] text-white" : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#740707]/50"}`}
+              className={`h-10 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${role === option ? "bg-[#2b0711] text-white" : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#2b0711]/50"}`}
             >
               {ROLES[option].name}
             </button>
@@ -124,7 +124,7 @@ export default function ShopCatalog() {
         options={[{ id: "all" as const, label: "All" }, ...packKinds.map(id => ({ id, label: PACK_GROUP_LABEL[role][id] ?? id }))]}
       />
       {activeFilters > 0 && (
-        <button type="button" onClick={resetFilters} className="text-sm text-[#740707] underline underline-offset-4 cursor-pointer">Clear all filters</button>
+        <button type="button" onClick={resetFilters} className="text-sm text-[#2b0711] underline underline-offset-4 cursor-pointer">Clear all filters</button>
       )}
     </div>
   );
@@ -160,7 +160,7 @@ export default function ShopCatalog() {
                   value={query}
                   onChange={event => setQuery(event.target.value)}
                   placeholder="Search haldi, jeera, elaichi…"
-                  className="w-full h-11 pl-10 pr-4 rounded-full border border-[#d9d4cc] bg-white text-sm text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#740707]"
+                  className="w-full h-11 pl-10 pr-4 rounded-full border border-[#d9d4cc] bg-white text-sm text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#2b0711]"
                 />
               </label>
               <label>
@@ -168,7 +168,7 @@ export default function ShopCatalog() {
                 <select
                   value={sort}
                   onChange={event => setSort(event.target.value as Sort)}
-                  className="h-11 pl-4 pr-9 rounded-full border border-[#d9d4cc] bg-white text-sm text-[#30241e] focus:outline-none focus:border-[#740707] cursor-pointer"
+                  className="h-11 pl-4 pr-9 rounded-full border border-[#d9d4cc] bg-white text-sm text-[#30241e] focus:outline-none focus:border-[#2b0711] cursor-pointer"
                 >
                   <option value="featured">Featured</option>
                   <option value="name">A to Z</option>
@@ -185,7 +185,7 @@ export default function ShopCatalog() {
             {visible.length === 0 ? (
               <div className="py-16 text-center">
                 <p className="font-serif text-3xl text-[#1f1a16]">No spices match these filters.</p>
-                <button type="button" onClick={resetFilters} className="mt-4 text-sm text-[#740707] underline underline-offset-4 cursor-pointer">Clear filters</button>
+                <button type="button" onClick={resetFilters} className="mt-4 text-sm text-[#2b0711] underline underline-offset-4 cursor-pointer">Clear filters</button>
               </div>
             ) : (
               <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
@@ -193,12 +193,12 @@ export default function ShopCatalog() {
               </div>
             )}
 
-            <div className="mt-12 rounded-3xl bg-gradient-to-br from-[#740707] via-[#5b0606] to-[#3a000e] text-white p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="mt-12 rounded-3xl bg-gradient-to-br from-[#2b0711] via-[#1f050c] to-[#3a000e] text-white p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <h2 className="font-serif text-3xl sm:text-4xl leading-tight">Buying by the carton or the sack?</h2>
                 <p className="mt-2 text-sm text-white/80 max-w-[520px]">Switch “Buying as” to see carton, bulk and export packs with trade pricing, or send us an enquiry.</p>
               </div>
-              <Link href="/contact" className="self-start md:self-auto px-6 py-3 rounded-full bg-white text-[#740707] text-sm font-semibold hover:bg-[#efede9] transition-colors whitespace-nowrap">
+              <Link href="/contact" className="self-start md:self-auto px-6 py-3 rounded-full bg-white text-[#2b0711] text-sm font-semibold hover:bg-[#efede9] transition-colors whitespace-nowrap">
                 Send a trade enquiry
               </Link>
             </div>
@@ -213,10 +213,10 @@ export default function ShopCatalog() {
           <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-[#f8f5f0] p-6" data-lenis-prevent>
             <div className="flex items-center justify-between mb-5">
               <p className="font-serif text-2xl text-[#1f1a16]">Filters</p>
-              <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters" className="grid place-items-center w-10 h-10 rounded-full border border-[#740707]/15 text-[#740707] cursor-pointer"><X size={18} /></button>
+              <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters" className="grid place-items-center w-10 h-10 rounded-full border border-[#2b0711]/15 text-[#2b0711] cursor-pointer"><X size={18} /></button>
             </div>
             {filters}
-            <button type="button" onClick={() => setFiltersOpen(false)} className="mt-6 w-full h-12 rounded-full bg-[#740707] text-white text-sm font-semibold cursor-pointer">
+            <button type="button" onClick={() => setFiltersOpen(false)} className="mt-6 w-full h-12 rounded-full bg-[#2b0711] text-white text-sm font-semibold cursor-pointer">
               Show {visible.length} {visible.length === 1 ? "spice" : "spices"}
             </button>
           </div>

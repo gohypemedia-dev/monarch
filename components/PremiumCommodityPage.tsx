@@ -38,7 +38,7 @@ export default function PremiumCommodityPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#740707] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#2b0711] selection:text-white">
       <Navbar onOpenQuoteModal={openQuote} />
 
       <main className="site-sections flex-1">
@@ -69,7 +69,7 @@ export default function PremiumCommodityPage({
               <div>
                 <h2 className="section-title">{categoryNames[category]}, <em>chosen with care.</em></h2>
               </div>
-              <Link href="/shop" className="px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#740707] text-sm font-semibold text-[#262820] hover:text-[#740707] transition-colors">
+              <Link href="/shop" className="px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#2b0711] text-sm font-semibold text-[#262820] hover:text-[#2b0711] transition-colors">
                 Shop all spices
               </Link>
             </header>

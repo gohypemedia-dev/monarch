@@ -7,7 +7,7 @@ import ScrollMarquee from "@/components/ScrollMarquee";
 import PromiseReveal from "@/components/PromiseReveal";
 import FreshZoomReveal from "@/components/FreshZoomReveal";
 import CompanyPhilosophy from "@/components/CompanyPhilosophy";
-import RefillJar from "@/components/home/RefillJar";
+import SpiceStory from "@/components/home/SpiceStory";
 import { PackagingSection, PartnerCta, QualitySection, TrustStrip, WhoWeServe } from "@/components/home/HomeSections";
 import ProductShowcase from "@/components/ProductShowcase";
 import HomeFAQ from "@/components/HomeFAQ";
@@ -29,7 +29,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#740707] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#2b0711] selection:text-white">
       {/* Top Navbar */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} />
 
@@ -51,8 +51,8 @@ export default function Home() {
         {/* Packaging: jar, pouch, box */}
         <PackagingSection />
 
-        {/* Refill band: turn the knob, refill your jar */}
-        <RefillJar />
+        {/* Our story: a sideways scroll through the brand's journey */}
+        <SpiceStory />
 
         {/* The Monarch collection */}
         <ProductShowcase onOpenQuoteModal={handleOpenQuoteModal} />

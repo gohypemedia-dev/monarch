@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Manrope, Cormorant_Garamond, Antonio, Bebas_Neue } from "next/font/google";
+import { Manrope, Antonio, Bebas_Neue, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -14,21 +14,29 @@ const manrope = Manrope({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const cormorant = Cormorant_Garamond({
+// One display face for every heading, title and price across the site: the
+// condensed Antonio used by the intro and the story section. It is loaded as
+// a variable font (all weights 100–700) under both names the styles use;
+// both point at the same font files, so it downloads once.
+const display = Antonio({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
 });
 
 const antonio = Antonio({
   variable: "--font-antonio",
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
 });
 
 const bebasNeue = Bebas_Neue({
   variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Script lettering for the intro and its background watermark.
+const pinyon = Pinyon_Script({
+  variable: "--font-script",
   subsets: ["latin"],
   weight: "400",
 });
@@ -61,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3d0a17",
+  themeColor: "#2b0711",
   viewportFit: "cover",
 };
 
@@ -73,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${cormorant.variable} ${antonio.variable} ${bebasNeue.variable}`}
+      className={`${manrope.variable} ${display.variable} ${antonio.variable} ${bebasNeue.variable} ${pinyon.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -83,7 +91,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png?v=3" />
       </head>
       <body
-        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#740707] selection:text-white font-sans"
+        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#2b0711] selection:text-white font-sans"
         suppressHydrationWarning
       >
         <Preloader />

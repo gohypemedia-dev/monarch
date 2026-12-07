@@ -60,10 +60,10 @@ const COUNTRIES = [
 ];
 
 const INPUT_CLS =
-  "w-full px-4 py-3 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#740707] focus:ring-2 focus:ring-[#740707]/10 outline-none transition-all duration-200 text-[#1C1A16] placeholder:text-[#B5A99E] text-[13.5px] font-sans";
+  "w-full px-4 py-3 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#2b0711] focus:ring-2 focus:ring-[#2b0711]/10 outline-none transition-all duration-200 text-[#1C1A16] placeholder:text-[#B5A99E] text-[13.5px] font-sans";
 
 const SELECT_CLS =
-  "w-full px-4 py-3 pr-11 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#740707] focus:ring-2 focus:ring-[#740707]/10 outline-none transition-all duration-200 text-[#1C1A16] text-[13.5px] font-sans appearance-none cursor-pointer";
+  "w-full px-4 py-3 pr-11 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#2b0711] focus:ring-2 focus:ring-[#2b0711]/10 outline-none transition-all duration-200 text-[#1C1A16] text-[13.5px] font-sans appearance-none cursor-pointer";
 
 const LABEL_CLS = "block text-[12.5px] font-semibold text-[#4A3F38] mb-2 tracking-wide uppercase font-sans";
 
@@ -149,7 +149,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
             id="contact-heading"
             className="font-serif font-bold text-[clamp(36px,5vw,62px)] leading-[1.08] tracking-tight text-[#1C1A16] mb-4"
           >
-            Get In Touch <span className="text-[#740707]">With Us</span>
+            Get In Touch <span className="text-[#2b0711]">With Us</span>
           </h1>
 
           <p className="text-[15px] sm:text-[16px] text-[#6B6059] leading-[1.7] font-sans">
@@ -173,7 +173,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                 alt="Monarch Flavor Everywhere, The Regal Taste of Bharat"
                 fill
                 priority
-                className="object-contain drop-shadow-[0_28px_56px_rgba(116,7,7,0.12)]"
+                className="object-contain drop-shadow-[0_28px_56px_rgba(43, 7, 17,0.12)]"
                 sizes="240px"
               />
             </div>
@@ -190,7 +190,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                   className={`flex items-center gap-4${i < arr.length - 1 ? " pb-6 border-b border-[#e6e3de]" : ""}`}
                 >
                   <div className="w-9 h-9 rounded-xl bg-[#f0eeec] flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-[#740707]" strokeWidth={2} />
+                    <Icon className="w-5 h-5 text-[#2b0711]" strokeWidth={2} />
                   </div>
                   <div>
                     <h3 className="font-sans font-bold text-[14.5px] text-[#1C1A16]">{title}</h3>
@@ -217,10 +217,10 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     {...(href ? { href } : {})}
                     className="flex items-center gap-3.5 group"
                   >
-                    <Icon className="w-4 h-4 text-[#9A8C83] shrink-0 group-hover:text-[#740707] transition-colors" strokeWidth={2} />
+                    <Icon className="w-4 h-4 text-[#9A8C83] shrink-0 group-hover:text-[#2b0711] transition-colors" strokeWidth={2} />
                     <div>
                       <p className="text-[11px] text-[#9A8C83] font-sans uppercase tracking-widest font-semibold">{label}</p>
-                      <p className="text-[13.5px] text-[#1C1A16] font-sans font-medium group-hover:text-[#740707] transition-colors">{value}</p>
+                      <p className="text-[13.5px] text-[#1C1A16] font-sans font-medium group-hover:text-[#2b0711] transition-colors">{value}</p>
                     </div>
                   </Tag>
                 );
@@ -256,9 +256,9 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                   <div className="text-center py-10 px-4">
                     <div className="relative mx-auto w-20 h-20 mb-6">
                       <div className="w-20 h-20 rounded-full bg-[#F0FAF2] flex items-center justify-center">
-                        <CheckCircle2 className="w-9 h-9 text-[#740707]" strokeWidth={2} />
+                        <CheckCircle2 className="w-9 h-9 text-[#2b0711]" strokeWidth={2} />
                       </div>
-                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#740707] text-white text-[10px] flex items-center justify-center font-bold">✓</span>
+                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2b0711] text-white text-[10px] flex items-center justify-center font-bold">✓</span>
                     </div>
                     <h3 className="font-serif font-bold text-[26px] text-[#1C1A16] mb-3">
                       Enquiry Received!
@@ -266,7 +266,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     <p className="text-[14.5px] text-[#6B6059] max-w-sm mx-auto leading-relaxed mb-2 font-sans">
                       Thank you, <strong className="text-[#1C1A16]">{formData.name}</strong>. Our team has your enquiry about
                     </p>
-                    <p className="text-[13.5px] font-semibold text-[#740707] mb-4 font-sans">
+                    <p className="text-[13.5px] font-semibold text-[#2b0711] mb-4 font-sans">
                       {formData.product}
                     </p>
                     <p className="text-[13.5px] text-[#6B6059] font-sans mb-8">
@@ -275,7 +275,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     <button
                       type="button"
                       onClick={() => setIsSubmitted(false)}
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-[13.5px] font-semibold text-[#740707] border-2 border-[#740707]/25 hover:border-[#740707]/50 hover:bg-[#740707]/5 transition-all cursor-pointer font-sans"
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-[13.5px] font-semibold text-[#2b0711] border-2 border-[#2b0711]/25 hover:border-[#2b0711]/50 hover:bg-[#2b0711]/5 transition-all cursor-pointer font-sans"
                     >
                       Send another enquiry
                     </button>

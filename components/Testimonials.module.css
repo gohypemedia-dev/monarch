@@ -119,7 +119,7 @@
 }
 
 .card:hover {
-  border-color: rgba(116, 7, 7, 0.35);
+  border-color: rgba(43, 7, 17, 0.35);
   box-shadow: 0 22px 44px -24px rgba(70, 30, 20, 0.35);
 }
 
@@ -134,7 +134,7 @@
 .stars {
   display: inline-flex;
   gap: 3px;
-  color: #740707;
+  color: #2b0711;
 }
 
 .stars svg {
@@ -144,10 +144,10 @@
 
 .tag {
   padding: 3px 8px;
-  border: 1px solid rgba(116, 7, 7, 0.15);
+  border: 1px solid rgba(43, 7, 17, 0.15);
   border-radius: 999px;
-  background: rgba(116, 7, 7, 0.05);
-  color: #740707;
+  background: rgba(43, 7, 17, 0.05);
+  color: #2b0711;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -158,7 +158,7 @@
 .quote {
   flex: 1;
   margin: 0;
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-sans), "Manrope", sans-serif;
   font-size: clamp(16px, 1.15vw, 18px);
   font-weight: 500;
   line-height: 1.45;

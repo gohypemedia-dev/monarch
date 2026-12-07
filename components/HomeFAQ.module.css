@@ -16,22 +16,22 @@
 .question { width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 23px 26px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; line-height: 1.5; }
 .question::-webkit-details-marker { display: none; }
 .question:hover { background: #e7e4df; }
-.question:focus-visible { outline: 2px solid #740707; outline-offset: -5px; border-radius: 0; }
-.icon { position: relative; width: 18px; height: 18px; color: #740707; }
+.question:focus-visible { outline: 2px solid #2b0711; outline-offset: -5px; border-radius: 0; }
+.icon { position: relative; width: 18px; height: 18px; color: #2b0711; }
 .icon::before, .icon::after { content: ''; position: absolute; background: currentColor; border-radius: 1px; }
 .icon::before { width: 14px; height: 2px; top: 8px; left: 2px; }
 .icon::after { width: 2px; height: 14px; top: 2px; left: 8px; }
 .icon::after { transition: transform 280ms ease, opacity 280ms ease; }
 .item[data-open="true"] .icon::after { transform: rotate(90deg); opacity: 0; }
-.item[data-open="true"] .question { color: #740707; }
+.item[data-open="true"] .question { color: #2b0711; }
 .answerPanel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease; }
 .item[data-open="true"] .answerPanel { grid-template-rows: 1fr; opacity: 1; }
 .answerClip { min-height: 0; overflow: hidden; }
 .answer { padding: 0 26px 25px; }
 .answer p { margin: 0; max-width: none; color: #75675d; font-size: 15px; line-height: 1.8; }
 .contact { margin: 24px 0 0; color: #75675d; font-size: 14px; line-height: 1.7; }
-.contact a { color: #740707; text-underline-offset: 4px; }
-.contact a:focus-visible { outline: 2px solid #740707; outline-offset: 4px; }
+.contact a { color: #2b0711; text-underline-offset: 4px; }
+.contact a:focus-visible { outline: 2px solid #2b0711; outline-offset: 4px; }
 @media (max-width: 767px) {
   .accordion { border-radius: 0; }
   .question { padding: 19px 16px; gap: 12px; font-size: 15px; grid-template-columns: minmax(0, 1fr) 18px; }

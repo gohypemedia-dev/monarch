@@ -11,6 +11,7 @@ import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/sp
 import { CURRENCY_ORDER, ROLES, ROLE_ORDER, isCurrency, isRole } from "@/data/shop";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
+import Sparkles from "@/components/motion/Sparkles";
 
 interface NavbarProps {
   onOpenQuoteModal: (productName?: string) => void;
@@ -35,18 +36,18 @@ const NAV_LINKS = [
 function Selectors({ compact = false }: { compact?: boolean }) {
   const { role, setRole, currency, setCurrency } = useCart();
   const select = compact
-    ? "h-11 w-full rounded-xl border border-[#740707]/15 bg-white px-3 text-sm text-[#740707]"
-    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#faf8f5] focus:outline-none focus:border-[#faf8f5] cursor-pointer [&>option]:text-[#740707]";
+    ? "h-11 w-full rounded-xl border border-[#2b0711]/15 bg-white px-3 text-sm text-[#2b0711]"
+    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#faf8f5] focus:outline-none focus:border-[#faf8f5] cursor-pointer [&>option]:text-[#2b0711]";
   return (
     <>
       <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#740707] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Buying as</span>
+        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Buying as</span>
         <select value={role} onChange={event => isRole(event.target.value) && setRole(event.target.value)} className={select} aria-label="Buying as">
           {ROLE_ORDER.map(option => <option key={option} value={option}>{ROLES[option].name}</option>)}
         </select>
       </label>
       <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#740707] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Currency</span>
+        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Currency</span>
         <select value={currency} onChange={event => isCurrency(event.target.value) && setCurrency(event.target.value)} className={select} aria-label="Currency">
           {CURRENCY_ORDER.map(option => <option key={option} value={option}>{option}</option>)}
         </select>
@@ -128,9 +129,13 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
 
       <header
         className={`monarch-nav sticky top-0 z-50 w-full text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(20,0,5,0.55)]" : ""}`}
-        style={{ background: "linear-gradient(100deg, #3a0410 0%, #4f0718 55%, #3d0613 100%)" }}
+        style={{ background: "linear-gradient(100deg, #2b0711 0%, #3a0b19 55%, #2b0711 100%)" }}
       >
-        <div className="site-container h-[var(--nav-h)] flex items-center gap-4 xl:gap-8">
+        {/* Gold sparkles like the footer, clipped to the bar so menus can still drop below it */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <Sparkles tone="dark" density={0.45} />
+        </div>
+        <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-4 xl:gap-8">
           {/* Brand */}
           <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-3 shrink-0">
             <Image src={BRAND.crest} alt="" width={420} height={243} priority className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]" />
@@ -158,13 +163,13 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
                 Spices <ChevronDown size={15} className={`transition-transform duration-200 ${spicesOpen ? "rotate-180" : ""}`} />
               </button>
               <div className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ${spicesOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"}`}>
-                <div className="w-56 rounded-2xl bg-[#faf8f5] p-1.5 shadow-[0_20px_50px_-12px_rgba(40,5,12,0.45)] border border-[#740707]/10">
+                <div className="w-56 rounded-2xl bg-[#faf8f5] p-1.5 shadow-[0_20px_50px_-12px_rgba(40,5,12,0.45)] border border-[#2b0711]/10">
                   {SPICE_LINKS.map(link => (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setSpicesOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#740707] hover:bg-[#740707]/6 hover:text-[#740707] transition-colors"
+                      className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#2b0711] hover:bg-[#2b0711]/6 hover:text-[#2b0711] transition-colors"
                     >
                       {link.name}
                       <ArrowUpRight size={14} className="opacity-50" />
@@ -192,7 +197,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
             >
               <ShoppingBag size={21} strokeWidth={1.7} />
               {cart.ready && cart.lines.length > 0 && (
-                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#faf8f5] text-[#740707] text-[10px] font-bold tabular-nums leading-none">
+                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#faf8f5] text-[#2b0711] text-[10px] font-bold tabular-nums leading-none">
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
               )}
@@ -200,7 +205,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
             <button
               type="button"
               onClick={() => onOpenQuoteModal("Monarch Flavor Spices")}
-              className="hidden sm:inline-flex items-center h-11 px-5 ml-1 rounded-full bg-[#faf8f5] text-[#740707] text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex items-center h-11 px-5 ml-1 rounded-full bg-[#faf8f5] text-[#2b0711] text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
             >
               Bulk order
             </button>

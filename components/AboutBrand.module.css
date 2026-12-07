@@ -22,7 +22,7 @@
   aspect-ratio: 1;
   border-radius: 0;
   background: #faf8f4;
-  box-shadow: 0 14px 36px -12px rgba(116, 7, 7, 0.06);
+  box-shadow: 0 14px 36px -12px rgba(43, 7, 17, 0.06);
 }
 
 .video {
@@ -64,7 +64,7 @@
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1.15;
-  color: #740707;
+  color: #2b0711;
 }
 
 .copy {
@@ -103,7 +103,7 @@
   padding: 13px 32px;
   margin-top: 0;
   border-radius: 100px;
-  background: #740707;
+  background: #2b0711;
   color: #faf8f4;
   font-size: 15px;
   font-weight: 600;
@@ -112,13 +112,13 @@
 }
 
 .cta:hover {
-  background: #5b0606;
+  background: #1f050c;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(116, 7, 7, 0.22);
+  box-shadow: 0 6px 18px rgba(43, 7, 17, 0.22);
 }
 
 .cta:focus-visible {
-  outline: 2px solid #740707;
+  outline: 2px solid #2b0711;
   outline-offset: 5px;
 }
 

@@ -1,0 +1,59 @@
+/* Refill section (see RefillJar.tsx). The gliding value is written to
+   --fill and a few inline styles by GSAP; everything else eases in CSS. */
+.knob {
+  --fill: 0deg;
+  background: conic-gradient(#faf8f5 var(--fill), rgba(255, 255, 255, 0.12) 0deg 330deg, transparent 330deg);
+}
+
+/* The pouch tips while it pours and settles back when the jar stops filling. */
+.pouch {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  height: 52%;
+  aspect-ratio: 3 / 4;
+  transform-origin: bottom left;
+  transform: rotate(8deg);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.pouch[data-pouring="true"] {
+  transform: rotate(-38deg);
+  transition-duration: 0.6s;
+}
+
+/* Grains falling into the jar mouth */
+.stream {
+  position: absolute;
+  left: 33%;
+  top: 9%;
+  width: 44px;
+  height: 28%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.pouch[data-pouring="true"] ~ .stream {
+  opacity: 1;
+  transition-delay: 0.25s;
+}
+.stream span {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  animation: fall 0.9s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(96px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pouch { transition: none; }
+  .stream { display: none; }
+}

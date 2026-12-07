@@ -129,7 +129,7 @@ export default function AboutUsPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-neutral-900 selection:bg-[#740707] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-neutral-900 selection:bg-[#2b0711] selection:text-white">
       {/* 3D Floating CSS Keyframes */}
       <style>{`
         @keyframes float3D {
@@ -190,7 +190,7 @@ export default function AboutUsPage() {
             <div data-about-reveal className="mt-16 sm:mt-24 pt-2">
               <header className="mb-10 sm:mb-14 text-center">
                 <h2 className="font-serif font-bold text-[28px] sm:text-[38px] text-black tracking-tight leading-tight">
-                  The Monarch Flavor <span className="text-[#740707]">Promise</span>
+                  The Monarch Flavor <span className="text-[#2b0711]">Promise</span>
                 </h2>
               </header>
 

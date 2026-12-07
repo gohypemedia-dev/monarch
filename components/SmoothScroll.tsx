@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { loadHeroMotion, setActiveLenis, type LenisInstance } from "./heroMotion";
+import { loadHeroMotion, setActiveLenis, whenIntroOpen, type LenisInstance } from "./heroMotion";
 
 export default function SmoothScroll() {
   const pathname = usePathname();
@@ -24,7 +24,9 @@ export default function SmoothScroll() {
         .then(({ Lenis, gsap, ScrollTrigger }) => {
           if (cancelled || preference.matches || dispose) return;
           gsap.registerPlugin(ScrollTrigger);
-          gsap.ticker.lagSmoothing(0);
+          // Lenis wants no lag smoothing, but only once the intro has opened:
+          // until then the intro keeps it on so start-up stalls don't make it jump.
+          whenIntroOpen().then(() => gsap.ticker.lagSmoothing(0));
 
           // A slightly quicker lerp keeps wheel scrolling smooth without feeling
           // like it lags behind the hand; scroll-scrubbed scenes add their own easing.

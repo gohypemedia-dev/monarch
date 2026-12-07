@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ProductCard from "./shop/ProductCard";
 import { SPICES } from "@/data/spices";
+import SplitReveal from "@/components/motion/SplitReveal";
+import Rise from "@/components/motion/Rise";
 
 interface ProductShowcaseProps {
   /** Kept for callers; products are now bought through the cart. */
@@ -26,16 +28,17 @@ export default function ProductShowcase(_props: ProductShowcaseProps) {
   return (
     <section id="collection" className="section-space relative bg-[#f8f5f0] z-10" aria-labelledby="showcase-heading">
       <div className="site-container">
-        <div className="section-header" data-section-reveal>
+        <div className="section-header">
           <div>
-            <h2 id="showcase-heading" className="section-title">
+            <SplitReveal as="h2" id="showcase-heading" className="section-title">
               The Monarch <em>collection.</em>
-            </h2>
+            </SplitReveal>
           </div>
 
           <Link
+            data-section-reveal
             href="/shop"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#740707] text-sm font-semibold text-[#262820] hover:text-[#740707] transition-colors whitespace-nowrap shadow-2xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#2b0711] text-sm font-semibold text-[#262820] hover:text-[#2b0711] transition-colors whitespace-nowrap shadow-2xs"
           >
             <span>Shop all {SPICES.length} spices</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -54,14 +57,14 @@ export default function ProductShowcase(_props: ProductShowcaseProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 cursor-pointer inline-flex items-center gap-2 ${
                   isActive
-                    ? "bg-[#740707] text-white"
-                    : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#740707]/50 hover:text-[#740707]"
+                    ? "bg-[#2b0711] text-white"
+                    : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#2b0711]/50 hover:text-[#2b0711]"
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
-                    isActive ? "bg-white/20 text-white" : "bg-[#f7f4ef] text-[#740707] border border-[#dedad3]"
+                    isActive ? "bg-white/20 text-white" : "bg-[#f7f4ef] text-[#2b0711] border border-[#dedad3]"
                   }`}
                 >
                   {tab.count}
@@ -72,8 +75,10 @@ export default function ProductShowcase(_props: ProductShowcaseProps) {
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-          {visible.map(id => (
-            <ProductCard key={id} spiceId={id} />
+          {visible.map((id, i) => (
+            <Rise key={id} index={i} className="grid">
+              <ProductCard spiceId={id} />
+            </Rise>
           ))}
         </div>
       </div>

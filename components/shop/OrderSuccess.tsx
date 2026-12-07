@@ -31,7 +31,7 @@ export default function OrderSuccess() {
     <section className="section-space">
       <div className="site-container max-w-[720px]">
         <div className="text-center">
-          <span className="inline-grid place-items-center w-16 h-16 rounded-full bg-[#740707]/10 text-[#740707]"><CheckCircle2 size={32} /></span>
+          <span className="inline-grid place-items-center w-16 h-16 rounded-full bg-[#2b0711]/10 text-[#2b0711]"><CheckCircle2 size={32} /></span>
           <h1 className="section-title !mt-6">{label}</h1>
           <p className="section-lead mx-auto">Thank you{firstName ? ", " + firstName : ""}. {next}</p>
         </div>
@@ -64,9 +64,9 @@ export default function OrderSuccess() {
         )}
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/shop" className="px-6 py-3 rounded-full bg-[#740707] hover:bg-[#5e0606] text-white text-sm font-semibold transition-colors">Continue shopping</Link>
-          <Link href="/account" className="px-6 py-3 rounded-full border border-[#740707] text-[#740707] hover:bg-[#740707]/5 text-sm font-semibold transition-colors">View my orders</Link>
-          <a href={`mailto:${BRAND.email}${order ? `?subject=Order ${order.receipt}` : ""}`} className="px-6 py-3 text-sm font-semibold text-[#740707] hover:underline underline-offset-4">Questions? Email us</a>
+          <Link href="/shop" className="px-6 py-3 rounded-full bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">Continue shopping</Link>
+          <Link href="/account" className="px-6 py-3 rounded-full border border-[#2b0711] text-[#2b0711] hover:bg-[#2b0711]/5 text-sm font-semibold transition-colors">View my orders</Link>
+          <a href={`mailto:${BRAND.email}${order ? `?subject=Order ${order.receipt}` : ""}`} className="px-6 py-3 text-sm font-semibold text-[#2b0711] hover:underline underline-offset-4">Questions? Email us</a>
         </div>
       </div>
     </section>

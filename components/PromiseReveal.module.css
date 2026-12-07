@@ -19,11 +19,12 @@
 }
 
 .copy {
-  font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
   font-size: clamp(28px, 3.45vw, 52px);
-  font-weight: 500;
-  line-height: 1.28;
-  letter-spacing: -0.018em;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
   color: #18231e;
   margin: 18px 0 0;
 }
@@ -35,9 +36,9 @@
 }
 
 .accent {
-  color: #740707;
-  font-style: italic;
-  font-weight: 600;
+  color: var(--gold-deep, #9c6d26);
+  font-style: normal;
+  font-weight: 700;
   opacity: 0.22;
 }
 
@@ -54,8 +55,8 @@
   margin-right: 0;
   border-radius: 9999px;
   overflow: hidden;
-  border: 1px solid rgba(116, 7, 7, 0.14);
-  box-shadow: 0 6px 18px rgba(116, 7, 7, 0.1);
+  border: 1px solid rgba(43, 7, 17, 0.14);
+  box-shadow: 0 6px 18px rgba(43, 7, 17, 0.1);
   opacity: 0;
   will-change: width, margin-right, opacity, transform;
 }

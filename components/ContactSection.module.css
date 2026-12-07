@@ -29,7 +29,7 @@
   border: 1px solid rgba(255, 255, 255, 0.95);
   border-radius: 0;
   box-shadow: 
-    0 24px 60px -15px rgba(116, 7, 7, 0.10),
+    0 24px 60px -15px rgba(43, 7, 17, 0.10),
     0 10px 24px -5px rgba(48, 36, 30, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   padding: clamp(32px, 4.5vw, 48px);
@@ -42,7 +42,7 @@
 
 .unifiedGlassCard:hover {
   box-shadow: 
-    0 32px 75px -15px rgba(116, 7, 7, 0.14),
+    0 32px 75px -15px rgba(43, 7, 17, 0.14),
     0 12px 28px -5px rgba(48, 36, 30, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
@@ -61,7 +61,7 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #740707;
+  color: #2b0711;
   margin: 0 0 10px;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .fieldLabel span {
-  color: #740707;
+  color: #2b0711;
 }
 
 .inputWrapper {
@@ -118,7 +118,7 @@
 .inputIcon {
   position: absolute;
   left: 14px;
-  color: #740707;
+  color: #2b0711;
   opacity: 0.65;
   pointer-events: none;
   width: 16px;
@@ -130,7 +130,7 @@
 .textareaInput {
   width: 100%;
   background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(116, 7, 7, 0.15);
+  border: 1px solid rgba(43, 7, 17, 0.15);
   border-radius: 0;
   padding: 11px 14px 11px 40px;
   font-size: 13.5px;
@@ -160,8 +160,8 @@
 .selectInput:focus,
 .textareaInput:focus {
   background: rgba(255, 255, 255, 0.95);
-  border-color: #740707;
-  box-shadow: 0 0 0 3px rgba(116, 7, 7, 0.12);
+  border-color: #2b0711;
+  box-shadow: 0 0 0 3px rgba(43, 7, 17, 0.12);
 }
 
 .textInput::placeholder,
@@ -170,7 +170,7 @@
 }
 
 .submitBtn {
-  background: #740707;
+  background: #2b0711;
   color: #ffffff;
   border: none;
   border-radius: 100px;
@@ -184,14 +184,14 @@
   gap: 12px;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-  box-shadow: 0 10px 24px -6px rgba(116, 7, 7, 0.35);
+  box-shadow: 0 10px 24px -6px rgba(43, 7, 17, 0.35);
   margin-top: 6px;
 }
 
 .submitBtn:hover {
-  background: #5e0606;
+  background: #1f050c;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -6px rgba(116, 7, 7, 0.42);
+  box-shadow: 0 14px 30px -6px rgba(43, 7, 17, 0.42);
 }
 
 .submitBtn:active {
@@ -205,8 +205,8 @@
 }
 
 .successCard {
-  background: rgba(116, 7, 7, 0.05);
-  border: 1px solid rgba(116, 7, 7, 0.2);
+  background: rgba(43, 7, 17, 0.05);
+  border: 1px solid rgba(43, 7, 17, 0.2);
   border-radius: 0;
   padding: 24px;
   text-align: center;
@@ -221,7 +221,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #740707;
+  background: #2b0711;
   color: #fff;
   display: grid;
   place-items: center;
@@ -230,7 +230,7 @@
 .successCard h4 {
   font-size: 17px;
   font-weight: 700;
-  color: #740707;
+  color: #2b0711;
   margin: 0;
 }
 
@@ -252,7 +252,7 @@
   border-radius: 0;
   padding: 24px 32px;
   box-shadow: 
-    0 20px 50px -15px rgba(116, 7, 7, 0.06),
+    0 20px 50px -15px rgba(43, 7, 17, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -279,9 +279,9 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(116, 7, 7, 0.08);
-  border: 1px solid rgba(116, 7, 7, 0.14);
-  color: #740707;
+  background: rgba(43, 7, 17, 0.08);
+  border: 1px solid rgba(43, 7, 17, 0.14);
+  color: #2b0711;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -289,7 +289,7 @@
 }
 
 .contactInfoCard:hover .contactIconCircle {
-  background: #740707;
+  background: #2b0711;
   color: #ffffff;
   transform: scale(1.05);
 }
@@ -305,7 +305,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #740707;
+  color: #2b0711;
   margin-bottom: 2px;
 }
 
@@ -324,7 +324,7 @@
 }
 
 .quoteCtaBtn {
-  background: #740707;
+  background: #2b0711;
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 100px;
@@ -338,14 +338,14 @@
   gap: 10px;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 8px 20px -4px rgba(116, 7, 7, 0.35);
+  box-shadow: 0 8px 20px -4px rgba(43, 7, 17, 0.35);
   white-space: nowrap;
 }
 
 .quoteCtaBtn:hover {
-  background: #5e0606;
+  background: #1f050c;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(116, 7, 7, 0.45);
+  box-shadow: 0 12px 28px -4px rgba(43, 7, 17, 0.45);
 }
 
 .quoteCtaBtn:active {

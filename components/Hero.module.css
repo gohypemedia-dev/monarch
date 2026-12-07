@@ -1,21 +1,23 @@
-﻿.hero { --accent: #740707; --glow: #f8f6f2; background: #ffffff; color: #16211c; position: relative; isolation: isolate; border-bottom: 1px solid #e7e4df; }
+﻿.hero { --accent: #2b0711; --glow: #f8f6f2; background: #ffffff; color: #16211c; position: relative; isolation: isolate; border-bottom: 1px solid #e7e4df; }
 .definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
 .stage { position: relative; overflow: clip; background: #ffffff; }
 .grain { position: absolute; inset: 0; z-index: 15; pointer-events: none; opacity: .015; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.5' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
 .topline { position: absolute; z-index: 5; top: 115px; left: 4.5%; right: 4.5%; display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; letter-spacing: .22em; color: #6b6158; }
-.wordmark { position: absolute; top: 52%; left: 50%; transform: translate3d(-50%, -52%, 0); width: max-content; z-index: 1; text-align: center; margin: 0; font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(92px, var(--name-size), 340px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; color: var(--wordmark-color, #e0dcd6); pointer-events: none; will-change: transform; }
-.scene { position: relative; min-height: 780px; height: 100svh; scroll-margin-top: 80px; --scene-accent: #740707; background: #ffffff; }
+.wordmark { position: absolute; top: 52%; left: 50%; transform: translate3d(-50%, -52%, 0); width: max-content; z-index: 1; text-align: center; margin: 0; font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif; font-weight: 700; font-size: clamp(92px, var(--name-size), 340px); line-height: .9; letter-spacing: -.03em; white-space: nowrap; color: var(--wordmark-color, #e0dcd6); pointer-events: none; will-change: transform; }
+.wordmarkChar { display: inline-block; }
+.scene { position: relative; min-height: 780px; height: 100svh; scroll-margin-top: 80px; --scene-accent: #2b0711; background: #ffffff; }
 .scene:not(:first-of-type) { border-top: 1px solid #e7e4df; }
 .atmosphere { position: absolute; inset: 0; background: radial-gradient(ellipse at 52% 48%, var(--scene-glow, #f8f6f2) 0%, #ffffff 72%); opacity: 1; }
 .copy { position: absolute; z-index: 9; left: max(var(--gutter), calc((100% - var(--container)) / 2)); top: 45%; width: 26%; max-width: 400px; will-change: opacity, transform; }
-.copy h2 { font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 3.2vw, 54px); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; margin: 16px 0 17px; color: #16211c; }
+.copy h2 { font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif; font-size: clamp(28px, 3.2vw, 54px); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; margin: 16px 0 17px; color: #16211c; }
 .copy h2 em { color: var(--scene-accent); font-weight: 500; font-style: italic; }
 .description { color: #5e574e; font-size: 12px; line-height: 1.85; max-width: 290px; }
-.quote { margin-top: 26px; border: 1px solid #740707; border-radius: 999px; padding: 13px 24px; display: inline-flex; align-items: center; gap: 20px; background: #740707; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: background .2s, transform .35s var(--ease-out); }
-.quote:hover { background: #5e0606; transform: translateY(-3px); }
-.hero button:focus-visible, .hero a:focus-visible { outline: 2px solid #740707; outline-offset: 6px; }
+.quote { margin-top: 26px; border: 1px solid #2b0711; border-radius: 999px; padding: 13px 24px; display: inline-flex; align-items: center; gap: 20px; background: #2b0711; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: .01em; cursor: pointer; transition: background .2s, transform .35s var(--ease-out); }
+.quote:hover { background: #1f050c; transform: translateY(-3px); }
+.hero button:focus-visible, .hero a:focus-visible { outline: 2px solid #2b0711; outline-offset: 6px; }
 .productStage { position: absolute; z-index: 5; width: 43%; height: 62%; top: 26%; left: 28%; }
-.halo { position: absolute; width: 90%; aspect-ratio: 1; left: 5%; top: 4%; border-radius: 50%; background: radial-gradient(circle, rgba(116, 7, 7, 0.025), rgba(116, 7, 7, 0.008) 65%, transparent 66%); border: 1px solid rgba(22, 33, 28, 0.05); }
+/* Soft glow behind the jar: no outline and no hard edge, so no ring shows. */
+.halo { position: absolute; width: 90%; aspect-ratio: 1; left: 5%; top: 4%; border-radius: 50%; background: radial-gradient(circle, rgba(43, 7, 17, 0.03), rgba(43, 7, 17, 0.01) 45%, transparent 70%); }
 .orbit { position: absolute; z-index: 1; width: 118%; height: 118%; top: -13%; left: -9%; overflow: visible; fill: #16211c; opacity: .18; pointer-events: none; font-size: 11px; letter-spacing: 5px; transform-origin: center; }
 .mouseLayer { position: absolute; z-index: 3; inset: 0; }
 @keyframes ringTurn { from { rotate: 0deg; } to { rotate: 360deg; } }
@@ -30,12 +32,12 @@
 .sidePack:hover .packImage { filter: brightness(1.06); }
 .productInfo { position: absolute; top: 65%; right: 4%; width: 20%; z-index: 8; will-change: opacity, transform; }
 .infoLine { display: none; }
-.productInfo h3 { font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif; font-size: clamp(28px, 2.2vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em; margin: 0 0 5px; color: #16211c; }
+.productInfo h3 { font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif; font-size: clamp(28px, 2.2vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: -.025em; margin: 0 0 5px; color: #16211c; }
 .productInfo > p { font-size: 15px; line-height: 1.45; margin: 0; color: #5e574e; }
 .weight { display: flex; align-items: center; gap: 12px; font-size: 22px; line-height: 1.25; font-weight: 600; margin-top: 8px; color: var(--scene-accent); }
 .weight > span { max-width: 95px; font-size: 11px; line-height: 1.45; letter-spacing: .1em; color: #6b6158; }
 .productInfo button { margin-top: 10px; font-size: 15px; line-height: 1.4; font-weight: 600; display: inline-flex; align-items: center; gap: 15px; border: none; background: none; padding: 6px 0; color: #16211c; cursor: pointer; transition: color .2s; }
-.productInfo button:hover { color: #740707; }
+.productInfo button:hover { color: #2b0711; }
 .particles { position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 2; transform: translate(calc(var(--mouse-x, 0px) * -.5), calc(var(--mouse-y, 0px) * -.5)); }
 .particle { position: absolute; overflow: visible; }
 .bottomBar { position: relative; z-index: 20; padding: 24px 4.5%; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e7e4df; background: #fffffff0; }
@@ -136,9 +138,9 @@
 /* ---------- Scroll cue: shimmering label + sliding dot, hidden once scrolling starts ---------- */
 .scrollCue { position: absolute; z-index: 30; left: max(var(--gutter), calc((100% - var(--container)) / 2)); bottom: calc(var(--nav-h) + 72px + clamp(24px, 5vh, 56px)); display: flex; flex-direction: row; align-items: center; gap: 14px; pointer-events: none; transition: opacity .5s ease, transform .6s var(--ease-out); }
 .scrollCue[data-hidden] { opacity: 0; transform: translateY(12px); }
-.scrollText { padding-left: .34em; font-family: var(--font-sans), "Manrope", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .34em; text-transform: uppercase; color: transparent; background: linear-gradient(100deg, #740707 0%, #740707 36%, #c41f2e 45%, #ff8a92 50%, #c41f2e 55%, #740707 64%, #740707 100%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; animation: cueShine 2.4s linear infinite; }
-.scrollLine { position: relative; order: -1; width: 1px; height: 40px; overflow: hidden; background: linear-gradient(rgba(116, 7, 7, .35), transparent); }
-.scrollLine::after { content: ""; position: absolute; left: -1.5px; top: 0; width: 4px; height: 11px; border-radius: 2px; background: #740707; animation: cueDrop 1.9s cubic-bezier(.65, 0, .35, 1) infinite; }
+.scrollText { padding-left: .34em; font-family: var(--font-sans), "Manrope", sans-serif; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: .34em; text-transform: uppercase; color: transparent; background: linear-gradient(100deg, #2b0711 0%, #2b0711 36%, #b8863c 45%, #f3d9a4 50%, #b8863c 55%, #2b0711 64%, #2b0711 100%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; animation: cueShine 2.4s linear infinite; }
+.scrollLine { position: relative; order: -1; width: 1px; height: 40px; overflow: hidden; background: linear-gradient(rgba(43, 7, 17, .35), transparent); }
+.scrollLine::after { content: ""; position: absolute; left: -1.5px; top: 0; width: 4px; height: 11px; border-radius: 2px; background: #2b0711; animation: cueDrop 1.9s cubic-bezier(.65, 0, .35, 1) infinite; }
 @keyframes cueShine { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @keyframes cueDrop { 0% { transform: translateY(-12px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(42px); opacity: 0; } }
 /* Desktop: the cue follows the mouse as a badge; the static cue steps back while it is shown. */
@@ -147,11 +149,11 @@
 .stage[data-cursor="on"]:has(.cursor:not([data-hidden])) { cursor: none; }
 .stage[data-cursor="on"] :is(a, button) { cursor: pointer; }
 .stage[data-cursor="on"]:has(.cursor:not([data-hidden])) .scrollCue { opacity: 0; }
-.cursorBadge { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border-radius: 50%; background: rgb(255 255 255 / 72%); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgb(116 7 7 / 22%), 0 18px 40px -18px rgb(116 7 7 / 55%); transition: transform .45s var(--ease-out), opacity .3s ease; }
-.cursorBadge::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed rgb(116 7 7 / 38%); animation: cursorSpin 14s linear infinite; }
+.cursorBadge { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border-radius: 50%; background: rgb(255 255 255 / 72%); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgb(43 7 17 / 22%), 0 18px 40px -18px rgb(43 7 17 / 55%); transition: transform .45s var(--ease-out), opacity .3s ease; }
+.cursorBadge::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed rgb(43 7 17 / 38%); animation: cursorSpin 14s linear infinite; }
 .cursorBadge .scrollText { font-size: 10.5px; }
 .cursor[data-over] .cursorBadge { transform: scale(.35); opacity: 0; }
-.cursorArrow { width: 15px; height: 15px; color: #740707; animation: cursorNudge 1.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+.cursorArrow { width: 15px; height: 15px; color: #2b0711; animation: cursorNudge 1.6s cubic-bezier(.65, 0, .35, 1) infinite; }
 @keyframes cursorSpin { to { transform: rotate(360deg); } }
 @keyframes cursorNudge { 0%, 100% { transform: translateY(-3px); opacity: .55; } 50% { transform: translateY(4px); opacity: 1; } }
 @media (hover: none), (pointer: coarse), (max-width: 767px) { .cursor { display: none; } }
@@ -161,8 +163,8 @@
 @media (min-width: 768px) {
   .scrollCue { left: auto; right: max(20px, calc(var(--gutter) / 2)); bottom: auto; top: calc(50% - var(--nav-h) / 2); flex-direction: column; gap: 14px; transform: translateY(-50%); }
   .scrollCue[data-hidden] { transform: translateY(calc(-50% + 12px)); }
-  .scrollCue .scrollText { writing-mode: vertical-rl; padding: .34em 0 0; background: linear-gradient(180deg, #740707 0%, #740707 36%, #c41f2e 45%, #ff8a92 50%, #c41f2e 55%, #740707 64%, #740707 100%); background-size: 100% 260%; -webkit-background-clip: text; background-clip: text; animation-name: cueShineY; }
+  .scrollCue .scrollText { writing-mode: vertical-rl; padding: .34em 0 0; background: linear-gradient(180deg, #2b0711 0%, #2b0711 36%, #b8863c 45%, #f3d9a4 50%, #b8863c 55%, #2b0711 64%, #2b0711 100%); background-size: 100% 260%; -webkit-background-clip: text; background-clip: text; animation-name: cueShineY; }
   .scrollCue .scrollLine { order: 0; height: 48px; }
 }
 @keyframes cueShineY { from { background-position: 0 130%; } to { background-position: 0 -30%; } }
-@media (prefers-reduced-motion: reduce) { .scrollText, .scrollLine::after { animation: none !important; } .scrollText, .scrollCue .scrollText { color: #740707; background: none; } }
+@media (prefers-reduced-motion: reduce) { .scrollText, .scrollLine::after { animation: none !important; } .scrollText, .scrollCue .scrollText { color: #2b0711; background: none; } }

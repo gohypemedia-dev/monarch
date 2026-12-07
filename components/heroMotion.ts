@@ -1,7 +1,7 @@
 import type { MouseEvent as ReactMouseEvent } from "react";
 
-// Load the exact animation versions used by the reference. Content remains visible
-// if a CDN is unavailable; no animation dependency is needed for rendering.
+// Narrow views of GSAP, ScrollTrigger and Lenis used by the hero and smooth
+// scrolling. Content remains visible if they fail to load.
 type Tween = { kill: () => void; scrollTrigger?: { start: number; end: number } };
 type Media = { add: (query: string, setup: () => (() => void)) => void; revert: () => void };
 export type LenisInstance = {
@@ -84,29 +84,41 @@ export function whenPageReady(): Promise<void> {
   return new Promise(resolve => window.addEventListener("mf:ready", () => resolve(), { once: true }));
 }
 
-const loads = new Map<string, Promise<void>>();
-function script(src: string) {
-  if (!loads.has(src)) {
-    loads.set(src, new Promise<void>((resolve, reject) => {
-      const element = document.createElement("script");
-      element.src = src;
-      element.async = true;
-      const timeout = window.setTimeout(() => reject(new Error("Animation CDN timed out")), 12000);
-      element.onload = () => { clearTimeout(timeout); resolve(); };
-      element.onerror = () => { clearTimeout(timeout); reject(new Error("Animation CDN unavailable")); };
-      document.head.appendChild(element);
-    }));
-  }
-  return loads.get(src)!;
+/* ---------- Intro "opened" signal: the arch has started to open out ---------- */
+type OpenWindow = Window & { __mfOpen?: boolean };
+
+/** Called by the preloader as its arch window opens to full screen. */
+export function markIntroOpen() {
+  (window as OpenWindow).__mfOpen = true;
+  window.dispatchEvent(new Event("mf:open"));
 }
 
-export async function loadHeroMotion(): Promise<AnimationLibraries> {
-  await script("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js");
-  await Promise.all([
-    script("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"),
-    script("https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"),
-  ]);
-  const libraries = window as unknown as AnimationLibraries;
-  if (!libraries.gsap || !libraries.ScrollTrigger || !libraries.Lenis) throw new Error("Animation libraries unavailable");
+/** Resolves once the intro's arch is opening (the whole page is coming into
+    view), or straight away if no intro is showing. Use it for entrances of
+    things outside the centre of the hero. */
+export function whenIntroOpen(): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  if ((window as OpenWindow).__mfOpen || !document.querySelector("[data-preloader]")) return Promise.resolve();
+  return new Promise(resolve => window.addEventListener("mf:open", () => resolve(), { once: true }));
+}
+
+// GSAP, ScrollTrigger and Lenis come from npm. They are imported lazily so the
+// first paint does not wait on them, and every caller shares one GSAP instance
+// (the same one the intro and the scroll text reveals use).
+let libraries: Promise<AnimationLibraries> | null = null;
+
+export function loadHeroMotion(): Promise<AnimationLibraries> {
+  libraries ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis")]).then(
+    ([gsapModule, scrollTriggerModule, lenisModule]) => {
+      const { gsap } = gsapModule;
+      const { ScrollTrigger } = scrollTriggerModule;
+      gsap.registerPlugin(ScrollTrigger);
+      return {
+        gsap: gsap as unknown as AnimationLibraries["gsap"],
+        ScrollTrigger: ScrollTrigger as unknown as AnimationLibraries["ScrollTrigger"],
+        Lenis: lenisModule.default as unknown as AnimationLibraries["Lenis"],
+      };
+    },
+  );
   return libraries;
 }
