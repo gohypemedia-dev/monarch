@@ -119,7 +119,7 @@ export function spiceToProduct(s: Spice): CommodityProduct {
     originBadge: `${BRAND.compliance} · ${s.line === "Organic" ? "Organic collection" : "Regal Heritage collection"}`,
     packImg: spiceImg.pouch(s.id, "200g"),
     bowlImg: spiceImg.jar(s.id),
-    boxImg: spiceImg.box(s.id, "200g"),
+    boxImg: spiceImg.boxShowcase(s.id),
     bowlAlt: `${BRAND.name} ${s.name} in a 200 g glass jar`,
     packAlt: `${BRAND.name} ${s.name} refill pouch`,
     colors: s.colors,

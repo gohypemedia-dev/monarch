@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Manrope, Antonio, Bebas_Neue, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -8,38 +7,7 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 import Preloader from "@/components/Preloader";
 
-const manrope = Manrope({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-// One display face for every heading, title and price across the site: the
-// condensed Antonio used by the intro and the story section. It is loaded as
-// a variable font (all weights 100–700) under both names the styles use;
-// both point at the same font files, so it downloads once.
-const display = Antonio({
-  variable: "--font-serif",
-  subsets: ["latin"],
-});
-
-const antonio = Antonio({
-  variable: "--font-antonio",
-  subsets: ["latin"],
-});
-
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-// Script lettering for the intro and its background watermark.
-const pinyon = Pinyon_Script({
-  variable: "--font-script",
-  subsets: ["latin"],
-  weight: "400",
-});
+// Fonts are set in app/globals.css (@theme: --font-heading, --font-sans).
 
 export const metadata: Metadata = {
   title: "Monarch Flavor™ | The Regal Taste of Bharat — Premium Indian Spices",
@@ -81,7 +49,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${display.variable} ${antonio.variable} ${bebasNeue.variable} ${pinyon.variable}`}
       suppressHydrationWarning
     >
       <head>

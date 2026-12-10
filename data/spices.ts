@@ -97,6 +97,20 @@ export const PACK_SIZES: PackSize[] = ["50g", "100g", "200g", "500g", "1kg"];
 export const PACK_SIZE_LABEL: Record<PackSize, string> = { "50g": "50 g", "100g": "100 g", "200g": "200 g", "500g": "500 g", "1kg": "1 kg" };
 export const PACK_SIZE_KG: Record<PackSize, number> = { "50g": 0.05, "100g": 0.1, "200g": 0.2, "500g": 0.5, "1kg": 1 };
 
+/** Spices whose new box design so far exists in one size only. That size is
+ *  used wherever a box stands for the spice in general (cards, gallery). */
+const NEW_BOX_SIZE: Partial<Record<string, PackSize>> = {
+  m02: "100g",
+};
+
+/** The box size that carries a spice's new design, if it has one. */
+export const featuredBoxSize = (id: string): PackSize | undefined => NEW_BOX_SIZE[id];
+
+/** Spices with a back-of-box photo. */
+const BOX_BACK: Record<string, string> = {
+  m02: "/spices/box/m02_100g_back.webp",
+};
+
 /** Image paths (files live in /public/spices). */
 export const spiceImg = {
   jar: (id: string) => `/spices/jar/${id}.webp`,
@@ -105,6 +119,10 @@ export const spiceImg = {
   /** Flat stand-up pouch, used for bulk / 1 kg imagery. */
   flatPouch: (id: string, size: PackSize = "1kg") => `/spices/pouch/${id}_${size}.webp`,
   box: (id: string, size: PackSize = "200g") => `/spices/box/${id}_${size}.webp`,
+  /** The box shown for a spice in general (product cards, gallery, details). */
+  boxShowcase: (id: string) => `/spices/box/${id}_${NEW_BOX_SIZE[id] ?? "200g"}.webp`,
+  /** Back-of-box photo, for spices that have one (shown in the product gallery). */
+  boxBack: (id: string): string | undefined => BOX_BACK[id],
   plate: (name: ProcessPlate) => `/spices/plates/${name}.webp`,
   ingredient: (id: string, side: "left" | "right") => `/spices/ingredients/${id}_${side}.webp`,
 };

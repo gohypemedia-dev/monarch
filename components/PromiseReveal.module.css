@@ -19,7 +19,7 @@
 }
 
 .copy {
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(28px, 3.45vw, 52px);
   font-weight: 700;
   line-height: 1.06;

@@ -10,6 +10,7 @@ import {
   PACK_SIZE_KG,
   PACK_SIZE_LABEL,
   SPICE_BY_ID,
+  featuredBoxSize,
   formatINR,
   retailPrice,
   spiceImg,
@@ -252,6 +253,12 @@ export function findPack(role: Role, spice: Spice, packId: string): Pack | undef
 /** The pack a card's quick "Add" uses for each buyer type. */
 export function defaultPack(role: Role, spice: Spice, kind?: PackKind): Pack {
   const packs = packsFor(role, spice).filter(pack => !kind || pack.fmt === kind);
+  // A box with the new design opens on the size that carries it.
+  const featured = featuredBoxSize(spice.id);
+  if (kind === "box" && featured) {
+    const match = packs.find(pack => pack.sizeKey === featured);
+    if (match) return match;
+  }
   const preferred: Record<Role, string[]> = {
     customer: ["pouch-200g", "jar", "box-200g"],
     retailer: ["c-pouch-200g", "c-jar", "c-box-200g"],

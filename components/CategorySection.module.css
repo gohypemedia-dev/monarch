@@ -45,7 +45,7 @@
 }
 
 .slideCounter {
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -111,7 +111,7 @@
 
 .collectionMeta {
   margin: 0 0 12px;
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -121,7 +121,7 @@
 
 .title {
   margin: 0 0 18px;
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(34px, 4vw, 56px);
   font-weight: 500;
   line-height: 1.04;
@@ -132,7 +132,7 @@
 .description {
   margin: 0 0 28px;
   max-width: 520px;
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.75;
   color: rgba(239,237,233, 0.86);
@@ -154,7 +154,7 @@
   border: 1px solid #2b0711;
   background: #2b0711;
   color: #1a040a;
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -178,7 +178,7 @@
   border: 1px solid rgba(250,248,245, 0.55);
   background: transparent;
   color: #f9f6f2;
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -263,7 +263,7 @@
   border: 1px solid rgba(250,248,245, 0.22);
   background: transparent;
   color: rgba(239,237,233, 0.72);
-  font-family: var(--font-sans), "Manrope", -apple-system, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;

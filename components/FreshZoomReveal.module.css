@@ -62,7 +62,7 @@
   align-items: baseline;
   justify-content: center;
   gap: 0.04em;
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 800;
   font-size: clamp(54px, 14.5vw, 240px);
   line-height: 0.95;
@@ -121,7 +121,7 @@
 }
 
 .captionTitle {
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(20px, 2vw, 28px);
   font-weight: 600;
   line-height: 1.2;

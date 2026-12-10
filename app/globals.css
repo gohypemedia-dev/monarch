@@ -57,9 +57,59 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
   --color-background: #faf8f5;
   --color-ring: #2b0711;
   --color-burgundy: #2b0711;
-  --font-sans: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
-  --font-display: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+}
+
+/* "static" makes Tailwind always output these variables, because the CSS
+   modules read them directly and Tailwind does not scan those files. */
+@theme static {
+  /* SITE FONTS: the only place fonts are chosen. Every component uses these
+     variables, so changing a font here changes it everywhere.
+     Headings: Times New Roman. All other text: Telegraf, then Garet. */
+  --font-heading: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  --font-sans: "Telegraf", "Garet", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-heading);
+  --font-display: var(--font-heading);
+  --font-body: var(--font-sans);
+}
+
+/* Telegraf and Garet are not Google Fonts: put the font files in
+   public/fonts/ with these names. local() also uses a copy installed on the
+   visitor's computer. */
+@font-face {
+  font-family: "Telegraf";
+  src: local("Telegraf Regular"), local("Telegraf-Regular"),
+    url("/fonts/Telegraf-Regular.woff2") format("woff2"),
+    url("/fonts/Telegraf-Regular.otf") format("opentype");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Telegraf";
+  src: local("Telegraf UltraBold"), local("Telegraf-UltraBold"),
+    url("/fonts/Telegraf-UltraBold.woff2") format("woff2"),
+    url("/fonts/Telegraf-UltraBold.otf") format("opentype");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Garet";
+  src: local("Garet Book"), local("Garet-Book"),
+    url("/fonts/Garet-Book.woff2") format("woff2"),
+    url("/fonts/Garet-Book.otf") format("opentype");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Garet";
+  src: local("Garet Heavy"), local("Garet-Heavy"),
+    url("/fonts/Garet-Heavy.woff2") format("woff2"),
+    url("/fonts/Garet-Heavy.otf") format("opentype");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 * {
@@ -67,7 +117,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 }
 
 body {
-  font-family: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg-cream);
   color: #1a2920;
   overflow-x: clip;
@@ -81,21 +131,20 @@ html.lenis, html.lenis body { height: auto; }
 
 .font-serif,
 .font-serif-luxury {
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif !important;
+  font-family: var(--font-heading) !important;
 }
 
 h1 em, h2 em, h3 em, h4 em {
   font-style: normal;
 }
 
-/* Every main heading shares the display style of the intro and the story
-   section: condensed Antonio, bold, uppercase, evenly spaced. Weight and
-   spacing are enforced because some component styles set a lighter weight
-   or tight negative tracking that crushes condensed capitals. */
+/* Every main heading uses the heading font (Times New Roman), bold,
+   uppercase, evenly spaced. !important stops component styles from
+   switching main headings to another font. */
 h1,
 h2,
 .section-title {
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading) !important;
   font-weight: 700 !important;
   letter-spacing: 0.005em !important;
   text-transform: uppercase;
@@ -113,21 +162,19 @@ h1, h2, h3, h4 {
 }
 
 .font-condensed-display {
-  font-family: var(--font-bebas), var(--font-antonio), "Oswald", "Impact", -apple-system, sans-serif;
-  font-stretch: ultra-condensed;
+  font-family: var(--font-heading);
   text-transform: uppercase;
   letter-spacing: 0.015em;
 }
 
 .font-navbar-brand {
-  font-family: var(--font-bebas), var(--font-antonio), "Oswald", "Impact", sans-serif;
-  font-stretch: ultra-condensed;
+  font-family: var(--font-heading);
   text-transform: uppercase;
   letter-spacing: 0.015em;
 }
 
 .font-label {
-  font-family: var(--font-sans), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 500;
@@ -298,7 +345,7 @@ h1, h2, h3, h4 {
 
 .section-title {
   margin: 0;
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(34px, 4vw, 56px);
   font-weight: 700;
   line-height: 1.02;

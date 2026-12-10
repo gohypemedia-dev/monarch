@@ -60,7 +60,7 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: { sp
           className="absolute left-[9%] bottom-[12%] z-[1] h-[58%] w-auto object-contain -rotate-[7deg] drop-shadow-[0_12px_14px_rgba(40,14,8,0.28)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[6%] group-hover:-rotate-[12deg]"
         />
         <Image
-          src={spiceImg.box(spice.id, "200g")}
+          src={spiceImg.boxShowcase(spice.id)}
           alt=""
           width={240}
           height={320}

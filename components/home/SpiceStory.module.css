@@ -44,7 +44,7 @@
 .eyebrow {
   position: relative;
   margin: 0 0 22px;
-  font-family: var(--font-sans), "Manrope", sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.3em;
@@ -75,7 +75,7 @@
   z-index: 1;
   max-width: 22ch;
   margin: 0;
-  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(30px, 8vw, 46px);
   font-weight: 700;
   line-height: 1.04;
@@ -100,7 +100,7 @@
 }
 .sideLabel {
   margin: 0;
-  font-family: var(--font-serif), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.7em;
@@ -113,7 +113,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(60px, 19vw, 110px);
   font-weight: 700;
   line-height: 0.9;
@@ -146,7 +146,7 @@
 .caption { position: relative; width: 100%; max-width: 560px; }
 .captionTitle {
   margin: 0;
-  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: 26px;
   font-weight: 600;
   line-height: 1.05;
@@ -163,7 +163,7 @@
   border: 1px solid rgba(42, 10, 18, 0.22);
   border-radius: 50%;
   text-align: center;
-  font-family: var(--font-sans), "Manrope", sans-serif;
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 800;
   line-height: 1.5;
@@ -184,7 +184,7 @@
   overflow: visible;
   fill: var(--ink);
   opacity: 0.45;
-  font-family: var(--font-sans), "Manrope", sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -211,7 +211,7 @@
 }
 .routeLine {
   display: block;
-  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(38px, 11vw, 60px);
   line-height: 0.95;
   text-transform: uppercase;
@@ -219,7 +219,7 @@
 .routeScript {
   display: block;
   margin: -0.18em 0 -0.32em;
-  font-family: var(--font-script), "Pinyon Script", cursive;
+  font-family: var(--font-heading);
   font-size: clamp(44px, 12vw, 70px);
   font-weight: 400;
   line-height: 1.1;
@@ -301,7 +301,7 @@
 }
 
 .stopName {
-  font-family: var(--font-sans), "Manrope", sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;

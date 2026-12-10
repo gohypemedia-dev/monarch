@@ -44,7 +44,7 @@ import {
   type PackKind,
 } from "@/data/shop";
 import { getProductById } from "@/data/commodityData";
-import { BRAND, SPICE_BY_ID, SPICE_CATEGORIES, spiceImg } from "@/data/spices";
+import { BRAND, SPICE_BY_ID, SPICE_CATEGORIES, featuredBoxSize, spiceImg } from "@/data/spices";
 import styles from "./ProductHero.module.css";
 import FssaiMark from "@/components/FssaiMark";
 
@@ -129,12 +129,14 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
   const variants = useMemo<Variant[]>(() => {
     const groups = new Map<PackKind, Pack[]>();
     for (const pack of packsFor(role, spice)) groups.set(pack.fmt, [...(groups.get(pack.fmt) ?? []), pack]);
-    const order: PackKind[] = role === "customer" ? ["pouch", "jar", "box"] : ["jar", "pouch", "box", "bulk"];
+    const baseOrder: PackKind[] = role === "customer" ? ["pouch", "jar", "box"] : ["jar", "pouch", "box", "bulk"];
+    // A spice with a new box design shows the box first.
+    const order: PackKind[] = featuredBoxSize(spice.id) ? ["box", ...baseOrder.filter(kind => kind !== "box")] : baseOrder;
     return order.filter(kind => groups.has(kind)).map(kind => ({ kind, label: PACK_GROUP_LABEL[role][kind] ?? kind, packs: groups.get(kind)! }));
   }, [role, spice]);
 
   const startFor = useCallback(() => {
-    const pack = defaultPack(role, spice);
+    const pack = featuredBoxSize(spice.id) ? defaultPack(role, spice, "box") : defaultPack(role, spice);
     const index = Math.max(0, variants.findIndex(variant => variant.packs.some(p => p.id === pack.id)));
     return { index, packId: pack.id, qty: minQty(role, pack) };
   }, [role, spice, variants]);
@@ -464,7 +466,8 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
       { src: spiceImg.jar(spice.id), label: "Glass jar" },
       { src: spiceImg.jar(spice.id), label: "Gold-finish lid", focus: [0.5, 0.1], zoom: 2.2 },
       { src: spiceImg.pouch(spice.id, "200g"), label: "Refill pouch" },
-      { src: spiceImg.box(spice.id, "200g"), label: "Retail box" },
+      { src: spiceImg.boxShowcase(spice.id), label: "Retail box" },
+      ...(spiceImg.boxBack(spice.id) ? [{ src: spiceImg.boxBack(spice.id)!, label: "Box · back label" }] : []),
       { src: spiceImg.flatPouch(spice.id, "1kg"), label: "1 kg stand-up pouch" },
     ];
     const seen = new Set<string>();

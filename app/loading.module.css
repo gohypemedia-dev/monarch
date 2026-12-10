@@ -30,7 +30,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-antonio), "Antonio", "Oswald", Impact, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(52px, 8.4vw, 124px);
   font-weight: 700;
   line-height: 0.86;
@@ -56,7 +56,7 @@
   bottom: -0.68em;
   padding: 0.05em 0.3em 0.25em;
   transform: translateX(-12%) rotate(-8deg);
-  font-family: var(--font-script), "Pinyon Script", cursive;
+  font-family: var(--font-heading);
   font-size: 0.74em;
   font-weight: 400;
   line-height: 1.2;
