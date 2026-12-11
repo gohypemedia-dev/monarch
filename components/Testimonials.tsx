@@ -1,83 +1,77 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { TESTIMONIALS, spiceImg } from "@/data/spices";
 import styles from "./Testimonials.module.css";
 
 // Who said it and what they buy, one voice per buyer type.
 const META = [
-  { role: "Customer", product: "Turmeric Powder", spice: "m01" },
-  { role: "Restaurant", product: "Kashmiri Chilli Powder", spice: "m09" },
-  { role: "Retailer", product: "Retail Boxes", spice: "m05" },
-  { role: "Wholesaler", product: "Master Cartons", spice: "m02" },
+  { role: "Customer", product: "Turmeric Powder", format: "200 g glass jar", img: spiceImg.jar("m01") },
+  { role: "Restaurant", product: "Kashmiri Chilli Powder", format: "", img: spiceImg.jar("m09") },
+  { role: "Retailer", product: "Retail boxes", format: "", img: spiceImg.box("m05", "200g") },
+  { role: "Wholesaler", product: "Master cartons", format: "", img: spiceImg.flatPouch("m02", "1kg") },
 ];
 
-const REVIEWS = TESTIMONIALS.map((item, index) => ({ ...item, ...META[index % META.length] }));
-type Review = (typeof REVIEWS)[number];
+const VOICES = TESTIMONIALS.map((item, index) => ({ ...item, ...META[index % META.length] }));
+type Voice = (typeof VOICES)[number];
 
-const TITLE = [
-  { text: "Customer", accent: false },
-  { text: "reviews", accent: true },
-];
-
-function Stars() {
+function Attribution({ voice }: { voice: Voice }) {
   return (
-    <span className={styles.stars} aria-label="Rated 5 out of 5">
-      {Array.from({ length: 5 }, (_, i) => (
-        <svg key={i} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12l-2.8-2.03c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z" />
-        </svg>
-      ))}
-    </span>
+    <figcaption className={styles.author}>
+      <span className={styles.authorName}>{voice.name}</span>
+      <span className={styles.authorMeta}>{voice.role} · {voice.place}</span>
+    </figcaption>
   );
 }
 
-function Card({ review, hidden }: { review: Review; hidden?: boolean }) {
+function Featured({ voice }: { voice: Voice }) {
   return (
-    <figure className={styles.card} aria-hidden={hidden || undefined}>
-      <div className={styles.cardTop}>
-        <Stars />
-        <span className={styles.tag}>{review.product}</span>
+    <figure className={`${styles.card} ${styles.featured}`} style={{ "--i": 0 } as CSSProperties}>
+      <div className={styles.featuredMedia}>
+        <div className={styles.featuredJar}>
+          <Image src={voice.img} alt={`${voice.product} in a Monarch Flavor glass jar`} fill sizes="(max-width: 767px) 150px, 200px" unoptimized />
+        </div>
+        <p className={styles.featuredProduct}>
+          <span>{voice.product}</span>
+          {voice.format && <small>{voice.format}</small>}
+        </p>
       </div>
-      <blockquote className={styles.quote}>&ldquo;{review.quote}&rdquo;</blockquote>
-      <figcaption className={styles.author}>
-        <span className={styles.avatar}>
-          <Image src={spiceImg.jar(review.spice)} alt="" fill sizes="36px" unoptimized />
-        </span>
-        <span>
-          <b>{review.name}</b>
-          <small>{review.role} · {review.place}</small>
-        </span>
-      </figcaption>
+      <div className={styles.featuredBody}>
+        <span className={styles.mark} aria-hidden="true">&ldquo;</span>
+        <blockquote className={styles.featuredQuote}>
+          <p>{voice.quote}</p>
+        </blockquote>
+        <Attribution voice={voice} />
+      </div>
     </figure>
   );
 }
 
-/** One endless row. Two identical halves slide by exactly half their width, so the loop is seamless. */
-function MarqueeRow({ reviews, reverse, duration }: { reviews: Review[]; reverse?: boolean; duration: number }) {
-  // Repeat the set so each half is wider than the widest screens.
-  const half = [...reviews, ...reviews];
+function Card({ voice, index }: { voice: Voice; index: number }) {
   return (
-    <div className={`${styles.track} ${reverse ? styles.reverse : ""}`} style={{ animationDuration: `${duration}s` }}>
-      {[0, 1].map(copy => (
-        <div key={copy} className={styles.group}>
-          {half.map((review, index) => (
-            <Card key={`${copy}-${index}`} review={review} hidden={reverse || copy === 1 || index >= reviews.length} />
-          ))}
-        </div>
-      ))}
-    </div>
+    <figure className={styles.card} style={{ "--i": index } as CSSProperties}>
+      <div className={styles.product}>
+        <span className={styles.thumb}>
+          <Image src={voice.img} alt="" fill sizes="48px" unoptimized />
+        </span>
+        <span className={styles.productName}>{voice.product}</span>
+      </div>
+      <blockquote className={styles.quote}>
+        <p>&ldquo;{voice.quote}&rdquo;</p>
+      </blockquote>
+      <Attribution voice={voice} />
+    </figure>
   );
 }
 
 export default function Testimonials() {
-  const headerRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
 
-  // Words blur in once the heading scrolls into view.
+  // Cards rise in once, when the section scrolls into view, and then stay put.
   useEffect(() => {
-    const node = headerRef.current;
+    const node = sectionRef.current;
     if (!node) return;
     if (!("IntersectionObserver" in window)) {
       setInView(true);
@@ -89,30 +83,36 @@ export default function Testimonials() {
         setInView(true);
         observer.disconnect();
       },
-      { threshold: 0.35 },
+      { threshold: 0.15 },
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <section id="testimonials" className={styles.section} data-in={inView || undefined} aria-labelledby="testimonials-heading">
-      <header ref={headerRef} className={`site-container ${styles.header}`}>
-        <h2 id="testimonials-heading" className={`section-title ${styles.title}`}>
-          {TITLE.map((word, index) => (
-            <span key={word.text} className={styles.word} style={{ transitionDelay: `${index * 80}ms` }}>
-              {word.accent ? <em>{word.text}</em> : word.text}
-            </span>
-          ))}
-        </h2>
-        <p className={`section-lead ${styles.lead}`}>
-          100% pure, aromatic and natural, with no fillers and no artificial colours. Here is what home cooks, restaurants, retailers and distributors say.
-        </p>
-      </header>
+  const [featured, ...rest] = VOICES;
 
-      <div className={styles.rows}>
-        <MarqueeRow reviews={REVIEWS} duration={46} />
-        <MarqueeRow reviews={[...REVIEWS].reverse()} reverse duration={52} />
+  return (
+    <section ref={sectionRef} id="testimonials" className={styles.section} data-in={inView || undefined} aria-labelledby="testimonials-heading">
+      <div className="site-container">
+        <header className={styles.header}>
+          <h2 id="testimonials-heading" className={`section-title ${styles.title}`}>
+            What our buyers <em>say</em>
+          </h2>
+          <p className={`section-lead ${styles.lead}`}>
+            100% pure, aromatic and natural, with no fillers and no artificial colours. Here is what home cooks, restaurants, retailers and distributors say.
+          </p>
+        </header>
+
+        <div className={styles.layout}>
+          <Featured voice={featured} />
+          <div className={styles.stack} role="list" aria-label="More from our buyers">
+            {rest.map((voice, index) => (
+              <div key={voice.name} role="listitem" className={styles.stackItem}>
+                <Card voice={voice} index={index + 1} />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

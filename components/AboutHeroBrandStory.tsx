@@ -54,7 +54,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
   return (
     <section
       ref={containerRef}
-      className="relative w-full bg-[#faf8f5] pt-32 sm:pt-40 pb-0 overflow-hidden"
+      className="relative w-full bg-[#fdfcfa] pt-32 sm:pt-40 pb-0 overflow-hidden"
       aria-labelledby="about-hero-title"
     >
       {/* ══════════════════════════════════════════════════════
@@ -66,7 +66,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             id="about-hero-title"
             data-reveal
             data-delay="0"
-            className="font-serif font-bold text-[clamp(30px,6.5vw,84px)] leading-[1.08] tracking-tight text-[#1c1a16] break-words"
+            className="font-serif font-medium text-[clamp(30px,6.5vw,84px)] leading-[1.08] tracking-tight text-[#1c1a16] break-words"
           >
             <span>About</span>{" "}
             <span className="text-[#2b0711]">Monarch Flavor</span>
@@ -88,7 +88,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               &ldquo;
             </span>
             <p className="font-sans text-[clamp(18px,2vw,24px)] leading-[1.5] text-[#4a3c30] relative z-10">
-              Rooted in Heritage. Defined by Excellence.
+              Rooted in heritage. Defined by excellence.
             </p>
           </div>
 
@@ -119,10 +119,10 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-16 items-end mb-14 sm:mb-16 pb-10 border-b border-white/20">
             {/* Left — Heading */}
             <div data-reveal data-delay="0" className="space-y-4">
-              <h2 className="font-serif font-bold text-[clamp(32px,3.8vw,52px)] leading-[1.12] tracking-tight text-white">
+              <h2 className="font-serif font-medium text-[clamp(32px,3.8vw,52px)] leading-[1.12] tracking-tight text-white">
                 Regal Heritage &amp; Organic<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#faf8f5] via-[#dedad3] to-[#faf8f5]">
-                  Two Collections, One Standard
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fdfcfa] via-[#dedad3] to-[#fdfcfa]">
+                  Two collections, one standard
                 </span>
               </h2>
             </div>
@@ -141,29 +141,27 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             <div
               data-reveal
               data-delay="160"
-              className="group relative p-7 sm:p-8 rounded-3xl bg-white/[0.10] hover:bg-white/[0.15] border border-white/25 hover:border-[#faf8f5]/70 backdrop-blur-md transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_44px_rgba(0,0,0,0.3)] hover:-translate-y-1"
+              className="group relative p-7 sm:p-8 rounded-[var(--radius-lg)] bg-white/[0.10] hover:bg-white/[0.15] border border-white/25 hover:border-[#fdfcfa]/70 backdrop-blur-md transition-all duration-300 shadow-[0_1px_2px_rgba(0,0,0,0.12),0_24px_48px_-28px_rgba(0,0,0,0.5)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.14),0_34px_60px_-28px_rgba(0,0,0,0.6)] hover:-translate-y-1"
             >
-              <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-3xl bg-gradient-to-r from-[#faf8f5] via-[#faf8f5]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#fdfcfa] via-[#fdfcfa]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#faf8f5]/25 border border-[#faf8f5]/40 flex items-center justify-center text-[#faf8f5] shrink-0 shadow-[0_2px_12px_rgba(250,248,245,0.25)]">
+                <div className="w-12 h-12 rounded-[var(--radius)] bg-[#fdfcfa]/25 border border-[#fdfcfa]/40 flex items-center justify-center text-[#fdfcfa] shrink-0 shadow-[0_2px_12px_rgba(250,248,245,0.25)]">
                   <Crown className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[#faf8f5] font-bold text-xs tracking-wider uppercase block">
-                    {HERITAGE_COUNT} spices &middot; Powders, whole &amp; blends
-                  </span>
-                  <h3 className="text-white font-serif font-bold text-xl sm:text-2xl tracking-tight">
-                    Regal Heritage Spices
+                  <h3 className="text-white font-serif font-medium text-xl sm:text-2xl tracking-tight">
+                    Regal Heritage spices
                   </h3>
+                  <span className="mt-1 block text-[13px] text-[#fdfcfa]/75">{HERITAGE_COUNT} spices &middot; powders, whole and blends</span>
                 </div>
               </div>
               <p className="text-white/90 text-sm sm:text-[14.5px] leading-relaxed font-sans mb-4">
                 Classic Indian spices and blends inspired by traditional regional recipes, royal kitchens and time-honoured culinary practices.
               </p>
               <div className="flex flex-wrap gap-2 pt-3 border-t border-white/15 text-[11px] font-semibold text-white/85">
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Turmeric &amp; Chilli</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Whole Seeds</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Garam &amp; Chaat Masala</span>
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-white/10 border border-white/15">Turmeric &amp; Chilli</span>
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-white/10 border border-white/15">Whole seeds</span>
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-white/10 border border-white/15">Garam and chaat masala</span>
               </div>
             </div>
 
@@ -171,29 +169,27 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             <div
               data-reveal
               data-delay="220"
-              className="group relative p-7 sm:p-8 rounded-3xl bg-white/[0.10] hover:bg-white/[0.15] border border-white/25 hover:border-[#faf8f5]/70 backdrop-blur-md transition-all duration-300 shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_44px_rgba(0,0,0,0.3)] hover:-translate-y-1"
+              className="group relative p-7 sm:p-8 rounded-[var(--radius-lg)] bg-white/[0.10] hover:bg-white/[0.15] border border-white/25 hover:border-[#fdfcfa]/70 backdrop-blur-md transition-all duration-300 shadow-[0_1px_2px_rgba(0,0,0,0.12),0_24px_48px_-28px_rgba(0,0,0,0.5)] hover:shadow-[0_2px_4px_rgba(0,0,0,0.14),0_34px_60px_-28px_rgba(0,0,0,0.6)] hover:-translate-y-1"
             >
-              <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-3xl bg-gradient-to-r from-[#faf8f5] via-[#faf8f5]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#fdfcfa] via-[#fdfcfa]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#faf8f5]/25 border border-[#faf8f5]/40 flex items-center justify-center text-[#faf8f5] shrink-0 shadow-[0_2px_12px_rgba(250,248,245,0.25)]">
+                <div className="w-12 h-12 rounded-[var(--radius)] bg-[#fdfcfa]/25 border border-[#fdfcfa]/40 flex items-center justify-center text-[#fdfcfa] shrink-0 shadow-[0_2px_12px_rgba(250,248,245,0.25)]">
                   <Leaf className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[#faf8f5] font-bold text-xs tracking-wider uppercase block">
-                    {ORGANIC_COUNT} spices &middot; Naturally cultivated
-                  </span>
-                  <h3 className="text-white font-serif font-bold text-xl sm:text-2xl tracking-tight">
-                    Organic Spices
+                  <h3 className="text-white font-serif font-medium text-xl sm:text-2xl tracking-tight">
+                    Organic spices
                   </h3>
+                  <span className="mt-1 block text-[13px] text-[#fdfcfa]/75">{ORGANIC_COUNT} spices &middot; Naturally cultivated</span>
                 </div>
               </div>
               <p className="text-white/90 text-sm sm:text-[14.5px] leading-relaxed font-sans mb-4">
                 Naturally cultivated spices, produced with a focus on cleaner and more mindful farming practices, for customers who value wellness.
               </p>
               <div className="flex flex-wrap gap-2 pt-3 border-t border-white/15 text-[11px] font-semibold text-white/85">
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Green Cardamom</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Cinnamon &amp; Clove</span>
-                <span className="px-3 py-1 rounded-lg bg-white/10 border border-white/15">Organic Turmeric</span>
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-white/10 border border-white/15">Green cardamom</span>
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-white/10 border border-white/15">Cinnamon and clove</span>
+                <span className="px-3 py-1 rounded-[var(--radius-sm)] bg-white/10 border border-white/15">Organic turmeric</span>
               </div>
             </div>
           </div>
@@ -202,13 +198,13 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           <div
             data-reveal
             data-delay="280"
-            className="p-6 sm:p-7 rounded-2xl bg-white/[0.08] border border-white/20 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-5"
+            className="p-6 sm:p-7 rounded-[var(--radius-lg)] bg-white/[0.08] border border-white/20 backdrop-blur-md flex flex-col lg:flex-row items-center justify-between gap-5"
           >
             <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start">
-              <span className="text-xs uppercase tracking-[0.18em] text-[#faf8f5] font-medium font-sans mr-2">
+              <span className="text-xs text-[#fdfcfa] font-medium font-sans mr-2">
                 Serving:
               </span>
-              {["Home Cooks", "Restaurants", "Retailers", "Wholesalers", "Distributors", "Exporters"].map((partner) => (
+              {["Home cooks", "Restaurants", "Retailers", "Wholesalers", "Distributors", "Exporters"].map((partner) => (
                 <span
                   key={partner}
                   className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/12 hover:bg-white/20 text-white border border-white/20 transition-all duration-300 shadow-2xs"
@@ -227,18 +223,18 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
       {/* ══════════════════════════════════════════════════════
           BLOCK 3 — The Crest & the Regal Taste of Bharat
           ══════════════════════════════════════════════════════ */}
-      <div className="relative bg-[#faf8f5] border-t border-[#d9d4cc]/60 overflow-hidden">
+      <div className="relative bg-[#fdfcfa] border-t border-[#d9d4cc]/60 overflow-hidden">
         {/* Ambient background decorations */}
         <div className="absolute top-20 left-[-80px] w-[340px] h-[340px] rounded-full bg-[#2b0711]/[0.03] blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-[-60px] w-[280px] h-[280px] rounded-full bg-[#faf8f5]/[0.07] blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-[-60px] w-[280px] h-[280px] rounded-full bg-[#fdfcfa]/[0.07] blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-32">
 
-          {/* ── SECTION EYEBROW + TITLE (Centered, Full-Width) ── */}
+          {/* ── SECTION TITLE (Centered, Full-Width) ── */}
           <div data-reveal data-delay="0" className="text-center max-w-3xl mx-auto mb-20 sm:mb-28">
-            <h2 className="font-serif font-bold text-[clamp(34px,4.5vw,58px)] leading-[1.1] tracking-tight text-[#1c1a16] mb-6">
+            <h2 className="font-serif font-medium text-[clamp(34px,4.5vw,58px)] leading-[1.1] tracking-tight text-[#1c1a16] mb-6">
               The Monarch Crest &amp;{" "}
-              <span className="text-[#2b0711]">the Taste of Bharat</span>
+              <span className="text-[#2b0711]">the taste of Bharat</span>
             </h2>
             <p className="text-[16px] sm:text-[18px] text-[#55524a] leading-[1.9] font-sans">
               Our emblem is a{" "}
@@ -259,7 +255,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               {/* Decorative ring behind logo */}
               <div className="relative mb-8">
                 <div className="absolute inset-0 rounded-full bg-[#2b0711]/[0.06] scale-[1.35] blur-2xl transition-all duration-700 group-hover:scale-[1.5] group-hover:bg-[#2b0711]/[0.1]" />
-                <div className="relative w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] rounded-full border border-[#d9d4cc] bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-[0_8px_40px_rgba(43, 7, 17,0.08)] transition-all duration-500 group-hover:shadow-[0_16px_60px_rgba(43, 7, 17,0.14)] group-hover:-translate-y-1">
+                <div className="relative w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] rounded-full border border-[#d9d4cc] bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-[var(--shadow-card)] transition-all duration-500 group-hover:shadow-[var(--shadow-card-hover)] group-hover:-translate-y-1">
                   <Image
                     src={BRAND.crest}
                     alt="The Monarch Flavor crest"
@@ -273,7 +269,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
                 <div className="absolute inset-[-12px] rounded-full border border-dashed border-[#2b0711]/20 transition-all duration-700 group-hover:border-[#2b0711]/40" />
               </div>
 
-              <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-[#2b0711] font-sans block">
+              <span className="text-[11px] sm:text-xs font-medium text-[#2b0711] font-sans block">
                 Monarch Flavor&trade; &bull; Crest
               </span>
               <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-1.5">
@@ -294,14 +290,14 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               {/* Two Symbol Callouts */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-7 border-t border-[#d9d4cc]">
                 {/* Vine & Leaves */}
-                <div className="group/card relative p-5 rounded-2xl bg-white border border-[#d9d4cc]/80 shadow-[0_2px_16px_rgba(43, 7, 17,0.05)] hover:shadow-[0_6px_28px_rgba(43, 7, 17,0.11)] hover:-translate-y-0.5 transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-2xl bg-gradient-to-r from-[#2b0711] to-[#2b0711]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+                <div className="group/card relative p-5 rounded-[var(--radius-lg)] bg-white border border-[#d9d4cc]/80 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all duration-300">
+                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#2b0711] to-[#2b0711]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                   <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#2b0711]/10 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-[var(--radius-sm)] bg-[#2b0711]/10 flex items-center justify-center shrink-0">
                       <Sparkles className="w-3.5 h-3.5 text-[#2b0711]" />
                     </div>
-                    <h3 className="font-serif font-bold text-sm sm:text-base text-[#1c1a16]">
-                      Pure &amp; Aromatic
+                    <h3 className="font-serif font-medium text-sm sm:text-base text-[#1c1a16]">
+                      Pure and aromatic
                     </h3>
                   </div>
                   <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed font-sans">
@@ -310,13 +306,13 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
                 </div>
 
                 {/* Sprouting Leaf */}
-                <div className="group/card relative p-5 rounded-2xl bg-white border border-[#d9d4cc]/80 shadow-[0_2px_16px_rgba(43, 7, 17,0.05)] hover:shadow-[0_6px_28px_rgba(43, 7, 17,0.11)] hover:-translate-y-0.5 transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-2xl bg-gradient-to-r from-[#2b0711] to-[#2b0711]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+                <div className="group/card relative p-5 rounded-[var(--radius-lg)] bg-white border border-[#d9d4cc]/80 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all duration-300">
+                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#2b0711] to-[#2b0711]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                   <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#2b0711]/10 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-[var(--radius-sm)] bg-[#2b0711]/10 flex items-center justify-center shrink-0">
                       <Package className="w-3.5 h-3.5 text-[#2b0711]" />
                     </div>
-                    <h3 className="font-serif font-bold text-sm sm:text-base text-[#1c1a16]">
+                    <h3 className="font-serif font-medium text-sm sm:text-base text-[#1c1a16]">
                       Monarch Flavor Everywhere
                     </h3>
                   </div>
@@ -332,7 +328,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           <div
             data-reveal
             data-delay="240"
-            className="w-full relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#d9d4cc]/80 shadow-[0_8px_32px_rgba(43, 7, 17,0.06)] hover:shadow-[0_16px_48px_rgba(43, 7, 17,0.12)] transition-all duration-500 bg-[#f9f7f4]"
+            className="w-full relative rounded-[var(--radius-lg)] sm:rounded-[var(--radius-lg)] overflow-hidden border border-[#d9d4cc]/80 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all duration-500 bg-[#f9f7f4]"
           >
             <Image
               src="/spices/plates/grind.webp"

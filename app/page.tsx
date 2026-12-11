@@ -8,8 +8,13 @@ import PromiseReveal from "@/components/PromiseReveal";
 import FreshZoomReveal from "@/components/FreshZoomReveal";
 import CompanyPhilosophy from "@/components/CompanyPhilosophy";
 import SpiceStory from "@/components/home/SpiceStory";
-import { PackagingSection, PartnerCta, QualitySection, TrustStrip, WhoWeServe } from "@/components/home/HomeSections";
-import ProductShowcase from "@/components/ProductShowcase";
+import { PackagingSection, PartnerCta, QualitySection, WhoWeServe } from "@/components/home/HomeSections";
+import CategoryDoors from "@/components/storefront/CategoryDoors";
+import ProductRail from "@/components/storefront/ProductRail";
+import StarterBundles from "@/components/storefront/StarterBundles";
+import SpiceRoute from "@/components/storefront/SpiceRoute";
+import SpiceAtlas from "@/components/storefront/SpiceAtlas";
+import CookWith from "@/components/storefront/CookWith";
 import HomeFAQ from "@/components/HomeFAQ";
 import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
@@ -35,46 +40,43 @@ export default function Home() {
 
       {/* Scroll-driven spice showcase */}
       <main className="site-sections flex-1">
+        {/* 1. Arrive: the pinned 3D product hero */}
         <Hero
           onOpenVideoModal={() => setIsVideoModalOpen(true)}
           onOpenQuoteModal={handleOpenQuoteModal}
         />
 
-        <TrustStrip />
+        {/* 2. Shop: categories, the collection */}
+        <CategoryDoors />
+        <ProductRail />
 
-        {/* Spice & brand ribbon, gliding continuously */}
         <ScrollMarquee />
 
-        {/* The Promise: scroll-scrubbed text reveal */}
-        <PromiseReveal />
+        {/* 3. Story: the spice route through history (dark, cinematic) */}
+        <SpiceRoute />
 
-        {/* Packaging: jar, pouch, box */}
+        {/* 4. Learn: know your spice, then cook with it */}
+        <SpiceAtlas />
+        <CookWith />
+
+        {/* 5. Trust: the promise and how it is packed */}
+        <PromiseReveal />
         <PackagingSection />
 
-        {/* Our story: a sideways scroll through the brand's journey */}
+        {/* 6. Shop again: ready-made spice kits */}
+        <StarterBundles />
+
+        {/* 7. Farm to jar, and the organic range */}
         <SpiceStory />
-
-        {/* The Monarch collection */}
-        <ProductShowcase onOpenQuoteModal={handleOpenQuoteModal} />
-
-        {/* ORGANIC: letters cut out over the spice video */}
         <FreshZoomReveal />
 
-        {/* Who we serve */}
+        {/* 8. Business buyers, quality, founders */}
         <WhoWeServe onOpenQuoteModal={handleOpenQuoteModal} />
-
-        {/* Governance, compliance and quality */}
         <QualitySection />
-
-        {/* Founders' note */}
         <CompanyPhilosophy />
 
-        {/* Customer voices */}
         <Testimonials />
-
-        {/* FAQ */}
         <HomeFAQ />
-
         <PartnerCta onOpenQuoteModal={handleOpenQuoteModal} />
       </main>
 

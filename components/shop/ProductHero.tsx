@@ -539,7 +539,7 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
     frameRef.current?.animate([{ opacity: 0.2, transform: "scale(0.985)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: EASE_OUT });
   }, [viewer]);
 
-  const word = spice.hiLatin.split(" ")[0].toUpperCase();
+  const word = spice.hiLatin.split(" ")[0];
   const deliveryNote =
     role === "customer"
       ? `Free delivery over ${money(SHIPPING.standard.freeOver ?? 0)} · ${SHIPPING.standard.eta}`
@@ -556,7 +556,7 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
         <nav aria-label="Breadcrumb" className={styles.crumbs}>
           <Link href="/shop">Shop</Link>
           <span aria-hidden="true">/</span>
-          <Link href={`/shop?category=${spice.category}`}>{category.navName}</Link>
+          <Link href={`/shop?category=${spice.category}`}>{category.navName.charAt(0) + category.navName.slice(1).toLowerCase()}</Link>
         </nav>
         <h1 className={styles.title}>
           {spice.name} <em>{spice.hi}</em>

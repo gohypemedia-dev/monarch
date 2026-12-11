@@ -32,7 +32,7 @@ export default function ProductDetail({ spiceId }: { spiceId: string }) {
               </ul>
             </div>
             <div>
-              <dl className="mt-2 divide-y divide-[#e7e4e0] border-y border-[#e7e4e0] text-[15px]">
+              <dl className="mt-2 divide-y divide-[#ebe7e1] rounded-[var(--radius-lg)] border border-[#ebe7e1] bg-[#fdfcfa] px-5 sm:px-6 text-[15px] shadow-[var(--shadow-xs)]">
                 {product.specs.map(spec => (
                   <div key={spec.label} className="flex justify-between gap-6 py-3.5">
                     <dt className="text-[#75675d]">{spec.label}</dt>
@@ -52,7 +52,7 @@ export default function ProductDetail({ spiceId }: { spiceId: string }) {
               <div>
                 <h2 id="related-heading" className="section-title">You may <em>also like.</em></h2>
               </div>
-              <Link href={`/shop?category=${spice.category}`} className="px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#2b0711] text-sm font-semibold text-[#262820] hover:text-[#2b0711] transition-colors">
+              <Link href={`/shop?category=${spice.category}`} className="px-5 py-2.5 rounded-[var(--radius)] border border-[#d9d4cc] bg-white hover:border-[#2b0711] text-sm font-semibold text-[#262820] hover:text-[#2b0711] transition-colors">
                 View all {category.navName.toLowerCase()}
               </Link>
             </div>

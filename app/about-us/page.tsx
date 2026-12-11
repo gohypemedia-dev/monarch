@@ -14,28 +14,28 @@ import { ABOUT, PILLARS, PROMISE, spiceImg } from "@/data/spices";
 const PARTNER_PILLARS = [
   {
     id: "quality",
-    title: "Quality First",
+    title: "Quality first",
     description: PROMISE[0].copy,
     image: spiceImg.plate("quality"),
     alt: "Spices inspected for aroma, colour and texture",
   },
   {
     id: "purity",
-    title: "Purity You Can Trust",
+    title: "Purity you can trust",
     description: PROMISE[1].copy,
     image: spiceImg.plate("clean"),
     alt: "Whole spices sorted and cleaned of impurities",
   },
   {
     id: "freshness",
-    title: "Freshness Preserved",
+    title: "Freshness preserved",
     description: PROMISE[3].copy,
     image: spiceImg.plate("pack"),
     alt: "Spices packed fresh into jars, refill pouches and boxes",
   },
   {
     id: "everyone",
-    title: "For Every Customer",
+    title: "For every customer",
     description: PROMISE[4].copy,
     image: spiceImg.plate("source"),
     alt: "Selected, traceable spice raw material at source",
@@ -171,12 +171,12 @@ export default function AboutUsPage() {
         >
           <div className={styles.journeyInner}>
             <header className={styles.journeyHeading} data-about-reveal>
-              <h2>Rooted in Heritage.<br /><span>Defined by Excellence.</span></h2>
+              <h2>Rooted in heritage.<br /><span>Defined by excellence.</span></h2>
               <p>India’s centuries-old spice heritage.<br />Modern standards of quality, hygiene and packaging.</p>
             </header>
             <article className={styles.originFeature} data-about-reveal>
               <div className={styles.originVisual} data-reveal-card>
-                <Image src={JOURNEY_STAGES[0].image} alt={JOURNEY_STAGES[0].alt} fill sizes="(max-width: 767px) 100vw, 1200px" />
+                <Image src={JOURNEY_STAGES[0].image} alt={JOURNEY_STAGES[0].alt} fill sizes="(max-width: 767px) 100vw, 1056px" />
               </div>
               <div className={styles.originStory}>
                 <h3>{JOURNEY_STAGES[0].title}</h3>
@@ -189,8 +189,8 @@ export default function AboutUsPage() {
                 ======================================================== */}
             <div data-about-reveal className="mt-16 sm:mt-24 pt-2">
               <header className="mb-10 sm:mb-14 text-center">
-                <h2 className="font-serif font-bold text-[28px] sm:text-[38px] text-black tracking-tight leading-tight">
-                  The Monarch Flavor <span className="text-[#2b0711]">Promise</span>
+                <h2 className="font-serif font-medium text-[28px] sm:text-[38px] text-black tracking-tight leading-tight">
+                  The Monarch Flavor <span className="text-[#2b0711]">promise</span>
                 </h2>
               </header>
 

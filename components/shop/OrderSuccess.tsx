@@ -37,7 +37,7 @@ export default function OrderSuccess() {
         </div>
 
         {order && (
-          <div className="mt-10 rounded-3xl bg-white border border-[#dedad3] p-5 sm:p-7">
+          <div className="mt-10 rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-5 shadow-[var(--shadow-card)] sm:p-7">
             <dl className="grid grid-cols-2 gap-4 text-sm pb-5 border-b border-[#e7e4e0]">
               <div><dt className="text-[#75675d]">{quote ? "Reference" : "Order number"}</dt><dd className="font-semibold text-[#30241e] mt-0.5">{order.receipt}</dd></div>
               <div>
@@ -64,8 +64,8 @@ export default function OrderSuccess() {
         )}
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/shop" className="px-6 py-3 rounded-full bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">Continue shopping</Link>
-          <Link href="/account" className="px-6 py-3 rounded-full border border-[#2b0711] text-[#2b0711] hover:bg-[#2b0711]/5 text-sm font-semibold transition-colors">View my orders</Link>
+          <Link href="/shop" className="px-6 py-3 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">Continue shopping</Link>
+          <Link href="/account" className="px-6 py-3 rounded-[var(--radius)] border border-[#2b0711] text-[#2b0711] hover:bg-[#2b0711]/5 text-sm font-semibold transition-colors">View my orders</Link>
           <a href={`mailto:${BRAND.email}${order ? `?subject=Order ${order.receipt}` : ""}`} className="px-6 py-3 text-sm font-semibold text-[#2b0711] hover:underline underline-offset-4">Questions? Email us</a>
         </div>
       </div>

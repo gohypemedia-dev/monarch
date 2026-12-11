@@ -11,10 +11,10 @@ interface MarqueeItem {
 const TOP_ITEMS: MarqueeItem[] = [
   { text: "Pure. Aromatic.", variant: "solid" },
   { text: "The Regal Taste of Bharat", variant: "outline" },
-  { text: "Freshly Milled", variant: "solid" },
-  { text: "Zero Fillers. Zero Dyes.", variant: "outline" },
-  { text: "Rooted in Heritage", variant: "solid" },
-  { text: "FSSAI Registered", variant: "outline" },
+  { text: "Freshly milled", variant: "solid" },
+  { text: "Zero fillers. Zero dyes.", variant: "outline" },
+  { text: "Rooted in heritage", variant: "solid" },
+  { text: "FSSAI registered", variant: "outline" },
 ];
 
 const BOTTOM_ITEMS: MarqueeItem[] = [

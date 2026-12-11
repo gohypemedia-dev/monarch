@@ -21,7 +21,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
   gap: clamp(28px, 4vw, 56px);
   opacity: 0;
   transform: translate3d(0, 18px, 0);
@@ -35,6 +35,42 @@
 
 .col {
   min-width: 0;
+}
+
+/* ---------- Service strip ---------- */
+
+
+
+
+
+.motto {
+  margin: 0 0 16px;
+  max-width: 260px;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.45;
+  color: rgba(249, 246, 242, 0.86);
+}
+
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(227, 189, 120, 0.45);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.inlineLink:hover {
+  color: #e3bd78;
+}
+
+.fssai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 .logoLink {
@@ -56,17 +92,15 @@
   width: 100%;
   max-width: 240px;
   margin: 0 0 16px;
-  background: linear-gradient(90deg, #faf8f5 0%, rgba(250,248,245, 0.28) 100%);
+  background: linear-gradient(90deg, #fdfcfa 0%, rgba(250,248,245, 0.28) 100%);
 }
 
 .label {
   margin: 0 0 16px;
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #faf8f5;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e3bd78;
 }
 
 .value {
@@ -115,15 +149,17 @@
 
 .link:hover,
 .linkButton:hover {
-  color: #faf8f5;
+  color: #e3bd78;
   transform: translateX(3px);
 }
 
 .link:focus-visible,
-.linkButton:focus-visible {
-  outline: 2px solid #faf8f5;
+.linkButton:focus-visible,
+.inlineLink:focus-visible,
+.legal a:focus-visible {
+  outline: 2px solid #fdfcfa;
   outline-offset: 4px;
-  border-radius: 0;
+  border-radius: 2px;
 }
 
 .wordmarkStage {
@@ -168,7 +204,7 @@
     radial-gradient(circle at 30% 40%, rgba(240, 164, 58, 0.95) 0 1.6px, rgba(227, 189, 120, 0.5) 2.6px, transparent 4.2px) 0 0 / 0.42em 0.5em,
     radial-gradient(circle at 70% 65%, rgba(227, 189, 120, 0.95) 0 1.2px, rgba(227, 189, 120, 0.35) 2.2px, transparent 3.4px) 0 0 / 0.61em 0.73em,
     radial-gradient(circle at 50% 50%, rgba(255, 236, 190, 1) 0 0.9px, rgba(240, 164, 58, 0.4) 1.8px, transparent 2.8px) 0 0 / 0.29em 0.37em,
-    linear-gradient(180deg, #f9f6f2 0%, #faf8f5 58%, #2b0711 100%);
+    linear-gradient(180deg, #f9f6f2 0%, #fdfcfa 58%, #2b0711 100%);
   animation: letterSparkle 10s linear infinite;
   animation-delay: calc(var(--i, 0) * -0.83s); /* each letter at a different point */
   -webkit-background-clip: text;
@@ -183,22 +219,60 @@
   transform: translate3d(0, 0%, 0);
 }
 
+.pay {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pay li {
+  padding: 4px 9px;
+  border: 1px solid rgba(250, 248, 245, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: rgba(249, 246, 242, 0.82);
+}
+
+.legal {
+  display: flex;
+  gap: 18px;
+}
+
+.legal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.legal a:hover {
+  color: #e3bd78;
+}
+
 .bottomBar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 12px 24px;
   padding-top: 18px;
   border-top: 1px solid rgba(250,248,245, 0.22);
   font-size: 12px;
   color: rgba(249,246,242, 0.72);
 }
 
+@media (max-width: 1100px) {
+}
+
 @media (max-width: 960px) {
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
   }
 }
 
@@ -211,6 +285,22 @@
 
   .grid > :first-child {
     grid-column: 1 / -1;
+  }
+
+  .grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid > :last-child .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+  }
+
+
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   /* Comfortable thumb-sized rows; long items (the email) wrap instead of

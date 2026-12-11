@@ -3,17 +3,57 @@
 import React, { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND } from "@/data/spices";
+import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/spices";
+import { PAY_METHODS } from "@/data/shop";
 import styles from "./Footer.module.css";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
 import Sparkles from "@/components/motion/Sparkles";
+
+/** Category names read in sentence case ("Ground spices"). */
+const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 
 interface FooterProps {
   onOpenQuoteModal?: (topic?: string) => void;
 }
 
 const WORDMARK_LETTERS = Array.from("MONARCH FLAVOR");
+
+const COLUMNS = [
+  {
+    title: "Shop",
+    links: [
+      { name: "All spices", href: "/shop" },
+      ...CATEGORY_ORDER.map(key => ({ name: sentenceCase(SPICE_CATEGORIES[key].navName), href: categoryHref(key) })),
+      { name: "Glass jars", href: "/shop?pack=jar" },
+      { name: "Refill pouches", href: "/shop?pack=pouch" },
+      { name: "Boxes", href: "/shop?pack=box" },
+    ],
+  },
+  {
+    title: "Help",
+    links: [
+      { name: "Customer support", href: "/customer-support" },
+      { name: "Shipping and returns", href: "/shipping-returns" },
+      { name: "Contact us", href: "/contact" },
+      { name: "My account", href: "/account" },
+    ],
+  },
+  {
+    title: "Discover",
+    links: [
+      { name: "About us", href: "/about-us" },
+      { name: "Our story", href: "/#spice-route" },
+      { name: "Spice guide", href: "/#spice-atlas" },
+      { name: "Recipes", href: "/#recipes" },
+      { name: "Packaging", href: "/#packaging" },
+      { name: "Quality and compliance", href: "/#quality" },
+      { name: "Who we serve", href: "/#who-we-serve" },
+    ],
+  },
+];
+
+const PAYMENTS = (["upi", "card", "netbanking", "cod"] as const).map(key => PAY_METHODS[key].label);
 
 export default function Footer({ onOpenQuoteModal }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
@@ -66,8 +106,8 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
       <Sparkles tone="dark" density={0.25} />
       <div className={styles.inner}>
         <div className={styles.grid}>
-          {/* Column 1: Brand Logo & Details */}
-          <div className={styles.col}>
+          {/* Brand */}
+          <div className={`${styles.col} ${styles.brandCol}`}>
             <Link href="/" className={styles.logoLink} aria-label="Monarch Flavor home" onClick={homeLinkClick}>
               <Image
                 src={BRAND.lockup}
@@ -77,130 +117,36 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                 className={styles.logoImage}
               />
             </Link>
+            <p className={styles.motto}>{BRAND.motto}</p>
             <hr className={styles.goldDivider} aria-hidden="true" />
-            <p className={styles.value}>{BRAND.city}</p>
-            <p className={styles.muted}>{BRAND.legalName}</p>
-            <p className={`${styles.muted} flex flex-wrap items-center gap-2.5`}>
+            <p className={styles.value}>{BRAND.legalName}</p>
+            <p className={styles.muted}>{BRAND.city}</p>
+            <p className={styles.muted}><a href={`mailto:${BRAND.email}`} className={styles.inlineLink}>{BRAND.email}</a></p>
+            <p className={`${styles.muted} ${styles.fssai}`}>
               <FssaiMark height={22} chip showLicence />
               <span>Registered</span>
             </p>
           </div>
 
-          {/* Column 2: Spices and company */}
-          <div className={styles.col}>
-            <p className={styles.label}>Spices</p>
-            <ul className={styles.list}>
-              <li>
-                <Link href="/shop" className={styles.link}>
-                  All spices <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?category=organic" className={styles.link}>
-                  Organic collection <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?pack=jar" className={styles.link}>
-                  Glass jars <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?pack=pouch" className={styles.link}>
-                  Refill pouches <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop?pack=box" className={styles.link}>
-                  Boxes <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className={styles.col}>
-            <p className={styles.label}>Company</p>
-            <ul className={styles.list}>
-              <li>
-                <Link href="/about-us" className={styles.link}>
-                  About us <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#who-we-serve" className={styles.link}>
-                  Who we serve <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/#quality" className={styles.link}>
-                  Quality &amp; compliance <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/account" className={styles.link}>
-                  My account <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Contact */}
-          <div className={styles.col}>
-            <p className={styles.label}>Contact</p>
-            <ul className={styles.list}>
-              <li>
-                <a href={`mailto:${BRAND.email}`} className={styles.link}>
-                  {BRAND.email} <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenQuoteModal?.("Monarch Flavor Spices")}
-                  className={styles.linkButton}
-                >
-                  Request Trade Quote <span aria-hidden="true">↗</span>
-                </button>
-              </li>
-              <li>
-                <Link href="/contact" className={styles.link}>
-                  Contact Page <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Elsewhere / Support */}
-          <div className={styles.col}>
-            <p className={styles.label}>Elsewhere</p>
-            <ul className={styles.list}>
-              <li>
-                <Link href="/shipping-returns" className={styles.link}>
-                  Shipping &amp; Returns <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/customer-support" className={styles.link}>
-                  Customer Support <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy" className={styles.link}>
-                  Privacy Policy <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  Instagram <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+          {COLUMNS.map(column => (
+            <nav key={column.title} className={styles.col} aria-label={column.title}>
+              <p className={styles.label}>{column.title}</p>
+              <ul className={styles.list}>
+                {column.links.map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className={styles.link}>{link.name}</Link>
+                  </li>
+                ))}
+                {column.title === "Help" && (
+                  <li>
+                    <button type="button" onClick={() => onOpenQuoteModal?.("Monarch Flavor Spices")} className={styles.linkButton}>
+                      Bulk or trade quote
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          ))}
         </div>
 
         {/* Giant Editorial Wordmark — staggered bottom-up letter reveal */}
@@ -227,7 +173,13 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
 
         <div className={styles.bottomBar}>
           <span>&copy; 2026 {BRAND.legalName}. All rights reserved.</span>
-          <span>{BRAND.tagline}</span>
+          <ul className={styles.pay} aria-label="Ways to pay">
+            {PAYMENTS.map(method => <li key={method}>{method}</li>)}
+          </ul>
+          <span className={styles.legal}>
+            <Link href="/privacy-policy">Privacy policy</Link>
+            <Link href="/shipping-returns">Shipping and returns</Link>
+          </span>
         </div>
       </div>
     </footer>

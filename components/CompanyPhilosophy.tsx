@@ -1,118 +1,105 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { loadHeroMotion } from "./heroMotion";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { BRAND } from "@/data/spices";
 import styles from "./CompanyPhilosophy.module.css";
-import SplitReveal from "@/components/motion/SplitReveal";
+
+/* Short promises, each taken from the founders' letter (full letter lives on
+   the About page). Nothing here is new copy. */
+const POINTS = ["No added fillers", "Every batch checked", "Packed fresh"];
 
 export default function CompanyPhilosophy() {
-  const founderNote = useRef<HTMLElement>(null);
-  const spoonRef = useRef<HTMLImageElement>(null);
-  // The spoon illustration is optional; if the asset is missing, hide it
-  // instead of showing a broken-image box.
-  const [spoonFailed, setSpoonFailed] = useState(false);
+  const root = useRef<HTMLElement>(null);
 
+  // Calm reveal: each marked block fades up once, then rests fully opaque
+  // with no transform. Without JS or with reduced motion, everything shows.
   useEffect(() => {
-    const root = founderNote.current;
-    if (!root) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const letter = root.querySelector<HTMLElement>("blockquote");
-    if (!letter) return;
-    const words = Array.from(letter.querySelectorAll<HTMLElement>("[data-note-word]"));
+    const section = root.current;
+    if (!section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = Array.from(section.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const pending = items.filter(item => item.getBoundingClientRect().top > window.innerHeight * 0.92);
+    if (!pending.length) return;
+    section.dataset.armed = "";
     let frame = 0;
-    let disposed = false;
-    let spoonTween: { kill: () => void } | undefined;
-    const update = () => {
+    // Reveal every pending block whose top has entered the lower viewport,
+    // including ones skipped past by a fast jump or anchor link.
+    const check = () => {
       frame = 0;
-      if (disposed) return;
-      const bounds = letter.getBoundingClientRect();
-      const scrollProgress = Math.max(0, Math.min(1,
-        (window.innerHeight * .85 - bounds.top) / (bounds.height + window.innerHeight * .3)));
-      const revealedWords = scrollProgress * (words.length + 3);
-      words.forEach((word, index) => {
-        const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, (revealedWords - index) / 3));
-        word.style.opacity = String(.18 + progress * .82);
-      });
+      const line = window.innerHeight * 0.92;
+      for (let i = pending.length - 1; i >= 0; i--) {
+        if (pending[i].getBoundingClientRect().top < line) {
+          pending[i].dataset.shown = "";
+          pending.splice(i, 1);
+        }
+      }
+      if (!pending.length) window.removeEventListener("scroll", schedule);
     };
-    const schedule = () => { if (!frame && !disposed) frame = requestAnimationFrame(update); };
-    const resize = new ResizeObserver(schedule);
-    resize.observe(root);
-    schedule();
-    document.fonts.ready.then(schedule);
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    items.forEach(item => { if (!pending.includes(item)) item.dataset.shown = ""; });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    reduced.addEventListener("change", schedule);
-
-    loadHeroMotion()
-      .then(({ gsap, ScrollTrigger }) => {
-        if (disposed || reduced.matches || !spoonRef.current) return;
-        gsap.registerPlugin(ScrollTrigger);
-        spoonTween = gsap.to(spoonRef.current, {
-          x: "25%",
-          ease: "power1.out",
-          scrollTrigger: {
-            trigger: root,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5,
-          },
-        });
-        ScrollTrigger.refresh();
-      })
-      .catch(() => {
-        /* Content remains visible if GSAP fails to load. */
-      });
-
     return () => {
-      disposed = true;
       cancelAnimationFrame(frame);
-      spoonTween?.kill();
-      resize.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      reduced.removeEventListener("change", schedule);
-      root.querySelectorAll<HTMLElement>("[data-note-word]").forEach(word => {
-        word.style.removeProperty("opacity");
-      });
+      delete section.dataset.armed;
+      items.forEach(item => { delete item.dataset.shown; });
     };
   }, []);
+
   return (
-    <section id="philosophy" className={styles.section} aria-labelledby="origin-heading">
+    <section ref={root} id="philosophy" className={styles.section} aria-labelledby="philosophy-heading">
       <div className="site-container">
-        <header ref={founderNote} className={styles.founderIntro}>
-          <div className={styles.founderTop}>
-            <div>
-              <SplitReveal as="h2" id="origin-heading" className="section-title">A note from our founders</SplitReveal>
-            </div>
-            {!spoonFailed && (
-              <div className={styles.spoonWrap} aria-hidden="true" data-section-reveal>
-                <Image
-                  ref={spoonRef}
-                  src="/spices/ingredients/Gemini_Generated_Image_spoon.png"
-                  alt=""
-                  width={3759}
-                  height={1048}
-                  className={styles.spoonImage}
-                  onError={() => setSpoonFailed(true)}
-                />
+        <div className={styles.banner}>
+          <div className={styles.copy}>
+            <svg className={styles.quoteMark} viewBox="0 0 48 36" aria-hidden="true" focusable="false" data-reveal>
+              <path d="M0 36V22.6C0 9.9 6.6 2.3 19.8 0l1.9 4.6C14.4 6.4 10.6 10.4 10.4 16.6H20V36H0Zm27.6 0V22.6C27.6 9.9 34.2 2.3 47.4 0l1.9 4.6c-7.3 1.8-11.1 5.8-11.3 12h9.6V36H27.6Z" />
+            </svg>
+            <h2 id="philosophy-heading" className={styles.quote} data-reveal>
+              Food should be pure, flavourful and <em>nourishing.</em>
+            </h2>
+            <p className={styles.sub} data-reveal>
+              India’s spice tradition deserves to reach every kitchen exactly as it should taste.
+            </p>
+            <ul className={styles.points} aria-label="Our approach" data-reveal>
+              {POINTS.map(point => (
+                <li key={point}>
+                  <Check size={14} strokeWidth={2.4} aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <div className={styles.foot} data-reveal>
+              <div className={styles.sign}>
+                <Image src={BRAND.crest} alt="" width={420} height={243} className={styles.crest} />
+                <span>
+                  <span className={styles.signName}>The Founders</span>
+                  <span className={styles.signBrand}>Monarch Flavor</span>
+                </span>
               </div>
-            )}
+              <div className={styles.ctas}>
+                <Link href="/shop" className={styles.primary}>
+                  Shop the range <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link href="/about-us" className={styles.secondary}>Read our story</Link>
+              </div>
+            </div>
           </div>
-          <figure className={styles.founderCard}>
-            <span className={styles.quoteMark} aria-hidden="true">&ldquo;</span>
-            <blockquote className={styles.founderLetter}>
-              <p data-note-text className={styles.revealParagraph}>{"We started Monarch Flavor because we believe food should be pure, flavourful and nourishing. India’s spice tradition is one of the world’s oldest and richest culinary heritages, and it deserves to reach every kitchen exactly as it should taste.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
-              <p data-note-text className={styles.revealParagraph}>{"So we combine that centuries-old heritage with modern standards of quality, hygiene and packaging. We select spices for their aroma, colour, texture and flavour, with no added fillers or artificial colours.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
-              <p data-note-text className={styles.revealParagraph}>{"Whether it is a Regal Heritage masala or an Organic whole spice, our approach stays the same: preserve the essential oils, check every batch, and pack it fresh in a glass jar, refill pouch or box.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
-              <p data-note-text className={styles.revealParagraph}>{"From home cooks to retailers, wholesalers and export partners, thank you for bringing Monarch Flavor into your kitchen and onto your shelves. We look forward to sharing the taste of Bharat with you.".split(" ").map((word, index) => <span key={index}><span data-note-word className={styles.revealWord}>{word}</span>{" "}</span>)}</p>
-            </blockquote>
-            <figcaption className={styles.founderFooter}>
-              <div className={styles.founderSignature}><strong>With gratitude,</strong><span>The Founders, Monarch Flavor</span></div>
-              <span className={styles.founderPromise}><span aria-hidden="true" />Rooted in Heritage. Defined by Excellence.</span>
-            </figcaption>
+          <figure className={styles.photo}>
+            <Image
+              src="/spices/plates/journey-pack.webp"
+              alt="Monarch Flavor turmeric, red chilli, coriander, cumin and black pepper in glass jars"
+              width={960}
+              height={720}
+              sizes="(min-width: 1024px) 620px, 92vw"
+              className={styles.photoImage}
+            />
           </figure>
-        </header>
+        </div>
       </div>
     </section>
   );

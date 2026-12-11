@@ -46,23 +46,23 @@ export default function ShippingReturnsPage() {
 
           {/* Quick Highlight Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
-            <div className="p-5 rounded-2xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col gap-2">
+            <div className="p-5 rounded-[var(--radius-lg)] bg-white border border-[#e4e1dc] shadow-[var(--shadow-card)] flex flex-col gap-2">
               <Truck className="w-6 h-6 text-[#2b0711]" />
-              <h3 className="font-bold text-[#30241e] text-base">Home Delivery</h3>
+              <h3 className="font-semibold text-[#30241e] text-base">Home Delivery</h3>
               <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
                 Standard (3 to 6 working days) or Express (1 to 3 working days) across India.
               </p>
             </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col gap-2">
+            <div className="p-5 rounded-[var(--radius-lg)] bg-white border border-[#e4e1dc] shadow-[var(--shadow-card)] flex flex-col gap-2">
               <ShieldCheck className="w-6 h-6 text-[#2b0711]" />
-              <h3 className="font-bold text-[#30241e] text-base">Packed Fresh</h3>
+              <h3 className="font-semibold text-[#30241e] text-base">Packed Fresh</h3>
               <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
                 Every batch is checked for moisture, purity, colour and aroma before it is sealed.
               </p>
             </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#e4e1dc] shadow-sm flex flex-col gap-2">
+            <div className="p-5 rounded-[var(--radius-lg)] bg-white border border-[#e4e1dc] shadow-[var(--shadow-card)] flex flex-col gap-2">
               <RefreshCw className="w-6 h-6 text-[#2b0711]" />
-              <h3 className="font-bold text-[#30241e] text-base">Order Issues</h3>
+              <h3 className="font-semibold text-[#30241e] text-base">Order Issues</h3>
               <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
                 Damaged, leaking or incorrect packs are replaced or refunded after we review your report.
               </p>
@@ -72,7 +72,7 @@ export default function ShippingReturnsPage() {
           {/* Detailed Policy Sections */}
           <div className="space-y-10 text-sm sm:text-base leading-relaxed text-[#40342e]">
             {/* 1. Customer delivery */}
-            <section className="bg-white p-7 sm:p-9 rounded-3xl border border-[#e4e1dc] shadow-sm space-y-4">
+            <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
               <div className="flex items-center gap-3 text-[#2b0711]">
                 <Package className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Delivery for Home Customers</h2>
@@ -89,7 +89,7 @@ export default function ShippingReturnsPage() {
             </section>
 
             {/* 2. Trade, wholesale and export */}
-            <section className="bg-white p-7 sm:p-9 rounded-3xl border border-[#e4e1dc] shadow-sm space-y-4">
+            <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
               <div className="flex items-center gap-3 text-[#2b0711]">
                 <FileText className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Retail, Wholesale &amp; Export Orders</h2>
@@ -106,7 +106,7 @@ export default function ShippingReturnsPage() {
             </section>
 
             {/* 3. Returns */}
-            <section className="bg-white p-7 sm:p-9 rounded-3xl border border-[#e4e1dc] shadow-sm space-y-4">
+            <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
               <div className="flex items-center gap-3 text-[#2b0711]">
                 <RefreshCw className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Returns, Replacements &amp; Quality Concerns</h2>
@@ -122,7 +122,7 @@ export default function ShippingReturnsPage() {
             </section>
 
             {/* 4. Contact */}
-            <section className="bg-white p-7 sm:p-9 rounded-3xl border border-[#e4e1dc] shadow-sm space-y-4">
+            <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
               <div className="flex items-center gap-3 text-[#2b0711]">
                 <Clock className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Questions About an Order</h2>
@@ -134,9 +134,9 @@ export default function ShippingReturnsPage() {
           </div>
 
           {/* Action CTA Block */}
-          <div className="mt-14 p-8 sm:p-10 rounded-3xl bg-[#2b0711] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="mt-14 p-8 sm:p-10 rounded-[var(--radius-lg)] bg-[#2b0711] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold">Ready to order?</h3>
+              <h3 className="text-xl sm:text-2xl font-semibold">Ready to order?</h3>
               <p className="mt-2 text-white/80 text-sm max-w-md">
                 Use the order form for home, retail, wholesale or export orders, and we will confirm availability, pricing and delivery.
               </p>
@@ -144,13 +144,13 @@ export default function ShippingReturnsPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 onClick={() => handleOpenQuoteModal("Full Monarch Flavor spice range")}
-                className="px-6 py-3 rounded-full bg-white text-[#2b0711] font-bold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
+                className="px-6 py-3 rounded-full bg-white text-[#2b0711] font-semibold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
               >
                 Open Order Form
               </button>
               <Link
                 href="/contact"
-                className="px-6 py-3 rounded-full border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors inline-flex items-center gap-1.5"
+                className="px-6 py-3 rounded-[var(--radius)] border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors inline-flex items-center gap-1.5"
               >
                 <span>Contact Us</span>
                 <ArrowUpRight className="w-4 h-4" />

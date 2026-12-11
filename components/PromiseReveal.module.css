@@ -5,26 +5,56 @@
   z-index: 10;
 }
 
+/* The stage is one screen tall while it is pinned: the copy sits in the
+   middle and the proof row closes the frame at the bottom. */
 .stage {
   min-height: min(calc(100svh - var(--nav-h)), 820px);
   display: flex;
-  align-items: center;
-  padding: var(--section-space) var(--gutter);
+  flex-direction: column;
+  padding: clamp(40px, 7vh, 88px) var(--gutter) clamp(20px, 3.5vh, 36px);
 }
 
 .inner {
   width: 100%;
   max-width: var(--container);
-  margin: 0 auto;
+  margin: auto;
+}
+
+.proof {
+  width: 100%;
+  max-width: var(--container);
+  margin: clamp(28px, 4vh, 48px) auto 0;
+  padding: 18px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 32px;
+  border-top: 1px solid var(--line, #dedad3);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted, #75675d);
+}
+
+.proof li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tick {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--gold-deep, #9c6d26);
 }
 
 .copy {
   font-family: var(--font-heading);
-  font-size: clamp(28px, 3.45vw, 52px);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-size: clamp(26px, min(3.2vw, 5.6vh), 48px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.012em;
   color: #18231e;
   margin: 18px 0 0;
 }
@@ -38,7 +68,7 @@
 .accent {
   color: var(--gold-deep, #9c6d26);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   opacity: 0.22;
 }
 
@@ -56,7 +86,7 @@
   border-radius: 9999px;
   overflow: hidden;
   border: 1px solid rgba(43, 7, 17, 0.14);
-  box-shadow: 0 6px 18px rgba(43, 7, 17, 0.1);
+  box-shadow: var(--shadow-card);
   opacity: 0;
   will-change: width, margin-right, opacity, transform;
 }
@@ -72,7 +102,12 @@
 @media (max-width: 767px) {
   .stage {
     min-height: auto;
-    padding: var(--section-space) var(--gutter);
+    padding: var(--section-space) var(--gutter) clamp(40px, 10vw, 56px);
+  }
+
+  .proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 12.5px;
   }
 
   .copy {

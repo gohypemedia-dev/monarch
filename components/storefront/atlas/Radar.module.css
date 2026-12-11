@@ -1,0 +1,39 @@
+.radar {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.grid,
+.gridOuter {
+  fill: none;
+  stroke: rgba(120, 88, 50, 0.16);
+  stroke-width: 1;
+}
+.gridOuter {
+  fill: rgba(255, 250, 240, 0.7);
+  stroke: rgba(120, 88, 50, 0.3);
+}
+.axis {
+  stroke: rgba(120, 88, 50, 0.16);
+  stroke-width: 1;
+}
+.shape {
+  fill-opacity: 0.42;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.dot {
+  stroke: #fffdf9;
+  stroke-width: 1.6;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  fill: #4a3a30;
+}
+.value {
+  font-weight: 600;
+  fill: #2a0c10;
+  font-variant-numeric: tabular-nums;
+}

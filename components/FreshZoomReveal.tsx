@@ -3,8 +3,11 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { loadHeroMotion } from "./heroMotion";
 import styles from "./FreshZoomReveal.module.css";
+import { SPICES } from "@/data/spices";
 
 const LETTERS = ["O", "R", "G", "A", "N", "I", "C"];
+
+const ORGANIC_COUNT = SPICES.filter(spice => spice.line === "Organic").length;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -15,6 +18,7 @@ export default function FreshZoomReveal() {
   const maskRef = useRef<HTMLDivElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -23,7 +27,8 @@ export default function FreshZoomReveal() {
     const mask = maskRef.current;
     const word = wordRef.current;
     const caption = captionRef.current;
-    if (!section || !stage || !photo || !mask || !word || !caption) return;
+    const intro = introRef.current;
+    if (!section || !stage || !photo || !mask || !word || !caption || !intro) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) {
@@ -33,14 +38,16 @@ export default function FreshZoomReveal() {
 
     photo.play().catch(() => { /* Autoplay muted video when permitted. */ });
 
-    // Letters rise in sequence once the word itself is well inside the screen,
-    // so the entrance is actually seen; scrolling back above resets it to replay.
+    // Letters rise in sequence as soon as the word's top edge comes on screen.
+    // (Waiting until it was 80% up the screen left the whole stage, a full
+    // viewport of plain cream veil, empty while it scrolled in.) Scrolling
+    // back above resets it to replay.
     const checkEntrance = () => {
       const rect = word.getBoundingClientRect();
       const vh = window.innerHeight;
-      if (rect.top < vh * 0.8 && rect.bottom > 0) {
+      if (rect.top < vh * 0.98 && rect.bottom > 0) {
         stage.dataset.entered = "true";
-      } else if (rect.top > vh) {
+      } else if (stage.getBoundingClientRect().top > vh) {
         delete stage.dataset.entered;
       }
     };
@@ -64,6 +71,8 @@ export default function FreshZoomReveal() {
       // The video eases out of a slight push-in as it is revealed.
       const photoScale = 1.14 - smooth(clamp01(p / 0.9)) * 0.14;
       photo.style.transform = `scale(${photoScale.toFixed(4)})`;
+
+      intro.style.opacity = (1 - smooth(clamp01((p - 0.04) / 0.16))).toFixed(3);
 
       const capEase = smooth(clamp01((p - 0.82) / 0.14));
       caption.style.opacity = capEase.toFixed(3);
@@ -187,10 +196,17 @@ export default function FreshZoomReveal() {
           </span>
         </div>
 
+        {/* Frames the word while the stage scrolls in, so its top half never
+            reads as an empty band; fades away once the zoom begins. */}
+        <div ref={introRef} className={styles.intro}>
+          <p className={styles.introTitle}>The organic collection</p>
+          <p className={styles.introNote}>{ORGANIC_COUNT} naturally cultivated spices</p>
+        </div>
+
         <div ref={captionRef} className={styles.caption}>
           <h2 className={styles.captionTitle}>Freshness sealed</h2>
           <p className={styles.captionCopy}>
-            Milled fresh in small batches to lock in colour, oil and aroma.
+            Milled for aroma and colour, then sealed in glass jars, refill pouches and boxes to keep their fragrance.
           </p>
         </div>
       </div>

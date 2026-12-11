@@ -2,7 +2,7 @@
    --fill and a few inline styles by GSAP; everything else eases in CSS. */
 .knob {
   --fill: 0deg;
-  background: conic-gradient(#faf8f5 var(--fill), rgba(255, 255, 255, 0.12) 0deg 330deg, transparent 330deg);
+  background: conic-gradient(#fdfcfa var(--fill), rgba(255, 255, 255, 0.12) 0deg 330deg, transparent 330deg);
 }
 
 /* The pouch tips while it pours and settles back when the jar stops filling. */

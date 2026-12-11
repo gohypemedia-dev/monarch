@@ -171,8 +171,8 @@ export default function AboutHeroSection({ onOpenQuoteModal }: AboutHeroSectionP
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
             {/* Our Mission */}
             <div>
-              <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#2b0711] tracking-tight">
-                Our Mission
+              <h2 className="font-serif font-medium text-2xl sm:text-3xl lg:text-[34px] text-[#2b0711] tracking-tight">
+                Our mission
               </h2>
               <div className="w-full h-[2px] bg-[#2b0711] mt-2.5 mb-4" />
               <p className="font-sans text-[15px] sm:text-base lg:text-[17px] text-[#262820] leading-[1.85]">
@@ -182,8 +182,8 @@ export default function AboutHeroSection({ onOpenQuoteModal }: AboutHeroSectionP
 
             {/* Our Vision */}
             <div>
-              <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] text-[#2b0711] tracking-tight">
-                Our Vision
+              <h2 className="font-serif font-medium text-2xl sm:text-3xl lg:text-[34px] text-[#2b0711] tracking-tight">
+                Our vision
               </h2>
               <div className="w-full h-[2px] bg-[#2b0711] mt-2.5 mb-4" />
               <p className="font-sans text-[15px] sm:text-base lg:text-[17px] text-[#262820] leading-[1.85]">

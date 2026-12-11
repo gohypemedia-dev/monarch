@@ -56,16 +56,16 @@ const COUNTRIES = [
   "Belgium",
   "Spain",
   "Turkey",
-  "Other International Market",
+  "Other international market",
 ];
 
 const INPUT_CLS =
-  "w-full px-4 py-3 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#2b0711] focus:ring-2 focus:ring-[#2b0711]/10 outline-none transition-all duration-200 text-[#1C1A16] placeholder:text-[#B5A99E] text-[13.5px] font-sans";
+  "w-full px-4 py-3 rounded-[var(--radius-sm)] border border-[#e3dfd9] bg-[#fdfcfa] hover:border-[#C9B8AD] focus:bg-white focus:border-[#2b0711] focus:ring-2 focus:ring-[#2b0711]/10 outline-none transition-all duration-200 text-[#1C1A16] placeholder:text-[#B5A99E] text-[13.5px] font-sans";
 
 const SELECT_CLS =
-  "w-full px-4 py-3 pr-11 rounded-2xl border border-[#e3dfd9] bg-[#faf8f5] hover:border-[#C9B8AD] focus:bg-white focus:border-[#2b0711] focus:ring-2 focus:ring-[#2b0711]/10 outline-none transition-all duration-200 text-[#1C1A16] text-[13.5px] font-sans appearance-none cursor-pointer";
+  "w-full px-4 py-3 pr-11 rounded-[var(--radius-sm)] border border-[#e3dfd9] bg-[#fdfcfa] hover:border-[#C9B8AD] focus:bg-white focus:border-[#2b0711] focus:ring-2 focus:ring-[#2b0711]/10 outline-none transition-all duration-200 text-[#1C1A16] text-[13.5px] font-sans appearance-none cursor-pointer";
 
-const LABEL_CLS = "block text-[12.5px] font-semibold text-[#4A3F38] mb-2 tracking-wide uppercase font-sans";
+const LABEL_CLS = "block text-[12.5px] font-semibold text-[#4A3F38] mb-2 font-sans";
 
 export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps) {
   const [formData, setFormData] = useState({
@@ -92,7 +92,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
   return (
     <section
       id="contact-section"
-      className="relative w-full bg-[#faf8f4] pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-hidden"
+      className="relative w-full bg-[#fdfcfa] pt-28 sm:pt-36 pb-24 sm:pb-32 overflow-hidden"
       aria-labelledby="contact-heading"
     >
       {/* ════════════════════════════════
@@ -147,9 +147,9 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
         <div className="text-center max-w-[680px] mx-auto mb-16 sm:mb-20">
           <h1
             id="contact-heading"
-            className="font-serif font-bold text-[clamp(36px,5vw,62px)] leading-[1.08] tracking-tight text-[#1C1A16] mb-4"
+            className="font-serif font-medium text-[clamp(36px,5vw,62px)] leading-[1.08] tracking-tight text-[#1C1A16] mb-4"
           >
-            Get In Touch <span className="text-[#2b0711]">With Us</span>
+            Get in touch <span className="text-[#2b0711]">with us</span>
           </h1>
 
           <p className="text-[15px] sm:text-[16px] text-[#6B6059] leading-[1.7] font-sans">
@@ -173,7 +173,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                 alt="Monarch Flavor Everywhere, The Regal Taste of Bharat"
                 fill
                 priority
-                className="object-contain drop-shadow-[0_28px_56px_rgba(43, 7, 17,0.12)]"
+                className="object-contain drop-shadow-[0_28px_56px_rgba(43,7,17,0.12)]"
                 sizes="240px"
               />
             </div>
@@ -181,19 +181,19 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
             {/* Trust props — flat list, no card */}
             <div className="w-full space-y-6">
               {[
-                { Icon: Headphones, title: "Need Help?", desc: "We're here to assist you" },
-                { Icon: Zap, title: "Clear Next Steps", desc: "Availability, pricing and samples" },
-                { Icon: ShieldCheck, title: "FSSAI Registered", desc: "Home, retail, wholesale and export" },
+                { Icon: Headphones, title: "Need help?", desc: "We're here to assist you" },
+                { Icon: Zap, title: "Clear next steps", desc: "Availability, pricing and samples" },
+                { Icon: ShieldCheck, title: "FSSAI registered", desc: "Home, retail, wholesale and export" },
               ].map(({ Icon, title, desc }, i, arr) => (
                 <div
                   key={title}
                   className={`flex items-center gap-4${i < arr.length - 1 ? " pb-6 border-b border-[#e6e3de]" : ""}`}
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#f0eeec] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-[var(--radius)] bg-[#f0eeec] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-[#2b0711]" strokeWidth={2} />
                   </div>
                   <div>
-                    <h3 className="font-sans font-bold text-[14.5px] text-[#1C1A16]">{title}</h3>
+                    <h3 className="font-sans font-semibold text-[14.5px] text-[#1C1A16]">{title}</h3>
                     <p className="font-sans text-[13px] text-[#8A7E76] mt-0.5">{desc}</p>
                   </div>
                 </div>
@@ -219,7 +219,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                   >
                     <Icon className="w-4 h-4 text-[#9A8C83] shrink-0 group-hover:text-[#2b0711] transition-colors" strokeWidth={2} />
                     <div>
-                      <p className="text-[11px] text-[#9A8C83] font-sans uppercase tracking-widest font-semibold">{label}</p>
+                      <p className="text-[11px] text-[#9A8C83] font-sans font-semibold">{label}</p>
                       <p className="text-[13.5px] text-[#1C1A16] font-sans font-medium group-hover:text-[#2b0711] transition-colors">{value}</p>
                     </div>
                   </Tag>
@@ -232,21 +232,16 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               RIGHT PANEL — FORM CARD
               ══════════════════════════════════════ */}
           <div>
-            <div className="bg-white rounded-[32px] border border-[#e5e1dc] shadow-[0_24px_72px_-16px_rgba(70,30,20,0.09),0_4px_16px_-4px_rgba(70,30,20,0.04)] overflow-hidden">
+            <div className="bg-white rounded-[var(--radius-lg)] border border-[#e5e1dc] shadow-[var(--shadow-card)] overflow-hidden">
               {/* Card header bar */}
-              <div className="bg-gradient-to-r from-[#f7f3ee] to-[#faf8f5] border-b border-[#e5e1dc] px-8 sm:px-10 py-5 flex items-center justify-between">
+              <div className="bg-gradient-to-r from-[#f7f3ee] to-[#fdfcfa] border-b border-[#e5e1dc] px-8 sm:px-10 py-5 flex items-center justify-between">
                 <div>
                   <h2 className="font-serif text-2xl font-medium text-[#30241e]">
-                    Spice Enquiry Form
+                    Spice enquiry form
                   </h2>
                   <p className="text-[12.5px] text-[#8A7E76] font-sans mt-0.5">
                     Fields marked <span className="text-[#991B1B] font-semibold">*</span> are required
                   </p>
-                </div>
-                <div className="flex gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-[#ddd9d2]" />
-                  <span className="w-3 h-3 rounded-full bg-[#dbd6cf]" />
-                  <span className="w-3 h-3 rounded-full bg-[#C5D9B5]" />
                 </div>
               </div>
 
@@ -258,10 +253,10 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                       <div className="w-20 h-20 rounded-full bg-[#F0FAF2] flex items-center justify-center">
                         <CheckCircle2 className="w-9 h-9 text-[#2b0711]" strokeWidth={2} />
                       </div>
-                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2b0711] text-white text-[10px] flex items-center justify-center font-bold">✓</span>
+                      <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#2b0711] text-white text-[10px] flex items-center justify-center font-semibold">✓</span>
                     </div>
-                    <h3 className="font-serif font-bold text-[26px] text-[#1C1A16] mb-3">
-                      Enquiry Received!
+                    <h3 className="font-serif font-medium text-[26px] text-[#1C1A16] mb-3">
+                      Enquiry received
                     </h3>
                     <p className="text-[14.5px] text-[#6B6059] max-w-sm mx-auto leading-relaxed mb-2 font-sans">
                       Thank you, <strong className="text-[#1C1A16]">{formData.name}</strong>. Our team has your enquiry about
@@ -275,7 +270,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     <button
                       type="button"
                       onClick={() => setIsSubmitted(false)}
-                      className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-[13.5px] font-semibold text-[#2b0711] border-2 border-[#2b0711]/25 hover:border-[#2b0711]/50 hover:bg-[#2b0711]/5 transition-all cursor-pointer font-sans"
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-[var(--radius)] text-[13.5px] font-semibold text-[#2b0711] border-2 border-[#2b0711]/25 hover:border-[#2b0711]/50 hover:bg-[#2b0711]/5 transition-all cursor-pointer font-sans"
                     >
                       Send another enquiry
                     </button>
@@ -288,7 +283,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       <div>
                         <label htmlFor="contact-name" className={LABEL_CLS}>
-                          Name <span className="text-[#991B1B] normal-case tracking-normal">*</span>
+                          Name <span className="text-[#991B1B]">*</span>
                         </label>
                         <input
                           id="contact-name"
@@ -302,7 +297,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                       </div>
                       <div>
                         <label htmlFor="contact-company" className={LABEL_CLS}>
-                          Company / Shop <span className="text-[#9A8C83] normal-case tracking-normal font-normal">(optional)</span>
+                          Company or shop <span className="text-[#9A8C83] font-normal">(optional)</span>
                         </label>
                         <input
                           id="contact-company"
@@ -319,7 +314,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       <div>
                         <label htmlFor="contact-email" className={LABEL_CLS}>
-                          Email <span className="text-[#991B1B] normal-case tracking-normal">*</span>
+                          Email <span className="text-[#991B1B]">*</span>
                         </label>
                         <input
                           id="contact-email"
@@ -333,7 +328,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                       </div>
                       <div>
                         <label htmlFor="contact-country" className={LABEL_CLS}>
-                          Country <span className="text-[#991B1B] normal-case tracking-normal">*</span>
+                          Country <span className="text-[#991B1B]">*</span>
                         </label>
                         <div className="relative">
                           <select
@@ -357,7 +352,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                     {/* Row 3: Product */}
                     <div>
                       <label htmlFor="contact-product" className={LABEL_CLS}>
-                        What Is This About? <span className="text-[#991B1B] normal-case tracking-normal">*</span>
+                        What is this about? <span className="text-[#991B1B]">*</span>
                       </label>
                       <div className="relative">
                         <select
@@ -406,7 +401,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="relative shrink-0 group overflow-hidden px-8 py-3.5 rounded-full bg-[#680615] hover:bg-[#550512] text-white font-semibold text-[14px] flex items-center gap-2.5 shadow-[0_6px_20px_rgba(104,6,21,0.28)] hover:shadow-[0_8px_28px_rgba(104,6,21,0.38)] transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed font-sans"
+                        className="relative shrink-0 group overflow-hidden px-8 py-3.5 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#3a0b19] text-white font-semibold text-[14px] flex items-center gap-2.5 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed font-sans"
                       >
                         {/* Shimmer on hover */}
                         <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none" />
@@ -420,7 +415,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                           </span>
                         ) : (
                           <>
-                            Send Enquiry
+                            Send enquiry
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" strokeWidth={2.5} />
                           </>
                         )}

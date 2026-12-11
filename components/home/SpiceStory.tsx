@@ -222,14 +222,10 @@ export default function SpiceStory() {
               clipPath: "inset(0% 0% 0% 0%)", ease: "none",
               scrollTrigger: inside(panel, { end: "left 25%", scrub: true }),
             });
-            gsap.fromTo(frame.querySelector("img"), { scale: 1.3, xPercent: -8 }, {
-              scale: 1, xPercent: 8, ease: "none", scrollTrigger: inside(panel, { scrub: true }),
+            gsap.fromTo(frame.querySelector("img"), { scale: 1.14, xPercent: -5 }, {
+              scale: 1.02, xPercent: 5, ease: "none", scrollTrigger: inside(panel, { scrub: true }),
             });
           }
-
-          // The ring of words on the round button turns as the story moves.
-          const ring = section.querySelector("[data-ring]");
-          if (ring) gsap.to(ring, { rotation: 240, ease: "none", scrollTrigger: inside(ring.closest("[data-panel]")!, { scrub: true }) });
 
           // Phones: the route panel is several screens wide, so its title stays
           // on screen while the rest of the panel slides past (it moves against
@@ -291,7 +287,6 @@ export default function SpiceStory() {
         <div data-panel className={`${styles.panel} ${styles.concept}`}>
           <Image data-depth="0.6" src={spiceImg.ingredient("m02", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 22vw, 32vw" className={`${styles.decor} ${styles.decorTopLeft} spice-sway`} />
           <Image data-depth="1" src={spiceImg.ingredient("m05", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 24vw, 36vw" className={`${styles.decor} ${styles.decorBottomRight} spice-drift`} style={{ animationDelay: "-3s" }} />
-          <p data-fade className={styles.eyebrow}>Our story</p>
           <Letters as="h2" className={styles.statement}>{ABOUT.headline}</Letters>
           <p data-fade className={styles.body}>{ABOUT.story[0]}</p>
           <Image data-fade src={BRAND.crest} alt="" width={420} height={243} className={styles.mark} />
@@ -299,7 +294,6 @@ export default function SpiceStory() {
 
         {/* 2 · Giant words */}
         <div data-panel className={`${styles.panel} ${styles.words}`}>
-          <Letters as="p" className={styles.sideLabel}>Bharat</Letters>
           <p className={styles.bigWords} aria-label="Regal heritage, organic purity">
             <span data-word className={styles.word}>Regal</span>
             <span data-word className={`${styles.word} ${styles.wordIndent}`}>Heritage</span>
@@ -318,10 +312,6 @@ export default function SpiceStory() {
             <p data-fade className={styles.body}>{ABOUT.story[2]}</p>
           </div>
           <Link href="/shop" className={styles.circle} data-fade>
-            <svg data-ring className={styles.ring} viewBox="0 0 200 200" aria-hidden="true">
-              <defs><path id="mf-story-ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
-              <text><textPath href="#mf-story-ring" textLength="510">PURE · AROMATIC · NATURAL · MONARCH FLAVOR · </textPath></text>
-            </svg>
             <span className={styles.circleLabel}>Explore<br />the spices</span>
           </Link>
         </div>

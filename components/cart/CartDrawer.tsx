@@ -70,7 +70,7 @@ export default function CartDrawer() {
             </span>
             <p className="font-serif text-2xl text-[#1f1a16]">Your {noun} is empty.</p>
             <p className="text-sm text-[#75675d] max-w-[280px]">{buyer.blurb}</p>
-            <Link href="/shop" onClick={cart.close} className="mt-2 px-6 py-3 rounded-full bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">
+            <Link href="/shop" onClick={cart.close} className="mt-2 px-6 py-3 rounded-[var(--radius)] shadow-[var(--shadow-card)] bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">
               Browse spices
             </Link>
           </div>
@@ -95,10 +95,10 @@ export default function CartDrawer() {
               )}
             </div>
 
-            <ul className="flex-1 overflow-y-auto px-6 py-2 divide-y divide-[#e7e4e0]" data-lenis-prevent>
+            <ul className="flex-1 overflow-y-auto px-6 py-4 space-y-3" data-lenis-prevent>
               {cart.lines.map(line => (
-                <li key={line.key} className="flex gap-4 py-4">
-                  <Link href={`/shop/${line.slug}`} onClick={cart.close} className="relative shrink-0 w-20 h-20 rounded-xl bg-gradient-to-b from-[#f8f6f2] to-[#ebe9e5] border border-[#e6e3de]">
+                <li key={line.key} className="flex gap-4 p-3 rounded-[var(--radius-lg)] bg-white border border-[#ece8e2] shadow-[var(--shadow-xs)]">
+                  <Link href={`/shop/${line.slug}`} onClick={cart.close} className="relative shrink-0 w-20 h-20 overflow-hidden rounded-[var(--radius)] bg-gradient-to-b from-[#f8f6f2] to-[#ebe9e5]">
                     <Image src={line.image} alt="" fill sizes="80px" className="object-contain p-1.5" />
                   </Link>
                   <div className="flex-1 min-w-0">
@@ -113,12 +113,12 @@ export default function CartDrawer() {
                       <p className="text-sm font-semibold text-[#1f1a16] tabular-nums lining-nums whitespace-nowrap">{money(line.lineTotal)}</p>
                     </div>
                     <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-full border border-[#d9d4cc] bg-white">
-                        <button type="button" aria-label={`Decrease ${line.name}`} onClick={() => cart.setQty(line.key, line.qty - 1)} className="grid place-items-center w-9 h-9 text-[#2b0711] hover:bg-[#2b0711]/5 rounded-full cursor-pointer">
+                      <div className="inline-flex items-center rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white">
+                        <button type="button" aria-label={`Decrease ${line.name}`} onClick={() => cart.setQty(line.key, line.qty - 1)} className="grid place-items-center w-9 h-9 text-[#2b0711] hover:bg-[#2b0711]/5 rounded-[var(--radius-sm)] cursor-pointer">
                           <Minus size={14} />
                         </button>
                         <span className="min-w-7 px-1 text-center text-sm tabular-nums lining-nums" aria-live="polite">{line.qty}</span>
-                        <button type="button" aria-label={`Increase ${line.name}`} disabled={line.qty >= maxQty(role)} onClick={() => cart.setQty(line.key, line.qty + 1)} className="grid place-items-center w-9 h-9 text-[#2b0711] hover:bg-[#2b0711]/5 rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                        <button type="button" aria-label={`Increase ${line.name}`} disabled={line.qty >= maxQty(role)} onClick={() => cart.setQty(line.key, line.qty + 1)} className="grid place-items-center w-9 h-9 text-[#2b0711] hover:bg-[#2b0711]/5 rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                           <Plus size={14} />
                         </button>
                       </div>
@@ -137,7 +137,7 @@ export default function CartDrawer() {
               ))}
             </ul>
 
-            <footer className="px-6 py-5 border-t border-[#dedad3] bg-[#faf8f4]">
+            <footer className="px-6 py-5 border-t border-[#dedad3] bg-[#fdfcfa]">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-[#5d5148]">{buyer.quote ? "Indicative total" : "Subtotal"}</span>
                 <span className="font-serif text-2xl text-[#1f1a16] tabular-nums lining-nums">{money(cart.subtotal)}</span>
@@ -151,7 +151,7 @@ export default function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={cart.close}
-                  className="mt-4 flex items-center justify-center w-full py-3.5 rounded-full bg-[#2b0711] hover:bg-[#1f050c] text-white text-[15px] font-semibold transition-colors"
+                  className="mt-4 flex items-center justify-center w-full py-3.5 rounded-[var(--radius)] shadow-[var(--shadow-card)] bg-[#2b0711] hover:bg-[#1f050c] text-white text-[15px] font-semibold transition-colors"
                 >
                   {buyer.quote ? "Request a quotation" : `Checkout · ${money(cart.subtotal)}`}
                 </Link>

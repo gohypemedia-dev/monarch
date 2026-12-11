@@ -49,7 +49,7 @@
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: #faf8f5;
+  color: #fdfcfa;
   font-variant-numeric: tabular-nums;
 }
 
@@ -80,14 +80,14 @@
 }
 
 .navArrow:hover {
-  background: #faf8f5;
+  background: #fdfcfa;
   color: #1a040a;
-  border-color: #faf8f5;
+  border-color: #fdfcfa;
   transform: scale(1.06);
 }
 
 .navArrow:focus-visible {
-  outline: 2px solid #faf8f5;
+  outline: 2px solid #fdfcfa;
   outline-offset: 4px;
 }
 
@@ -116,7 +116,7 @@
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #faf8f5;
+  color: #fdfcfa;
 }
 
 .title {
@@ -164,8 +164,8 @@
 }
 
 .primaryBtn:hover {
-  background: #faf8f5;
-  border-color: #faf8f5;
+  background: #fdfcfa;
+  border-color: #fdfcfa;
   transform: translateY(-2px);
 }
 
@@ -187,8 +187,8 @@
 }
 
 .secondaryBtn:hover {
-  border-color: #faf8f5;
-  color: #faf8f5;
+  border-color: #fdfcfa;
+  color: #fdfcfa;
   transform: translateY(-2px);
 }
 
@@ -278,12 +278,12 @@
 
 .tabBtnActive {
   background: #2b0711;
-  border-color: #faf8f5;
+  border-color: #fdfcfa;
   color: #f9f6f2;
 }
 
 .tabIndex {
-  color: #faf8f5;
+  color: #fdfcfa;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }

@@ -1,117 +1,301 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, ShoppingBag } from "lucide-react";
+import { Check, ChevronDown, Heart, Leaf, Minus, Plus } from "lucide-react";
 import { useCart } from "../cart/CartProvider";
-import { ROLES, defaultPack, fromPrice, minQty, packPrice, packWord, type PackKind } from "@/data/shop";
-import { SPICE_BY_ID, spiceImg } from "@/data/spices";
+import { useFavourites } from "./useFavourites";
+import {
+  FORMAT_INFO,
+  ROLES,
+  customerPackId,
+  defaultPack,
+  findPack,
+  lineKey,
+  maxQty,
+  minQty,
+  packPrice,
+  packWord,
+  pricePerKg,
+  priceOf,
+  type Pack,
+  type PackKind,
+} from "@/data/shop";
+import { PACK_SIZE_LABEL, SPICE_BY_ID, type PackFormat, type PackSize } from "@/data/spices";
+import styles from "./ProductCard.module.css";
 
-export default function ProductCard({ spiceId, id, packImageId, packKind }: { spiceId: string; id?: string; packImageId?: string; packKind?: PackKind }) {
+const FORMAT_ORDER: PackFormat[] = ["jar", "pouch", "box"];
+/** Intrinsic size per pack image family, so next/image keeps the right ratio. */
+const NATIVE: Record<PackKind, [number, number]> = { jar: [428, 720], pouch: [422, 662], box: [368, 529], bulk: [541, 900] };
+
+type Props = {
+  spiceId: string;
+  /** DOM id for the card (used by the category page's hero hand-off). */
+  id?: string;
+  /** DOM id for the pack image (the hero hand-off flies a pack onto it). */
+  packImageId?: string;
+  /** Show and add a particular pack family (e.g. from a "Shop by pack" filter). */
+  packKind?: PackKind;
+};
+
+/**
+ * The storefront's one product card (shop grid, category pages, rails,
+ * related items, favourites). Prices, packs and minimums follow the buyer
+ * role; "Add" puts the shown pack in the cart and turns into a stepper bound
+ * to that cart line.
+ */
+export default function ProductCard({ spiceId, id, packImageId, packKind }: Props) {
   const cart = useCart();
-  const [added, setAdded] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const favourites = useFavourites();
+  const [choice, setChoice] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const [tabFormat, setTabFormat] = useState<PackFormat>("jar");
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const chipRef = useRef<HTMLButtonElement>(null);
+  const popId = useId();
+
+  // Close the pack picker on an outside press or Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (event: PointerEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      chipRef.current?.focus();
+    };
+    wrapRef.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   const spice = SPICE_BY_ID[spiceId];
   if (!spice) return null;
 
   const { role, money } = cart;
   const buyer = ROLES[role];
-  const pack = defaultPack(role, spice, packKind);
-  const price = packKind ? packPrice(role, spice, pack) : fromPrice(spice, role);
+  const customer = role === "customer";
+
+  // Customers pick any jar, pouch or box; trade buyers see their default pack.
+  const customerDefault = packKind ? defaultPack("customer", spice, packKind).id : packImageId ? "pouch-200g" : "jar";
+  const pack: Pack = customer
+    ? findPack("customer", spice, choice ?? customerDefault) ?? defaultPack("customer", spice)
+    : defaultPack(role, spice, packKind);
+  const fmt = pack.fmt as PackKind;
+  const price = packPrice(role, spice, pack);
   const min = minQty(role, pack);
+  const max = maxQty(role);
+  const key = lineKey(spice.id, pack.id);
+  const qty = cart.items.find(item => lineKey(item.spiceId, item.packId) === key)?.qty ?? 0;
   const href = `/shop/${spice.slug}`;
   const organic = spice.line === "Organic";
-  const note =
-    role === "customer"
-      ? packKind ? `${pack.size} ${pack.label.toLowerCase()}` : "Jar, pouch or box"
-      : `per ${pack.word}${min > 1 ? ` · min ${min} ${packWord(pack, min)}` : ""}`;
+  const saved = favourites.has(spice.id);
+  const unit = customer ? `${money(Math.round(price / (pack.kg * 10)))} / 100 g` : `${money(pricePerKg(role, spice, pack))} / kg`;
+  const packName = customer
+    ? `${pack.size} ${FORMAT_INFO[fmt as PackFormat].short.toLowerCase()}`
+    : pack.units > 1 ? pack.size.replace(/ \(.*\)$/, "") : `${pack.word[0].toUpperCase()}${pack.word.slice(1)} · ${pack.size}`;
+  const [w, h] = NATIVE[fmt];
+  const target = buyer.quote ? "quote" : "cart";
 
-  const add = () => {
-    cart.add(spice.id, pack.id, min);
-    setAdded(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setAdded(false), 1400);
+  const openPicker = () => {
+    setTabFormat(fmt as PackFormat);
+    setOpen(value => !value);
+  };
+  const pick = (format: PackFormat, size: PackSize) => {
+    setChoice(customerPackId(format, size));
+    setOpen(false);
+    chipRef.current?.focus();
+  };
+
+  const add = () => cart.add(spice.id, pack.id, min, { openDrawer: false });
+  const increase = () => cart.setQty(key, Math.min(max, qty + 1));
+  const decrease = () => (qty - 1 < min ? cart.remove(key) : cart.setQty(key, qty - 1));
+
+  /* Depth on hover: the card itself stays flat (3D-rotated text renders
+     soft), while the pack inside lifts and drifts toward the pointer.
+     Mouse and pen only; touch keeps the flat card. */
+  const tilt = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch" || open) return;
+    const el = event.currentTarget;
+    const b = el.getBoundingClientRect();
+    const x = (event.clientX - b.left) / b.width - 0.5;
+    const y = (event.clientY - b.top) / b.height - 0.5;
+    el.style.setProperty("--px", x.toFixed(3));
+    el.style.setProperty("--py", y.toFixed(3));
+    el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
+  };
+  const untilt = (event: ReactPointerEvent<HTMLElement>) => {
+    const el = event.currentTarget;
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
   };
 
   return (
     <article
       id={id}
-      className="product-card group relative flex flex-col bg-white border border-[#e4e0db] transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#d9c7ab] hover:shadow-[0_28px_50px_-26px_rgba(70,24,14,0.45)]"
+      className={`product-card ${styles.card}`}
+      data-open={open || undefined}
+      style={{ "--tint": spice.colors[0] } as CSSProperties}
+      onPointerMove={tilt}
+      onPointerLeave={untilt}
     >
-      {/* Gold line sweeps across the top on hover */}
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 z-20 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#2b0711] via-[#faf8f5] to-[#2b0711] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
-
-      {/* Product stage: off-white backdrop with pouch, jar and box */}
-      <Link href={href} aria-label={`${spice.name}, view pack sizes and prices`} className="relative block aspect-[5/4] overflow-hidden">
-        <span aria-hidden="true" className="absolute inset-0 transition-opacity duration-700 opacity-80 group-hover:opacity-100" style={{ background: "radial-gradient(120% 90% at 50% 30%, #ffffff 0%, #f6f3ef 55%, #ece8e2 100%)" }} />
-        {/* Soft floor shadow */}
-        <span aria-hidden="true" className="absolute left-1/2 bottom-[9%] h-[7%] w-[62%] -translate-x-1/2 rounded-full bg-[#3a1a10]/25 blur-md transition-[width,opacity] duration-700 group-hover:w-[70%] group-hover:opacity-80" />
-
-        <Image
-          id={packImageId}
-          src={spiceImg.pouch(spice.id, "200g")}
-          alt=""
-          width={240}
-          height={340}
-          sizes="140px"
-          className="absolute left-[9%] bottom-[12%] z-[1] h-[58%] w-auto object-contain -rotate-[7deg] drop-shadow-[0_12px_14px_rgba(40,14,8,0.28)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-[6%] group-hover:-rotate-[12deg]"
-        />
-        <Image
-          src={spiceImg.boxShowcase(spice.id)}
-          alt=""
-          width={240}
-          height={320}
-          sizes="140px"
-          className="absolute right-[8%] bottom-[12%] z-[1] h-[54%] w-auto object-contain rotate-[7deg] drop-shadow-[0_12px_14px_rgba(40,14,8,0.28)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[6%] group-hover:rotate-[12deg]"
-        />
-        <Image
-          src={spiceImg.jar(spice.id)}
-          alt={`${spice.name} glass jar`}
-          width={360}
-          height={480}
-          unoptimized
-          sizes="(max-width: 640px) 60vw, 240px"
-          className="absolute left-1/2 bottom-[10%] z-[2] h-[78%] w-auto -translate-x-1/2 object-contain drop-shadow-[0_22px_22px_rgba(40,14,8,0.35)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[4%] group-hover:scale-[1.04]"
-        />
-
+      <span className={styles.glare} aria-hidden="true" />
+      <div className={styles.tile}>
+        <Link href={href} className={styles.stage} aria-label={`${spice.name}, view details`}>
+          <span aria-hidden="true" className={styles.floor} data-fmt={fmt} />
+          <span className={styles.media} data-fmt={fmt}>
+            <Image
+              key={pack.img}
+              id={packImageId}
+              src={pack.img}
+              alt={`${spice.name}, ${pack.size} ${pack.label.toLowerCase()}`}
+              width={w}
+              height={h}
+              unoptimized={fmt === "jar"}
+              sizes="(max-width: 640px) 34vw, 200px"
+              draggable={false}
+              className={styles.img}
+            />
+          </span>
+        </Link>
         {organic && (
-          <span className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 z-10 rounded-full bg-[#2b0711] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">Organic</span>
+          <span className={styles.badge}>
+            <Leaf size={11} strokeWidth={2} aria-hidden="true" /> Organic
+          </span>
         )}
+        <button
+          type="button"
+          className={styles.fav}
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${spice.name} from favourites` : `Save ${spice.name} to favourites`}
+          onClick={() => favourites.toggle(spice.id)}
+        >
+          <Heart size={15} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+      </div>
 
-        {/* Details bar slides up on hover */}
-        <span className="absolute inset-x-0 bottom-0 z-10 hidden [@media(hover:hover)]:flex items-center justify-center gap-1.5 bg-[#2b0711]/90 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#efede9] translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0">
-          View details <ArrowUpRight size={14} />
-        </span>
-      </Link>
-
-      {/* Details */}
-      <div className="flex flex-1 flex-col border-t border-[#eae7e2] px-3 pt-3.5 pb-3 sm:px-5 sm:pt-5 sm:pb-5">
-        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#2b0711] truncate">
-          {organic ? "Organic" : "Heritage"} · {spice.type}
-        </p>
-        <h3 className="mt-1.5 sm:mt-2 font-serif text-[18px] sm:text-[25px] leading-[1.12] font-semibold text-[#2a0c10]">
-          <Link href={href} className="transition-colors hover:text-[#2b0711]">{spice.name}</Link>
+      <div className={styles.body} data-spice-details>
+        <h3 className={styles.name}>
+          <Link href={href} draggable={false}>{spice.name}</Link>
         </h3>
-        <p className="mt-0.5 sm:mt-1 text-[12.5px] sm:text-[14px] text-[#8b7a6c]">({spice.hi})</p>
+        <p className={styles.meta}>
+          <span lang="hi">{spice.hi}</span>
+          <span aria-hidden="true" className={styles.dot} />
+          {spice.type}
+        </p>
 
-        <div className="mt-auto pt-3 sm:pt-5 flex items-end justify-between gap-2 sm:gap-3">
-          <div className="min-w-0">
-            <p className="text-[11px] sm:text-[12px] text-[#8b7a6c]">{buyer.quote ? "Indicative, from" : packKind ? "Price" : "From"}</p>
-            <p className="font-serif text-[22px] sm:text-[30px] leading-none font-semibold text-[#2a0c10] tabular-nums lining-nums">{money(price)}</p>
-            <p className="mt-1 sm:mt-1.5 truncate text-[11px] sm:text-[11.5px] text-[#8b7a6c]" title={note}>{note}</p>
+        <div className={styles.packRow} ref={wrapRef}>
+          {customer ? (
+            <>
+              <button
+                ref={chipRef}
+                type="button"
+                className={styles.chip}
+                aria-expanded={open}
+                aria-controls={popId}
+                aria-label={`Pack: ${packName}. Change pack`}
+                onClick={openPicker}
+              >
+                <span className={styles.chipText}>{packName}</span>
+                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className={styles.chev} />
+              </button>
+              {open && (
+                <div id={popId} className={styles.pop} role="group" aria-label={`Choose a pack of ${spice.name}`}>
+                  <div className={styles.seg} role="radiogroup" aria-label="Pack format">
+                    {FORMAT_ORDER.map(format => (
+                      <button
+                        key={format}
+                        type="button"
+                        role="radio"
+                        aria-checked={tabFormat === format}
+                        className={styles.segBtn}
+                        onClick={() => {
+                          setTabFormat(format);
+                          if (format === "jar") pick("jar", "200g");
+                        }}
+                      >
+                        {FORMAT_INFO[format].short}
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.sizes} role="radiogroup" aria-label={`${FORMAT_INFO[tabFormat].label} sizes`}>
+                    {FORMAT_INFO[tabFormat].sizes.map(size => {
+                      const optionId = customerPackId(tabFormat, size);
+                      const current = optionId === pack.id;
+                      return (
+                        <button
+                          key={size}
+                          type="button"
+                          role="radio"
+                          aria-checked={current}
+                          className={styles.size}
+                          onClick={() => pick(tabFormat, size)}
+                        >
+                          <span className={styles.sizeName}>{PACK_SIZE_LABEL[size]}</span>
+                          <span className={styles.sizePrice}>{money(priceOf(spice, tabFormat, size))}</span>
+                          {current && <Check size={12} strokeWidth={2.4} aria-hidden="true" className={styles.sizeCheck} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className={styles.popNote}>{FORMAT_INFO[tabFormat].label}</p>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className={styles.trade} title={`${pack.label}, ${pack.size}`}>
+              <span className={styles.chipText}>{packName}</span>
+              {min > 1 && <span className={styles.min}>Min {min} {packWord(pack, min)}</span>}
+            </p>
+          )}
+        </div>
+
+        <div className={styles.buy}>
+          <div className={styles.priceBox}>
+            <p className={styles.price}>{money(price)}</p>
+            <p className={styles.unit}>{buyer.quote ? `Indicative · ${unit}` : unit}</p>
           </div>
-          <button
-            type="button"
-            onClick={add}
-            aria-label={`Add ${min > 1 ? `${min} ${packWord(pack, min)} of ` : ""}${spice.name}, ${pack.label} ${pack.size}, to ${buyer.quote ? "quote" : "cart"}`}
-            className={`shrink-0 inline-flex items-center justify-center gap-2 h-11 w-11 sm:w-auto sm:pl-4 sm:pr-5 rounded-full text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(43, 7, 17,0.8)] transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_24px_-10px_rgba(43, 7, 17,0.9)] active:translate-y-0 active:scale-[0.97] cursor-pointer ${added ? "bg-[#2b0711]" : "bg-[#5a0a14] hover:bg-[#2b0711]"}`}
-          >
-            {added ? <Check size={16} strokeWidth={2.4} /> : <ShoppingBag size={16} strokeWidth={2} />}
-            <span className="sr-only sm:not-sr-only">{added ? "Added" : "Add"}</span>
-          </button>
+
+          {qty > 0 ? (
+            <div className={styles.stepper} role="group" aria-label={`${spice.name}, ${packName} in ${target}`}>
+              <button
+                type="button"
+                className={styles.stepBtn}
+                onClick={decrease}
+                aria-label={qty - 1 < min ? `Remove ${spice.name} from ${target}` : `Remove one ${pack.word}`}
+              >
+                <Minus size={14} strokeWidth={2.4} aria-hidden="true" />
+              </button>
+              <span className={styles.qty} aria-live="polite" aria-atomic="true">
+                <span className="sr-only">Quantity </span>{qty}
+              </span>
+              <button
+                type="button"
+                className={styles.stepBtn}
+                onClick={increase}
+                disabled={qty >= max}
+                aria-label={`Add one more ${pack.word}`}
+              >
+                <Plus size={14} strokeWidth={2.4} aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={styles.add}
+              onClick={add}
+              aria-label={`Add ${min > 1 ? `${min} ${packWord(pack, min)} of ` : ""}${spice.name}, ${packName}, to ${target}`}
+            >
+              Add
+            </button>
+          )}
         </div>
       </div>
     </article>

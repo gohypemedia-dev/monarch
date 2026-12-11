@@ -1,12 +1,11 @@
+/* What our buyers say: one featured voice beside three supporting cards. */
 .section {
   position: relative;
-  overflow: hidden;
   padding: var(--section-space) 0;
   background: var(--bg-cream);
   color: #30241e;
 }
 
-/* ---------- Heading: words blur in one after another ---------- */
 .header {
   display: flex;
   flex-direction: column;
@@ -19,214 +18,325 @@
   max-width: 880px;
 }
 
-.word {
-  display: inline-block;
-  margin-right: 0.24em;
-  opacity: 0;
-  filter: blur(6px);
-  transform: translate3d(0, 12px, 0);
-  transition:
-    opacity 0.45s ease-in-out,
-    filter 0.45s ease-in-out,
-    transform 0.6s var(--ease-out);
-}
-
-.word:last-child {
-  margin-right: 0;
-}
-
 .lead {
   margin-inline: auto;
   max-width: 620px;
-  opacity: 0;
-  transition: opacity 0.6s ease 0.5s;
 }
 
-.rows {
+/* ---------- Layout ---------- */
+.layout {
   display: grid;
-  gap: clamp(12px, 1.2vw, 18px);
-  opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition:
-    opacity 0.7s ease 0.65s,
-    transform 0.8s var(--ease-out) 0.65s;
-  /* Soft fade at both edges of the full-width rows */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  gap: clamp(14px, 1.4vw, 20px);
+  max-width: 1240px;
+  margin-inline: auto;
 }
 
-.section[data-in] .word {
-  opacity: 1;
-  filter: blur(0);
-  transform: none;
+.stack {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  gap: clamp(14px, 1.4vw, 20px);
 }
 
-.section[data-in] .lead {
-  opacity: 1;
-}
-
-.section[data-in] .rows {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------- Marquee rows ---------- */
-.track {
+.stackItem {
   display: flex;
-  width: max-content;
-  animation: marquee linear infinite;
-  will-change: transform;
+  min-width: 0;
 }
 
-.reverse {
-  animation-direction: reverse;
-}
-
-/* Only the row under the pointer (or holding keyboard focus) pauses. */
-.track:hover,
-.track:focus-within {
-  animation-play-state: paused;
-}
-
-.group {
-  display: flex;
-  gap: clamp(12px, 1.2vw, 18px);
-  padding-right: clamp(12px, 1.2vw, 18px);
-}
-
-@keyframes marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-/* ---------- Card ---------- */
+/* ---------- Cards ---------- */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  width: clamp(260px, 21vw, 330px);
+  flex: 1;
+  min-width: 0;
   margin: 0;
-  padding: clamp(18px, 1.5vw, 24px);
+  padding: clamp(20px, 1.7vw, 26px);
   background: #fff;
-  border: 1px solid #e4e0db;
-  box-shadow: 0 1px 2px rgba(48, 36, 30, 0.04);
+  border: 1px solid #ece7e0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  opacity: 0;
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.5s var(--ease-out),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.card:hover {
-  border-color: rgba(43, 7, 17, 0.35);
-  box-shadow: 0 22px 44px -24px rgba(70, 30, 20, 0.35);
+/* Rise-in plays once; "backwards" fill means nothing lingers after it ends. */
+.section[data-in] .card {
+  opacity: 1;
+  animation: rise 0.85s var(--ease-out) calc(var(--i, 0) * 110ms + 100ms) backwards;
 }
 
-.cardTop {
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) {
+  .section[data-in] .card:hover {
+    transform: translateY(-4px);
+    border-color: #e2d8ca;
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* Supporting card: product on top, quote, attribution. */
+.product {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.stars {
-  display: inline-flex;
-  gap: 3px;
-  color: #2b0711;
+.thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #faf6ef 0%, #f3ebdf 100%);
+  border: 1px solid #ece3d6;
 }
 
-.stars svg {
-  width: 13px;
-  height: 13px;
+.thumb img {
+  object-fit: contain;
+  padding: 4px;
 }
 
-.tag {
-  padding: 3px 8px;
-  border: 1px solid rgba(43, 7, 17, 0.15);
-  border-radius: 999px;
-  background: rgba(43, 7, 17, 0.05);
-  color: #2b0711;
-  font-size: 10px;
+.productName {
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  color: #2b0711;
 }
 
 .quote {
   flex: 1;
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: clamp(16px, 1.15vw, 18px);
-  font-weight: 500;
-  line-height: 1.45;
-  color: #1f1a16;
+}
+
+.quote p {
+  margin: 0;
+  font-size: clamp(15px, 1.05vw, 16px);
+  line-height: 1.6;
+  color: #2a211c;
 }
 
 .author {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #e7e4e0;
+  border-top: 1px solid #efebe5;
 }
 
-.avatar {
-  position: relative;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  overflow: hidden;
-  border-radius: 50%;
-  border: 1px solid #dedad3;
-  background: #efede9;
-}
-
-.avatar img {
-  object-fit: contain;
-  padding: 4px;
-}
-
-.author b {
-  display: block;
+.authorName {
   font-size: 14px;
   font-weight: 600;
   color: #1f1a16;
 }
 
-.author small {
-  display: block;
-  margin-top: 1px;
-  font-size: 12px;
+.authorMeta {
+  font-size: 13px;
   color: #75675d;
 }
 
-/* Reduced motion: no drifting rows, swipe or scroll the first row instead. */
-@media (prefers-reduced-motion: reduce) {
-  .word,
-  .lead,
-  .rows {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    transition: none;
+/* ---------- Featured card ---------- */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  padding: 0;
+  overflow: hidden;
+}
+
+.featuredMedia {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: clamp(28px, 3vw, 44px) 20px;
+  background:
+    radial-gradient(70% 55% at 50% 42%, rgba(227, 189, 120, 0.32), transparent 70%),
+    linear-gradient(180deg, #fbf6ee 0%, #f3e9db 100%);
+  border-right: 1px solid #efe6d9;
+}
+
+.featuredJar {
+  position: relative;
+  width: clamp(150px, 13vw, 196px);
+  aspect-ratio: 428 / 720;
+  filter: drop-shadow(0 18px 22px rgba(70, 32, 13, 0.2));
+  transition: transform 0.8s var(--ease-out);
+}
+
+.featuredJar img {
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .featured:hover .featuredJar {
+    transform: translateY(-6px);
+  }
+}
+
+.featuredProduct {
+  margin: 0;
+  text-align: center;
+}
+
+.featuredProduct span {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b0711;
+}
+
+.featuredProduct small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #7b6a5c;
+}
+
+.featuredBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: clamp(28px, 3.2vw, 52px);
+}
+
+.featuredBody .featuredQuote {
+  margin-bottom: 32px;
+}
+
+.mark {
+  display: block;
+  height: 0.5em;
+  margin-bottom: 18px;
+  font-family: var(--font-heading);
+  font-size: 76px;
+  line-height: 1;
+  color: var(--gold-deep);
+  opacity: 0.85;
+}
+
+.featuredQuote {
+  margin: 0;
+}
+
+.featuredQuote p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.35vw, 34px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: #1f1013;
+}
+
+.featured .author {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.featured .authorName {
+  font-size: 15px;
+}
+
+/* ---------- Tablet: featured on top, three cards in a row ---------- */
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .rows {
+  .stack {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phone: featured stacked, supporting cards swipe with snap ---------- */
+@media (max-width: 767px) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featuredMedia {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 18px;
+    padding: 20px 22px;
+    border-right: 0;
+    border-bottom: 1px solid #efe6d9;
+  }
+
+  .featuredJar {
+    width: 64px;
+  }
+
+  .featuredProduct {
+    text-align: left;
+  }
+
+  .featuredBody {
+    padding: 22px 22px 24px;
+  }
+
+  .mark {
+    font-size: 60px;
+    margin-bottom: 12px;
+  }
+
+  .featuredQuote p {
+    font-size: 22px;
+  }
+
+  .stack {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 12px;
     overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
-  .track {
-    animation: none;
-  }
-
-  .track.reverse,
-  .group + .group {
+  .stack::-webkit-scrollbar {
     display: none;
+  }
+
+  .stackItem {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .section[data-in] .card,
+  .featuredJar {
+    opacity: 1;
+    animation: none;
+    transform: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .section[data-in] .card:hover,
+  .featured:hover .featuredJar {
+    transform: none;
   }
 }

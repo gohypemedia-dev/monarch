@@ -1,5 +1,5 @@
 .section {
-  background: #faf8f4;
+  background: #fdfcfa;
   color: #30241e;
   padding: clamp(72px, 7vw, 112px) 6%;
   font-family: var(--font-sans);
@@ -21,7 +21,7 @@
   overflow: hidden;
   aspect-ratio: 1;
   border-radius: 0;
-  background: #faf8f4;
+  background: #fdfcfa;
   box-shadow: 0 14px 36px -12px rgba(43, 7, 17, 0.06);
 }
 
@@ -36,7 +36,7 @@
   mix-blend-mode: multiply;
 }
 
-/* Colour overlay: mathematically maps white (255,255,255) → #faf8f4 (251,248,243)
+/* Colour overlay: mathematically maps white (255,255,255) → #fdfcfa (251,248,243)
    using multiply blend mode so all bright/white video pixels gain the warm cream tint. */
 .visual::after {
   content: "";
@@ -44,7 +44,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: #faf8f4;
+  background: #fdfcfa;
   mix-blend-mode: multiply;
   border-radius: inherit;
 }
@@ -104,7 +104,7 @@
   margin-top: 0;
   border-radius: 100px;
   background: #2b0711;
-  color: #faf8f4;
+  color: #fdfcfa;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;

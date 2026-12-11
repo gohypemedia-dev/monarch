@@ -6,7 +6,7 @@ import type { AccountState } from "./useAccount";
 
 type Channel = "phone" | "email";
 
-const FIELD = "w-full h-12 rounded-xl border border-[#d9d4cc] bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#2b0711] focus:ring-1 focus:ring-[#2b0711]";
+const FIELD = "w-full h-12 rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#2b0711] focus:ring-1 focus:ring-[#2b0711]";
 
 export default function SignInForm({ account, onSignedIn }: { account: AccountState; onSignedIn: () => void }) {
   const [channel, setChannel] = useState<Channel>(account.channels.phone || !account.channels.email ? "phone" : "email");
@@ -19,7 +19,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
   const [error, setError] = useState("");
 
   if (!account.available) {
-    return <p className="rounded-2xl bg-white border border-[#dedad3] p-5 text-sm text-[#5d5148]">Sign-in isn&apos;t available yet. You can still order as a guest.</p>;
+    return <p className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-5 shadow-[var(--shadow-card)] text-sm text-[#5d5148]">Sign-in isn&apos;t available yet. You can still order as a guest.</p>;
   }
 
   async function sendCode(event?: FormEvent) {
@@ -69,7 +69,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
   }
 
   return (
-    <div className="rounded-3xl bg-white border border-[#dedad3] p-5 sm:p-7">
+    <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-5 shadow-[var(--shadow-card)] sm:p-7">
       {step === "enter" ? (
         <form onSubmit={sendCode} noValidate>
           <div className="inline-flex p-1 rounded-full bg-[#e7e4e0] mb-5" role="radiogroup" aria-label="Sign in with">
@@ -105,7 +105,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
             </span>
           </label>
           {error && <p role="alert" className="mt-3 text-sm text-[#b42318]">{error}</p>}
-          <button type="submit" disabled={busy || !value.trim()} className="mt-5 w-full h-12 rounded-full bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
+          <button type="submit" disabled={busy || !value.trim()} className="mt-5 w-full h-12 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
             {busy ? "Sending…" : "Send code"}
           </button>
           <p className="mt-3 text-xs text-[#75675d]">We send a one-time code, so there&apos;s no password to remember.</p>
@@ -114,7 +114,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
         <form onSubmit={verify} noValidate>
           <p className="text-sm text-[#5d5148]">Enter the 6-digit code we sent to <strong className="text-[#30241e]">{sentTo}</strong>.</p>
           {devCode && (
-            <p className="mt-3 rounded-xl bg-[#f3f1ee] border border-[#faf8f5] px-3 py-2 text-xs text-[#6b5216]">
+            <p className="mt-3 rounded-[var(--radius)] bg-[#f3f1ee] border border-[#fdfcfa] px-3 py-2 text-xs text-[#6b5216]">
               Development mode: no SMS or email service is connected, so your code is <strong className="tabular-nums">{devCode}</strong>.
             </p>
           )}
@@ -129,7 +129,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
             className={`${FIELD} mt-4 px-4 text-center text-2xl tracking-[0.5em] tabular-nums lining-nums`}
           />
           {error && <p role="alert" className="mt-3 text-sm text-[#b42318]">{error}</p>}
-          <button type="submit" disabled={busy || code.length !== 6} className="mt-5 w-full h-12 rounded-full bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
+          <button type="submit" disabled={busy || code.length !== 6} className="mt-5 w-full h-12 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
             {busy ? "Checking…" : "Sign in"}
           </button>
           <div className="mt-3 flex justify-between text-sm">

@@ -37,7 +37,7 @@ export default function AccountView() {
         <h1 className="section-title">{account.user ? <>Welcome <em>back.</em></> : <>My <em>account.</em></>}</h1>
 
         {account.loading ? (
-          <div className="mt-10 h-48 rounded-3xl bg-[#e7e4df] animate-pulse max-w-[520px]" aria-busy="true" aria-label="Loading account" />
+          <div className="mt-10 h-48 rounded-[var(--radius-lg)] bg-[#e7e4df] animate-pulse max-w-[520px]" aria-busy="true" aria-label="Loading account" />
         ) : !account.user ? (
           <div className="mt-8 grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] gap-10 items-start">
             <div>
@@ -50,7 +50,7 @@ export default function AccountView() {
         ) : (
           <div className="mt-8 grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] gap-8 items-start">
             <aside className="space-y-4">
-              <div className="rounded-3xl bg-white border border-[#dedad3] p-6">
+              <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-6 shadow-[var(--shadow-card)]">
                 <span className="grid place-items-center w-12 h-12 rounded-full bg-[#2b0711]/8 text-[#2b0711]"><UserRound size={22} /></span>
                 <p className="mt-4 font-serif text-2xl text-[#1f1a16] break-all">{details?.name || account.user.id}</p>
                 <p className="text-sm text-[#75675d] break-all">{account.user.id}</p>
@@ -59,11 +59,11 @@ export default function AccountView() {
                 </button>
               </div>
 
-              <div className="rounded-3xl bg-white border border-[#dedad3] p-6">
+              <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-6 shadow-[var(--shadow-card)]">
                 <p className="font-serif text-xl text-[#1f1a16]">Buying as</p>
                 <div className="mt-3 grid grid-cols-2 gap-1.5">
                   {ROLE_ORDER.map(option => (
-                    <button key={option} type="button" aria-pressed={role === option} onClick={() => setRole(option)} className={`h-10 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${role === option ? "bg-[#2b0711] text-white" : "border border-[#d9d4cc] text-[#3d342d] hover:border-[#2b0711]/50"}`}>
+                    <button key={option} type="button" aria-pressed={role === option} onClick={() => setRole(option)} className={`h-10 rounded-[var(--radius)] text-sm font-semibold transition-colors cursor-pointer ${role === option ? "bg-[#2b0711] text-white" : "border border-[#d9d4cc] text-[#3d342d] hover:border-[#2b0711]/50"}`}>
                       {ROLES[option].name}
                     </button>
                   ))}
@@ -71,7 +71,7 @@ export default function AccountView() {
                 <p className="mt-2 text-xs text-[#75675d]">Prices shown in {currency}. Change currency in the top bar.</p>
               </div>
 
-              <div className="rounded-3xl bg-white border border-[#dedad3] p-6">
+              <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-6 shadow-[var(--shadow-card)]">
                 <p className="font-serif text-xl text-[#1f1a16]">Delivery details</p>
                 {details?.address1 || details?.city ? (
                   <address className="mt-2 not-italic text-sm leading-relaxed text-[#5d5148]">
@@ -86,11 +86,11 @@ export default function AccountView() {
             {orders.length > 0 ? (
               <OrderList orders={orders} />
             ) : (
-              <div className="rounded-3xl bg-white border border-[#dedad3] p-8 text-center">
+              <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-8 shadow-[var(--shadow-card)] text-center">
                 <span className="inline-grid place-items-center w-14 h-14 rounded-full bg-[#2b0711]/8 text-[#2b0711]"><Package size={24} /></span>
                 <p className="mt-4 font-serif text-2xl text-[#1f1a16]">No orders yet.</p>
                 <p className="mt-1 text-sm text-[#75675d]">Orders you place on this device will appear here.</p>
-                <Link href="/shop" className="mt-5 inline-flex px-6 py-3 rounded-full bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">Shop spices</Link>
+                <Link href="/shop" className="mt-5 inline-flex px-6 py-3 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">Shop spices</Link>
               </div>
             )}
           </div>
@@ -111,7 +111,7 @@ export default function AccountView() {
 
 function OrderList({ orders }: { orders: SavedOrder[] }) {
   return (
-    <div className="rounded-3xl bg-white border border-[#dedad3] p-5 sm:p-7">
+    <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-5 shadow-[var(--shadow-card)] sm:p-7">
       <h2 className="font-serif text-2xl text-[#1f1a16]">Recent orders</h2>
       <p className="text-xs text-[#75675d] mt-1">Orders placed on this device.</p>
       <ul className="mt-4 divide-y divide-[#e7e4e0]">

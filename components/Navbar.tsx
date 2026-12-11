@@ -12,6 +12,10 @@ import { CURRENCY_ORDER, ROLES, ROLE_ORDER, isCurrency, isRole } from "@/data/sh
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
 import Sparkles from "@/components/motion/Sparkles";
+import SearchCommand from "./storefront/SearchCommand";
+
+/** Category names read in sentence case ("Ground spices"). */
+const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 
 interface NavbarProps {
   onOpenQuoteModal: (productName?: string) => void;
@@ -22,32 +26,47 @@ interface NavbarProps {
 
 const SPICE_LINKS = [
   { name: "All spices", href: "/shop" },
-  ...CATEGORY_ORDER.map(key => ({ name: SPICE_CATEGORIES[key].navName, href: categoryHref(key) })),
+  ...CATEGORY_ORDER.map(key => ({ name: sentenceCase(SPICE_CATEGORIES[key].navName), href: categoryHref(key) })),
 ];
 
+const PACK_LINKS = [
+  { name: "Glass jars", note: "200 g, gold-finish lid", href: "/shop?pack=jar" },
+  { name: "Refill pouches", note: "50 g to 1 kg", href: "/shop?pack=pouch" },
+  { name: "Boxes", note: "50 g to 1 kg", href: "/shop?pack=box" },
+];
+
+/* Six top-level items: "Shop" opens the menu, the rest walk the homepage
+   story. Packaging, quality and contact live in the footer and mobile menu. */
 const NAV_LINKS = [
-  { name: "Packaging", href: "/#packaging" },
-  { name: "Who we serve", href: "/#who-we-serve" },
-  { name: "Quality", href: "/#quality" },
+  { name: "Our story", href: "/#spice-route" },
+  { name: "Spice guide", href: "/#spice-atlas" },
+  { name: "Recipes", href: "/#recipes" },
+  { name: "For business", href: "/#who-we-serve" },
   { name: "About", href: "/about-us" },
+];
+
+const MOBILE_EXTRA_LINKS = [
+  { name: "Packaging", href: "/#packaging" },
+  { name: "Quality", href: "/#quality" },
   { name: "Contact", href: "/contact" },
+  { name: "My account", href: "/account" },
 ];
 
 function Selectors({ compact = false }: { compact?: boolean }) {
   const { role, setRole, currency, setCurrency } = useCart();
   const select = compact
-    ? "h-11 w-full rounded-xl border border-[#2b0711]/15 bg-white px-3 text-sm text-[#2b0711]"
-    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#faf8f5] focus:outline-none focus:border-[#faf8f5] cursor-pointer [&>option]:text-[#2b0711]";
+    ? "h-11 w-full rounded-[var(--radius-sm)] border border-[#2b0711]/15 bg-white px-3 text-sm text-[#2b0711]"
+    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#fdfcfa] focus:outline-none focus:border-[#fdfcfa] cursor-pointer [&>option]:text-[#2b0711]";
   return (
     <>
       <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Buying as</span>
+        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Buying as</span>
         <select value={role} onChange={event => isRole(event.target.value) && setRole(event.target.value)} className={select} aria-label="Buying as">
           {ROLE_ORDER.map(option => <option key={option} value={option}>{ROLES[option].name}</option>)}
         </select>
       </label>
       <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-[11px] uppercase tracking-[0.14em] text-[#faf8f5]/80"}>Currency</span>
+        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Currency</span>
         <select value={currency} onChange={event => isCurrency(event.target.value) && setCurrency(event.target.value)} className={select} aria-label="Currency">
           {CURRENCY_ORDER.map(option => <option key={option} value={option}>{option}</option>)}
         </select>
@@ -106,20 +125,20 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
   const isActive = (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(`${href}/`));
   const spicesActive = pathname.startsWith("/shop") || SPICE_LINKS.some(link => pathname === link.href);
   const linkClass = (active: boolean) =>
-    `relative py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#faf8f5] after:transition-transform after:duration-300 ${
-      active ? "text-white after:scale-x-100" : "text-[#faf8f5]/85 hover:text-white after:scale-x-0 hover:after:scale-x-100"
+    `relative py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#fdfcfa] after:transition-transform after:duration-300 ${
+      active ? "text-white after:scale-x-100" : "text-[#fdfcfa]/85 hover:text-white after:scale-x-0 hover:after:scale-x-100"
     }`;
 
   return (
     <>
       {/* Top bar: scrolls away; the main bar below stays pinned. */}
-      <div className="hidden md:block bg-black text-[#faf8f5] text-xs">
+      <div className="hidden md:block bg-black text-[#fdfcfa] text-xs">
         <div className="site-container h-9 flex items-center justify-between gap-6">
-          <p className="flex items-center gap-3 tracking-[0.06em]">
-            <FssaiMark height={17} chip showLicence licenceClassName="text-[#faf8f5]/80" />
-            <span className="font-semibold text-[#faf8f5]">Registered</span>
-            <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#faf8f5]/50" />
-            <span className="text-[#faf8f5]/80">{BRAND.legalName}, New Delhi</span>
+          <p className="flex items-center gap-3">
+            <FssaiMark height={17} chip showLicence licenceClassName="text-[#fdfcfa]/80" />
+            <span className="font-semibold text-[#fdfcfa]">Registered</span>
+            <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#fdfcfa]/50" />
+            <span className="text-[#fdfcfa]/80">{BRAND.legalName}, New Delhi</span>
           </p>
           <div className="flex items-center gap-5">
             <Selectors />
@@ -135,18 +154,18 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <Sparkles tone="dark" density={0.45} />
         </div>
-        <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-4 xl:gap-8">
+        <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:gap-8">
           {/* Brand */}
-          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-3 shrink-0">
+          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-2.5 sm:gap-3 shrink-0">
             <Image src={BRAND.crest} alt="" width={420} height={243} priority className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]" />
             <span className="hidden min-[380px]:flex flex-col leading-none">
-              <b className="font-serif font-semibold text-[14px] sm:text-[17px] tracking-[0.1em] sm:tracking-[0.12em] text-[#faf8f5] whitespace-nowrap">MONARCH FLAVOR<sup className="text-[0.5em] ml-0.5">™</sup></b>
-              <small className="hidden sm:block mt-1 text-[11px] italic tracking-wide text-[#faf8f5]/80 whitespace-nowrap">{BRAND.tagline}</small>
+              <b className="font-serif font-semibold text-[13px] min-[420px]:text-[14px] sm:text-[17px] tracking-[0.05em] min-[420px]:tracking-[0.1em] sm:tracking-[0.12em] text-[#fdfcfa] whitespace-nowrap">MONARCH FLAVOR<sup className="text-[0.5em] ml-0.5">™</sup></b>
+              <small className="hidden sm:block mt-1 text-[11px] italic tracking-wide text-[#fdfcfa]/80 whitespace-nowrap">{BRAND.tagline}</small>
             </span>
           </Link>
 
           {/* Desktop links */}
-          <nav aria-label="Main" className="hidden xl:flex flex-1 items-center justify-center gap-7">
+          <nav aria-label="Main" className="hidden xl:flex flex-1 items-center justify-center gap-5 min-[1440px]:gap-7">
             <div
               ref={dropdownRef}
               className="relative"
@@ -157,24 +176,59 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
                 type="button"
                 onClick={() => setSpicesOpen(open => !open)}
                 aria-expanded={spicesOpen}
-                aria-haspopup="true"
+                aria-controls="shop-menu"
                 className={`${linkClass(spicesActive)} inline-flex items-center gap-1 cursor-pointer`}
               >
-                Spices <ChevronDown size={15} className={`transition-transform duration-200 ${spicesOpen ? "rotate-180" : ""}`} />
+                Shop <ChevronDown size={15} className={`transition-transform duration-200 ${spicesOpen ? "rotate-180" : ""}`} />
               </button>
-              <div className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 transition-[opacity,transform,visibility] duration-200 ${spicesOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"}`}>
-                <div className="w-56 rounded-2xl bg-[#faf8f5] p-1.5 shadow-[0_20px_50px_-12px_rgba(40,5,12,0.45)] border border-[#2b0711]/10">
-                  {SPICE_LINKS.map(link => (
+              <div
+                id="shop-menu"
+                onKeyDown={event => { if (event.key === "Escape") setSpicesOpen(false); }}
+                className={`absolute left-0 top-full -ml-6 pt-3 transition-[opacity,transform,visibility] duration-200 ${spicesOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"}`}
+              >
+                <div className="grid w-[520px] grid-cols-[1.1fr_1fr] gap-1 rounded-[var(--radius-lg)] bg-[#fdfcfa] p-2 shadow-[var(--shadow-float)] border border-[#2b0711]/10">
+                  <div className="p-1.5">
+                    <p className="px-3 pt-2 pb-1.5 text-[13px] font-medium text-[#75675d]">By category</p>
+                    {SPICE_LINKS.map(link => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setSpicesOpen(false)}
+                        className="flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-semibold text-[#2b0711] hover:bg-[#2b0711]/6 transition-colors"
+                      >
+                        {link.name}
+                        <ArrowUpRight size={14} className="opacity-50" />
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="rounded-[var(--radius-sm)] bg-[#f1ebe3] p-1.5">
+                    <p className="px-3 pt-2 pb-1.5 text-[13px] font-medium text-[#75675d]">By pack</p>
+                    {PACK_LINKS.map(link => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setSpicesOpen(false)}
+                        className="block rounded-[var(--radius-sm)] px-3 py-2 hover:bg-white/70 transition-colors"
+                      >
+                        <span className="block text-sm font-semibold text-[#2b0711]">{link.name}</span>
+                        <span className="block text-xs text-[#75675d]">{link.note}</span>
+                      </Link>
+                    ))}
                     <Link
-                      key={link.href}
-                      href={link.href}
+                      href="/#shop-by-category"
                       onClick={() => setSpicesOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-[#2b0711] hover:bg-[#2b0711]/6 hover:text-[#2b0711] transition-colors"
+                      className="mt-1 flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-semibold text-[#9c6d26] hover:text-[#2b0711] transition-colors"
                     >
-                      {link.name}
-                      <ArrowUpRight size={14} className="opacity-50" />
+                      See the collection <ArrowUpRight size={14} />
                     </Link>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => { setSpicesOpen(false); onOpenQuoteModal("Monarch Flavor Spices"); }}
+                      className="mt-1 flex w-full items-center justify-between rounded-[var(--radius-sm)] bg-[#2b0711] px-3 py-2.5 text-[13px] font-semibold text-[#fdfcfa] hover:bg-[#1f050c] transition-colors cursor-pointer"
+                    >
+                      Bulk or trade enquiry <ArrowUpRight size={14} />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -184,8 +238,9 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
           </nav>
 
           {/* Actions */}
-          <div className="ml-auto xl:ml-0 flex items-center gap-1 sm:gap-2 shrink-0">
-            <Link href="/account" aria-label="My account" className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors hover:bg-white/10 ${isActive("/account") ? "text-[#faf8f5]" : "text-[#faf8f5]"}`}>
+          <div className="ml-auto xl:ml-0 flex items-center gap-0.5 sm:gap-2 shrink-0">
+            <SearchCommand />
+            <Link href="/account" aria-label="My account" className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors hover:bg-white/10 ${isActive("/account") ? "text-[#fdfcfa]" : "text-[#fdfcfa]"}`}>
               <UserRound size={21} strokeWidth={1.7} />
             </Link>
             <button
@@ -193,11 +248,11 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
               onClick={cart.open}
               aria-label={`Open ${ROLES[cart.role].quote ? "quote" : "cart"}, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
               aria-haspopup="dialog"
-              className="relative grid place-items-center w-11 h-11 rounded-full text-[#faf8f5] hover:bg-white/10 transition-colors cursor-pointer"
+              className="relative grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#fdfcfa] hover:bg-white/10 transition-colors cursor-pointer"
             >
               <ShoppingBag size={21} strokeWidth={1.7} />
               {cart.ready && cart.lines.length > 0 && (
-                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#faf8f5] text-[#2b0711] text-[10px] font-bold tabular-nums leading-none">
+                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#fdfcfa] text-[#2b0711] text-[10px] font-semibold tabular-nums leading-none">
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
               )}
@@ -205,7 +260,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
             <button
               type="button"
               onClick={() => onOpenQuoteModal("Monarch Flavor Spices")}
-              className="hidden sm:inline-flex items-center h-11 px-5 ml-1 rounded-full bg-[#faf8f5] text-[#2b0711] text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center h-11 px-5 ml-1 rounded-[var(--radius)] bg-[#fdfcfa] text-[#2b0711] text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
             >
               Bulk order
             </button>
@@ -215,7 +270,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
               aria-label="Open menu"
               aria-haspopup="dialog"
               aria-controls="mobile-navigation"
-              className="xl:hidden grid place-items-center w-11 h-11 rounded-full text-[#faf8f5] hover:bg-white/10 transition-colors cursor-pointer"
+              className="xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#fdfcfa] hover:bg-white/10 transition-colors cursor-pointer"
             >
               <Menu size={22} />
             </button>
@@ -242,17 +297,17 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
           <nav className={styles.mobileNav} aria-label="Mobile navigation">
             <div>
               <button type="button" className={styles.navLink} aria-expanded={mobileSpicesOpen} aria-controls="mobile-spices" onClick={() => setMobileSpicesOpen(value => !value)}>
-                Spices <ChevronDown size={20} className={styles.chevron} data-expanded={mobileSpicesOpen} />
+                Shop <ChevronDown size={20} className={styles.chevron} data-expanded={mobileSpicesOpen} />
               </button>
               <div id="mobile-spices" className={styles.accordion} data-expanded={mobileSpicesOpen} inert={!mobileSpicesOpen}>
                 <div className={styles.accordionInner}>
                   <div className={styles.categoryLinks}>
-                    {SPICE_LINKS.map(link => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}
+                    {[...SPICE_LINKS, ...PACK_LINKS].map(link => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}
                   </div>
                 </div>
               </div>
             </div>
-            {[...NAV_LINKS, { name: "My account", href: "/account" }].map(link => (
+            {[...NAV_LINKS, ...MOBILE_EXTRA_LINKS].map(link => (
               <Link key={link.href} href={link.href} className={styles.navLink} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={19} aria-hidden="true" /></Link>
             ))}
           </nav>

@@ -6,7 +6,7 @@ export const BRAND = {
   legalName: "Monarch Flavor Private Limited",
   tm: "Monarch Flavor™",
   tagline: "The Regal Taste of Bharat",
-  motto: "Rooted in Heritage. Defined by Excellence.",
+  motto: "Rooted in heritage. Defined by excellence.",
   packLine: "Monarch Flavor Everywhere",
   city: "New Delhi, India",
   email: "info@monarchflavor.com",
@@ -159,7 +159,7 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
   ground: {
     key: "ground",
     slug: "ground-spices",
-    navName: "Ground Spices",
+    navName: "Ground spices",
     eyebrow: "Regal Heritage · Powders",
     title: "Ground spices, milled for colour and aroma",
     subtitle: "Turmeric, red chilli, Kashmiri chilli, coriander and cumin powders, finely milled in small batches so their essential oils, colour and aroma reach your kitchen intact.",
@@ -171,7 +171,7 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
   whole: {
     key: "whole",
     slug: "whole-spices",
-    navName: "Whole Spices",
+    navName: "Whole spices",
     eyebrow: "Regal Heritage · Whole",
     title: "Whole spices for tempering, roasting and grinding",
     subtitle: "Cumin, black pepper, mustard, fenugreek, carom, fennel and coriander seeds, sorted and cleaned so every tadka blooms with full fragrance.",
@@ -183,7 +183,7 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
   blends: {
     key: "blends",
     slug: "masala-blends",
-    navName: "Masala Blends",
+    navName: "Masala blends",
     eyebrow: "Regal Heritage · Blends",
     title: "Signature masalas from royal kitchens",
     subtitle: "Garam masala, chaat masala and asafoetida, blended to time-honoured regional recipes for a finishing touch of warmth, tang and depth.",
@@ -195,7 +195,7 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
   organic: {
     key: "organic",
     slug: "organic-spices",
-    navName: "Organic Spices",
+    navName: "Organic spices",
     eyebrow: "The Organic Collection",
     title: "Naturally cultivated organic spices",
     subtitle: "Turmeric, cumin, black pepper, red chilli, amchur, green cardamom, cinnamon and clove, produced with a focus on cleaner and more mindful farming practices.",

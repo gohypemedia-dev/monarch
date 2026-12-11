@@ -14,22 +14,30 @@ interface PhraseChunk {
   pillAfter?: { src: string; alt: string; bg: string };
 }
 
+// Every claim here comes from the brand's process and promise (data/spices.ts).
 const CHUNKS: PhraseChunk[] = [
-  { text: "Every batch begins at dawn with single-origin spices. Whole seeds are" },
+  { text: "Every batch of whole seeds and pods" },
   {
-    text: "cleaned three times, sun-dried gently to lock in essential oils, and freshly milled into",
+    text: "is sorted, cleaned of impurities, dried to the right moisture and, for our powders, milled for aroma and colour. Then it is sealed in",
     pillAfter: {
       src: "/spices/ingredients/pill_milled_spices.webp",
       alt: "Monarch Flavor milled spices and glass jar",
       bg: "#f7e3de",
     },
   },
-  { text: "sealed glass jars before the aroma fades. Nothing here is" },
-  { text: "synthetic,", accent: true },
+  { text: "glass jars, refill pouches and boxes to keep its fragrance. Nothing here is" },
+  { text: "artificial,", accent: true },
   { text: "nothing is" },
   { text: "diluted,", accent: true },
-  { text: "and every pack carries its purity." },
+  { text: "and no filler is ever added." },
   { text: "Bharat’s heritage, only purer.", accent: true },
+];
+
+const PROOF = [
+  "FSSAI registered",
+  "Checked batch by batch before packing",
+  "No added fillers or artificial colours",
+  "Refill pouches, less plastic",
 ];
 
 const TOKENS: Token[] = (() => {
@@ -211,6 +219,14 @@ export default function PromiseReveal() {
             })}
           </p>
         </div>
+
+        {/* Proof points close the stage, so the pinned frame ends on substance
+            rather than an empty band before the next section. */}
+        <ul className={styles.proof} aria-label="What the promise means">
+          {PROOF.map(point => (
+            <li key={point}><span aria-hidden="true" className={styles.tick} />{point}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

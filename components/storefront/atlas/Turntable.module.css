@@ -1,0 +1,222 @@
+/* ---------------- Masala dabba turntable ---------------- */
+
+.stage {
+  /* Front jar height, ring radius and the platter's foreshortening */
+  --jh: 260px;
+  --rx: min(142px, 35vw);
+  --k: 0.31;
+  --ry: calc(var(--rx) * var(--k));
+  --jw: calc(var(--jh) * 0.5944);
+  --prx: calc(var(--rx) * 1.3);
+  --pry: calc(var(--ry) * 1.3);
+  --thick: 14px;
+  position: relative;
+  height: calc(var(--jh) + var(--ry) * 0.4 + 96px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.stage[data-dragging] { cursor: grabbing; }
+
+@media (min-width: 640px) {
+  .stage { --jh: 380px; --rx: 270px; --thick: 18px; }
+}
+@media (min-width: 1280px) {
+  .stage {
+    --jh: min(clamp(400px, 30vw, 500px), calc(100svh - 380px));
+    --rx: calc(var(--jh) * 0.63);
+    --thick: 22px;
+    height: calc(var(--jh) + 150px);
+  }
+}
+
+/* ---------- Spotlight ---------- */
+.spot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--prx) * 3.2);
+  height: calc(var(--jh) * 1.9);
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 46% at 50% 62%, color-mix(in srgb, var(--c) 46%, transparent) 0%, color-mix(in srgb, var(--c) 18%, transparent) 52%, transparent 100%),
+    radial-gradient(50% 30% at 50% 88%, color-mix(in srgb, var(--d) 16%, transparent), transparent 80%);
+}
+
+/* All ring geometry is measured from the platter's centre */
+.origin {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - var(--pry) - var(--thick) - 34px);
+  width: 0;
+  height: 0;
+}
+
+/* ---------- Platter ---------- */
+.platter {
+  position: absolute;
+  left: calc(var(--prx) * -1);
+  top: calc(var(--pry) * -1);
+  width: calc(var(--prx) * 2);
+  height: calc(var(--pry) * 2);
+  z-index: 1;
+}
+.platter > span,
+.plateTop {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.plateShadow {
+  inset: 10% -9% -46%;
+  background: radial-gradient(closest-side, rgba(43, 14, 6, 0.36), rgba(43, 14, 6, 0.14) 55%, transparent);
+  transform: translateY(calc(var(--thick) + 4px));
+}
+/* Lower ellipse = the polished edge of the plate */
+.plateSide {
+  inset: 0;
+  transform: translateY(var(--thick));
+  background:
+    linear-gradient(180deg, transparent 50%, rgba(60, 34, 6, 0.35) 100%),
+    linear-gradient(90deg, #5b3b10 0%, #a87a2c 12%, #e9c77c 30%, #fff0c4 41%, #d6ab5c 55%, #8e6220 76%, #4a2f0b 100%);
+  box-shadow: 0 2px 2px rgba(60, 34, 6, 0.4);
+}
+.plateBand {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--thick);
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, #5b3b10 0%, #a87a2c 12%, #e9c77c 30%, #fff0c4 41%, #d6ab5c 55%, #8e6220 76%, #4a2f0b 100%);
+}
+
+.plateTop {
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 120% at 40% 30%, #f4d898 0%, #d9ad5c 40%, #a77429 80%, #7c5016 100%);
+}
+.plateSpinWrap {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: translateY(-50%) scaleY(var(--k));
+}
+.plateSpin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 10deg, #f8e3ad, #c89a4c 12%, #f3d796 22%, #a9782c 34%, #ecc982 47%, #c19045 60%, #fbe8b8 71%, #b08032 84%, #f8e3ad);
+}
+/* Lathe marks from spinning the brass */
+.lathe {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255, 246, 220, 0.16) 0 1px, rgba(90, 56, 10, 0.07) 1px 3px, transparent 3px 5px);
+}
+.coaster {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 78, 20, 0.0) 52%, rgba(120, 78, 20, 0.38) 56%, rgba(255, 238, 190, 0.55) 62%, rgba(120, 78, 20, 0.0) 68%);
+}
+.medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.35) 0 58%, rgba(110, 70, 16, 0.35) 61%, rgba(255, 236, 186, 0.5) 64%, transparent 67%);
+}
+.crest {
+  width: 70%;
+  height: auto;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+}
+.lip {
+  inset: 6% 6%;
+  box-shadow:
+    inset 0 2px 3px rgba(80, 48, 8, 0.45),
+    0 1px 0 rgba(255, 244, 210, 0.7);
+}
+.sheen {
+  inset: 0;
+  background:
+    radial-gradient(42% 60% at 36% 30%, rgba(255, 252, 238, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(255, 250, 230, 0.2), transparent 40%, rgba(60, 34, 6, 0.2));
+  mix-blend-mode: soft-light;
+}
+.rim {
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 249, 226, 0.95),
+    inset 0 -1px 0 rgba(90, 56, 10, 0.5),
+    0 0 0 1px rgba(110, 70, 16, 0.35);
+}
+
+/* ---------- Jars ---------- */
+.jar {
+  position: absolute;
+  left: calc(var(--jw) / -2);
+  top: calc(var(--jh) * -1);
+  width: var(--jw);
+  height: var(--jh);
+  transform-origin: 50% 100%;
+  transform: translate3d(calc(var(--sin) * var(--rx)), calc(var(--cos) * var(--ry) - var(--jh) * 0.012), 0) scale(var(--s));
+  will-change: transform;
+  cursor: pointer;
+}
+.stage[data-dragging] .jar { cursor: grabbing; }
+.jar[data-active] { cursor: default; }
+
+.jarShadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -5%;
+  height: 11%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(52, 22, 4, 0.55), rgba(52, 22, 4, 0.18) 60%, transparent);
+}
+.jarBody {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.jar[data-active] .jarBody { animation: float 6s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.6%); }
+}
+.jarImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 10px rgba(52, 22, 4, 0.22));
+}
+.jarShade {
+  position: absolute;
+  inset: 0;
+  background: #3a1c0a;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jar[data-active] .jarBody { animation: none; }
+}

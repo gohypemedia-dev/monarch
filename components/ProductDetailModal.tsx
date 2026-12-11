@@ -56,7 +56,7 @@ export default function ProductDetailModal({
       aria-labelledby="product-detail-modal-title"
     >
       <div
-        className="relative w-full max-w-[95vw] lg:max-w-4xl xl:max-w-5xl bg-[#faf8f5] rounded-2xl sm:rounded-3xl border border-[#d9d4cc] shadow-2xl p-4 sm:p-6 lg:p-8 max-h-[96vh] overflow-y-auto sm:overflow-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-[95vw] lg:max-w-4xl xl:max-w-5xl bg-[#fdfcfa] rounded-2xl sm:rounded-3xl border border-[#d9d4cc] shadow-2xl p-4 sm:p-6 lg:p-8 max-h-[96vh] overflow-y-auto sm:overflow-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

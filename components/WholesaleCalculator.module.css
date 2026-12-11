@@ -6,7 +6,7 @@
 .header h2 em, .header h2 .highlight { color: #2b0711; font-weight: 500; font-style: normal; }
 .introduction p { color: #75675d; line-height: 1.8; font-size: 15px; max-width: 430px; }
 .introduction a { display: inline-flex; align-items: center; gap: 22px; margin-top: 16px; min-height: 44px; color: #2b0711; font-size: 13px; }
-.layout { min-width: 0; padding: clamp(28px, 3.2vw, 52px); background: #faf8f4; }
+.layout { min-width: 0; padding: clamp(28px, 3.2vw, 52px); background: #fdfcfa; }
 .section [hidden] { display: none; }
 .stepper ol { display: flex; list-style: none; padding: 0; margin: 0; border-bottom: 1px solid #e1ddd7; }
 .stepper li { flex: 1; }
@@ -134,14 +134,14 @@
 @media (max-width: 359px) { .fields { grid-template-columns: 1fr; } .header h2 { font-size: 32px; } .products { grid-template-columns: repeat(2, 1fr); } }
 
 /* A product editorial beside the working estimate form. */
-.splitLayout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); border: 1px solid #e2ded8; border-radius: 24px; overflow: clip; background: #faf8f4; }
-.showcase { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 44px 28px 24px; background: #faf8f4; text-align: center; overflow: hidden; }
+.splitLayout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); border: 1px solid #e2ded8; border-radius: 24px; overflow: clip; background: #fdfcfa; }
+.showcase { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 44px 28px 24px; background: #fdfcfa; text-align: center; overflow: hidden; }
 .showcaseHeading { position: relative; z-index: 1; }
 .showcaseHeading h2 { margin: 0 0 16px; }
 .showcaseHeading > p:last-child { font-size: 14px; line-height: 1.8; color: #75675d; margin: 0; }
 .showcaseHeading .kicker { font-size: 10px; color: #2b0711; }
 .productStage { position: relative; flex: 1; min-height: 390px; margin-top: 22px; isolation: isolate; }
-.productStage::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; max-height: 90%; border-radius: 50%; background: #faf8f5; top: 42%; left: 50%; transform: translate(-50%, -50%); z-index: -1; }
+.productStage::before { content: ""; position: absolute; width: 90%; aspect-ratio: 1; max-height: 90%; border-radius: 50%; background: #fdfcfa; top: 42%; left: 50%; transform: translate(-50%, -50%); z-index: -1; }
 .productSlide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; opacity: 0; transform: translateY(16px) scale(.97); transition: opacity 950ms ease, transform 1200ms cubic-bezier(.2,.65,.3,1); pointer-events: none; }
 .productSlide[data-active="true"] { opacity: 1; transform: translateY(0) scale(1); }
 .packImage { position: relative; width: 82%; flex: 1; min-height: 0; margin-bottom: 22px; }
@@ -206,7 +206,7 @@
   .layout .fields select,
   .layout .fields select::picker(select) { appearance: base-select; }
   .layout .fields select { display: flex; align-items: center; justify-content: space-between; gap: 12px; overscroll-behavior: contain; }
-  .layout .fields select:open { border-color: #2b0711; background: #faf8f5; box-shadow: 0 0 0 3px #2b07110b; }
+  .layout .fields select:open { border-color: #2b0711; background: #fdfcfa; box-shadow: 0 0 0 3px #2b07110b; }
   .layout .fields select:focus-visible { outline: 2px solid #2b0711; outline-offset: 3px; }
   .layout .fields select::picker-icon { color: #2b0711; transition: rotate 220ms ease; }
   .layout .fields select:open::picker-icon { rotate: 180deg; }
@@ -215,7 +215,7 @@
     padding: 6px;
     border: 1px solid #d7d2ca;
     border-radius: 16px;
-    background: #faf8f5;
+    background: #fdfcfa;
     color: #30241e;
     box-shadow: 0 12px 32px #30241e1a;
     max-height: min(320px, 50dvh);

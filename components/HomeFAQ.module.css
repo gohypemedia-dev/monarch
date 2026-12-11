@@ -1,44 +1,358 @@
+/* FAQ: heading and help card on the left (sticky on desktop), one elevated
+   accordion panel with hairline dividers on the right. */
 .section {
   background: var(--bg-cream);
   color: #30241e;
   padding: var(--section-space) 0;
-  scroll-margin-top: 100px;
 }
-.container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--header-gap); }
-.header { min-width: 0; }
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--header-gap);
+}
+
+.aside {
+  min-width: 0;
+}
+
+.header {
+  min-width: 0;
+}
+
+.title {
+  margin-top: 0;
+}
+
 @media (min-width: 1024px) {
-  .container { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr); align-items: start; gap: clamp(48px, 6vw, 96px); }
-  .header { position: sticky; top: 120px; }
+  .container {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.45fr);
+    align-items: start;
+    gap: clamp(48px, 6vw, 104px);
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 40px);
+  }
 }
-.accordion { border: 1px solid #dcd7d0; border-radius: 0; overflow: hidden; background: #f0eeec; }
-.item + .item { border-top: 1px solid #dcd7d0; }
-.questionHeading { margin: 0; font: inherit; }
-.question { width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 16px; padding: 23px 26px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 500; line-height: 1.5; }
-.question::-webkit-details-marker { display: none; }
-.question:hover { background: #e7e4df; }
-.question:focus-visible { outline: 2px solid #2b0711; outline-offset: -5px; border-radius: 0; }
-.icon { position: relative; width: 18px; height: 18px; color: #2b0711; }
-.icon::before, .icon::after { content: ''; position: absolute; background: currentColor; border-radius: 1px; }
-.icon::before { width: 14px; height: 2px; top: 8px; left: 2px; }
-.icon::after { width: 2px; height: 14px; top: 2px; left: 8px; }
-.icon::after { transition: transform 280ms ease, opacity 280ms ease; }
-.item[data-open="true"] .icon::after { transform: rotate(90deg); opacity: 0; }
-.item[data-open="true"] .question { color: #2b0711; }
-.answerPanel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease; }
-.item[data-open="true"] .answerPanel { grid-template-rows: 1fr; opacity: 1; }
-.answerClip { min-height: 0; overflow: hidden; }
-.answer { padding: 0 26px 25px; }
-.answer p { margin: 0; max-width: none; color: #75675d; font-size: 15px; line-height: 1.8; }
-.contact { margin: 24px 0 0; color: #75675d; font-size: 14px; line-height: 1.7; }
-.contact a { color: #2b0711; text-underline-offset: 4px; }
-.contact a:focus-visible { outline: 2px solid #2b0711; outline-offset: 4px; }
+
+/* ---------- Help card ---------- */
+.help {
+  position: relative;
+  margin-top: clamp(28px, 3vw, 40px);
+  max-width: 400px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(227, 189, 120, 0.16), transparent 60%),
+    linear-gradient(160deg, #3a0c18 0%, #2b0711 55%, #22050d 100%);
+  color: #f6ecdc;
+  box-shadow: var(--shadow-card);
+}
+
+.helpTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  color: #fff8ec;
+}
+
+.helpLead {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(246, 236, 220, 0.74);
+}
+
+.helpLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(246, 236, 220, 0.14);
+}
+
+.helpLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid rgba(246, 236, 220, 0.14);
+  color: #f6ecdc;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.helpLinks a svg {
+  flex-shrink: 0;
+  color: var(--gold);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.helpLinks a:hover {
+  color: var(--gold);
+}
+
+.helpLinks a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.mail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: rgba(255, 248, 236, 0.07);
+  border: 1px solid rgba(246, 236, 220, 0.14);
+  color: #fff8ec;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.mail:hover {
+  background: rgba(255, 248, 236, 0.12);
+  border-color: rgba(227, 189, 120, 0.45);
+}
+
+.mailIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+  color: #2b0711;
+}
+
+.mailText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mailText small {
+  font-size: 12px;
+  color: rgba(246, 236, 220, 0.66);
+}
+
+.mailText span {
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.helpLinks a:focus-visible,
+.mail:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Accordion: one elevated panel, hairline rows ---------- */
+.accordion {
+  padding: 6px clamp(4px, 0.6vw, 8px);
+  background: #fff;
+  border: 1px solid #ece7e0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.item {
+  position: relative;
+  border-radius: var(--radius);
+  transition: background-color 0.4s ease;
+}
+
+/* Hairline divider between rows, inset from the panel edges. */
+.item + .item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(16px, 1.8vw, 24px);
+  right: clamp(16px, 1.8vw, 24px);
+  height: 1px;
+  background: #efebe5;
+  transition: opacity 0.3s ease;
+}
+
+.item[data-open="true"] {
+  background: #fbf7f0;
+}
+
+/* Hide the hairlines that touch the highlighted row. */
+.item[data-open="true"]::before,
+.item[data-open="true"] + .item::before {
+  opacity: 0;
+}
+
+.questionHeading {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.question {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(18px, 1.6vw, 24px) clamp(16px, 1.8vw, 24px);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.questionText {
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #2a0c10;
+  transition: color 0.25s ease;
+}
+
+.question:hover .questionText {
+  color: #6e1a2c;
+}
+
+.question:focus-visible {
+  outline: 2px solid #2b0711;
+  outline-offset: -2px;
+}
+
+/* Plus that rotates into a close mark. */
+.icon {
+  position: relative;
+  justify-self: end;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f5f0e8;
+  color: #2b0711;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.5s var(--ease-out);
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+.question:hover .icon {
+  background: #efe6d8;
+}
+
+.item[data-open="true"] .icon {
+  background: #2b0711;
+  color: var(--gold);
+  transform: rotate(135deg);
+}
+
+.answerPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s var(--ease-out),
+    opacity 0.35s ease;
+}
+
+.item[data-open="true"] .answerPanel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.55s var(--ease-out),
+    opacity 0.45s ease 0.1s;
+}
+
+.answerClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer {
+  margin: 0;
+  padding: 0 clamp(70px, 6vw, 80px) clamp(20px, 1.8vw, 26px) clamp(16px, 1.8vw, 24px);
+  max-width: 68ch;
+  color: #5f5148;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+/* Below desktop the help card follows the questions. */
+@media (max-width: 1023px) {
+  .aside {
+    display: contents;
+  }
+
+  .help {
+    order: 2;
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .accordion {
+    order: 1;
+  }
+}
+
 @media (max-width: 767px) {
-  .accordion { border-radius: 0; }
-  .question { padding: 19px 16px; gap: 12px; font-size: 15px; grid-template-columns: minmax(0, 1fr) 18px; }
-  .answer { padding: 0 16px 22px; }
-  .answer p { font-size: 14px; }
+  .question {
+    grid-template-columns: minmax(0, 1fr) 30px;
+    gap: 14px;
+  }
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .answer {
+    padding-right: 16px;
+    font-size: 15px;
+  }
+
+  .help {
+    padding: 22px 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .answerPanel, .icon::after { transition: none; }
+  .item,
+  .answerPanel,
+  .item[data-open="true"] .answerPanel,
+  .icon,
+  .helpLinks a,
+  .helpLinks a svg,
+  .mail {
+    transition: none;
+  }
 }

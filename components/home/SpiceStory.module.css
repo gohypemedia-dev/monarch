@@ -6,7 +6,7 @@
   --ink: #2a0a12;
   --muted: #6d5f57;
   --accent: #2b0711;
-  --paper: #f7f3ec;
+  --paper: var(--bg-cream);
   position: relative;
   overflow: hidden;
   background: var(--paper);
@@ -41,17 +41,6 @@
 .decorFloor { right: 3vw; bottom: 20px; width: min(40vw, 300px); }
 .decorTopRight { top: 16px; right: 3vw; width: min(30vw, 220px); }
 
-.eyebrow {
-  position: relative;
-  margin: 0 0 22px;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .body {
   position: relative;
   max-width: 36ch;
@@ -77,10 +66,9 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(30px, 8vw, 46px);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
 }
 .concept .body { text-align: center; }
 .mark {
@@ -98,15 +86,6 @@
   justify-content: center;
   padding-bottom: calc(min(40vw, 300px) + 32px);
 }
-.sideLabel {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.7em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 .bigWords {
   position: relative;
   z-index: 1;
@@ -115,10 +94,9 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: clamp(60px, 19vw, 110px);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .word { display: block; }
@@ -138,6 +116,8 @@
   max-width: 560px;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 .photoImage {
   object-fit: cover;
@@ -148,10 +128,9 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: 26px;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 .circle {
   position: relative;
@@ -164,31 +143,15 @@
   border-radius: 50%;
   text-align: center;
   font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--ink);
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 .circle:hover {
   background: var(--accent);
   color: #fff;
-}
-.ring {
-  position: absolute;
-  inset: -22px;
-  width: calc(100% + 44px);
-  height: calc(100% + 44px);
-  overflow: visible;
-  fill: var(--ink);
-  opacity: 0.45;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  pointer-events: none;
 }
 .circleLabel { position: relative; }
 
@@ -207,14 +170,14 @@
   align-items: center;
   margin: 0;
   text-align: center;
-  font-weight: 700;
+  font-weight: 500;
 }
 .routeLine {
   display: block;
   font-family: var(--font-heading);
   font-size: clamp(38px, 11vw, 60px);
-  line-height: 0.95;
-  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.015em;
 }
 .routeScript {
   display: block;
@@ -302,14 +265,11 @@
 
 .stopName {
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
 }
 .stopNote {
-  font-size: 10px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
   color: var(--muted);
 }
 .dot {
@@ -393,11 +353,6 @@
   min-height: 0;
   padding-left: 16vw;
 }
-.story[data-horizontal] .sideLabel {
-  position: absolute;
-  left: 3vw;
-  top: 50%;
-}
 .story[data-horizontal] .bigWords { font-size: clamp(80px, 19vh, 230px); }
 .story[data-horizontal] .word { margin-left: 2.1em; }
 .story[data-horizontal] .wordIndent { margin-left: 0.6em; }
@@ -473,7 +428,6 @@
 
   /* 2 · Giant words sized to the phone's width */
   .story[data-horizontal] .words { width: 112vw; padding-left: 8vw; }
-  .story[data-horizontal] .sideLabel { left: 8vw; top: calc(var(--nav-h) + 5vh); }
   .story[data-horizontal] .bigWords { font-size: min(16vh, 19vw); }
   .story[data-horizontal] .word { margin-left: 0.9em; }
   .story[data-horizontal] .wordIndent { margin-left: 0.15em; }
@@ -515,6 +469,6 @@
     bottom: 18vh;
     height: 24vh;
   }
-  .story[data-horizontal] .stopName { font-size: 11px; }
-  .story[data-horizontal] .stopNote { font-size: 10px; }
+  .story[data-horizontal] .stopName { font-size: 12px; }
+  .story[data-horizontal] .stopNote { font-size: 11px; }
 }

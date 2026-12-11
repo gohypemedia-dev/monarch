@@ -48,7 +48,7 @@
 
 .topSolid {
   color: #18231e;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .topOutline {
@@ -60,12 +60,12 @@
 
 .bottomSolid {
   color: #2b0711;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .bottomOutline {
   color: transparent;
-  font-weight: 600;
+  font-weight: 500;
   -webkit-text-stroke: 1.25px #2b0711;
 }
 

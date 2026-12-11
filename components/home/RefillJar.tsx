@@ -138,7 +138,7 @@ export default function RefillJar() {
     <section aria-labelledby="refill-heading" className="relative overflow-hidden text-[#efede9] section-space" style={{ background: "radial-gradient(ellipse at 78% 40%, rgba(250,248,245,0.22), transparent 55%), linear-gradient(150deg, #3a0b19 0%, #24060e 70%, #1a040a 100%)" }}>
     <div className="site-container grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-center">
       <div>
-        <SplitReveal as="h2" id="refill-heading" className="section-title !text-[#f9f6f2]">Turn the knob. <em className="!text-[#faf8f5]">Refill your jar.</em></SplitReveal>
+        <SplitReveal as="h2" id="refill-heading" className="section-title !text-[#f9f6f2]">Turn the knob. <em className="!text-[#fdfcfa]">Refill your jar.</em></SplitReveal>
         <RevealWords className="mt-4 max-w-[460px] text-[15px] leading-relaxed text-[#efede9]/80">Top up your Monarch Flavor glass jar straight from the refill pouch, or pour a refill sachet. The same great taste, with less plastic.</RevealWords>
 
         <Rise className="mt-7 flex flex-wrap items-center gap-6">
@@ -156,31 +156,31 @@ export default function RefillJar() {
             onPointerUp={() => { drag.current = null; }}
             onPointerCancel={() => { drag.current = null; }}
             onKeyDown={onKeyDown}
-            className={`${styles.knob} relative w-32 h-32 shrink-0 rounded-full cursor-grab active:cursor-grabbing touch-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#faf8f5] focus-visible:ring-offset-4 focus-visible:ring-offset-[#2b0711]`}
+            className={`${styles.knob} relative w-32 h-32 shrink-0 rounded-full cursor-grab active:cursor-grabbing touch-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fdfcfa] focus-visible:ring-offset-4 focus-visible:ring-offset-[#2b0711]`}
           >
-            <div ref={dialRef} className="absolute inset-2.5 rounded-full bg-gradient-to-b from-[#faf8f5] to-[#2b0711] shadow-[inset_0_2px_0_rgba(255,255,255,0.5),0_10px_24px_rgba(0,0,0,0.4)] will-change-transform">
+            <div ref={dialRef} className="absolute inset-2.5 rounded-full bg-gradient-to-b from-[#fdfcfa] to-[#2b0711] shadow-[inset_0_2px_0_rgba(255,255,255,0.5),0_10px_24px_rgba(0,0,0,0.4)] will-change-transform">
               <span className="absolute left-1/2 top-2.5 -translate-x-1/2 w-1.5 h-5 rounded-full bg-[#2b0711]" />
             </div>
           </div>
           <div>
             <p ref={percentRef} aria-hidden="true" className="font-serif text-6xl leading-none text-[#f9f6f2] tabular-nums lining-nums">0%</p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#faf8f5]">Jar filled</p>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-[#fdfcfa]">Jar filled</p>
             <p ref={gramsRef} aria-hidden="true" className="text-sm text-[#efede9]/70 tabular-nums lining-nums">0 g of {JAR_GRAMS} g</p>
             <p className="sr-only" aria-live="polite">{Math.round((grams / JAR_GRAMS) * 100)}% filled, {Math.round(grams)} grams of {JAR_GRAMS}</p>
           </div>
         </Rise>
 
         <Rise index={1} className="mt-6 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-[#faf8f5]/80 mr-1">Pour a sachet:</span>
+          <span className="text-xs text-[#fdfcfa]/80 mr-1">Pour a sachet:</span>
           {SACHETS.map(size => (
             <button key={size} type="button" onClick={() => setFill(grams + size)} className="h-9 px-3.5 rounded-full border border-white/20 text-sm font-semibold hover:bg-white/10 active:scale-95 transition-[background-color,transform] duration-300 cursor-pointer tabular-nums lining-nums">+{size} g</button>
           ))}
-          <button type="button" onClick={autoRefill} className="h-9 px-4 rounded-full bg-[#faf8f5] text-[#1a040a] text-sm font-semibold hover:bg-white active:scale-95 transition-[background-color,transform] duration-300 cursor-pointer">Auto refill</button>
+          <button type="button" onClick={autoRefill} className="h-9 px-4 rounded-full bg-[#fdfcfa] text-[#1a040a] text-sm font-semibold hover:bg-white active:scale-95 transition-[background-color,transform] duration-300 cursor-pointer">Auto refill</button>
         </Rise>
         <p className="mt-3 text-xs text-[#efede9]/60">Drag the knob clockwise, use the arrow keys, tap a sachet, or auto refill.</p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
-          <Link href="/shop?pack=pouch" className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-gradient-to-b from-[#faf8f5] to-[#2b0711] text-[#1a040a] text-sm font-semibold transition-[filter,transform] duration-300 hover:brightness-110 hover:-translate-y-0.5">
+          <Link href="/shop?pack=pouch" className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-gradient-to-b from-[#fdfcfa] to-[#2b0711] text-[#1a040a] text-sm font-semibold transition-[filter,transform] duration-300 hover:brightness-110 hover:-translate-y-0.5">
             Shop refill pouches <ArrowRight size={16} />
           </Link>
           <AnimatePresence>
@@ -190,7 +190,7 @@ export default function RefillJar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex items-center gap-1.5 text-sm text-[#faf8f5]"
+                className="inline-flex items-center gap-1.5 text-sm text-[#fdfcfa]"
               >
                 <Check size={16} /> Jar refilled
               </motion.span>
@@ -203,12 +203,12 @@ export default function RefillJar() {
       <Rise index={1} className="relative">
         <div className="flex justify-center gap-2 mb-4" role="radiogroup" aria-label="Refilling spice">
           {SPICES.map(id => (
-            <button key={id} type="button" role="radio" aria-checked={spiceId === id} aria-label={SPICE_BY_ID[id].name} onClick={() => chooseSpice(id)} className={`relative w-11 h-11 rounded-full border-2 bg-white/10 overflow-hidden transition-[border-color,transform] duration-300 cursor-pointer hover:-translate-y-0.5 ${spiceId === id ? "border-[#faf8f5]" : "border-transparent hover:border-white/30"}`}>
+            <button key={id} type="button" role="radio" aria-checked={spiceId === id} aria-label={SPICE_BY_ID[id].name} onClick={() => chooseSpice(id)} className={`relative w-11 h-11 rounded-full border-2 bg-white/10 overflow-hidden transition-[border-color,transform] duration-300 cursor-pointer hover:-translate-y-0.5 ${spiceId === id ? "border-[#fdfcfa]" : "border-transparent hover:border-white/30"}`}>
               <Image src={spiceImg.jar(id)} alt="" fill sizes="44px" unoptimized className="object-contain p-1" />
             </button>
           ))}
         </div>
-        <p className="text-center text-sm text-[#faf8f5]">Refilling <strong className="text-[#f9f6f2]">{spice.name}</strong> <span className="opacity-70">({spice.hi})</span></p>
+        <p className="text-center text-sm text-[#fdfcfa]">Refilling <strong className="text-[#f9f6f2]">{spice.name}</strong> <span className="opacity-70">({spice.hi})</span></p>
         <div className="relative mx-auto mt-4 h-[300px] sm:h-[360px] w-full max-w-[420px]">
           <AnimatePresence initial={false}>
             <motion.div
