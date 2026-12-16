@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#554740] leading-relaxed max-w-2xl">
-              Monarch Flavor Private Limited respects the privacy of everyone who buys from us or contacts us: home customers, retailers, wholesalers, exporters and site visitors. This policy explains what we collect, why, and how we protect it.
+              Monarch Flavor Private Limited respects the privacy of everyone who buys from us, contacts us or visits our site. This policy explains what we collect, why, and how we protect it.
             </p>
             <p className="mt-2 text-xs text-[#8a7a72]">
               Last updated: November 2026
@@ -83,9 +83,9 @@ export default function PrivacyPolicyPage() {
                 When you browse the Monarch Flavor website, send an enquiry or place an order, we collect the information needed to serve you:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-[#554740]">
-                <li><strong>Contact Details:</strong> Name, email address, phone or WhatsApp number, and, for trade buyers, company or shop name and GSTIN.</li>
-                <li><strong>Enquiries &amp; Orders:</strong> The spices, pack formats (glass jar, refill pouch, box, bulk or private label), quantities and buyer type you choose, plus your delivery address or export destination.</li>
-                <li><strong>Transaction Records:</strong> Invoices, payment confirmations, delivery records, export documents and our correspondence with you.</li>
+                <li><strong>Contact Details:</strong> Name, email address and phone or WhatsApp number.</li>
+                <li><strong>Enquiries &amp; Orders:</strong> The spices, pack formats (glass jar, refill pouch or box) and quantities you choose, plus your delivery address.</li>
+                <li><strong>Transaction Records:</strong> Invoices, payment confirmations, delivery records and our correspondence with you.</li>
                 <li><strong>Technical Data:</strong> Anonymized browser information, device specifications, and standard web server traffic logs for security and performance optimization.</li>
               </ul>
             </section>

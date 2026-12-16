@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "./ProductCard";
 import { useCart } from "../cart/CartProvider";
-import { PACK_GROUP_LABEL, ROLES, ROLE_ORDER, SHIPPING, defaultPack, packPrice, type PackKind } from "@/data/shop";
+import { PACK_GROUP_LABEL, ROLES, SHIPPING, defaultPack, packPrice, type PackKind } from "@/data/shop";
 import { SPICES, type SpiceLine, type SpiceType } from "@/data/spices";
 
 type Line = "all" | SpiceLine;
@@ -38,7 +37,7 @@ function Chips<T extends string>({ label, value, options, onChange }: { label: s
 }
 
 export default function ShopCatalog() {
-  const { role, setRole, money } = useCart();
+  const { role, money } = useCart();
   const buyer = ROLES[role];
   const [line, setLine] = useState<Line>("all");
   const [type, setType] = useState<Type>("all");
@@ -99,24 +98,6 @@ export default function ShopCatalog() {
 
   const filters: ReactNode = (
     <div className="space-y-7">
-      <div>
-        <p className="text-[13.5px] font-medium text-[#1f1a16] mb-2.5">Buying as</p>
-        <div className="grid grid-cols-2 gap-1 p-1 [border-radius:var(--radius)] bg-[#f1ece5]" role="radiogroup" aria-label="Buying as">
-          {ROLE_ORDER.map(option => (
-            <button
-              key={option}
-              type="button"
-              role="radio"
-              aria-checked={role === option}
-              onClick={() => setRole(option)}
-              className={`h-9 [border-radius:var(--radius-sm)] text-[13.5px] font-medium transition-[background-color,color,box-shadow] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#9c6d26] ${role === option ? "bg-white text-[#2b0711] shadow-[0_1px_2px_rgba(43,7,17,0.08),0_4px_12px_-6px_rgba(43,7,17,0.25)]" : "text-[#5d5048] hover:text-[#1f1a16]"}`}
-            >
-              {ROLES[option].name}
-            </button>
-          ))}
-        </div>
-        <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#75675d]">{buyer.blurb} {buyer.moq}.</p>
-      </div>
       <Chips label="Collection" value={line} onChange={setLine} options={[{ id: "all", label: "All" }, { id: "Heritage", label: "Heritage" }, { id: "Organic", label: "Organic" }]} />
       <Chips label="Type" value={type} onChange={setType} options={[{ id: "all", label: "All" }, ...(Object.keys(TYPE_LABEL) as SpiceType[]).map(id => ({ id, label: TYPE_LABEL[id] }))]} />
       <Chips
@@ -199,15 +180,6 @@ export default function ShopCatalog() {
               </div>
             )}
 
-            <div className="mt-12 [border-radius:var(--radius-lg)] bg-gradient-to-br from-[#2b0711] via-[#1f050c] to-[#3a000e] text-white p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[var(--shadow-float)]">
-              <div>
-                <h2 className="font-serif font-medium text-[28px] sm:text-[34px] leading-tight">Buying by the carton or the sack?</h2>
-                <p className="mt-2 text-sm text-white/80 max-w-[520px]">Switch “Buying as” to see carton, bulk and export packs with trade pricing, or send us an enquiry.</p>
-              </div>
-              <Link href="/contact" className="self-start md:self-auto inline-flex items-center h-11 px-5 [border-radius:var(--radius)] bg-white text-[#2b0711] text-sm font-semibold hover:bg-[#f5efe6] transition-colors whitespace-nowrap">
-                Send a trade enquiry
-              </Link>
-            </div>
           </div>
         </div>
       </div>

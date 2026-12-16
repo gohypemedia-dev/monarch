@@ -1,20 +1,16 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ArrowRight, BadgeCheck, Boxes, Check, ClipboardCheck, Globe2, Home, Package, Scale, Ship, Store, Truck, Wallet } from "lucide-react";
-import { useCart } from "../cart/CartProvider";
-import { PAY_METHODS, ROLES, ROLE_ORDER, type Role } from "@/data/shop";
+import { MotionConfig, motion } from "framer-motion";
+import { ArrowRight, BadgeCheck, Boxes, Check, ClipboardCheck, Truck } from "lucide-react";
 import { BRAND, FORMATS, PILLARS, spiceImg } from "@/data/spices";
 import FssaiMark from "@/components/FssaiMark";
 import Rise from "@/components/motion/Rise";
 import Sparkles from "@/components/motion/Sparkles";
 import Parallax from "@/components/depth/Parallax";
 import Tilt from "@/components/depth/Tilt";
-import serve from "./WhoWeServe.module.css";
 import quality from "./Quality.module.css";
 
 /* ---------------- Trust strip ---------------- */
@@ -23,7 +19,7 @@ const TRUST = [
   { icon: BadgeCheck, title: "FSSAI Registered", copy: BRAND.fssaiLicence ? `Lic. No. ${BRAND.fssaiLicence}` : "Food-safety compliant production", fssai: true },
   { icon: ClipboardCheck, title: "Batch quality checks", copy: "Purity, colour and aroma verified" },
   { icon: Boxes, title: "Three pack formats", copy: "Glass jar, refill pouch and box" },
-  { icon: Ship, title: "Retail to export", copy: "Cartons, bulk and private label" },
+  { icon: Truck, title: "Pan-India delivery", copy: "Sealed fresh and shipped to your door" },
 ];
 
 export function TrustStrip() {
@@ -168,170 +164,9 @@ export function PackagingSection() {
   );
 }
 
-/* ---------------- Who we serve ---------------- */
-
-const ROLE_ICON: Record<Role, typeof Home> = { customer: Home, retailer: Store, wholesaler: Truck, exporter: Globe2 };
-
-/** Native pixel size of each role's pack art, so it is never drawn larger than it is. */
-const ROLE_ART: Record<Role, { width: number; height: number }> = {
-  customer: { width: 428, height: 720 },
-  retailer: { width: 368, height: 529 },
-  wholesaler: { width: 541, height: 900 },
-  exporter: { width: 646, height: 904 },
-};
+/* ---------------- Quality ---------------- */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-function roleFacts(role: Role) {
-  const buyer = ROLES[role];
-  return [
-    { icon: Package, label: "Pack formats", value: buyer.packs },
-    { icon: Scale, label: "Minimum order", value: buyer.moq },
-    { icon: Truck, label: "Delivery and pricing", value: buyer.delivery },
-    {
-      icon: Wallet,
-      label: "Payment",
-      value: buyer.quote
-        ? "Priced by quotation, paid by bank transfer"
-        : buyer.pay.map(method => PAY_METHODS[method].label.split(" (")[0]).join(", "),
-    },
-  ];
-}
-
-export function WhoWeServe({ onOpenQuoteModal }: { onOpenQuoteModal: (name?: string) => void }) {
-  const { role: currentRole, setRole } = useCart();
-  const router = useRouter();
-  const [active, setActive] = useState<Role>("customer");
-  const tabRefs = useRef<Partial<Record<Role, HTMLButtonElement | null>>>({});
-  const buyer = ROLES[active];
-  const art = ROLE_ART[active];
-
-  const shop = () => { setRole(active); router.push("/shop"); };
-  const quote = () => onOpenQuoteModal("Monarch Flavor Spices");
-  const shopLabel = currentRole === active ? "Shop now" : `Shop as ${buyer.name.toLowerCase()}`;
-
-  // Customers and stocking trade buyers shop the range directly; exporters are
-  // priced by quotation, so their main action opens the quote form.
-  const primary = buyer.quote
-    ? { label: "Request a quote", onClick: quote }
-    : { label: shopLabel, onClick: shop };
-  const secondary = buyer.quote
-    ? { label: "Browse the range", onClick: shop }
-    : { label: active === "customer" ? "Bulk order" : "Request a quote", onClick: quote };
-
-  const onTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const index = ROLE_ORDER.indexOf(active);
-    const last = ROLE_ORDER.length - 1;
-    const next = {
-      ArrowRight: index === last ? 0 : index + 1,
-      ArrowDown: index === last ? 0 : index + 1,
-      ArrowLeft: index === 0 ? last : index - 1,
-      ArrowUp: index === 0 ? last : index - 1,
-      Home: 0,
-      End: last,
-    }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    const role = ROLE_ORDER[next];
-    setActive(role);
-    tabRefs.current[role]?.focus();
-  };
-
-  return (
-    <section id="who-we-serve" className={serve.section} aria-labelledby="buyers-heading">
-      <Sparkles tone="dark" density={0.3} />
-      <MotionConfig reducedMotion="user">
-        <div className="site-container relative z-[1]">
-          <header className="max-w-[720px] mx-auto text-center mb-[var(--header-gap)]" data-section-reveal>
-            <h2 id="buyers-heading" className="section-title !text-[#f9f6f2]">Who we serve</h2>
-            <p className="section-lead mx-auto !text-[#efede9]/80">Choose how you buy. Packs, minimums, pricing and payment options adapt to you.</p>
-          </header>
-
-          <div className={serve.tabs} role="tablist" aria-label="Buyer types" onKeyDown={onTabKey}>
-            {ROLE_ORDER.map(option => {
-              const Icon = ROLE_ICON[option];
-              const selected = active === option;
-              return (
-                <button
-                  key={option}
-                  ref={node => { tabRefs.current[option] = node; }}
-                  id={`buyer-tab-${option}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="buyer-panel"
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(option)}
-                  className={serve.tab}
-                >
-                  {selected && <motion.span layoutId="buyer-pill" className={serve.pill} transition={{ duration: 0.55, ease: EASE }} aria-hidden="true" />}
-                  <span className={serve.tabIcon}><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
-                  <span className={serve.tabText}>
-                    <span className={serve.tabName}>{ROLES[option].plural}</span>
-                    <span className={serve.tabLine}>{ROLES[option].tagline}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div id="buyer-panel" role="tabpanel" aria-labelledby={`buyer-tab-${active}`} tabIndex={0} className={serve.panel}>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <h3 className={serve.title}>{buyer.plural}</h3>
-                <p className={serve.blurb}>{buyer.blurb}</p>
-                <dl className={serve.facts}>
-                  {roleFacts(active).map(({ icon: FactIcon, label, value }) => (
-                    <div key={label} className={serve.fact}>
-                      <FactIcon size={18} strokeWidth={1.7} className={serve.factIcon} aria-hidden="true" />
-                      <div>
-                        <dt className={serve.factLabel}>{label}</dt>
-                        <dd className={serve.factValue}>{value}</dd>
-                      </div>
-                    </div>
-                  ))}
-                </dl>
-                <div className={serve.actions}>
-                  <button type="button" onClick={primary.onClick} className={serve.primary}>
-                    {primary.label} <ArrowRight size={16} aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={secondary.onClick} className={serve.secondary}>
-                    {secondary.label}
-                  </button>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className={serve.stage} aria-hidden="true">
-              <span className={serve.glow} />
-              <span className={serve.floor} />
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={buyer.image}
-                  className={serve.art}
-                  initial={{ opacity: 0, x: 28 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                >
-                  <Image src={buyer.image} alt="" width={art.width} height={art.height} sizes="(max-width: 1023px) 200px, 280px" unoptimized />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
-      </MotionConfig>
-    </section>
-  );
-}
-
-/* ---------------- Quality ---------------- */
 
 const CHECKS = ["Moisture", "Purity", "Colour", "Aroma", "Safety"];
 
@@ -421,46 +256,6 @@ export function QualitySection() {
           </div>
         </div>
       </MotionConfig>
-    </section>
-  );
-}
-
-/* ---------------- Partner CTA ---------------- */
-
-export function PartnerCta({ onOpenQuoteModal }: { onOpenQuoteModal: (name?: string) => void }) {
-  return (
-    <section className="relative bg-[var(--bg-cream)] pb-[var(--section-space)]" aria-labelledby="partner-heading">
-      <div className="site-container">
-        <div className="relative overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-float)] text-[#efede9] grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-center gap-8 px-6 py-10 sm:px-10 sm:py-12 lg:px-16 lg:py-14" style={{ background: "radial-gradient(70% 90% at 85% 60%, rgba(227,189,120,0.16), transparent 60%), linear-gradient(120deg, #3a0b19 0%, #2b0711 60%, #1f050c 100%)" }}>
-          <div className="relative z-[1]">
-            <h2 id="partner-heading" className="section-title !text-[#f9f6f2]">Partner with us</h2>
-            <p className="mt-4 max-w-[480px] text-[15px] leading-relaxed text-[#efede9]/80">Tell us what you need, from a few cartons for your shop to private-label supply for export. Our team replies with availability, pricing and next steps.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button type="button" onClick={() => onOpenQuoteModal("Monarch Flavor Spices")} className="h-12 px-6 rounded-[var(--radius)] bg-[#fdfcfa] hover:bg-white text-[#2b0711] text-sm font-semibold transition-colors cursor-pointer">Request a trade quote</button>
-              <Link href="/shop" className="inline-flex items-center gap-2 h-12 px-6 rounded-[var(--radius)] border border-white/25 text-[#fdfcfa] text-sm font-semibold hover:bg-white/10 transition-colors">Explore spices <ArrowRight size={16} /></Link>
-            </div>
-          </div>
-          <Tilt max={8} glare={false} className="relative h-[220px] sm:h-[280px] lg:h-[300px]">
-            <div aria-hidden="true" className="relative h-full">
-              <div data-depth style={depth("30px")} className="absolute right-[4%] bottom-0 h-[76%] w-[34%]">
-                <Parallax speed={24} className="relative h-full">
-                  <Image src={spiceImg.box("m05", "500g")} alt="" fill sizes="160px" className="object-contain object-bottom drop-shadow-[0_20px_24px_rgba(0,0,0,0.45)]" />
-                </Parallax>
-              </div>
-              <div data-depth style={depth("30px")} className="absolute left-[4%] bottom-0 h-[80%] w-[34%]">
-                <Parallax speed={36} rotate={-6} className="relative h-full">
-                  <Image src={spiceImg.pouch("m02", "500g")} alt="" fill sizes="160px" className="object-contain object-bottom drop-shadow-[0_20px_24px_rgba(0,0,0,0.45)]" />
-                </Parallax>
-              </div>
-              <div data-depth style={depth("70px")} className="absolute left-1/2 bottom-0 h-full w-[40%] -translate-x-1/2">
-                <Parallax speed={56} className="relative h-full">
-                  <Image src={spiceImg.jar("m01")} alt="" fill sizes="200px" unoptimized className="object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.5)]" />
-                </Parallax>
-              </div>
-            </div>
-          </Tilt>
-        </div>
-      </div>
     </section>
   );
 }

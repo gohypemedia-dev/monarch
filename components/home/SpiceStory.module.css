@@ -155,7 +155,7 @@
 }
 .circleLabel { position: relative; }
 
-/* ---------- 4 · The spice route ---------- */
+/* ---------- 4 · Closing headline ---------- */
 .routePanel {
   display: flex;
   flex-direction: column;
@@ -189,136 +189,6 @@
   color: var(--gold-deep, #9c6d26);
   transform: rotate(-6deg);
 }
-/* The sideways route only shows in the sideways layout. */
-.routeScroller {
-  display: none;
-  position: relative;
-  width: calc(100% + 2 * var(--gutter));
-  margin: 36px calc(-1 * var(--gutter)) 0;
-  padding: 70px var(--gutter) 24px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-/* Fits the screen when there is room (tablets); swipe sideways on phones. */
-.route {
-  position: relative;
-  width: max(100%, 760px);
-  height: 200px;
-}
-.routeSvg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.routeSvg path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-.stops {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.stop {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.stopLabel {
-  position: absolute;
-  left: 0;
-  bottom: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  text-align: center;
-}
-/* Small round photo of each step, with a cream gap and a thin gold ring. */
-.thumb {
-  position: relative;
-  display: block;
-  flex-shrink: 0;
-  width: clamp(48px, 4.6vw, 76px);
-  aspect-ratio: 1;
-  margin-bottom: 8px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow:
-    0 0 0 3px var(--paper),
-    0 0 0 4px rgba(227, 189, 120, 0.85),
-    0 12px 22px -10px rgba(43, 7, 17, 0.45);
-}
-.thumbImg {
-  object-fit: cover;
-  will-change: transform;
-}
-
-.stopName {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-}
-.stopNote {
-  font-size: 12px;
-  color: var(--muted);
-}
-.dot {
-  position: absolute;
-  left: -4px;
-  top: -4px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 5px rgba(227, 189, 120, 0.35); /* gold halo */
-}
-.routeMark {
-  position: absolute;
-  left: -30px;
-  top: -18px;
-  width: 60px;
-  max-width: none; /* its anchor point is zero-width */
-  height: auto;
-  padding: 2px 5px;
-  background: var(--paper);
-}
-
-/* Phones and portrait tablets: the route runs down the screen, fully in
-   view, with each label beside its stop. */
-.vroute {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-  height: clamp(760px, 215vw, 960px);
-  margin: 44px auto 0;
-}
-.vstopLabel {
-  position: absolute;
-  left: 22px;
-  top: 0;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  text-align: left;
-}
-.vstopText { display: flex; flex-direction: column; gap: 2px; }
-.vroute .thumb { width: 48px; margin-bottom: 0; }
-.vroute .stopName { font-size: 12px; }
-.vroute .stopNote { font-size: 11px; }
-
 /* ================= Wide screens: the sideways story ================= */
 .story[data-horizontal] {
   height: 100svh;
@@ -389,33 +259,15 @@
   margin: 0;
 }
 
-/* 4 · The route: headline up top, the line drawn across the bottom */
+/* 4 · Closing headline, centred on the last screen */
 .story[data-horizontal] .routePanel {
-  width: 112vw;
-  padding-top: calc(var(--nav-h) + 5vh);
+  width: 100vw;
+  justify-content: center;
+  padding-top: var(--nav-h);
 }
 .story[data-horizontal] .routeLine { font-size: clamp(48px, 8.2vh, 104px); }
 .story[data-horizontal] .routeScript { font-size: clamp(56px, 10vh, 124px); }
 .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 4vw; width: min(20vw, 32vh); }
-.story[data-horizontal] .routeScroller {
-  display: block;
-  position: absolute;
-  left: 4vw;
-  right: 4vw;
-  bottom: 14vh;
-  width: auto;
-  height: 30vh;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-}
-.story[data-horizontal] .vroute { display: none; }
-.story[data-horizontal] .route {
-  position: absolute;
-  inset: 0;
-  width: auto;
-  height: auto;
-}
 
 /* ======== Phones and portrait tablets: the sideways story, laid out for tall screens ======== */
 @media (max-width: 767px), (max-width: 1180px) and (orientation: portrait) {
@@ -452,23 +304,8 @@
   .story[data-horizontal] .caption .body { margin-top: 12px; font-size: 13px; }
   .story[data-horizontal] .circle { left: 96vw; top: 38vh; width: 128px; height: 128px; }
 
-  /* 4 · The route: title on the first screen, the line across ~2.5 screens */
-  .story[data-horizontal] .routePanel {
-    width: 260vw;
-    align-items: flex-start;
-    padding-top: calc(var(--nav-h) + 6vh);
-  }
-  .story[data-horizontal] .routeTitle { width: 100vw; }
+  /* 4 · Closing headline */
   .story[data-horizontal] .routeLine { font-size: clamp(34px, 10.5vw, 72px); }
   .story[data-horizontal] .routeScript { font-size: clamp(40px, 12vw, 84px); }
-  /* Between the (stay-on-screen) title and the route, so it never covers the title */
-  .story[data-horizontal] .decorTopRight { top: 36vh; left: 150vw; right: auto; width: min(28vw, 13vh); }
-  .story[data-horizontal] .routeScroller {
-    left: 6vw;
-    right: 8vw;
-    bottom: 18vh;
-    height: 24vh;
-  }
-  .story[data-horizontal] .stopName { font-size: 12px; }
-  .story[data-horizontal] .stopNote { font-size: 11px; }
+  .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 4vw; width: min(28vw, 13vh); }
 }

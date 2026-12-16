@@ -29,7 +29,6 @@ import { useFavourites } from "./useFavourites";
 import {
   PACK_GROUP_LABEL,
   ROLES,
-  ROLE_ORDER,
   SHIPPING,
   defaultPack,
   discountFor,
@@ -116,7 +115,7 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
   const product = getProductById(spiceId);
   const category = SPICE_CATEGORIES[spice.category];
   const cart = useCart();
-  const { role, money, setRole, currency } = cart;
+  const { role, money, currency } = cart;
   const buyer = ROLES[role];
   const router = useRouter();
   const favourites = useFavourites();
@@ -652,16 +651,7 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
 
       {/* ---------- Right: buy column ---------- */}
       <div className={styles.buy}>
-        <span className={styles.label}>Buying as</span>
-        <div className={styles.roles} role="radiogroup" aria-label="Buying as">
-          {ROLE_ORDER.map(option => (
-            <button key={option} type="button" role="radio" aria-checked={role === option} onClick={() => setRole(option)}>
-              {ROLES[option].name}
-            </button>
-          ))}
-        </div>
-
-        <span className={`${styles.label} ${styles.gap} ${styles.packPicker}`}>Pack</span>
+        <span className={`${styles.label} ${styles.packPicker}`}>Pack</span>
         <div className={`${styles.formats} ${styles.packPicker}`} role="group" aria-label="Pack format">
           {variants.map((item, i) => {
             const preview = item.packs.find(p => p.id === defaultPack(role, spice, item.kind).id) ?? item.packs[0];

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Truck, Package, ShieldCheck, Clock, FileText, RefreshCw, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, Truck, Package, ShieldCheck, Clock, RefreshCw, ArrowUpRight } from "lucide-react";
 import { BRAND } from "@/data/spices";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -88,24 +88,7 @@ export default function ShippingReturnsPage() {
               </ul>
             </section>
 
-            {/* 2. Trade, wholesale and export */}
-            <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#2b0711]">
-                <FileText className="w-5 h-5 shrink-0" />
-                <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Retail, Wholesale &amp; Export Orders</h2>
-              </div>
-              <p>
-                Trade orders are packed to the format you choose and dispatched with the paperwork your business needs:
-              </p>
-              <ul className="list-disc pl-5 space-y-2 text-[#554740]">
-                <li><strong>Retailers:</strong> Cartons of 12 jars, pouches or boxes (minimum 2 cartons per item), invoiced with GST.</li>
-                <li><strong>Wholesalers:</strong> 5, 10 and 25 kg bulk sacks or master cartons of 24 pouches (minimum 50 kg per item). Freight is confirmed with your order.</li>
-                <li><strong>Exporters:</strong> 25 kg bulk bags, export master cartons of 40 × 500 g, or private-label retail packs (minimum 500 kg per item), priced by quotation on terms such as FOB, CFR, CIF, CIP, DAP or EXW.</li>
-                <li><strong>Export documents:</strong> Commercial invoice, packing list, bill of lading or airway bill, certificate of origin and certificate of analysis, plus phytosanitary, fumigation or organic certificates where your market requires them.</li>
-              </ul>
-            </section>
-
-            {/* 3. Returns */}
+            {/* 2. Returns */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
               <div className="flex items-center gap-3 text-[#2b0711]">
                 <RefreshCw className="w-5 h-5 shrink-0" />
@@ -117,11 +100,11 @@ export default function ShippingReturnsPage() {
               <ul className="list-disc pl-5 space-y-2 text-[#554740]">
                 <li><strong>Damaged or incorrect items:</strong> Email us as soon as possible after delivery with your order number and photos of the pack and outer box.</li>
                 <li><strong>Quality concerns:</strong> Tell us the spice, pack size and batch details printed on the pack, and keep the pack until we reply.</li>
-                <li><strong>Resolution:</strong> After review we arrange a replacement, a refund to your original payment method, or, for trade orders, a credit note as agreed on your invoice.</li>
+                <li><strong>Resolution:</strong> After review we arrange a replacement, or a refund to your original payment method.</li>
               </ul>
             </section>
 
-            {/* 4. Contact */}
+            {/* 3. Contact */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
               <div className="flex items-center gap-3 text-[#2b0711]">
                 <Clock className="w-5 h-5 shrink-0" />
@@ -138,16 +121,16 @@ export default function ShippingReturnsPage() {
             <div>
               <h3 className="text-xl sm:text-2xl font-semibold">Ready to order?</h3>
               <p className="mt-2 text-white/80 text-sm max-w-md">
-                Use the order form for home, retail, wholesale or export orders, and we will confirm availability, pricing and delivery.
+                Pick your spices and pack, check out online, and we will deliver them sealed fresh to your door.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                onClick={() => handleOpenQuoteModal("Full Monarch Flavor spice range")}
+              <Link
+                href="/shop"
                 className="px-6 py-3 rounded-full bg-white text-[#2b0711] font-semibold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
               >
-                Open Order Form
-              </button>
+                Shop the spices
+              </Link>
               <Link
                 href="/contact"
                 className="px-6 py-3 rounded-[var(--radius)] border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors inline-flex items-center gap-1.5"

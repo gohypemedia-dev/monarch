@@ -7,8 +7,7 @@ import SignInForm from "./SignInForm";
 import ProductCard from "../shop/ProductCard";
 import { useFavourites } from "../shop/useFavourites";
 import { readOrders, useAccount, type SavedOrder } from "./useAccount";
-import { useCart } from "../cart/CartProvider";
-import { PAY_METHODS, ROLES, ROLE_ORDER, formatMoney } from "@/data/shop";
+import { PAY_METHODS, formatMoney } from "@/data/shop";
 import { addressLines, EMPTY_CUSTOMER, type Customer } from "@/data/checkout";
 import { BRAND } from "@/data/spices";
 
@@ -17,7 +16,6 @@ const STATUS_LABEL: Record<SavedOrder["status"], string> = { paid: "Paid", place
 export default function AccountView() {
   const account = useAccount();
   const favourites = useFavourites();
-  const { role, setRole, currency } = useCart();
   const [orders, setOrders] = useState<SavedOrder[]>([]);
   const [details, setDetails] = useState<Customer | null>(null);
 
@@ -57,18 +55,6 @@ export default function AccountView() {
                 <button type="button" onClick={account.signOut} className="mt-5 inline-flex items-center gap-2 text-sm text-[#2b0711] hover:underline underline-offset-4 cursor-pointer">
                   <LogOut size={15} /> Sign out
                 </button>
-              </div>
-
-              <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-6 shadow-[var(--shadow-card)]">
-                <p className="font-serif text-xl text-[#1f1a16]">Buying as</p>
-                <div className="mt-3 grid grid-cols-2 gap-1.5">
-                  {ROLE_ORDER.map(option => (
-                    <button key={option} type="button" aria-pressed={role === option} onClick={() => setRole(option)} className={`h-10 rounded-[var(--radius)] text-sm font-semibold transition-colors cursor-pointer ${role === option ? "bg-[#2b0711] text-white" : "border border-[#d9d4cc] text-[#3d342d] hover:border-[#2b0711]/50"}`}>
-                      {ROLES[option].name}
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-2 text-xs text-[#75675d]">Prices shown in {currency}. Change currency in the top bar.</p>
               </div>
 
               <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-6 shadow-[var(--shadow-card)]">
@@ -118,7 +104,7 @@ function OrderList({ orders }: { orders: SavedOrder[] }) {
         {orders.map(order => (
           <li key={order.receipt} className="py-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="font-semibold text-[#30241e]">{order.receipt} <span className="font-normal text-[#75675d]">· {ROLES[order.role].name}</span></p>
+              <p className="font-semibold text-[#30241e]">{order.receipt}</p>
               <p className="font-serif text-xl text-[#1f1a16] tabular-nums lining-nums">{formatMoney(order.totals.total)}</p>
             </div>
             <p className="text-xs text-[#75675d] mt-0.5">

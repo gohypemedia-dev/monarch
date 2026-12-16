@@ -22,10 +22,9 @@ interface ContactSectionProps {
 const PRODUCTS_LIST = [
   "Full Monarch Flavor spice range",
   ...SPICES.map((spice) => `${spice.name} (${spice.hi})`),
-  "Retail cartons and trade pricing",
-  "Wholesale bulk supply",
-  "Export and private-label supply",
-  "Samples or other enquiry",
+  "An existing order",
+  "Delivery, returns or refunds",
+  "Gifting or other enquiry",
 ];
 
 const COUNTRIES = [
@@ -153,8 +152,8 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
           </h1>
 
           <p className="text-[15px] sm:text-[16px] text-[#6B6059] leading-[1.7] font-sans">
-            Questions about our spices, trade supply, samples or export? Tell us what you
-            need and our team will reply with availability, pricing and next steps.
+            Questions about our spices, an order or a delivery? Tell us what you
+            need and our team will reply with next steps.
           </p>
         </div>
 
@@ -183,7 +182,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               {[
                 { Icon: Headphones, title: "Need help?", desc: "We're here to assist you" },
                 { Icon: Zap, title: "Clear next steps", desc: "Availability, pricing and samples" },
-                { Icon: ShieldCheck, title: "FSSAI registered", desc: "Home, retail, wholesale and export" },
+                { Icon: ShieldCheck, title: "FSSAI registered", desc: "Food-safety compliant, batch by batch" },
               ].map(({ Icon, title, desc }, i, arr) => (
                 <div
                   key={title}
@@ -279,8 +278,8 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                   /* ── MAIN FORM ── */
                   <form onSubmit={handleSubmit} className="space-y-5">
 
-                    {/* Row 1: Name & Company */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    {/* Row 1: Name */}
+                    <div className="grid grid-cols-1 gap-4 sm:gap-5">
                       <div>
                         <label htmlFor="contact-name" className={LABEL_CLS}>
                           Name <span className="text-[#991B1B]">*</span>
@@ -292,19 +291,6 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                           placeholder="e.g. Priya Sharma"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className={INPUT_CLS}
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="contact-company" className={LABEL_CLS}>
-                          Company or shop <span className="text-[#9A8C83] font-normal">(optional)</span>
-                        </label>
-                        <input
-                          id="contact-company"
-                          type="text"
-                          placeholder="e.g. Sharma General Store"
-                          value={formData.company}
-                          onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                           className={INPUT_CLS}
                         />
                       </div>
@@ -383,7 +369,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
                       <textarea
                         id="contact-message"
                         rows={4}
-                        placeholder="Tell us whether you are buying for your home, shop, distribution or export, plus the spices, pack formats (jar, refill pouch, box, bulk) and quantities you need..."
+                        placeholder="Tell us how we can help: the spices or pack (jar, refill pouch or box) you are asking about, or your order number..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         className={`${INPUT_CLS} resize-none leading-relaxed`}

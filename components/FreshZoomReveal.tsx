@@ -1,13 +1,32 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import Image from "next/image";
+import { Leaf } from "lucide-react";
 import { loadHeroMotion } from "./heroMotion";
 import styles from "./FreshZoomReveal.module.css";
-import { SPICES } from "@/data/spices";
+import { SPICES, spiceImg } from "@/data/spices";
 
 const LETTERS = ["O", "R", "G", "A", "N", "I", "C"];
 
 const ORGANIC_COUNT = SPICES.filter(spice => spice.line === "Organic").length;
+
+const VIDEO_SRC = "/spices/fresh-hero.mp4";
+const VIDEO_POSTER = "/spices/ingredients/fresh_product_frame.png";
+
+/** Whole spices that bob around the word, drifting outwards as the zoom starts. */
+const FLOATERS = [
+  { pos: "a", src: spiceImg.ingredient("w06", "left") },
+  { pos: "b", src: spiceImg.ingredient("m06", "right") },
+  { pos: "c", src: spiceImg.ingredient("m01", "left") },
+  { pos: "d", src: spiceImg.ingredient("m02", "right") },
+];
+
+const CORNERS = ["tl", "tr", "bl", "br"];
+
+const CHIPS = ["Naturally cultivated", "Glass jar · Pouch · Box", "Same regal standard"];
+
+const SEAL_TEXT = "ORGANIC • NATURALLY CULTIVATED • FSSAI REGISTERED • ";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -19,6 +38,36 @@ export default function FreshZoomReveal() {
   const wordRef = useRef<HTMLSpanElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
+  const decorRef = useRef<HTMLDivElement>(null);
+  const clipRef = useRef<HTMLVideoElement>(null);
+
+  // Both films loop silently like a GIF: playing whenever the section is on
+  // screen, paused (to spare the CPU) once it scrolls away.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const videos = [photoRef.current, clipRef.current].filter((v): v is HTMLVideoElement => !!v);
+    if (!section || !videos.length) return;
+
+    const playAll = () => videos.forEach(v => {
+      v.muted = true;
+      if (v.paused) v.play().catch(() => { /* Autoplay refused: the poster stays. */ });
+    });
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) playAll();
+      else videos.forEach(v => v.pause());
+    }, { rootMargin: "200px 0px" });
+    observer.observe(section);
+
+    // Some browsers refuse autoplay until the page has been touched once.
+    const onFirstInput = () => playAll();
+    window.addEventListener("pointerdown", onFirstInput, { once: true, passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointerdown", onFirstInput);
+    };
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -28,15 +77,14 @@ export default function FreshZoomReveal() {
     const word = wordRef.current;
     const caption = captionRef.current;
     const intro = introRef.current;
-    if (!section || !stage || !photo || !mask || !word || !caption || !intro) return;
+    const decor = decorRef.current;
+    if (!section || !stage || !photo || !mask || !word || !caption || !intro || !decor) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) {
       stage.dataset.entered = "true";
       return;
     }
-
-    photo.play().catch(() => { /* Autoplay muted video when permitted. */ });
 
     // Letters rise in sequence as soon as the word's top edge comes on screen.
     // (Waiting until it was 80% up the screen left the whole stage, a full
@@ -73,6 +121,12 @@ export default function FreshZoomReveal() {
       photo.style.transform = `scale(${photoScale.toFixed(4)})`;
 
       intro.style.opacity = (1 - smooth(clamp01((p - 0.04) / 0.16))).toFixed(3);
+
+      // Floating spices, chips and the clip drift outwards and fade as the
+      // letters grow, so the zoom has the screen to itself.
+      const out = smooth(clamp01((p - 0.03) / 0.22));
+      decor.style.opacity = (1 - out).toFixed(3);
+      decor.style.setProperty("--out", out.toFixed(3));
 
       const capEase = smooth(clamp01((p - 0.82) / 0.14));
       caption.style.opacity = capEase.toFixed(3);
@@ -168,8 +222,8 @@ export default function FreshZoomReveal() {
         <div className={styles.photoLayer}>
           <video
             ref={photoRef}
-            src="/spices/fresh-hero.mp4"
-            poster="/spices/ingredients/fresh_product_frame.png"
+            src={VIDEO_SRC}
+            poster={VIDEO_POSTER}
             autoPlay
             muted
             loop
@@ -201,6 +255,66 @@ export default function FreshZoomReveal() {
         <div ref={introRef} className={styles.intro}>
           <p className={styles.introTitle}>The organic collection</p>
           <p className={styles.introNote}>{ORGANIC_COUNT} naturally cultivated spices</p>
+        </div>
+
+        <div ref={decorRef} className={styles.decor}>
+          {FLOATERS.map((item, idx) => (
+            <span
+              key={item.pos}
+              className={styles.floater}
+              data-pos={item.pos}
+              style={{ "--d": `${idx * -1.6}s` } as CSSProperties}
+              aria-hidden="true"
+            >
+              <Image src={item.src} alt="" width={560} height={560} className={styles.floaterImg} />
+            </span>
+          ))}
+
+          <ul className={styles.chips} aria-label="About the organic collection">
+            {CHIPS.map(chip => (
+              <li key={chip} className={styles.chip}>
+                <Leaf size={12} strokeWidth={2} aria-hidden="true" />
+                {chip}
+              </li>
+            ))}
+          </ul>
+
+          <figure className={styles.clip}>
+            <span className={styles.seal} aria-hidden="true">
+              <svg viewBox="0 0 100 100" className={styles.sealText}>
+                <defs>
+                  <path id="fzr-seal-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+                </defs>
+                <text>
+                  <textPath href="#fzr-seal-path" textLength="232">{SEAL_TEXT}</textPath>
+                </text>
+              </svg>
+              <Leaf size={20} strokeWidth={1.75} className={styles.sealIcon} />
+            </span>
+            <span className={styles.clipMedia}>
+              <video
+                ref={clipRef}
+                src={VIDEO_SRC}
+                poster={VIDEO_POSTER}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                className={styles.clipVideo}
+              />
+              <span className={styles.clipLive} aria-hidden="true"><span className={styles.clipDot} />Fresh batch</span>
+            </span>
+            <figcaption className={styles.clipCaption}>Whole spices, sealed fresh</figcaption>
+          </figure>
+        </div>
+
+        {/* Gilded corner brackets frame the stage, then the video once revealed. */}
+        <div className={styles.frame} aria-hidden="true">
+          {CORNERS.map(corner => (
+            <span key={corner} className={styles.corner} data-corner={corner} />
+          ))}
         </div>
 
         <div ref={captionRef} className={styles.caption}>

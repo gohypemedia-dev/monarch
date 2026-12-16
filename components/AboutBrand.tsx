@@ -24,7 +24,7 @@ export default function AboutBrand() {
             <p>Rooted in Heritage. Defined by Excellence.</p>
             <p>Monarch Flavor was born with a simple vision: to make the timeless richness of Indian spices accessible in every kitchen, from everyday homes to professional kitchens and international markets.</p>
             <p>We offer pure, aromatic and natural Indian spices, carefully selected, freshly packed and delivered in premium glass jars, refill pouches and boxes.</p>
-            <p>For customers, retailers, wholesalers and exporters, our promise stays the same: the authentic taste of Bharat in every pack.</p>
+            <p>Whatever you are cooking, our promise stays the same: the authentic taste of Bharat in every pack.</p>
           </div>
           <Link href="/about-us" className={styles.cta}>Learn More</Link>
         </div>

@@ -42,7 +42,7 @@ export default function CustomerSupportPage() {
               Customer Support
             </h1>
             <p className="mt-4 text-base sm:text-lg text-[#554740] leading-relaxed max-w-2xl">
-              Help for home cooks, retailers, wholesalers and exporters. Ask about our spices, pack formats, orders, trade supply or samples, or explore the frequently asked questions below.
+              Ask about our spices, pack formats, orders and deliveries, or explore the frequently asked questions below.
             </p>
           </header>
 
@@ -70,7 +70,7 @@ export default function CustomerSupportPage() {
                 </div>
                 <h3 className="font-semibold text-lg text-[#30241e]">Email</h3>
                 <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
-                  Orders, trade pricing, samples, export and private-label enquiries.
+                  Orders, deliveries, returns and product questions.
                 </p>
               </div>
               <a
@@ -127,16 +127,16 @@ export default function CustomerSupportPage() {
             <div>
               <h3 className="text-xl sm:text-2xl font-semibold">Need help with an order or enquiry?</h3>
               <p className="mt-2 text-white/80 text-sm max-w-md">
-                Tell us what you need, from a jar for your kitchen to private-label supply for export, and our team will reply with next steps.
+                Write to us with your order number or question and our team will reply with next steps.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                onClick={() => handleOpenQuoteModal("Full Monarch Flavor spice range")}
+              <Link
+                href="/shop"
                 className="px-6 py-3 rounded-full bg-white text-[#2b0711] font-semibold text-sm hover:bg-[#f0eeeb] transition-colors shadow-md"
               >
-                Open Order Form
-              </button>
+                Shop the spices
+              </Link>
               <Link
                 href="/contact"
                 className="px-6 py-3 rounded-[var(--radius)] border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors inline-flex items-center gap-1.5"

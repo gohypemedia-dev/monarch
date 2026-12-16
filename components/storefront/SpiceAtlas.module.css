@@ -446,20 +446,25 @@
 
 /* ---------- Desktop: cards float either side of the platter ---------- */
 @media (min-width: 1280px) {
-  .stageArea { margin-inline: 0; }
-  .panel {
-    margin-top: 40px;
-    display: block;
+  /* Platter and side cards share one grid row, so the full-width chip rail
+     always starts below whichever of them reaches lowest. */
+  .atlas {
+    display: grid;
+    grid-template-columns: clamp(300px, 23vw, 340px) minmax(0, 1fr) clamp(300px, 23vw, 340px);
   }
+  .panel { display: contents; }
+  .stageArea { margin-inline: 0; grid-column: 1 / -1; grid-row: 1; }
   .idCard,
   .tasteCard {
-    position: absolute;
+    position: relative;
     z-index: 3;
-    width: clamp(300px, 23vw, 340px);
+    grid-row: 1;
+    align-self: start;
   }
-  .idCard { left: 0; top: 28px; }
-  .tasteCard { right: 0; top: 0; }
-  .cards { gap: 20px; }
+  .idCard { grid-column: 1; margin-top: 28px; }
+  .tasteCard { grid-column: 3; }
+  .selectorRow { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; }
+  .cards { grid-column: 1 / -1; grid-row: 3; margin-top: 40px; gap: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

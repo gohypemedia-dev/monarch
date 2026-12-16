@@ -99,7 +99,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               pure, aromatic and natural Indian spices
             </strong>
             , carefully selected, freshly packed and delivered in premium glass jars, refill pouches and boxes
-            for customers, retailers, wholesalers and exporters.
+            straight to your kitchen.
           </p>
         </div>
       </div>
@@ -202,9 +202,9 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           >
             <div className="flex flex-wrap items-center gap-2 justify-center lg:justify-start">
               <span className="text-xs text-[#fdfcfa] font-medium font-sans mr-2">
-                Serving:
+                Made for:
               </span>
-              {["Home cooks", "Restaurants", "Retailers", "Wholesalers", "Distributors", "Exporters"].map((partner) => (
+              {["Everyday cooking", "Festive feasts", "Chai & sweets", "Gifting"].map((partner) => (
                 <span
                   key={partner}
                   className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/12 hover:bg-white/20 text-white border border-white/20 transition-all duration-300 shadow-2xs"

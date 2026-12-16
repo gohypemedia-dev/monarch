@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { loadHeroMotion, smoothScrollTo, whenIntroOpen, whenPageReady } from "./heroMotion";
 import { BRAND, HERO_SPICES, SPICE_BY_ID, SPICE_CATEGORIES, categoryHref, spiceImg, type SpiceCategoryKey } from "@/data/spices";
-import { ROLES, fromPrice } from "@/data/shop";
+import { fromPrice } from "@/data/shop";
 import { useCart } from "./cart/CartProvider";
 import SpiceBurst, { type BurstDriver } from "./hero/SpiceBurst";
 import { blendHex, clamp01, easeInOutSine, easeOutCubic, heroSegment, smootherstep } from "./hero/timeline";
@@ -62,7 +62,7 @@ function HeroPrice({ scene }: { scene: Scene }) {
   const price = fromPrice(scene.spice, role);
   return (
     <p className={styles.price}>
-      <span className={styles.priceLabel}>{role === "customer" ? "From" : `${ROLES[role].name} price from`}</span>
+      <span className={styles.priceLabel}>From</span>
       <strong>{money(price)}</strong>
     </p>
   );

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Sprout, Check, FlaskConical, Package, ArrowRight } from "lucide-react";
 import { BRAND, spiceImg } from "@/data/spices";
 import styles from "./AboutHeroSection.module.css";
@@ -11,10 +12,10 @@ interface AboutHeroSectionProps {
 }
 
 const PRODUCTS = [
-  { name: "Ground spices", background: "#e7e4df", image: spiceImg.jar("m01"), description: "Turmeric, red chilli, Kashmiri chilli, coriander and cumin powders, finely milled for colour and aroma.", details: ["Powders", "Jar · Pouch · Box", "Retail & bulk"] },
-  { name: "Whole spices", background: "#e7e4e0", image: spiceImg.jar("m06"), description: "Cumin, black pepper, mustard, fenugreek, carom, fennel and coriander seeds for tempering and grinding.", details: ["Whole seeds", "Jar · Pouch · Box", "Retail & bulk"] },
-  { name: "Masala blends", background: "#e8e5e0", image: spiceImg.jar("m05"), description: "Garam masala, chaat masala and asafoetida, blended to time-honoured regional recipes.", details: ["Signature blends", "Jar · Pouch · Box", "Retail & bulk"] },
-  { name: "Organic spices", background: "#e6efdb", image: spiceImg.jar("w06"), description: "Naturally cultivated turmeric, cumin, pepper, chilli, amchur, cardamom, cinnamon and clove.", details: ["Organic range", "Jar · Pouch · Box", "Retail & bulk"] },
+  { name: "Ground spices", background: "#e7e4df", image: spiceImg.jar("m01"), description: "Turmeric, red chilli, Kashmiri chilli, coriander and cumin powders, finely milled for colour and aroma.", details: ["Powders", "Jar · Pouch · Box", "50 g to 1 kg"] },
+  { name: "Whole spices", background: "#e7e4e0", image: spiceImg.jar("m06"), description: "Cumin, black pepper, mustard, fenugreek, carom, fennel and coriander seeds for tempering and grinding.", details: ["Whole seeds", "Jar · Pouch · Box", "50 g to 1 kg"] },
+  { name: "Masala blends", background: "#e8e5e0", image: spiceImg.jar("m05"), description: "Garam masala, chaat masala and asafoetida, blended to time-honoured regional recipes.", details: ["Signature blends", "Jar · Pouch · Box", "50 g to 1 kg"] },
+  { name: "Organic spices", background: "#e6efdb", image: spiceImg.jar("w06"), description: "Naturally cultivated turmeric, cumin, pepper, chilli, amchur, cardamom, cinnamon and clove.", details: ["Organic range", "Jar · Pouch · Box", "50 g to 1 kg"] },
 ];
 const PROCESS_STEPS = [
   { step: "01", title: "Source", image: spiceImg.plate("source"), alt: "Selected, traceable spice raw material", desc: "Selected, traceable raw material.", icon: Sprout },
@@ -23,7 +24,7 @@ const PROCESS_STEPS = [
   { step: "04", title: "Pack", image: spiceImg.plate("pack"), alt: "Spices sealed in jars, refill pouches and boxes", desc: "Sealed in jars, pouches and boxes.", icon: Package },
 ];
 
-export default function AboutHeroSection({ onOpenQuoteModal }: AboutHeroSectionProps) {
+export default function AboutHeroSection(_props: AboutHeroSectionProps) {
   const root = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLElement>(null);
   const [activeProduct, setActiveProduct] = useState(0);
@@ -222,12 +223,12 @@ export default function AboutHeroSection({ onOpenQuoteModal }: AboutHeroSectionP
         <div className={styles.content}>
           <div className={styles.quoteStrip}>
             <div>
-              <h2>Stock the taste of Bharat.</h2>
-              <p>From a few cartons for your shop to private-label supply for export.</p>
+              <h2>Bring the taste of Bharat home.</h2>
+              <p>Glass jars, refill pouches and boxes, sealed fresh and delivered to your door.</p>
             </div>
-            <button type="button" onClick={() => onOpenQuoteModal?.("Full Monarch Flavor spice range")}>
-              Place your order <ArrowRight size={18} />
-            </button>
+            <Link href="/shop">
+              Shop the spices <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>

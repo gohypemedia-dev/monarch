@@ -8,7 +8,7 @@ import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, UserRound, X } from "luci
 import styles from "./Navbar.module.css";
 import { useCart } from "./cart/CartProvider";
 import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/spices";
-import { CURRENCY_ORDER, ROLES, ROLE_ORDER, isCurrency, isRole } from "@/data/shop";
+import { CURRENCY_ORDER, isCurrency } from "@/data/shop";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
 import Sparkles from "@/components/motion/Sparkles";
@@ -18,7 +18,8 @@ import SearchCommand from "./storefront/SearchCommand";
 const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 
 interface NavbarProps {
-  onOpenQuoteModal: (productName?: string) => void;
+  /** Kept for existing callers; the store is customer-only, so there is no trade enquiry button. */
+  onOpenQuoteModal?: (productName?: string) => void;
   /** Kept for existing callers; the bar is now always solid. */
   immersiveHero?: boolean;
   glassEffect?: boolean;
@@ -38,33 +39,25 @@ const PACK_LINKS = [
 /* Six top-level items: "Shop" opens the menu, the rest walk the homepage
    story. Packaging, quality and contact live in the footer and mobile menu. */
 const NAV_LINKS = [
-  { name: "Our story", href: "/#spice-route" },
-  { name: "Spice guide", href: "/#spice-atlas" },
-  { name: "Recipes", href: "/#recipes" },
-  { name: "For business", href: "/#who-we-serve" },
+  { name: "New in", href: "/#ed-new" },
+  { name: "Bestsellers", href: "/#ed-best" },
+  { name: "Our story", href: "/#our-story" },
+  { name: "Reviews", href: "/#ed-loved" },
   { name: "About", href: "/about-us" },
 ];
 
 const MOBILE_EXTRA_LINKS = [
-  { name: "Packaging", href: "/#packaging" },
-  { name: "Quality", href: "/#quality" },
   { name: "Contact", href: "/contact" },
   { name: "My account", href: "/account" },
 ];
 
 function Selectors({ compact = false }: { compact?: boolean }) {
-  const { role, setRole, currency, setCurrency } = useCart();
+  const { currency, setCurrency } = useCart();
   const select = compact
     ? "h-11 w-full rounded-[var(--radius-sm)] border border-[#2b0711]/15 bg-white px-3 text-sm text-[#2b0711]"
     : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#fdfcfa] focus:outline-none focus:border-[#fdfcfa] cursor-pointer [&>option]:text-[#2b0711]";
   return (
     <>
-      <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Buying as</span>
-        <select value={role} onChange={event => isRole(event.target.value) && setRole(event.target.value)} className={select} aria-label="Buying as">
-          {ROLE_ORDER.map(option => <option key={option} value={option}>{ROLES[option].name}</option>)}
-        </select>
-      </label>
       <label className={compact ? "block" : "inline-flex items-center gap-2"}>
         <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Currency</span>
         <select value={currency} onChange={event => isCurrency(event.target.value) && setCurrency(event.target.value)} className={select} aria-label="Currency">
@@ -75,7 +68,7 @@ function Selectors({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
+export default function Navbar(_props: NavbarProps) {
   const cart = useCart();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -215,19 +208,12 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
                       </Link>
                     ))}
                     <Link
-                      href="/#shop-by-category"
+                      href="/#ed-shop"
                       onClick={() => setSpicesOpen(false)}
                       className="mt-1 flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-semibold text-[#9c6d26] hover:text-[#2b0711] transition-colors"
                     >
                       See the collection <ArrowUpRight size={14} />
                     </Link>
-                    <button
-                      type="button"
-                      onClick={() => { setSpicesOpen(false); onOpenQuoteModal("Monarch Flavor Spices"); }}
-                      className="mt-1 flex w-full items-center justify-between rounded-[var(--radius-sm)] bg-[#2b0711] px-3 py-2.5 text-[13px] font-semibold text-[#fdfcfa] hover:bg-[#1f050c] transition-colors cursor-pointer"
-                    >
-                      Bulk or trade enquiry <ArrowUpRight size={14} />
-                    </button>
                   </div>
                 </div>
               </div>
@@ -246,7 +232,7 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
             <button
               type="button"
               onClick={cart.open}
-              aria-label={`Open ${ROLES[cart.role].quote ? "quote" : "cart"}, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
+              aria-label={`Open cart, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
               aria-haspopup="dialog"
               className="relative grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#fdfcfa] hover:bg-white/10 transition-colors cursor-pointer"
             >
@@ -256,13 +242,6 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
               )}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenQuoteModal("Monarch Flavor Spices")}
-              className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center h-11 px-5 ml-1 rounded-[var(--radius)] bg-[#fdfcfa] text-[#2b0711] text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] hover:bg-white transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Bulk order
             </button>
             <button
               type="button"
@@ -311,12 +290,9 @@ export default function Navbar({ onOpenQuoteModal }: NavbarProps) {
               <Link key={link.href} href={link.href} className={styles.navLink} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={19} aria-hidden="true" /></Link>
             ))}
           </nav>
-          <div className="mt-6 grid grid-cols-2 gap-3">
+          <div className="mt-6 grid grid-cols-1 gap-3">
             <Selectors compact />
           </div>
-          <button type="button" className={styles.quote} onClick={() => { setMenuOpen(false); onOpenQuoteModal("Monarch Flavor Spices"); }}>
-            Bulk or trade enquiry <ArrowUpRight size={19} aria-hidden="true" />
-          </button>
         </div>
       </dialog>
     </>

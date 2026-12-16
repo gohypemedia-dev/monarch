@@ -12,7 +12,7 @@ import Preloader from "@/components/Preloader";
 export const metadata: Metadata = {
   title: "Monarch Flavor™ | The Regal Taste of Bharat — Premium Indian Spices",
   description:
-    "Monarch Flavor™ premium Indian spices in glass jars, refill pouches and boxes, for customers, retailers, wholesalers and exporters. Regal Heritage and Organic collections. FSSAI Registered.",
+    "Monarch Flavor™ premium Indian spices in glass jars, refill pouches and boxes, delivered to your kitchen. Regal Heritage and Organic collections. FSSAI Registered.",
   keywords: [
     "Monarch Flavor",
     "Indian spices",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     "red chilli powder",
     "garam masala",
     "whole spices",
-    "spice wholesaler India",
-    "spice exporter India",
-    "private label spices",
+    "buy spices online India",
+    "spices in glass jars",
+    "spice refill pouches",
   ],
   applicationName: "Monarch Flavor",
   icons: {

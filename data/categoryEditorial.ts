@@ -27,8 +27,8 @@ const STORAGE: readonly Pair[] = [
 ];
 
 const TRADE_FAQ: Pair = [
-  "Can I buy for my shop, restaurant or for export?",
-  "Yes. Retailers buy cartons of 12 jars, pouches or boxes, wholesalers buy bulk sacks and master cartons, and exporters can order bulk bags, export cartons or private-label packs. Send an enquiry with the spice, pack, quantity and destination and our team will reply with availability and pricing.",
+  "Which pack should I buy?",
+  "Start with a 200 g glass jar for your shelf, then top it up with a refill pouch (50 g to 1 kg) when it runs low. Boxes come in 50 g to 1 kg and make a neat gift.",
 ];
 
 export const categoryEditorial: Record<SpiceCategoryKey, CategoryEditorial> = {

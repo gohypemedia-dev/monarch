@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
+import { Banknote, CreditCard, Landmark, Smartphone, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/spices";
 import { PAY_METHODS } from "@/data/shop";
@@ -43,19 +44,25 @@ const COLUMNS = [
     title: "Discover",
     links: [
       { name: "About us", href: "/about-us" },
-      { name: "Our story", href: "/#spice-route" },
+      { name: "Our story", href: "/#our-story" },
       { name: "Spice guide", href: "/#spice-atlas" },
-      { name: "Recipes", href: "/#recipes" },
-      { name: "Packaging", href: "/#packaging" },
-      { name: "Quality and compliance", href: "/#quality" },
-      { name: "Who we serve", href: "/#who-we-serve" },
+      { name: "New in", href: "/#ed-new" },
+      { name: "Bestsellers", href: "/#ed-best" },
+      { name: "Shop by flavour", href: "/#ed-flavour" },
+      { name: "Reviews", href: "/#ed-loved" },
     ],
   },
 ];
 
-const PAYMENTS = (["upi", "card", "netbanking", "cod"] as const).map(key => PAY_METHODS[key].label);
+const PAY_ICONS: Record<"upi" | "card" | "netbanking" | "cod", LucideIcon> = {
+  upi: Smartphone,
+  card: CreditCard,
+  netbanking: Landmark,
+  cod: Banknote,
+};
+const PAYMENTS = (["upi", "card", "netbanking", "cod"] as const).map(key => ({ label: PAY_METHODS[key].label, Icon: PAY_ICONS[key] }));
 
-export default function Footer({ onOpenQuoteModal }: FooterProps) {
+export default function Footer(_props: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -137,13 +144,6 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
                     <Link href={link.href} className={styles.link}>{link.name}</Link>
                   </li>
                 ))}
-                {column.title === "Help" && (
-                  <li>
-                    <button type="button" onClick={() => onOpenQuoteModal?.("Monarch Flavor Spices")} className={styles.linkButton}>
-                      Bulk or trade quote
-                    </button>
-                  </li>
-                )}
               </ul>
             </nav>
           ))}
@@ -174,7 +174,12 @@ export default function Footer({ onOpenQuoteModal }: FooterProps) {
         <div className={styles.bottomBar}>
           <span>&copy; 2026 {BRAND.legalName}. All rights reserved.</span>
           <ul className={styles.pay} aria-label="Ways to pay">
-            {PAYMENTS.map(method => <li key={method}>{method}</li>)}
+            {PAYMENTS.map(({ label, Icon }) => (
+              <li key={label}>
+                <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+                {label}
+              </li>
+            ))}
           </ul>
           <span className={styles.legal}>
             <Link href="/privacy-policy">Privacy policy</Link>
