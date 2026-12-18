@@ -122,6 +122,8 @@ export default function Navbar(_props: NavbarProps) {
       active ? "text-white after:scale-x-100" : "text-[#fdfcfa]/85 hover:text-white after:scale-x-0 hover:after:scale-x-100"
     }`;
 
+  const overHero = pathname === "/" && !scrolled;
+
   return (
     <>
       {/* Top bar: scrolls away; the main bar below stays pinned. */}
@@ -141,11 +143,11 @@ export default function Navbar(_props: NavbarProps) {
 
       <header
         className={`monarch-nav sticky top-0 z-50 w-full text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(20,0,5,0.55)]" : ""}`}
-        style={{ background: "linear-gradient(100deg, #2b0711 0%, #3a0b19 55%, #2b0711 100%)" }}
+        style={{ background: overHero ? "transparent" : "linear-gradient(100deg, #2b0711 0%, #3a0b19 55%, #2b0711 100%)", transition: "background .3s" }}
       >
         {/* Gold sparkles like the footer, clipped to the bar so menus can still drop below it */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <Sparkles tone="dark" density={0.45} />
+          {!overHero && <Sparkles tone="dark" density={0.45} />}
         </div>
         <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:gap-8">
           {/* Brand */}

@@ -8,7 +8,7 @@ import { loadHeroMotion, smoothScrollTo, whenIntroOpen, whenPageReady } from "./
 import { BRAND, HERO_SPICES, SPICE_BY_ID, SPICE_CATEGORIES, categoryHref, spiceImg, type SpiceCategoryKey } from "@/data/spices";
 import { fromPrice } from "@/data/shop";
 import { useCart } from "./cart/CartProvider";
-import SpiceBurst, { type BurstDriver } from "./hero/SpiceBurst";
+import { type BurstDriver } from "./hero/SpiceBurst";
 import { blendHex, clamp01, easeInOutSine, easeOutCubic, heroSegment, smootherstep } from "./hero/timeline";
 import styles from "./Hero.module.css";
 
@@ -289,6 +289,16 @@ export default function Hero({ filterProduct }: HeroProps) {
     }
   };
 
+  // Home hero: the film alone, running up behind the transparent header.
+  if (!isSingleProduct) {
+    return (
+      <section id="home" className={styles.hero} style={{ marginTop: "calc(var(--nav-h) * -1)", height: "max(100svh, 640px)" }} aria-label={`${BRAND.name}: ${BRAND.tagline}`}>
+        <h1 className="sr-only">{`${BRAND.name}: ${BRAND.tagline}`}</h1>
+        <video className={styles.video} src="/masalaa_no_watermark.mp4" autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
+      </section>
+    );
+  }
+
   const first = activeProducts[0];
   return (
     <section
@@ -300,11 +310,10 @@ export default function Hero({ filterProduct }: HeroProps) {
       aria-label="Discover Monarch Flavor spices"
     >
       <div ref={stage} className={styles.stage}>
-        <div className={styles.backdrop} aria-hidden="true" />
+        <video className={styles.video} src="/masalaa_no_watermark.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
         <h1 className="sr-only">{filterProduct ? `${BRAND.name} ${SPICE_CATEGORIES[filterProduct].navName}` : `${BRAND.name}: ${BRAND.tagline}`}</h1>
         {/* The jar's box, untransformed: the spice cloud centres on it. */}
         <div ref={jarSlot} className={styles.jarSlot} aria-hidden="true" />
-        {motion && <SpiceBurst className={styles.burst} palettes={palettes} driver={driver} anchor={jarSlot} single={isSingleProduct} />}
 
         {activeProducts.map((product, index) => (
           <article
@@ -315,7 +324,6 @@ export default function Hero({ filterProduct }: HeroProps) {
             style={{ "--scene-tint": product.tint, "--scene-deep": product.deep } as CSSProperties}
             aria-label={product.name}
           >
-            <div className={styles.sceneLight} aria-hidden="true" />
 
             {/* A pool of light on a dark polished floor. */}
             <div data-floor className={styles.floor} aria-hidden="true" />

@@ -99,8 +99,8 @@ export function isRole(value: unknown): value is Role {
 }
 
 export const PAY_METHODS: Record<PayMethod, { label: string; sub: string; online: boolean }> = {
-  upi: { label: "UPI", sub: "Pay with any UPI app", online: true },
-  card: { label: "Credit / debit card", sub: "Secure payment page by Razorpay", online: true },
+  upi: { label: "UPI", sub: "Google Pay, PhonePe, Paytm or any UPI app", online: true },
+  card: { label: "Credit / debit card", sub: "Visa, Mastercard, RuPay and Amex", online: true },
   netbanking: { label: "Net banking", sub: "All major Indian banks", online: true },
   cod: { label: "Cash on delivery", sub: "Pay when your order arrives", online: false },
   bank: { label: "Bank transfer (NEFT / RTGS / SWIFT)", sub: "We email an invoice with our bank details", online: false },

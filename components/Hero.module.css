@@ -44,8 +44,10 @@
     radial-gradient(ellipse 58% 70% at var(--jar-x) 50%, color-mix(in srgb, var(--d) 52%, transparent), transparent 76%),
     radial-gradient(ellipse 90% 60% at 20% 0%, rgb(255 236 210 / 5%), transparent 70%),
     radial-gradient(ellipse 130% 110% at 55% 45%, transparent 45%, rgb(0 0 0 / 55%) 100%),
-    linear-gradient(180deg, #1c0c08 0%, #120605 70%, #0e0504 100%);
+    linear-gradient(180deg, rgb(28 12 8 / 62%) 0%, rgb(18 6 5 / 72%) 70%, rgb(14 5 4 / 86%) 100%);
 }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .video { display: none; } }
 .backdrop { display: none; }
 .sceneLight { --t: var(--scene-tint); --d: var(--scene-deep); }
 /* Fine film grain over the ground only (below the photography). */
@@ -407,7 +409,7 @@
     background:
       radial-gradient(circle 46vw at 50% calc(var(--jar-top) + var(--jar-h) * .45), color-mix(in srgb, var(--t) 24%, transparent), transparent 100%),
       radial-gradient(ellipse 110% 60% at 50% calc(var(--jar-top) + var(--jar-h) * .5), color-mix(in srgb, var(--d) 50%, transparent), transparent 80%),
-      linear-gradient(180deg, #1c0c08 0%, #120605 70%, #0e0504 100%);
+      linear-gradient(180deg, rgb(28 12 8 / 62%) 0%, rgb(18 6 5 / 72%) 70%, rgb(14 5 4 / 86%) 100%);
   }
   .indexTrack { display: none; }
   .index ol { flex-direction: row; gap: 8px; }

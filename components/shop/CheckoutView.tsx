@@ -4,12 +4,14 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, Send, ShoppingBag, UserRound } from "lucide-react";
+import { Banknote, CreditCard, Landmark, Lock, Send, ShieldCheck, ShoppingBag, Smartphone, UserRound, type LucideIcon } from "lucide-react";
 import { useCart } from "../cart/CartProvider";
 import { saveOrder, useAccount, type SavedOrder } from "../account/useAccount";
 import { PAY_METHODS, ROLES, SHIPPING, priceCart, type PayMethod, type ShippingMethod } from "@/data/shop";
 import { EMPTY_CUSTOMER, INDIAN_STATES, validateCustomer, type Customer, type CustomerErrors } from "@/data/checkout";
 import { BRAND } from "@/data/spices";
+
+const PAY_ICONS: Record<PayMethod, LucideIcon> = { upi: Smartphone, card: CreditCard, netbanking: Landmark, cod: Banknote, bank: Landmark };
 
 const CUSTOMER_KEY = "mf-checkout-customer";
 export const LAST_ORDER_KEY = "mf-last-order";
@@ -345,16 +347,26 @@ export default function CheckoutView() {
             {!buyer.quote && (
               <Card title="Payment">
                 <div className="grid sm:grid-cols-2 gap-3">
-                  {buyer.pay.map(key => (
-                    <label key={key} className={`flex items-start gap-3 rounded-[var(--radius)] border p-4 cursor-pointer transition-colors ${payment === key ? "border-[#2b0711] bg-[#faf4ec]" : "border-[#d9d4cc] hover:border-[#2b0711]/50"}`}>
-                      <input type="radio" name="payment" value={key} checked={payment === key} onChange={() => setPayment(key)} className="mt-1 accent-[#2b0711]" />
-                      <span>
-                        <span className="block text-sm font-semibold text-[#30241e]">{PAY_METHODS[key].label}</span>
-                        <span className="block text-xs text-[#75675d] mt-0.5">{PAY_METHODS[key].sub}</span>
-                      </span>
-                    </label>
-                  ))}
+                  {buyer.pay.map(key => {
+                    const Icon = PAY_ICONS[key];
+                    return (
+                      <label key={key} className={`flex items-start gap-3 rounded-[var(--radius)] border p-4 cursor-pointer transition-colors ${payment === key ? "border-[#2b0711] bg-[#faf4ec]" : "border-[#d9d4cc] hover:border-[#2b0711]/50"}`}>
+                        <input type="radio" name="payment" value={key} checked={payment === key} onChange={() => setPayment(key)} className="mt-1 accent-[#2b0711]" />
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-semibold text-[#30241e]">{PAY_METHODS[key].label}</span>
+                          <span className="block text-xs text-[#75675d] mt-0.5">{PAY_METHODS[key].sub}</span>
+                        </span>
+                        <Icon className={`w-5 h-5 shrink-0 ${payment === key ? "text-[#2b0711]" : "text-[#a3958a]"}`} strokeWidth={1.6} aria-hidden="true" />
+                      </label>
+                    );
+                  })}
                 </div>
+                {online && (
+                  <p className="mt-4 flex items-start gap-2 text-xs text-[#75675d]">
+                    <ShieldCheck className="w-4 h-4 shrink-0 text-[#2f7a46]" strokeWidth={1.8} aria-hidden="true" />
+                    You enter your {payment === "upi" ? "UPI details" : payment === "card" ? "card details" : "bank login"} on Razorpay&apos;s secure payment window. We never see or store them.
+                  </p>
+                )}
               </Card>
             )}
           </div>
