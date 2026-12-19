@@ -310,7 +310,6 @@ export default function Hero({ filterProduct }: HeroProps) {
       aria-label="Discover Monarch Flavor spices"
     >
       <div ref={stage} className={styles.stage}>
-        <video className={styles.video} src="/masalaa_no_watermark.mp4" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
         <h1 className="sr-only">{filterProduct ? `${BRAND.name} ${SPICE_CATEGORIES[filterProduct].navName}` : `${BRAND.name}: ${BRAND.tagline}`}</h1>
         {/* The jar's box, untransformed: the spice cloud centres on it. */}
         <div ref={jarSlot} className={styles.jarSlot} aria-hidden="true" />

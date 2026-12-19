@@ -11,6 +11,8 @@ const META = [
   { role: "Restaurant", product: "Kashmiri Chilli Powder", format: "", img: spiceImg.jar("m09") },
   { role: "Retailer", product: "Retail boxes", format: "", img: spiceImg.box("m05", "200g") },
   { role: "Wholesaler", product: "Master cartons", format: "", img: spiceImg.flatPouch("m02", "1kg") },
+  { role: "Customer", product: "Organic Green Cardamom", format: "", img: spiceImg.jar("w06") },
+  { role: "Nutritionist", product: "Organic Turmeric", format: "", img: spiceImg.jar("w01") },
 ];
 
 const VOICES = TESTIMONIALS.map((item, index) => ({ ...item, ...META[index % META.length] }));

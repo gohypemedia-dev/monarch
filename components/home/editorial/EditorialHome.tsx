@@ -76,6 +76,8 @@ const VOICE_META = [
   { spice: "m09", rating: 5 },
   { spice: "m05", rating: 5 },
   { spice: "m02", rating: 5 },
+  { spice: "w06", rating: 5 },
+  { spice: "w01", rating: 5 },
 ];
 
 /* ------------------------------------------------------------------ */

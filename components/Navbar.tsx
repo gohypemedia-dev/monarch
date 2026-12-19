@@ -36,13 +36,10 @@ const PACK_LINKS = [
   { name: "Boxes", note: "50 g to 1 kg", href: "/shop?pack=box" },
 ];
 
-/* Six top-level items: "Shop" opens the menu, the rest walk the homepage
-   story. Packaging, quality and contact live in the footer and mobile menu. */
+/* Three top-level items: "Shop" opens the menu, then New in and About.
+   Packaging, quality and contact live in the footer and mobile menu. */
 const NAV_LINKS = [
   { name: "New in", href: "/#ed-new" },
-  { name: "Bestsellers", href: "/#ed-best" },
-  { name: "Our story", href: "/#our-story" },
-  { name: "Reviews", href: "/#ed-loved" },
   { name: "About", href: "/about-us" },
 ];
 
@@ -73,10 +70,8 @@ export default function Navbar(_props: NavbarProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [spicesOpen, setSpicesOpen] = useState(false);
   const [mobileSpicesOpen, setMobileSpicesOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -88,14 +83,6 @@ export default function Navbar(_props: NavbarProps) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
-
-  useEffect(() => {
-    const onDown = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) setSpicesOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
   // Native modal keeps focus inside the menu and restores it on close.
@@ -149,9 +136,9 @@ export default function Navbar(_props: NavbarProps) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           {!overHero && <Sparkles tone="dark" density={0.45} />}
         </div>
-        <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:gap-8">
-          {/* Brand */}
-          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-8">
+          {/* Brand: left on small screens, centred between links and icons on desktop */}
+          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-2.5 sm:gap-3 shrink-0 xl:order-2 xl:justify-self-center">
             <Image src={BRAND.crest} alt="" width={420} height={243} priority className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]" />
             <span className="hidden min-[380px]:flex flex-col leading-none">
               <b className="font-serif font-semibold text-[13px] min-[420px]:text-[14px] sm:text-[17px] tracking-[0.05em] min-[420px]:tracking-[0.1em] sm:tracking-[0.12em] text-[#fdfcfa] whitespace-nowrap">MONARCH FLAVOR<sup className="text-[0.5em] ml-0.5">™</sup></b>
@@ -159,74 +146,16 @@ export default function Navbar(_props: NavbarProps) {
             </span>
           </Link>
 
-          {/* Desktop links */}
-          <nav aria-label="Main" className="hidden xl:flex flex-1 items-center justify-center gap-5 min-[1440px]:gap-7">
-            <div
-              ref={dropdownRef}
-              className="relative"
-              onMouseEnter={() => setSpicesOpen(true)}
-              onMouseLeave={() => setSpicesOpen(false)}
-            >
-              <button
-                type="button"
-                onClick={() => setSpicesOpen(open => !open)}
-                aria-expanded={spicesOpen}
-                aria-controls="shop-menu"
-                className={`${linkClass(spicesActive)} inline-flex items-center gap-1 cursor-pointer`}
-              >
-                Shop <ChevronDown size={15} className={`transition-transform duration-200 ${spicesOpen ? "rotate-180" : ""}`} />
-              </button>
-              <div
-                id="shop-menu"
-                onKeyDown={event => { if (event.key === "Escape") setSpicesOpen(false); }}
-                className={`absolute left-0 top-full -ml-6 pt-3 transition-[opacity,transform,visibility] duration-200 ${spicesOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-1"}`}
-              >
-                <div className="grid w-[520px] grid-cols-[1.1fr_1fr] gap-1 rounded-[var(--radius-lg)] bg-[#fdfcfa] p-2 shadow-[var(--shadow-float)] border border-[#2b0711]/10">
-                  <div className="p-1.5">
-                    <p className="px-3 pt-2 pb-1.5 text-[13px] font-medium text-[#75675d]">By category</p>
-                    {SPICE_LINKS.map(link => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setSpicesOpen(false)}
-                        className="flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-semibold text-[#2b0711] hover:bg-[#2b0711]/6 transition-colors"
-                      >
-                        {link.name}
-                        <ArrowUpRight size={14} className="opacity-50" />
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="rounded-[var(--radius-sm)] bg-[#f1ebe3] p-1.5">
-                    <p className="px-3 pt-2 pb-1.5 text-[13px] font-medium text-[#75675d]">By pack</p>
-                    {PACK_LINKS.map(link => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setSpicesOpen(false)}
-                        className="block rounded-[var(--radius-sm)] px-3 py-2 hover:bg-white/70 transition-colors"
-                      >
-                        <span className="block text-sm font-semibold text-[#2b0711]">{link.name}</span>
-                        <span className="block text-xs text-[#75675d]">{link.note}</span>
-                      </Link>
-                    ))}
-                    <Link
-                      href="/#ed-shop"
-                      onClick={() => setSpicesOpen(false)}
-                      className="mt-1 flex items-center gap-1.5 rounded-[var(--radius-sm)] px-3 py-2 text-[13px] font-semibold text-[#9c6d26] hover:text-[#2b0711] transition-colors"
-                    >
-                      See the collection <ArrowUpRight size={14} />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Desktop links, on the left */}
+          <nav aria-label="Main" className="hidden xl:flex xl:order-1 items-center justify-start gap-6 min-[1440px]:gap-8">
+            <Link href="/shop" className={linkClass(spicesActive)}>Shop</Link>
             {NAV_LINKS.map(link => (
               <Link key={link.href} href={link.href} className={linkClass(isActive(link.href))}>{link.name}</Link>
             ))}
           </nav>
 
           {/* Actions */}
-          <div className="ml-auto xl:ml-0 flex items-center gap-0.5 sm:gap-2 shrink-0">
+          <div className="ml-auto xl:ml-0 xl:order-3 xl:justify-self-end flex items-center gap-0.5 sm:gap-2 shrink-0">
             <SearchCommand />
             <Link href="/account" aria-label="My account" className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors hover:bg-white/10 ${isActive("/account") ? "text-[#fdfcfa]" : "text-[#fdfcfa]"}`}>
               <UserRound size={21} strokeWidth={1.7} />

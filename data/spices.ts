@@ -291,6 +291,10 @@ export const FAQ = [
 export const TESTIMONIALS = [
   { name: "Home cook", place: "New Delhi", quote: "The turmeric has a colour and aroma I have not found in supermarket packs. The glass jar looks lovely on my shelf and the refill pouch makes topping up easy." },
   { name: "Restaurant owner", place: "Gurugram", quote: "Consistent heat and colour batch after batch. The Kashmiri chilli gives our gravies exactly the hue we want without overpowering them." },
+  { name: "Spice store owner", place: "Jaipur", quote: "The garam masala boxes sell out every week. Customers come back asking for it by name, and the cartons look premium on the shelf." },
+  { name: "Distributor", place: "Lucknow", quote: "Every bulk order of red chilli matches the last one in colour and heat. The packing holds up well in transit, so we rarely see damaged stock." },
+  { name: "Home baker", place: "Mumbai", quote: "The organic cardamom pods are plump and so fragrant. My chai and kheer smell wonderful the moment the jar opens." },
+  { name: "Nutritionist", place: "Bengaluru", quote: "I recommend the organic turmeric to my clients. It has a bright colour and clean, earthy taste, and the label is clear and honest." },
 ];
 
 /** Hero showcase: the four spices that lead the scroll-driven home hero. */
