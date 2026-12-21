@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Hero: a pinned, cinematic product stage on a deep, warm ground.
    Back to front: light → floor → whole spice → jar → spice cloud (WebGL) →
    powder pile → copy and index. Photography is never blurred or upscaled.
@@ -48,6 +48,96 @@
 }
 .video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .video { display: none; } }
+.videoShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 3, 7, 0.34) 0%, transparent 26%, transparent 52%, rgba(16, 3, 7, 0.78) 100%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(16, 3, 7, 0.62), transparent 72%);
+}
+.videoContent {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: clamp(28px, 5vh, 52px);
+  z-index: 2;
+  max-width: min(560px, calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: #fff;
+  animation: heroRise 0.8s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.videoMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 236, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.videoDot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e3bd78;
+}
+.videoTitle {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: #fffdf9;
+  text-shadow: 0 4px 22px rgba(15, 2, 6, 0.65);
+}
+.videoTitle em {
+  font-style: italic;
+  color: #e3bd78;
+}
+.videoActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.videoCtaPrimary,
+.videoCtaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+.videoCtaPrimary {
+  background: #e3bd78;
+  color: #24060e;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+}
+.videoCtaPrimary:hover { background: #efd093; transform: translateY(-1px); }
+.videoCtaSecondary {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 248, 236, 0.45);
+  color: #fffdf9;
+  backdrop-filter: blur(8px);
+}
+.videoCtaSecondary:hover { background: rgba(255, 255, 255, 0.22); border-color: #fffdf9; transform: translateY(-1px); }
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .backdrop { display: none; }
 .sceneLight { --t: var(--scene-tint); --d: var(--scene-deep); }
 /* Fine film grain over the ground only (below the photography). */

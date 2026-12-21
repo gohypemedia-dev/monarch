@@ -119,7 +119,9 @@ export default function Navbar(_props: NavbarProps) {
             <FssaiMark height={17} chip showLicence licenceClassName="text-[#fdfcfa]/80" />
             <span className="font-semibold text-[#fdfcfa]">Registered</span>
             <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#fdfcfa]/50" />
-            <span className="text-[#fdfcfa]/80">{BRAND.legalName}, New Delhi</span>
+            <span className="text-[#fdfcfa]/85">{BRAND.tm}</span>
+            <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#fdfcfa]/50" />
+            <span className="text-[#fdfcfa]/75">Governance · Compliance · Quality</span>
           </p>
           <div className="flex items-center gap-5">
             <Selectors />

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
@@ -10,6 +10,7 @@ import { fromPrice } from "@/data/shop";
 import { useCart } from "./cart/CartProvider";
 import { type BurstDriver } from "./hero/SpiceBurst";
 import { blendHex, clamp01, easeInOutSine, easeOutCubic, heroSegment, smootherstep } from "./hero/timeline";
+import FssaiMark from "./FssaiMark";
 import styles from "./Hero.module.css";
 
 interface HeroProps {
@@ -289,12 +290,45 @@ export default function Hero({ filterProduct }: HeroProps) {
     }
   };
 
-  // Home hero: the film alone, running up behind the transparent header.
+  // Home hero: cinematic film banner with bold headline running up behind the header.
   if (!isSingleProduct) {
     return (
-      <section id="home" className={styles.hero} style={{ marginTop: "calc(var(--nav-h) * -1)", height: "max(100svh, 640px)" }} aria-label={`${BRAND.name}: ${BRAND.tagline}`}>
-        <h1 className="sr-only">{`${BRAND.name}: ${BRAND.tagline}`}</h1>
-        <video className={styles.video} src="/masalaa_no_watermark.mp4" autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
+      <section
+        id="home"
+        className={styles.hero}
+        style={{ marginTop: "calc(var(--nav-h) * -1)", height: "max(100svh, 640px)" }}
+        aria-label={`${BRAND.name}: ${BRAND.tagline}`}
+      >
+        <video
+          className={styles.video}
+          src="/masalaa_no_watermark.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+        <span className={styles.videoShade} aria-hidden="true" />
+        <div className={styles.videoContent}>
+          <div className={styles.videoMeta}>
+            <FssaiMark height={18} chip />
+            <span>Registered</span>
+            <span className={styles.videoDot} aria-hidden="true" />
+            <span>{BRAND.tm}</span>
+          </div>
+          <h1 className={styles.videoTitle}>
+            The Regal Taste of <em>Bharat.</em>
+          </h1>
+          <div className={styles.videoActions}>
+            <Link href="/shop?category=capsule" className={styles.videoCtaPrimary}>
+              Explore Capsule
+            </Link>
+            <Link href="/shop" className={styles.videoCtaSecondary}>
+              Shop all spices
+            </Link>
+          </div>
+        </div>
       </section>
     );
   }

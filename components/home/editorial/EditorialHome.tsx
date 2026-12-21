@@ -30,7 +30,6 @@ import PromiseReveal from "@/components/PromiseReveal";
 import FreshZoomReveal from "@/components/FreshZoomReveal";
 import SpiceStory from "@/components/home/SpiceStory";
 import SpiceAtlas from "@/components/storefront/SpiceAtlas";
-import TrustPillars from "@/components/home/TrustPillars";
 import { useReveal } from "./useReveal";
 import styles from "./Editorial.module.css";
 
@@ -530,8 +529,6 @@ export default function EditorialHome() {
       <SpiceAtlas />
       {/* Paragraph animation: the promise lights up word by word. */}
       <PromiseReveal />
-      {/* Trust made visible: FSSAI Registered, trademark, Governance, Compliance & Quality. */}
-      <TrustPillars />
       <ShopByCategory />
       <ShopByFlavour />
       <CookedAndLoved />

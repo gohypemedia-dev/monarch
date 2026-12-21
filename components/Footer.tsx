@@ -130,6 +130,7 @@ export default function Footer(_props: FooterProps) {
               <FssaiMark height={22} chip showLicence />
               <span>Registered</span>
             </p>
+            <p className={styles.muted}>{BRAND.tm} · Governance · Compliance · Quality</p>
           </div>
 
           {COLUMNS.map(column => (
