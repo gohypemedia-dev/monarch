@@ -295,7 +295,7 @@ function CategoryCarousel() {
     <section className={styles.section} aria-labelledby="ed-categories">
       <div className={styles.container}>
         <Heading id="ed-categories" lead="Five signature ranges for home and travel.">
-          Explore the <em>collections</em>
+          Explore The <em>Collections</em>
         </Heading>
       </div>
       <div
@@ -436,7 +436,7 @@ function ShopByFlavour() {
   return (
     <section className={styles.section} aria-labelledby="ed-flavour">
       <div className={styles.container}>
-        <Heading id="ed-flavour">Shop by <em>flavour</em></Heading>
+        <Heading id="ed-flavour">Shop By <em>Flavour</em></Heading>
         <Rail label="flavours" className={styles.flavourRail}>
           {FLAVOURS.map((item, index) => {
             const spice = SPICE_BY_ID[item.spice];
@@ -463,7 +463,7 @@ function CookedAndLoved() {
     <section className={`${styles.section} ${styles.loved}`} aria-labelledby="ed-loved">
       <div className={styles.container}>
         <Heading id="ed-loved" lead="Chosen by home cooks, chefs and travellers everywhere.">
-          In demand <em>everywhere</em>
+          In Demand <em>Everywhere</em>
         </Heading>
         <Rail label="reviews" className={styles.lovedRail}>
           {TESTIMONIALS.map((voice, index) => {
@@ -508,9 +508,9 @@ export default function EditorialHome() {
     <div className={styles.page}>
       {/* Slim marquee band between the hero film and New arrivals. */}
       <HeroMarquee />
-      <ProductGrid id="ed-new" title={<>New <em>arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
+      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
       <CategoryCarousel />
-      <ProductGrid id="ed-best" title={<>Our <em>bestsellers</em></>} ids={BESTSELLERS} />
+      <ProductGrid id="ed-best" title={<>Our <em>Bestsellers</em></>} ids={BESTSELLERS} />
       {/* Video text animation: "ORGANIC" cut out over the film, zooming open. */}
       <FreshZoomReveal />
       <DiscoverRail />

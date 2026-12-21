@@ -200,10 +200,11 @@ h2,
   font-family: var(--font-heading) !important;
   font-weight: 500;
   letter-spacing: -0.012em;
-  text-transform: none;
+  text-transform: capitalize !important;
 }
 h1 em, h2 em, .section-title em {
   font-weight: inherit !important;
+  text-transform: capitalize !important;
 }
 h3 {
   letter-spacing: 0.01em;

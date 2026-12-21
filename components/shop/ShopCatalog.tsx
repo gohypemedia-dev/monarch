@@ -139,9 +139,9 @@ export default function ShopCatalog() {
         <div className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto">
           <h1 id="shop-heading" className="section-title">
             {line === "all" ? (
-              <>Shop the <em>spice collection.</em></>
+              <>Shop The <em>Spice Collection.</em></>
             ) : (
-              <>{line === "Heritage" ? "Regal Heritage" : line} <em>collection.</em></>
+              <>{line === "Heritage" ? "Regal Heritage" : line} <em>Collection.</em></>
             )}
           </h1>
           <p className="section-lead mx-auto">
