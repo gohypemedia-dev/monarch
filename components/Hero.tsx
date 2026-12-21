@@ -318,7 +318,7 @@ export default function Hero({ filterProduct }: HeroProps) {
             <span>{BRAND.tm}</span>
           </div>
           <h1 className={styles.videoTitle}>
-            The Regal Taste of <em>Bharat.</em>
+            Rooted in heritage, Defined by <em>Excellence.</em>
           </h1>
           <div className={styles.videoActions}>
             <Link href="/shop?category=capsule" className={styles.videoCtaPrimary}>

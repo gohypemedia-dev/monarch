@@ -61,7 +61,7 @@
   left: clamp(20px, 4vw, 56px);
   bottom: clamp(28px, 5vh, 52px);
   z-index: 2;
-  max-width: min(560px, calc(100% - 40px));
+  max-width: min(920px, calc(100% - 40px));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -90,12 +90,15 @@
 .videoTitle {
   margin: 0;
   font-family: var(--font-heading, Georgia, serif);
-  font-size: clamp(28px, 3.6vw, 48px);
+  font-size: clamp(22px, 3vw, 42px);
   font-weight: 500;
-  line-height: 1.06;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: #fffdf9;
   text-shadow: 0 4px 22px rgba(15, 2, 6, 0.65);
+}
+@media (min-width: 768px) {
+  .videoTitle { white-space: nowrap; }
 }
 .videoTitle em {
   font-style: italic;
