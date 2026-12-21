@@ -513,7 +513,6 @@ export default function EditorialHome() {
       <ProductGrid id="ed-best" title={<>Our <em>Bestsellers</em></>} ids={BESTSELLERS} />
       {/* Video text animation: "ORGANIC" cut out over the film, zooming open. */}
       <FreshZoomReveal />
-      <DiscoverRail />
       {/* Scroll animation: two marquee bands that slide with the scroll. */}
       <ScrollMarquee />
       {/* Sideways scroll: the brand story glides right to left while pinned. */}

@@ -12,10 +12,10 @@
   /* Palette: off-white surfaces, maroon red as the only accent. */
   /* Intro palette: deep burgundy with gold and cream. Gold is the accent:
      the light gold on dark surfaces, the deep gold for large text on light. */
-  --accent-gold: #e3bd78;
-  --accent-gold-dark: #9c6d26;
-  --gold: #e3bd78;
-  --gold-deep: #9c6d26;
+  --accent-gold: #f0c75e;
+  --accent-gold-dark: #cf9b1f;
+  --gold: #f0c75e;
+  --gold-deep: #cf9b1f;
   --navy: #0e2439;
   --bg-cream: #fdfcfa; /* site background: off-white */
   --bg-paper: #fdfcfa;
@@ -401,7 +401,7 @@ h1, h2, h3, h4 {
 }
 .section-title em,
 .section-title .accent {
-  color: var(--gold-deep);
+  color: #cf9b1f;
   font-style: normal;
 }
 

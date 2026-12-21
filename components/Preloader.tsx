@@ -196,8 +196,6 @@ export default function Preloader() {
   return (
     <div ref={root} data-preloader className={styles.preloader}>
       <div data-arch className={styles.arch} />
-      {/* Starts a moment after the letters, so creating it doesn't stall their first frames */}
-      <SpiceDust className={styles.dust} data-dust waitForIntro={false} startDelay={1100} />
       <div className={styles.watermarkWrap} aria-hidden="true">
         <span data-watermark className={styles.watermark}>Monarch</span>
       </div>

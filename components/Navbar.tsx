@@ -133,10 +133,7 @@ export default function Navbar(_props: NavbarProps) {
         className={`monarch-nav sticky top-0 z-50 w-full text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(20,0,5,0.55)]" : ""}`}
         style={{ background: overHero ? "transparent" : "linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%)", transition: "background .3s" }}
       >
-        {/* Gold sparkles like the footer, clipped to the bar so menus can still drop below it */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          {!overHero && <Sparkles tone="dark" density={0.45} />}
-        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" />
         <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-8">
           {/* Brand: left on small screens, centred between links and icons on desktop */}
           <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-2.5 sm:gap-3 shrink-0 xl:order-2 xl:justify-self-center">

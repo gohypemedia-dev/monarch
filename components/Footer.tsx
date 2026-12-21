@@ -107,7 +107,6 @@ export default function Footer(_props: FooterProps) {
 
   return (
     <footer ref={footerRef} id="contact" className={styles.footer}>
-      <Sparkles tone="dark" density={0.25} />
       <div className={styles.inner}>
         <div className={styles.grid}>
           {/* Brand */}
