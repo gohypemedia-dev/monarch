@@ -112,7 +112,7 @@ export default function SpiceAtlas() {
         <div className={`site-container section-space ${styles.inner}`}>
           <header className={styles.header}>
             <SplitReveal as="h2" id={`${uid}-heading`} className="section-title">
-              The spice atlas
+              The Spice Atlas
             </SplitReveal>
             <p className={styles.lede}>
               Where each spice is traditionally grown, the compound behind its character, how it tastes and how

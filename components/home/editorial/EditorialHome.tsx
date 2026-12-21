@@ -392,7 +392,7 @@ function DiscoverRail() {
   return (
     <section className={`${styles.section} ${styles.endPad}`} aria-labelledby="ed-discover">
       <div className={styles.container}>
-        <Heading id="ed-discover">Discover your <em>flavour</em></Heading>
+        <Heading id="ed-discover">Discover Your <em>Flavour</em></Heading>
         <Rail label="spices" className={styles.discoverRail}>
           {DISCOVER.map((spice, index) => (
             <li key={spice.id} className={styles.railItem} data-reveal style={stagger(index % 4)}>
@@ -410,7 +410,7 @@ function ShopByCategory() {
   return (
     <section className={`${styles.section} ${styles.endPad}`} aria-labelledby="ed-shop">
       <div className={styles.container}>
-        <Heading id="ed-shop">Shop by <em>category</em></Heading>
+        <Heading id="ed-shop">Shop By <em>Category</em></Heading>
         <ul className={styles.tiles}>
           {SHOP_TILES.map((tile, index) => (
             <li key={tile.label} data-reveal style={stagger(index % 3)}>

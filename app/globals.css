@@ -194,17 +194,17 @@ h1 em, h2 em, h3 em, h4 em {
 /* Headings: the serif in sentence case at a refined weight. Capitals are
    reserved for priority moments (the brand mark, short badges), set per
    component, never globally. */
+/* Headings keep exact JSX casing so <SplitReveal> letters stay clean. */
 h1,
 h2,
 .section-title {
   font-family: var(--font-heading) !important;
   font-weight: 500;
   letter-spacing: -0.012em;
-  text-transform: capitalize !important;
+  text-transform: none;
 }
 h1 em, h2 em, .section-title em {
   font-weight: inherit !important;
-  text-transform: capitalize !important;
 }
 h3 {
   letter-spacing: 0.01em;
