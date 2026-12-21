@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b0711",
+  themeColor: "#812b44",
   viewportFit: "cover",
 };
 
@@ -58,7 +58,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png?v=3" />
       </head>
       <body
-        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#2b0711] selection:text-white font-sans"
+        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#812b44] selection:text-white font-sans"
         suppressHydrationWarning
       >
         <Preloader />

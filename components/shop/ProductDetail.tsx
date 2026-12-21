@@ -25,7 +25,7 @@ export default function ProductDetail({ spiceId }: { spiceId: string }) {
               <ul className="mt-6 space-y-3">
                 {product.keyHighlights.map(point => (
                   <li key={point} className="flex gap-3 text-[15px] text-[#5d5148] leading-relaxed">
-                    <Check size={18} className="text-[#2b0711] shrink-0 mt-0.5" />
+                    <Check size={18} className="text-[#812b44] shrink-0 mt-0.5" />
                     {point}
                   </li>
                 ))}
@@ -52,7 +52,7 @@ export default function ProductDetail({ spiceId }: { spiceId: string }) {
               <div>
                 <h2 id="related-heading" className="section-title">You may <em>also like.</em></h2>
               </div>
-              <Link href={`/shop?category=${spice.category}`} className="px-5 py-2.5 rounded-[var(--radius)] border border-[#d9d4cc] bg-white hover:border-[#2b0711] text-sm font-semibold text-[#262820] hover:text-[#2b0711] transition-colors">
+              <Link href={`/shop?category=${spice.category}`} className="px-5 py-2.5 rounded-[var(--radius)] border border-[#d9d4cc] bg-white hover:border-[#812b44] text-sm font-semibold text-[#262820] hover:text-[#812b44] transition-colors">
                 View all {category.navName.toLowerCase()}
               </Link>
             </div>

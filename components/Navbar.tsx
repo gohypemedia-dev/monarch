@@ -50,12 +50,12 @@ const MOBILE_EXTRA_LINKS = [
 function Selectors({ compact = false }: { compact?: boolean }) {
   const { currency, setCurrency } = useCart();
   const select = compact
-    ? "h-11 w-full rounded-[var(--radius-sm)] border border-[#2b0711]/15 bg-white px-3 text-sm text-[#2b0711]"
-    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#fdfcfa] focus:outline-none focus:border-[#fdfcfa] cursor-pointer [&>option]:text-[#2b0711]";
+    ? "h-11 w-full rounded-[var(--radius-sm)] border border-[#812b44]/15 bg-white px-3 text-sm text-[#812b44]"
+    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#fdfcfa] focus:outline-none focus:border-[#fdfcfa] cursor-pointer [&>option]:text-[#812b44]";
   return (
     <>
       <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#2b0711] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Currency</span>
+        <span className={compact ? "block text-xs font-semibold text-[#812b44] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Currency</span>
         <select value={currency} onChange={event => isCurrency(event.target.value) && setCurrency(event.target.value)} className={select} aria-label="Currency">
           {CURRENCY_ORDER.map(option => <option key={option} value={option}>{option}</option>)}
         </select>
@@ -131,7 +131,7 @@ export default function Navbar(_props: NavbarProps) {
 
       <header
         className={`monarch-nav sticky top-0 z-50 w-full text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(20,0,5,0.55)]" : ""}`}
-        style={{ background: overHero ? "transparent" : "linear-gradient(100deg, #2b0711 0%, #3a0b19 55%, #2b0711 100%)", transition: "background .3s" }}
+        style={{ background: overHero ? "transparent" : "linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%)", transition: "background .3s" }}
       >
         {/* Gold sparkles like the footer, clipped to the bar so menus can still drop below it */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -170,7 +170,7 @@ export default function Navbar(_props: NavbarProps) {
             >
               <ShoppingBag size={21} strokeWidth={1.7} />
               {cart.ready && cart.lines.length > 0 && (
-                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#fdfcfa] text-[#2b0711] text-[10px] font-semibold tabular-nums leading-none">
+                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#fdfcfa] text-[#812b44] text-[10px] font-semibold tabular-nums leading-none">
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
               )}

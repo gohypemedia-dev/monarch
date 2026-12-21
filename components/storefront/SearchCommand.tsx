@@ -285,7 +285,6 @@ export default function SearchCommand() {
     }
   };
 
-  const shortcutLabel = isMac ? "⌘K" : "Ctrl K";
   const fieldId = `${baseId}-field`;
   const sheetId = `${baseId}-sheet`;
   const panelVisible = fieldOpen;
@@ -320,21 +319,14 @@ export default function SearchCommand() {
             onFocus={() => setFieldOpen(true)}
             {...comboProps(fieldId)}
           />
-          {query ? (
+          {query && (
             <button type="button" className={styles.clear} aria-label="Clear search" onClick={() => { updateQuery(""); inputRef.current?.focus(); }}>
               <X size={15} />
             </button>
-          ) : (
-            <kbd className={styles.kbd} aria-hidden="true">{shortcutLabel}</kbd>
           )}
         </div>
         <div className={styles.panel} hidden={!panelVisible} onMouseDown={event => event.preventDefault()}>
           <Results query={query} options={options} active={activeIndex} idPrefix={fieldId} setActive={setActive} onPick={pick} onSuggest={text => { updateQuery(text); inputRef.current?.focus(); }} />
-          <p className={styles.hints} aria-hidden="true">
-            <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
-            <span><kbd><CornerDownLeft size={11} /></kbd> to open</span>
-            <span><kbd>Esc</kbd> to close</span>
-          </p>
         </div>
       </div>
 

@@ -26,8 +26,8 @@ export function TrustStrip() {
   return (
     <section aria-label="Why Monarch Flavor" className="relative z-10 bg-white">
       {/* Gold hairlines frame the band */}
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2b0711]/50 to-transparent" />
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#2b0711]/50 to-transparent" />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#812b44]/50 to-transparent" />
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#812b44]/50 to-transparent" />
       <div className="site-container">
         <ul className="grid grid-cols-2 lg:grid-cols-4">
           {TRUST.map(({ icon: Icon, title, copy, fssai }, index) => (
@@ -37,17 +37,17 @@ export function TrustStrip() {
             >
               {/* Fading gold divider between items */}
               {index > 0 && (
-                <span aria-hidden="true" className={`absolute left-0 top-1/2 -translate-y-1/2 h-10 w-px bg-gradient-to-b from-transparent via-[#2b0711]/45 to-transparent ${index === 2 ? "hidden lg:block" : ""}`} />
+                <span aria-hidden="true" className={`absolute left-0 top-1/2 -translate-y-1/2 h-10 w-px bg-gradient-to-b from-transparent via-[#812b44]/45 to-transparent ${index === 2 ? "hidden lg:block" : ""}`} />
               )}
               {index > 1 && (
-                <span aria-hidden="true" className="lg:hidden absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-[#2b0711]/45 to-transparent" />
+                <span aria-hidden="true" className="lg:hidden absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-[#812b44]/45 to-transparent" />
               )}
 
               {/* Medallion: maroon disc with an icon; FSSAI shows its official logo instead */}
               {fssai ? (
                 <FssaiMark height={30} className="h-9 sm:h-10" />
               ) : (
-                <span className="relative grid place-items-center size-9 shrink-0 rounded-full bg-gradient-to-b from-[#7d0b0b] to-[#3a0b19] text-[#fdfcfa] ring-1 ring-[#2b0711]/55 ring-offset-2 ring-offset-white sm:size-10">
+                <span className="relative grid place-items-center size-9 shrink-0 rounded-full bg-gradient-to-b from-[#7d0b0b] to-[#6c2238] text-[#fdfcfa] ring-1 ring-[#812b44]/55 ring-offset-2 ring-offset-white sm:size-10">
                   <Icon size={18} strokeWidth={1.6} aria-hidden="true" />
                 </span>
               )}
@@ -95,10 +95,10 @@ export function PackagingSection() {
         <Tilt max={5} perspective={1600} className="relative rounded-[var(--radius-lg)]" glare={false}>
           <div aria-hidden="true" className="relative h-[clamp(300px,42vw,560px)] select-none">
             {/* Backdrop: warm spotlight and a floor line */}
-            <div className="absolute inset-0 overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] ring-1 ring-[#2b0711]/[0.05] bg-[radial-gradient(60%_70%_at_50%_38%,#ffffff_0%,#f4eee6_55%,#ece3d6_100%)]">
-              <span className="absolute inset-x-[6%] bottom-[13%] h-px bg-gradient-to-r from-transparent via-[#2b0711]/20 to-transparent" />
+            <div className="absolute inset-0 overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] ring-1 ring-[#812b44]/[0.05] bg-[radial-gradient(60%_70%_at_50%_38%,#ffffff_0%,#f4eee6_55%,#ece3d6_100%)]">
+              <span className="absolute inset-x-[6%] bottom-[13%] h-px bg-gradient-to-r from-transparent via-[#812b44]/20 to-transparent" />
               <Parallax speed={-40} className="absolute inset-0">
-                <span className="absolute left-1/2 top-[8%] -translate-x-1/2 font-serif text-[clamp(84px,16vw,240px)] font-normal leading-none whitespace-nowrap text-[#2b0711]/[0.045]">Bharat</span>
+                <span className="absolute left-1/2 top-[8%] -translate-x-1/2 font-serif text-[clamp(84px,16vw,240px)] font-normal leading-none whitespace-nowrap text-[#812b44]/[0.045]">Bharat</span>
               </Parallax>
             </div>
 
@@ -149,10 +149,10 @@ export function PackagingSection() {
               <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-muted)] max-w-[40ch]">{format.blurb}</p>
               <ul className="mt-4 space-y-2 text-sm text-[#4a3f37] hidden md:block">
                 {FORMAT_POINTS[format.key].map(point => (
-                  <li key={point} className="flex items-center gap-2.5"><Check size={15} aria-hidden="true" className="shrink-0 text-[#2b0711]" />{point}</li>
+                  <li key={point} className="flex items-center gap-2.5"><Check size={15} aria-hidden="true" className="shrink-0 text-[#812b44]" />{point}</li>
                 ))}
               </ul>
-              <Link href={`/shop?pack=${format.key}`} className="group mt-auto pt-4 md:pt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#2b0711] underline decoration-[#2b0711]/25 underline-offset-[6px] hover:decoration-[#2b0711] transition-colors">
+              <Link href={`/shop?pack=${format.key}`} className="group mt-auto pt-4 md:pt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#812b44] underline decoration-[#812b44]/25 underline-offset-[6px] hover:decoration-[#812b44] transition-colors">
                 Shop {format.key === "box" ? "boxes" : format.key === "jar" ? "glass jars" : "refill pouches"}
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </Link>

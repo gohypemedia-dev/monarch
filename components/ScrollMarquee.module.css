@@ -55,25 +55,25 @@
   color: transparent;
   font-style: italic;
   font-weight: 500;
-  -webkit-text-stroke: 1.4px #2b0711;
+  -webkit-text-stroke: 1.4px #812b44;
 }
 
 .bottomSolid {
-  color: #2b0711;
+  color: #812b44;
   font-weight: 500;
 }
 
 .bottomOutline {
   color: transparent;
   font-weight: 500;
-  -webkit-text-stroke: 1.25px #2b0711;
+  -webkit-text-stroke: 1.25px #812b44;
 }
 
 .star {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #2b0711;
+  color: #812b44;
   flex-shrink: 0;
 }
 

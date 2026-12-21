@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-[#30241e] selection:bg-[#2b0711] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] text-[#30241e] selection:bg-[#812b44] selection:text-white">
       {/* 1. Global Navigation */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} immersiveHero={false} />
 
@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
           {/* Breadcrumb / Back Link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#2b0711] hover:text-[#500505] transition-colors mb-8 group min-h-11 py-2"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#812b44] hover:text-[#500505] transition-colors mb-8 group min-h-11 py-2"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to Home</span>
@@ -49,21 +49,21 @@ export default function PrivacyPolicyPage() {
           {/* Quick Highlight Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
             <div className="p-5 rounded-[var(--radius-lg)] bg-white border border-[#e4e1dc] shadow-[var(--shadow-card)] flex flex-col gap-2">
-              <Lock className="w-6 h-6 text-[#2b0711]" />
+              <Lock className="w-6 h-6 text-[#812b44]" />
               <h3 className="font-semibold text-[#30241e] text-base">Only What We Need</h3>
               <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
                 We collect just enough to answer your enquiry, deliver your order and invoice it correctly.
               </p>
             </div>
             <div className="p-5 rounded-[var(--radius-lg)] bg-white border border-[#e4e1dc] shadow-[var(--shadow-card)] flex flex-col gap-2">
-              <Eye className="w-6 h-6 text-[#2b0711]" />
+              <Eye className="w-6 h-6 text-[#812b44]" />
               <h3 className="font-semibold text-[#30241e] text-base">Zero Data Selling</h3>
               <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
                 We never sell, rent or trade your personal information to marketing brokers.
               </p>
             </div>
             <div className="p-5 rounded-[var(--radius-lg)] bg-white border border-[#e4e1dc] shadow-[var(--shadow-card)] flex flex-col gap-2">
-              <FileCheck className="w-6 h-6 text-[#2b0711]" />
+              <FileCheck className="w-6 h-6 text-[#812b44]" />
               <h3 className="font-semibold text-[#30241e] text-base">Regulatory Compliance</h3>
               <p className="text-xs sm:text-sm text-[#665750] leading-relaxed">
                 We handle personal data in line with applicable Indian law and the rules of the markets we serve.
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-10 text-sm sm:text-base leading-relaxed text-[#40342e]">
             {/* 1. Information Collection */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#2b0711]">
+              <div className="flex items-center gap-3 text-[#812b44]">
                 <Shield className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Information We Collect</h2>
               </div>
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
 
             {/* 2. How We Use Information */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#2b0711]">
+              <div className="flex items-center gap-3 text-[#812b44]">
                 <FileCheck className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">How We Use Your Information</h2>
               </div>
@@ -109,7 +109,7 @@ export default function PrivacyPolicyPage() {
 
             {/* 3. Data Protection & Storage */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#2b0711]">
+              <div className="flex items-center gap-3 text-[#812b44]">
                 <Lock className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Data Security &amp; Storage</h2>
               </div>
@@ -120,7 +120,7 @@ export default function PrivacyPolicyPage() {
 
             {/* 4. Cookies & Web Tracking */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#2b0711]">
+              <div className="flex items-center gap-3 text-[#812b44]">
                 <Eye className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Functional Cookies</h2>
               </div>
@@ -131,7 +131,7 @@ export default function PrivacyPolicyPage() {
 
             {/* 5. Contacting Our Data Officer */}
             <section className="bg-white p-7 sm:p-9 rounded-[var(--radius-lg)] border border-[#e4e1dc] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 text-[#2b0711]">
+              <div className="flex items-center gap-3 text-[#812b44]">
                 <Mail className="w-5 h-5 shrink-0" />
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Data Rights &amp; Privacy Contact</h2>
               </div>
@@ -142,7 +142,7 @@ export default function PrivacyPolicyPage() {
                 <p className="font-semibold text-[#30241e]">Monarch Flavor Private Limited, New Delhi</p>
                 <a
                   href="mailto:info@monarchflavor.com"
-                  className="text-[#2b0711] font-semibold hover:underline"
+                  className="text-[#812b44] font-semibold hover:underline"
                 >
                   info@monarchflavor.com
                 </a>

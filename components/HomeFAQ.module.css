@@ -47,7 +47,7 @@
   border-radius: var(--radius-lg);
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(227, 189, 120, 0.16), transparent 60%),
-    linear-gradient(160deg, #3a0c18 0%, #2b0711 55%, #22050d 100%);
+    linear-gradient(160deg, #3a0c18 0%, #812b44 55%, #22050d 100%);
   color: #f6ecdc;
   box-shadow: var(--shadow-card);
 }
@@ -131,7 +131,7 @@
   height: 36px;
   border-radius: var(--radius-sm);
   background: var(--gold);
-  color: #2b0711;
+  color: #812b44;
 }
 
 .mailText {
@@ -230,7 +230,7 @@
 }
 
 .question:focus-visible {
-  outline: 2px solid #2b0711;
+  outline: 2px solid #812b44;
   outline-offset: -2px;
 }
 
@@ -242,7 +242,7 @@
   height: 34px;
   border-radius: 50%;
   background: #f5f0e8;
-  color: #2b0711;
+  color: #812b44;
   transition:
     background-color 0.35s ease,
     color 0.35s ease,
@@ -271,7 +271,7 @@
 }
 
 .item[data-open="true"] .icon {
-  background: #2b0711;
+  background: #812b44;
   color: var(--gold);
   transform: rotate(135deg);
 }

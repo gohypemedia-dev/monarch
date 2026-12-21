@@ -88,7 +88,7 @@ export default function ProductDetailModal({
 
             <div>
               {product.kicker ? (
-                <span className="text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#2b0711] block">
+                <span className="text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#812b44] block">
                   {product.kicker}
                 </span>
               ) : null}
@@ -97,7 +97,7 @@ export default function ProductDetailModal({
                 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#262820] tracking-tight leading-snug mt-1"
               >
                 {product.name}
-                {product.hi ? <span className="block text-base sm:text-lg font-semibold text-[#2b0711] mt-1">{product.hi}</span> : null}
+                {product.hi ? <span className="block text-base sm:text-lg font-semibold text-[#812b44] mt-1">{product.hi}</span> : null}
               </h3>
               <p className="text-xs sm:text-sm text-[#6b5d52] leading-relaxed mt-2">
                 {product.tagline}
@@ -111,7 +111,7 @@ export default function ProductDetailModal({
                 onClose();
                 onRequestQuote(qName);
               }}
-              className="w-full py-3 px-6 rounded-full text-xs sm:text-sm font-bold text-white bg-[#2b0711] hover:bg-[#1f050c] active:bg-[#4a0404] shadow-md transition-all cursor-pointer hover:scale-[1.02]"
+              className="w-full py-3 px-6 rounded-full text-xs sm:text-sm font-bold text-white bg-[#812b44] hover:bg-[#5f1c30] active:bg-[#4a0404] shadow-md transition-all cursor-pointer hover:scale-[1.02]"
             >
               Request Quote for this Product
             </button>
@@ -143,7 +143,7 @@ export default function ProductDetailModal({
             {/* Packaging Availability */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-3.5 rounded-xl bg-white border border-[#d9d4cc]/70">
-                <span className="font-bold text-xs uppercase tracking-wider text-[#2b0711] block mb-1">
+                <span className="font-bold text-xs uppercase tracking-wider text-[#812b44] block mb-1">
                   Retail Packs &amp; Prices
                 </span>
                 {priceRows.length ? (
@@ -178,7 +178,7 @@ export default function ProductDetailModal({
                 <ul className="text-xs text-[#6b5d52] space-y-1.5">
                   {product.keyHighlights.map((hl) => (
                     <li key={hl} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2b0711] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#812b44] shrink-0" />
                       <span>{hl}</span>
                     </li>
                   ))}

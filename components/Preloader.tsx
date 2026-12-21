@@ -88,7 +88,7 @@ export default function Preloader() {
         gsap.set([...titleChars, ...sideChars, crest, watermark, frame, caption], { opacity: 1 });
         gsap.set(script, { clipPath: "inset(0 0% 0 0)" });
         gsap.set(arch, { opacity: 0 });
-        element.style.background = "#2b0711";
+        element.style.background = "#812b44";
         loaded.then(() => {
           if (cancelled) return;
           markPageReady();

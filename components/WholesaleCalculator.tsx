@@ -259,7 +259,7 @@ export default function WholesaleCalculator({ onOpenQuoteModal }: { onOpenQuoteM
     popup.document.title = `Monarch Flavor trade estimate (${currency})`;
     const style = popup.document.createElement("style");
     style.textContent =
-      "body{padding:40px;color:#30241e;font-family:Telegraf,Garet,Arial,sans-serif}h1{font-family:\"Times New Roman\",Times,serif;color:#2b0711;font-size:26px}pre{white-space:pre-wrap;font:14px/1.7 Telegraf,Garet,Arial,sans-serif}button{padding:12px 20px;margin-bottom:24px;cursor:pointer}@media print{button{display:none}body{padding:0}}";
+      "body{padding:40px;color:#30241e;font-family:Telegraf,Garet,Arial,sans-serif}h1{font-family:\"Times New Roman\",Times,serif;color:#812b44;font-size:26px}pre{white-space:pre-wrap;font:14px/1.7 Telegraf,Garet,Arial,sans-serif}button{padding:12px 20px;margin-bottom:24px;cursor:pointer}@media print{button{display:none}body{padding:0}}";
     popup.document.head.append(style);
     const title = popup.document.createElement("h1");
     title.textContent = `Your trade estimate (${currency})`;

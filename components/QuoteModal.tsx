@@ -71,8 +71,8 @@ export default function QuoteModal({
   if (!isOpen) return null;
 
   const commodityOptions = COMMODITIES.includes(formData.commodity) ? COMMODITIES : [formData.commodity, ...COMMODITIES];
-  const selectClass = "w-full h-11 sm:h-12 pl-4 pr-11 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 focus:bg-white focus:border-[#2b0711] focus:ring-4 focus:ring-[#2b0711]/10 outline-none transition-all cursor-pointer appearance-none shadow-2xs";
-  const chevronClass = "w-4 h-4 text-stone-400 group-hover:text-stone-600 group-focus-within:text-[#2b0711] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 transition-colors";
+  const selectClass = "w-full h-11 sm:h-12 pl-4 pr-11 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 focus:bg-white focus:border-[#812b44] focus:ring-4 focus:ring-[#812b44]/10 outline-none transition-all cursor-pointer appearance-none shadow-2xs";
+  const chevronClass = "w-4 h-4 text-stone-400 group-hover:text-stone-600 group-focus-within:text-[#812b44] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 transition-colors";
   const setBuyer = (buyer: BuyerKey) => setFormData({ ...formData, buyer, pack: PACKS[buyer][0], volume: VOLUMES[buyer][0] });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -118,7 +118,7 @@ export default function QuoteModal({
           {submitted ? (
             /* Success State */
             <div className="text-center py-12 space-y-6 flex-1 flex flex-col justify-center items-center">
-              <div className="w-16 h-16 rounded-full bg-[#f6ede4] text-[#2b0711] flex items-center justify-center mx-auto shadow-inner">
+              <div className="w-16 h-16 rounded-full bg-[#f6ede4] text-[#812b44] flex items-center justify-center mx-auto shadow-inner">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
 
@@ -136,7 +136,7 @@ export default function QuoteModal({
                 <button
                   type="button"
                   onClick={handleResetAndClose}
-                  className="px-8 py-3 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] text-white font-semibold text-xs sm:text-sm shadow-md transition-colors cursor-pointer"
+                  className="px-8 py-3 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#5f1c30] text-white font-semibold text-xs sm:text-sm shadow-md transition-colors cursor-pointer"
                 >
                   Back to Website
                 </button>
@@ -198,7 +198,7 @@ export default function QuoteModal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
                     <label className="block text-[13px] font-medium text-stone-700 mb-1.5">
-                      Your full name <span className="text-[#2b0711] font-semibold">*</span>
+                      Your full name <span className="text-[#812b44] font-semibold">*</span>
                     </label>
                     <input
                       required
@@ -206,7 +206,7 @@ export default function QuoteModal({
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Priya Sharma"
-                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#2b0711] focus:ring-4 focus:ring-[#2b0711]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#812b44] focus:ring-4 focus:ring-[#812b44]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
@@ -219,7 +219,7 @@ export default function QuoteModal({
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="e.g. Sharma General Store"
-                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#2b0711] focus:ring-4 focus:ring-[#2b0711]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#812b44] focus:ring-4 focus:ring-[#812b44]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export default function QuoteModal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                   <div>
                     <label className="block text-[13px] font-medium text-stone-700 mb-1.5">
-                      Email <span className="text-[#2b0711] font-semibold">*</span>
+                      Email <span className="text-[#812b44] font-semibold">*</span>
                     </label>
                     <input
                       required
@@ -236,13 +236,13 @@ export default function QuoteModal({
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#2b0711] focus:ring-4 focus:ring-[#2b0711]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#812b44] focus:ring-4 focus:ring-[#812b44]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
                     <label className="block text-[13px] font-medium text-stone-700 mb-1.5">
-                      Phone / WhatsApp <span className="text-[#2b0711] font-semibold">*</span>
+                      Phone / WhatsApp <span className="text-[#812b44] font-semibold">*</span>
                     </label>
                     <input
                       required
@@ -250,7 +250,7 @@ export default function QuoteModal({
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="10-digit mobile or +country code"
-                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#2b0711] focus:ring-4 focus:ring-[#2b0711]/10 outline-none transition-all shadow-2xs"
+                      className="w-full h-11 sm:h-12 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#812b44] focus:ring-4 focus:ring-[#812b44]/10 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -313,7 +313,7 @@ export default function QuoteModal({
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="e.g. Delivery to Jaipur, sizes needed, GSTIN for invoice, export destination, private-label artwork..."
-                    className="w-full min-h-[56px] py-2.5 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#2b0711] focus:ring-4 focus:ring-[#2b0711]/10 outline-none transition-all resize-none overflow-hidden shadow-2xs"
+                    className="w-full min-h-[56px] py-2.5 px-4 rounded-[var(--radius-sm)] border border-stone-200 bg-[#fdfcfa]/70 hover:bg-white hover:border-stone-300 text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:border-[#812b44] focus:ring-4 focus:ring-[#812b44]/10 outline-none transition-all resize-none overflow-hidden shadow-2xs"
                   />
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default function QuoteModal({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto min-w-[280px] h-12 px-10 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#3a0b19] text-white font-semibold text-sm shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2.5 group disabled:opacity-70"
+                    className="w-full sm:w-auto min-w-[280px] h-12 px-10 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#6c2238] text-white font-semibold text-sm shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2.5 group disabled:opacity-70"
                   >
                     <span>{isSubmitting ? "Submitting..." : "Send enquiry"}</span>
                     <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -333,7 +333,7 @@ export default function QuoteModal({
 
                 {/* Trust Reassurance */}
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-stone-400 text-center">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#2b0711]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#812b44]" />
                   <span>FSSAI registered · We reply by email with availability and pricing</span>
                 </div>
               </div>

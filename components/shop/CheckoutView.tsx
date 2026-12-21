@@ -37,7 +37,7 @@ function loadRazorpay(): Promise<void> {
   return checkoutScript;
 }
 
-const FIELD = "w-full h-12 px-4 rounded-[var(--radius-sm)] border bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#2b0711] focus:ring-1 focus:ring-[#2b0711]";
+const FIELD = "w-full h-12 px-4 rounded-[var(--radius-sm)] border bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#812b44] focus:ring-1 focus:ring-[#812b44]";
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -190,7 +190,7 @@ export default function CheckoutView() {
         image: `${window.location.origin}${BRAND.crest}`,
         prefill: { name: check.customer.name, email: check.customer.email, contact: `+91${check.customer.phone}`, method: payment === "netbanking" ? "netbanking" : payment },
         notes: { receipt: order.receipt },
-        theme: { color: "#2b0711" },
+        theme: { color: "#812b44" },
         modal: {
           ondismiss: () => {
             setStatus("idle");
@@ -232,10 +232,10 @@ export default function CheckoutView() {
     return (
       <section className="section-space">
         <div className="site-container text-center max-w-[520px]">
-          <span className="inline-grid place-items-center w-16 h-16 rounded-full bg-[#2b0711]/8 text-[#2b0711]"><ShoppingBag size={26} /></span>
+          <span className="inline-grid place-items-center w-16 h-16 rounded-full bg-[#812b44]/8 text-[#812b44]"><ShoppingBag size={26} /></span>
           <h1 className="section-title mt-5">Your {buyer.quote ? "quote" : "cart"} is <em>empty.</em></h1>
           <p className="section-lead mx-auto">Add a few spices and come back to check out.</p>
-          <Link href="/shop" className="mt-6 inline-flex px-6 py-3 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] text-white text-sm font-semibold transition-colors">Shop all spices</Link>
+          <Link href="/shop" className="mt-6 inline-flex px-6 py-3 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#5f1c30] text-white text-sm font-semibold transition-colors">Shop all spices</Link>
         </div>
       </section>
     );
@@ -274,10 +274,10 @@ export default function CheckoutView() {
             {!account.loading && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] bg-[#fdfcfa] border border-[#dedad3] px-5 py-4 text-sm">
                 <span className="inline-flex items-center gap-2 text-[#5d5148]">
-                  <UserRound size={17} className="text-[#2b0711]" />
+                  <UserRound size={17} className="text-[#812b44]" />
                   {account.user ? <>Signed in as <strong className="text-[#30241e]">{account.user.id}</strong></> : "Have an account? Sign in to fill in your details."}
                 </span>
-                {!account.user && <Link href="/account" className="font-semibold text-[#2b0711] hover:underline underline-offset-4">Sign in</Link>}
+                {!account.user && <Link href="/account" className="font-semibold text-[#812b44] hover:underline underline-offset-4">Sign in</Link>}
               </div>
             )}
 
@@ -299,7 +299,7 @@ export default function CheckoutView() {
                   <div className="sm:col-span-2">{field("address1", "Company address (optional)", { autoComplete: "street-address" })}</div>
                   <label className="block sm:col-span-2">
                     <span className="block text-[13px] font-semibold text-[#30241e] mb-1.5">Requirements (optional)</span>
-                    <textarea id="checkout-notes" value={customer.notes} onChange={update("notes")} rows={4} placeholder="Incoterms, labelling, certificates, target delivery date…" className="w-full px-4 py-3 rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#2b0711] focus:ring-1 focus:ring-[#2b0711]" />
+                    <textarea id="checkout-notes" value={customer.notes} onChange={update("notes")} rows={4} placeholder="Incoterms, labelling, certificates, target delivery date…" className="w-full px-4 py-3 rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#812b44] focus:ring-1 focus:ring-[#812b44]" />
                   </label>
                 </div>
               ) : (
@@ -331,8 +331,8 @@ export default function CheckoutView() {
                     const rule = SHIPPING[key];
                     const fee = priceCart(role, cart.items, key).shipping;
                     return (
-                      <label key={key} className={`flex items-start gap-3 rounded-[var(--radius)] border p-4 cursor-pointer transition-colors ${method === key ? "border-[#2b0711] bg-[#faf4ec]" : "border-[#d9d4cc] hover:border-[#2b0711]/50"}`}>
-                        <input type="radio" name="shipping" value={key} checked={method === key} onChange={() => setMethod(key)} className="mt-1 accent-[#2b0711]" />
+                      <label key={key} className={`flex items-start gap-3 rounded-[var(--radius)] border p-4 cursor-pointer transition-colors ${method === key ? "border-[#812b44] bg-[#faf4ec]" : "border-[#d9d4cc] hover:border-[#812b44]/50"}`}>
+                        <input type="radio" name="shipping" value={key} checked={method === key} onChange={() => setMethod(key)} className="mt-1 accent-[#812b44]" />
                         <span className="flex-1">
                           <span className="flex justify-between gap-2 text-sm font-semibold text-[#30241e]">{rule.label}<span className="tabular-nums lining-nums">{fee === 0 ? "Free" : money(fee)}</span></span>
                           <span className="block text-xs text-[#75675d] mt-0.5">{rule.eta}{rule.freeOver ? ` · free over ${money(rule.freeOver)}` : ""}</span>
@@ -350,13 +350,13 @@ export default function CheckoutView() {
                   {buyer.pay.map(key => {
                     const Icon = PAY_ICONS[key];
                     return (
-                      <label key={key} className={`flex items-start gap-3 rounded-[var(--radius)] border p-4 cursor-pointer transition-colors ${payment === key ? "border-[#2b0711] bg-[#faf4ec]" : "border-[#d9d4cc] hover:border-[#2b0711]/50"}`}>
-                        <input type="radio" name="payment" value={key} checked={payment === key} onChange={() => setPayment(key)} className="mt-1 accent-[#2b0711]" />
+                      <label key={key} className={`flex items-start gap-3 rounded-[var(--radius)] border p-4 cursor-pointer transition-colors ${payment === key ? "border-[#812b44] bg-[#faf4ec]" : "border-[#d9d4cc] hover:border-[#812b44]/50"}`}>
+                        <input type="radio" name="payment" value={key} checked={payment === key} onChange={() => setPayment(key)} className="mt-1 accent-[#812b44]" />
                         <span className="flex-1 min-w-0">
                           <span className="block text-sm font-semibold text-[#30241e]">{PAY_METHODS[key].label}</span>
                           <span className="block text-xs text-[#75675d] mt-0.5">{PAY_METHODS[key].sub}</span>
                         </span>
-                        <Icon className={`w-5 h-5 shrink-0 ${payment === key ? "text-[#2b0711]" : "text-[#a3958a]"}`} strokeWidth={1.6} aria-hidden="true" />
+                        <Icon className={`w-5 h-5 shrink-0 ${payment === key ? "text-[#812b44]" : "text-[#a3958a]"}`} strokeWidth={1.6} aria-hidden="true" />
                       </label>
                     );
                   })}
@@ -379,7 +379,7 @@ export default function CheckoutView() {
                 <li key={line.key} className="flex gap-3 py-3">
                   <span className="relative shrink-0 w-14 h-14 rounded-[var(--radius)] bg-white border border-[#e6e3de]">
                     <Image src={line.image} alt="" fill sizes="56px" className="object-contain p-1" />
-                    <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 grid place-items-center rounded-full bg-[#2b0711] text-white text-[11px] font-semibold tabular-nums lining-nums">{line.qty}</span>
+                    <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 grid place-items-center rounded-full bg-[#812b44] text-white text-[11px] font-semibold tabular-nums lining-nums">{line.qty}</span>
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block text-sm font-semibold text-[#30241e] truncate">{line.name}</span>
@@ -413,7 +413,7 @@ export default function CheckoutView() {
               ref={submitRef}
               type="submit"
               disabled={status === "working" || !cart.ready || totals.belowMinimum}
-              className="mt-5 w-full min-h-14 px-4 inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-60 disabled:cursor-not-allowed text-white text-base font-semibold transition-colors cursor-pointer"
+              className="mt-5 w-full min-h-14 px-4 inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#5f1c30] disabled:opacity-60 disabled:cursor-not-allowed text-white text-base font-semibold transition-colors cursor-pointer"
             >
               {online ? <Lock size={17} /> : <Send size={17} />}
               {submitLabel}
@@ -439,7 +439,7 @@ export default function CheckoutView() {
           form="checkout-form"
           tabIndex={showBar ? 0 : -1}
           disabled={status === "working" || !cart.ready || totals.belowMinimum}
-          className="h-12 px-5 inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-[#2b0711] disabled:opacity-60 text-white text-[15px] font-semibold cursor-pointer whitespace-nowrap"
+          className="h-12 px-5 inline-flex items-center justify-center gap-2 rounded-[var(--radius)] bg-[#812b44] disabled:opacity-60 text-white text-[15px] font-semibold cursor-pointer whitespace-nowrap"
         >
           {online ? <Lock size={16} /> : <Send size={16} />}
           {status === "working" ? "Please wait…" : buyer.quote ? "Request quote" : online ? "Pay now" : "Place order"}

@@ -9,7 +9,7 @@
   padding: max(12px, env(safe-area-inset-top)) 12px 24px;
   border: 0;
   background: transparent;
-  color: #2b0711;
+  color: #812b44;
   overflow-y: auto;
   overscroll-behavior: contain;
   opacity: 0;
@@ -52,12 +52,12 @@
 .accordion[data-expanded="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
 .accordionInner { min-height: 0; overflow: hidden; }
 .categoryLinks { display: grid; gap: 4px; padding: 0 0 16px; }
-.categoryLinks a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 14px; border-radius: var(--radius-sm); color: #2b0711; font-size: 15px; text-decoration: none; transition: background 200ms, color 200ms; }
-.categoryLinks a:hover { background: rgb(43 7 17 / 5%); color: #2b0711; }
-.quote { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 28px; padding: 17px 22px; border: 0; border-radius: var(--radius); background: #2b0711; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 200ms, transform 200ms; }
+.categoryLinks a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 14px; border-radius: var(--radius-sm); color: #812b44; font-size: 15px; text-decoration: none; transition: background 200ms, color 200ms; }
+.categoryLinks a:hover { background: rgb(43 7 17 / 5%); color: #812b44; }
+.quote { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 28px; padding: 17px 22px; border: 0; border-radius: var(--radius); background: #812b44; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 200ms, transform 200ms; }
 .quote:hover { background: #550505; }
 .quote:active { transform: scale(.98); }
-.panel :is(a, button):focus-visible { outline: 2px solid #2b0711; outline-offset: 4px; }
+.panel :is(a, button):focus-visible { outline: 2px solid #812b44; outline-offset: 4px; }
 @media (max-width: 360px) { .panel { padding: 16px 18px 20px; } }
 @media (prefers-reduced-motion: reduce) {
   .drawer, .drawer::backdrop, .panel *, .accordion { transition: none; }

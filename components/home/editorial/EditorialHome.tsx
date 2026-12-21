@@ -101,7 +101,7 @@ const FIVE_RANGES: {
     tag: "Chef’s choice",
     img: spiceImg.jar("m05"),
     art: "m05",
-    backdrop: "#3d0a17",
+    backdrop: "#6c2238",
     accent: "#d98445",
     glow: "#46200d",
   },
@@ -155,7 +155,7 @@ const VOICE_META = [
 
 const shortName = (spice: Spice) => spice.name.replace(/ – .*$/, "");
 const tint = (spice: Spice | undefined) =>
-  ({ "--tint": spice?.colors[0] ?? "#e3bd78", "--deep": spice?.colors[1] ?? "#2b0711" }) as CSSProperties;
+  ({ "--tint": spice?.colors[0] ?? "#e3bd78", "--deep": spice?.colors[1] ?? "#812b44" }) as CSSProperties;
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Section heading in the site's own style (globals.css .section-title / .section-lead). */
@@ -508,8 +508,8 @@ export default function EditorialHome() {
     <div className={styles.page}>
       {/* Slim marquee band between the hero film and New arrivals. */}
       <HeroMarquee />
-      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
       <CategoryCarousel />
+      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
       <ProductGrid id="ed-best" title={<>Our <em>Bestsellers</em></>} ids={BESTSELLERS} />
       {/* Video text animation: "ORGANIC" cut out over the film, zooming open. */}
       <FreshZoomReveal />

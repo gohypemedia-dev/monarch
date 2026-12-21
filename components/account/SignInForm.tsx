@@ -6,7 +6,7 @@ import type { AccountState } from "./useAccount";
 
 type Channel = "phone" | "email";
 
-const FIELD = "w-full h-12 rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#2b0711] focus:ring-1 focus:ring-[#2b0711]";
+const FIELD = "w-full h-12 rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white text-[15px] text-[#30241e] placeholder:text-[#a89a8c] focus:outline-none focus:border-[#812b44] focus:ring-1 focus:ring-[#812b44]";
 
 export default function SignInForm({ account, onSignedIn }: { account: AccountState; onSignedIn: () => void }) {
   const [channel, setChannel] = useState<Channel>(account.channels.phone || !account.channels.email ? "phone" : "email");
@@ -81,7 +81,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
                 aria-checked={channel === option}
                 disabled={!account.channels[option]}
                 onClick={() => { setChannel(option); setValue(""); setError(""); }}
-                className={`inline-flex items-center gap-2 px-4 h-9 rounded-full text-sm font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${channel === option ? "bg-white text-[#2b0711] shadow-sm" : "text-[#5d5148]"}`}
+                className={`inline-flex items-center gap-2 px-4 h-9 rounded-full text-sm font-semibold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${channel === option ? "bg-white text-[#812b44] shadow-sm" : "text-[#5d5148]"}`}
               >
                 {option === "phone" ? <Smartphone size={15} /> : <Mail size={15} />}
                 {option === "phone" ? "Mobile number" : "Email"}
@@ -105,7 +105,7 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
             </span>
           </label>
           {error && <p role="alert" className="mt-3 text-sm text-[#b42318]">{error}</p>}
-          <button type="submit" disabled={busy || !value.trim()} className="mt-5 w-full h-12 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
+          <button type="submit" disabled={busy || !value.trim()} className="mt-5 w-full h-12 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#5f1c30] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
             {busy ? "Sending…" : "Send code"}
           </button>
           <p className="mt-3 text-xs text-[#75675d]">We send a one-time code, so there&apos;s no password to remember.</p>
@@ -129,12 +129,12 @@ export default function SignInForm({ account, onSignedIn }: { account: AccountSt
             className={`${FIELD} mt-4 px-4 text-center text-2xl tracking-[0.5em] tabular-nums lining-nums`}
           />
           {error && <p role="alert" className="mt-3 text-sm text-[#b42318]">{error}</p>}
-          <button type="submit" disabled={busy || code.length !== 6} className="mt-5 w-full h-12 rounded-[var(--radius)] bg-[#2b0711] hover:bg-[#1f050c] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
+          <button type="submit" disabled={busy || code.length !== 6} className="mt-5 w-full h-12 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#5f1c30] disabled:opacity-50 text-white text-[15px] font-semibold transition-colors cursor-pointer">
             {busy ? "Checking…" : "Sign in"}
           </button>
           <div className="mt-3 flex justify-between text-sm">
-            <button type="button" onClick={() => { setStep("enter"); setError(""); }} className="text-[#75675d] hover:text-[#2b0711] cursor-pointer">Change {channel === "phone" ? "number" : "email"}</button>
-            <button type="button" onClick={() => sendCode()} disabled={busy} className="text-[#2b0711] underline underline-offset-4 cursor-pointer">Resend code</button>
+            <button type="button" onClick={() => { setStep("enter"); setError(""); }} className="text-[#75675d] hover:text-[#812b44] cursor-pointer">Change {channel === "phone" ? "number" : "email"}</button>
+            <button type="button" onClick={() => sendCode()} disabled={busy} className="text-[#812b44] underline underline-offset-4 cursor-pointer">Resend code</button>
           </div>
         </form>
       )}

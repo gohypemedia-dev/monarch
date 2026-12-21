@@ -64,7 +64,7 @@
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1.15;
-  color: #2b0711;
+  color: #812b44;
 }
 
 .copy {
@@ -103,7 +103,7 @@
   padding: 13px 32px;
   margin-top: 0;
   border-radius: 100px;
-  background: #2b0711;
+  background: #812b44;
   color: #fdfcfa;
   font-size: 15px;
   font-weight: 600;
@@ -112,13 +112,13 @@
 }
 
 .cta:hover {
-  background: #1f050c;
+  background: #5f1c30;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(43, 7, 17, 0.22);
 }
 
 .cta:focus-visible {
-  outline: 2px solid #2b0711;
+  outline: 2px solid #812b44;
   outline-offset: 5px;
 }
 
