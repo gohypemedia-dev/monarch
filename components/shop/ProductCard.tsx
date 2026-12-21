@@ -150,7 +150,7 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
       <div className={styles.tile}>
         <Link href={href} className={styles.stage} aria-label={`${spice.name}, view details`}>
           <span aria-hidden="true" className={styles.floor} data-fmt={fmt} />
-          <span className={styles.media} data-fmt={fmt} data-full={spice.line === "Capsule" ? "true" : undefined}>
+          <span className={styles.media} data-fmt={fmt} data-full={spice.id === "c09" || spice.id === "c10" ? "true" : undefined}>
             <Image
               key={pack.img}
               id={packImageId}

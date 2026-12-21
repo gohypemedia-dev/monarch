@@ -243,7 +243,7 @@ export default function ShopCatalog() {
               </div>
             </div>
             <p className="mt-3 mb-4 sm:mb-5 text-[12.5px] text-[#75675d]" aria-live="polite">
-              <span className="font-medium text-[#1f1a16]">{visible.length} {visible.length === 1 ? "spice" : "spices"}</span> · {buyer.name} prices
+              <span className="font-medium text-[#1f1a16]">In demand everywhere</span> · {buyer.name} prices
               {role === "customer" ? ` · free delivery on orders over ${money(SHIPPING.standard.freeOver ?? 0)}` : ` · ${buyer.moq.toLowerCase()}`}
             </p>
 

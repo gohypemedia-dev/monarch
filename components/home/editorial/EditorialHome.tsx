@@ -53,8 +53,7 @@ const FIVE_RANGES: {
   key: string;
   title: string;
   href: string;
-  count: number;
-  unit: string;
+  tag: string;
   img: string;
   art: string;
   backdrop: string;
@@ -66,21 +65,18 @@ const FIVE_RANGES: {
     key: "capsule",
     title: "Capsule",
     href: "/shop?category=capsule",
-    count: spicesInCategory("capsule").length,
-    unit: "capsules",
-    img: "/spices/capsule/capsule-case-open.webp",
+    tag: "Travel favourite",
+    img: "/spices/capsule/capsule-case-open.webp?v=4",
     art: "m05",
     backdrop: "#2d1406",
     accent: "#ff9a48",
     glow: "#632808",
-    fullBleed: true,
   },
   {
     key: "regal-heritage",
     title: "Regal Heritage",
     href: "/shop?category=regal-heritage",
-    count: SPICES.filter(s => s.line === "Heritage").length,
-    unit: "spices",
+    tag: "Kitchen classic",
     img: spiceImg.box("m01", "1kg"),
     art: "m01",
     backdrop: "#5a2a06",
@@ -91,8 +87,7 @@ const FIVE_RANGES: {
     key: "organic",
     title: "Organic",
     href: "/shop?category=organic",
-    count: spicesInCategory("organic").length,
-    unit: "spices",
+    tag: "Naturally pure",
     img: spiceImg.jar("w04"),
     art: "m02",
     backdrop: "#1f3a1c",
@@ -103,8 +98,7 @@ const FIVE_RANGES: {
     key: "blended",
     title: "Blended",
     href: "/shop?category=blends",
-    count: spicesInCategory("blends").length,
-    unit: "blends",
+    tag: "Chef’s choice",
     img: spiceImg.jar("m05"),
     art: "m05",
     backdrop: "#3d0a17",
@@ -115,8 +109,7 @@ const FIVE_RANGES: {
     key: "sprinkler",
     title: "Sprinkler",
     href: "/shop?category=sprinkler",
-    count: spicesInCategory("sprinkler").length,
-    unit: "spices",
+    tag: "Everyday staple",
     img: spiceImg.box("m02", "100g"),
     art: "m02",
     backdrop: "#3a0b08",
@@ -135,7 +128,7 @@ const SHOP_TILES: Tile[] = [
   { label: "Refill pouches", href: "/shop", img: spiceImg.flatPouch("w07", "1kg"), spice: "w07", art: spiceImg.ingredient("m02", "right"), kind: "pouch" },
   { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m02", kind: "box" },
   { label: "Chaat & tang", href: "/shop/chaat-masala", img: spiceImg.jar("m10"), spice: "m10", kind: "jar" },
-  { label: `All ${SPICES.length} spices`, href: "/shop", img: spiceImg.jar("m03"), spice: "m03", kind: "jar" },
+  { label: "All spices", href: "/shop", img: spiceImg.jar("m03"), spice: "m03", kind: "jar" },
 ];
 
 const FLAVOURS = [
@@ -363,7 +356,7 @@ function CategoryCarousel() {
               <span className={styles.flowCopy}>
                 <span className={styles.flowTitle}>{range.title}</span>
                 <span className={styles.flowMeta}>
-                  {range.count} {range.unit} <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
+                  {range.tag} <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
                 </span>
               </span>
             </Link>
@@ -469,8 +462,8 @@ function CookedAndLoved() {
   return (
     <section className={`${styles.section} ${styles.loved}`} aria-labelledby="ed-loved">
       <div className={styles.container}>
-        <Heading id="ed-loved" lead="From the first pinch to an everyday favourite, in their own words.">
-          Cooked <em>&amp; loved</em>
+        <Heading id="ed-loved" lead="Chosen by home cooks, chefs and travellers everywhere.">
+          In demand <em>everywhere</em>
         </Heading>
         <Rail label="reviews" className={styles.lovedRail}>
           {TESTIMONIALS.map((voice, index) => {

@@ -3,12 +3,12 @@ import styles from "./HeroMarquee.module.css";
 
 // A slim band right under the home hero, before "New arrivals".
 const ITEMS = [
+  "In demand everywhere",
+  "Loved by homes, chefs & travellers",
+  "Monarch Flavor Everywhere",
   "100% pure & aromatic",
-  "No fillers, no artificial colours",
-  "Freshly milled",
-  "Glass jar · Refill pouch · Box",
   "FSSAI registered",
-  "Pan-India delivery",
+  "Pan-India & global reach",
   "The Regal Taste of Bharat",
 ];
 

@@ -77,49 +77,49 @@ const S = (
 });
 
 export const SPICES: Spice[] = [
-  S("m01", "turmeric-powder", "Turmeric Powder", "हल्दी", "haldi", "Heritage", "Powder", 360, ["#ffd23a", "#8a4a00"], "Deep golden colour with a warm, earthy aroma. The everyday base of Indian cooking."),
-  S("m02", "red-chilli-powder", "Red Chilli Powder", "लाल मिर्च", "lal mirch", "Heritage", "Powder", 520, ["#ff5233", "#6a0a08"], "Bright red, bold heat. Finely milled for a smooth, even dispersion in gravies and tadkas."),
-  S("m03", "coriander-powder", "Coriander Powder", "धनिया", "dhania", "Heritage", "Powder", 300, ["#d4d45e", "#4a5316"], "Citrusy, mellow and sweet. Thickens and balances curries and dry masalas."),
+  S("m01", "turmeric-powder", "Turmeric powder", "हल्दी", "haldi", "Heritage", "Powder", 360, ["#ffd23a", "#8a4a00"], "Deep golden colour with a warm, earthy aroma. The everyday base of Indian cooking."),
+  S("m02", "red-chilli-powder", "Red chilli powder", "लाल मिर्च", "lal mirch", "Heritage", "Powder", 520, ["#ff5233", "#6a0a08"], "Bright red, bold heat. Finely milled for a smooth, even dispersion in gravies and tadkas."),
+  S("m03", "coriander-powder", "Coriander powder", "धनिया", "dhania", "Heritage", "Powder", 300, ["#d4d45e", "#4a5316"], "Citrusy, mellow and sweet. Thickens and balances curries and dry masalas."),
   S("m04", "cumin", "Cumin", "जीरा", "jeera", "Heritage", "Whole", 620, ["#d2a96c", "#4f3519"], "Whole cumin seeds with a warm, nutty fragrance. Perfect for tempering."),
-  S("m05", "garam-masala", "Garam Masala", "गरम मसाला", "garam masala", "Heritage", "Blend", 900, ["#d98445", "#46200d"], "A rich, aromatic finishing blend of warm whole spices, ground fresh."),
-  S("m06", "black-pepper", "Black Pepper", "काली मिर्च", "kali mirch", "Heritage", "Whole", 1100, ["#9a9aa8", "#15151b"], "Bold, pungent peppercorns, the classic king of spices."),
-  S("m07", "mustard-seeds", "Mustard Seeds", "राई", "rai", "Heritage", "Whole", 260, ["#e0ae4a", "#553508"], "Small, sharp seeds that pop and bloom in hot oil for tempering and pickles."),
-  S("m08", "cumin-powder", "Cumin Powder", "जीरा पाउडर", "jeera powder", "Heritage", "Powder", 680, ["#dcb982", "#5a3d1d"], "Freshly ground cumin with a deep, toasty aroma for raitas, rubs and masalas."),
-  S("m09", "kashmiri-chilli-powder", "Kashmiri Chilli Powder", "कश्मीरी मिर्च", "kashmiri mirch", "Heritage", "Powder", 780, ["#ff3a3a", "#721018"], "Brilliant red colour with gentle heat. Gives dishes their signature rich hue."),
-  S("m10", "chaat-masala", "Chaat Masala", "चाट मसाला", "chaat masala", "Heritage", "Blend", 750, ["#ff9a48", "#632808"], "Tangy, salty and zesty. A sprinkle that lifts fruit, chaats and snacks."),
+  S("m05", "garam-masala", "Garam masala", "गरम मसाला", "garam masala", "Heritage", "Blend", 900, ["#d98445", "#46200d"], "A rich, aromatic finishing blend of warm whole spices, ground fresh."),
+  S("m06", "black-pepper", "Black pepper", "काली मिर्च", "kali mirch", "Heritage", "Whole", 1100, ["#9a9aa8", "#15151b"], "Bold, pungent peppercorns, the classic king of spices."),
+  S("m07", "mustard-seeds", "Mustard seeds", "राई", "rai", "Heritage", "Whole", 260, ["#e0ae4a", "#553508"], "Small, sharp seeds that pop and bloom in hot oil for tempering and pickles."),
+  S("m08", "cumin-powder", "Cumin powder", "जीरा पाउडर", "jeera powder", "Heritage", "Powder", 680, ["#dcb982", "#5a3d1d"], "Freshly ground cumin with a deep, toasty aroma for raitas, rubs and masalas."),
+  S("m09", "kashmiri-chilli-powder", "Kashmiri chilli powder", "कश्मीरी मिर्च", "kashmiri mirch", "Heritage", "Powder", 780, ["#ff3a3a", "#721018"], "Brilliant red colour with gentle heat. Gives dishes their signature rich hue."),
+  S("m10", "chaat-masala", "Chaat masala", "चाट मसाला", "chaat masala", "Heritage", "Blend", 750, ["#ff9a48", "#632808"], "Tangy, salty and zesty. A sprinkle that lifts fruit, chaats and snacks."),
   S("m11", "asafoetida", "Asafoetida", "हींग", "hing", "Heritage", "Blend", 3200, ["#ecd695", "#5f4c22"], "A pungent, savoury aroma that mellows in hot oil. A little goes a long way."),
-  S("m12", "fenugreek-seeds", "Fenugreek Seeds", "मेथी दाना", "methi dana", "Heritage", "Whole", 280, ["#f4cd45", "#614a0b"], "Slightly bitter, maple-like seeds used in pickles, dals and tempering."),
-  S("m13", "carom-seeds", "Carom Seeds", "अजवाइन", "ajwain", "Heritage", "Whole", 520, ["#c4966a", "#452e17"], "Sharp, thyme-like seeds. A classic in parathas, snacks and digestive blends."),
-  S("m14", "fennel-seeds", "Fennel Seeds", "सौंफ", "saunf", "Heritage", "Whole", 560, ["#a8d868", "#33561a"], "Sweet, cooling and aromatic. Used in curries, pickles and as an after-meal freshener."),
-  S("m15", "coriander-seeds", "Coriander Seeds", "साबुत धनिया", "sabut dhania", "Heritage", "Whole", 280, ["#d8c080", "#54421c"], "Whole coriander with a bright, floral-citrus note. Ideal for dry roasting and grinding."),
-  S("w01", "organic-turmeric", "Organic Turmeric", "हल्दी", "haldi", "Organic", "Powder", 520, ["#ffd23a", "#8a4a00"], "Organic turmeric with a vivid golden-yellow colour and a clean, earthy aroma."),
-  S("w02", "organic-cumin", "Organic Cumin", "जीरा", "jeera", "Organic", "Whole", 780, ["#cdb07c", "#463419"], "Organic whole cumin seeds, warm and nutty, for tempering and grinding."),
-  S("w03", "organic-black-pepper", "Organic Black Pepper", "काली मिर्च", "kali mirch", "Organic", "Whole", 1400, ["#9a9aa8", "#15151b"], "Organic peppercorns with a bold bite and a deep, woody aroma."),
-  S("w04", "organic-red-chilli", "Organic Red Chilli", "लाल मिर्च", "lal mirch", "Organic", "Powder", 680, ["#ff5a36", "#700c08"], "Organic chilli with vibrant colour and a clean, lingering heat."),
-  S("w05", "organic-amchur", "Organic Amchur – Dry Mango Powder", "अमचूर", "amchur", "Organic", "Powder", 620, ["#dedb72", "#4e5016"], "Tangy organic dry mango powder for chaats, curries and marinades."),
-  S("w06", "organic-green-cardamom", "Organic Green Cardamom", "इलायची", "elaichi", "Organic", "Whole", 4200, ["#98da72", "#22561f"], "Fragrant organic green cardamom pods, sweet and floral, for chai, sweets and biryani."),
-  S("w07", "organic-cinnamon", "Organic Cinnamon – Dalchini Sticks", "दालचीनी", "dalchini", "Organic", "Whole", 960, ["#da9560", "#52280f"], "Organic cinnamon sticks with a sweet, woody warmth for sweet and savoury cooking."),
-  S("w08", "organic-clove", "Organic Clove", "लौंग", "laung", "Organic", "Whole", 2400, ["#a8654a", "#2e140c"], "Organic whole cloves, intensely aromatic with a warm, numbing sweetness."),
+  S("m12", "fenugreek-seeds", "Fenugreek seeds", "मेथी दाना", "methi dana", "Heritage", "Whole", 280, ["#f4cd45", "#614a0b"], "Slightly bitter, maple-like seeds used in pickles, dals and tempering."),
+  S("m13", "carom-seeds", "Carom seeds", "अजवाइन", "ajwain", "Heritage", "Whole", 520, ["#c4966a", "#452e17"], "Sharp, thyme-like seeds. A classic in parathas, snacks and digestive blends."),
+  S("m14", "fennel-seeds", "Fennel seeds", "सौंफ", "saunf", "Heritage", "Whole", 560, ["#a8d868", "#33561a"], "Sweet, cooling and aromatic. Used in curries, pickles and as an after-meal freshener."),
+  S("m15", "coriander-seeds", "Coriander seeds", "साबुत धनिया", "sabut dhania", "Heritage", "Whole", 280, ["#d8c080", "#54421c"], "Whole coriander with a bright, floral-citrus note. Ideal for dry roasting and grinding."),
+  S("w01", "organic-turmeric", "Organic turmeric", "हल्दी", "haldi", "Organic", "Powder", 520, ["#ffd23a", "#8a4a00"], "Organic turmeric with a vivid golden-yellow colour and a clean, earthy aroma."),
+  S("w02", "organic-cumin", "Organic cumin", "जीरा", "jeera", "Organic", "Whole", 780, ["#cdb07c", "#463419"], "Organic whole cumin seeds, warm and nutty, for tempering and grinding."),
+  S("w03", "organic-black-pepper", "Organic black pepper", "काली मिर्च", "kali mirch", "Organic", "Whole", 1400, ["#9a9aa8", "#15151b"], "Organic peppercorns with a bold bite and a deep, woody aroma."),
+  S("w04", "organic-red-chilli", "Organic red chilli", "लाल मिर्च", "lal mirch", "Organic", "Powder", 680, ["#ff5a36", "#700c08"], "Organic chilli with vibrant colour and a clean, lingering heat."),
+  S("w05", "organic-amchur", "Organic amchur – dry mango powder", "अमचूर", "amchur", "Organic", "Powder", 620, ["#dedb72", "#4e5016"], "Tangy organic dry mango powder for chaats, curries and marinades."),
+  S("w06", "organic-green-cardamom", "Organic green cardamom", "इलायची", "elaichi", "Organic", "Whole", 4200, ["#98da72", "#22561f"], "Fragrant organic green cardamom pods, sweet and floral, for chai, sweets and biryani."),
+  S("w07", "organic-cinnamon", "Organic cinnamon – dalchini sticks", "दालचीनी", "dalchini", "Organic", "Whole", 960, ["#da9560", "#52280f"], "Organic cinnamon sticks with a sweet, woody warmth for sweet and savoury cooking."),
+  S("w08", "organic-clove", "Organic clove", "लौंग", "laung", "Organic", "Whole", 2400, ["#a8654a", "#2e140c"], "Organic whole cloves, intensely aromatic with a warm, numbing sweetness."),
   // Capsule Range — Set A (Indian Tangy & Digestive) & Set B (Spicy & Continental)
-  S("c01", "capsule-tangi-twist", "Capsule 01 · Tangi Twist (Chaat Masala)", "चाट मसाला", "chaat masala capsule", "Capsule", "Capsule", 750, ["#ff9a48", "#632808"], "Set A · Wellness & Chatpata: Tangy, digestive and fruit-friendly. Best for fruits, juices, salads, chaat and sprouts."),
-  S("c02", "capsule-roasted-earth", "Capsule 02 · Roasted Earth (Roasted Cumin)", "भुना जीरा", "roasted cumin capsule", "Capsule", "Capsule", 680, ["#dcb982", "#5a3d1d"], "Set A · Wellness & Chatpata: Warm roasted cumin powder in a travel-ready capsule."),
-  S("c03", "capsule-darbaar-crystal", "Capsule 03 · Darbaar Crystal (Black Salt)", "काला नमक", "black salt capsule", "Capsule", "Capsule", 560, ["#d4a6b5", "#4a2431"], "Set A · Wellness & Chatpata: Tangy black salt powder for fruits, juices, salads and nimbu paani."),
-  S("c04", "capsule-mango-zest", "Capsule 04 · Mango Zest (Amchur Powder)", "अमचूर", "amchur capsule", "Capsule", "Capsule", 620, ["#dedb72", "#4e5016"], "Set A · Wellness & Chatpata: Bright dry mango tang in a pocket-sized capsule."),
-  S("c05", "capsule-black-gold", "Capsule 05 · Black Gold (Black Pepper)", "काली मिर्च", "black pepper capsule", "Capsule", "Capsule", 1100, ["#9a9aa8", "#15151b"], "Set A · Wellness & Chatpata: Bold black pepper powder for salads, juices and everyday travel."),
-  S("c06", "capsule-fire-dust", "Capsule 06 · Fire Dust (Red Chilli)", "लाल मिर्च", "red chilli capsule", "Capsule", "Capsule", 520, ["#ff5233", "#6a0a08"], "Set B · Spice & Herb: Spicy savoury continental street-food style. Best for sandwiches, pasta, pizza and fries."),
-  S("c07", "capsule-flame-flakes", "Capsule 07 · Flame Flakes (Chilli Flakes)", "चिली फ्लेक्स", "chilli flakes capsule", "Capsule", "Capsule", 780, ["#ff3a3a", "#721018"], "Set B · Spice & Herb: Crisp chilli flakes in a compact capsule for pizza, pasta and street food."),
-  S("c08", "capsule-mediterranean-garden", "Capsule 08 · Mediterranean Garden (Oregano)", "ऑरेगैनो", "oregano capsule", "Capsule", "Capsule", 960, ["#86b86a", "#264419"], "Set B · Spice & Herb: Fragrant oregano herb blend in a travel-ready capsule."),
-  S("c09", "capsule-royal-blend", "Capsule 09 · Royal Blend (Garam Masala)", "गरम मसाला", "garam masala capsule", "Capsule", "Capsule", 900, ["#d98445", "#46200d"], "Set B · Spice & Herb: Signature garam masala in a pocket-sized capsule for travellers."),
-  S("c10", "capsule-liquid-gold", "Capsule 10 · Liquid Gold (Turmeric)", "हल्दी", "turmeric capsule", "Capsule", "Capsule", 360, ["#ffd23a", "#8a4a00"], "Set B · Spice & Herb: Pure golden turmeric in a compact travel capsule."),
+  S("c01", "capsule-tangi-twist", "Capsule 01 · tangi twist (chaat masala)", "चाट मसाला", "chaat masala capsule", "Capsule", "Capsule", 750, ["#ff9a48", "#632808"], "Set A · Wellness & Chatpata: Tangy, digestive and fruit-friendly. Best for fruits, juices, salads, chaat and sprouts."),
+  S("c02", "capsule-roasted-earth", "Capsule 02 · roasted earth (roasted cumin)", "भुना जीरा", "roasted cumin capsule", "Capsule", "Capsule", 680, ["#dcb982", "#5a3d1d"], "Set A · Wellness & Chatpata: Warm roasted cumin powder in a travel-ready capsule."),
+  S("c03", "capsule-darbaar-crystal", "Capsule 03 · darbaar crystal (black salt)", "काला नमक", "black salt capsule", "Capsule", "Capsule", 560, ["#d4a6b5", "#4a2431"], "Set A · Wellness & Chatpata: Tangy black salt powder for fruits, juices, salads and nimbu paani."),
+  S("c04", "capsule-mango-zest", "Capsule 04 · mango zest (amchur powder)", "अमचूर", "amchur capsule", "Capsule", "Capsule", 620, ["#dedb72", "#4e5016"], "Set A · Wellness & Chatpata: Bright dry mango tang in a pocket-sized capsule."),
+  S("c05", "capsule-black-gold", "Capsule 05 · black gold (black pepper)", "काली मिर्च", "black pepper capsule", "Capsule", "Capsule", 1100, ["#9a9aa8", "#15151b"], "Set A · Wellness & Chatpata: Bold black pepper powder for salads, juices and everyday travel."),
+  S("c06", "capsule-fire-dust", "Capsule 06 · fire dust (red chilli)", "लाल मिर्च", "red chilli capsule", "Capsule", "Capsule", 520, ["#ff5233", "#6a0a08"], "Set B · Spice & Herb: Spicy savoury continental street-food style. Best for sandwiches, pasta, pizza and fries."),
+  S("c07", "capsule-flame-flakes", "Capsule 07 · flame flakes (chilli flakes)", "चिली फ्लेक्स", "chilli flakes capsule", "Capsule", "Capsule", 780, ["#ff3a3a", "#721018"], "Set B · Spice & Herb: Crisp chilli flakes in a compact capsule for pizza, pasta and street food."),
+  S("c08", "capsule-mediterranean-garden", "Capsule 08 · mediterranean garden (oregano)", "ऑरेगैनो", "oregano capsule", "Capsule", "Capsule", 960, ["#86b86a", "#264419"], "Set B · Spice & Herb: Fragrant oregano herb blend in a travel-ready capsule."),
+  S("c09", "capsule-royal-blend", "Capsule 09 · royal blend (garam masala)", "गरम मसाला", "garam masala capsule", "Capsule", "Capsule", 900, ["#d98445", "#46200d"], "Set B · Spice & Herb: Signature garam masala in a pocket-sized capsule for travellers."),
+  S("c10", "capsule-liquid-gold", "Capsule 10 · liquid gold (turmeric)", "हल्दी", "turmeric capsule", "Capsule", "Capsule", 360, ["#ffd23a", "#8a4a00"], "Set B · Spice & Herb: Pure golden turmeric in a compact travel capsule."),
   // Sprinkler Range — Plastic Small Case
-  S("s01", "sprinkler-chilli-flakes", "Sprinkler · Chilli Flakes", "चिली फ्लेक्स", "chilli flakes sprinkler", "Sprinkler", "Sprinkler", 780, ["#ff3a3a", "#721018"], "Crisp red chilli flakes in a handy small sprinkler case for pizza, pasta and street-food."),
-  S("s02", "sprinkler-black-pepper", "Sprinkler · Black Pepper", "काली मिर्च", "black pepper sprinkler", "Sprinkler", "Sprinkler", 1100, ["#9a9aa8", "#15151b"], "Freshly ground black pepper in a compact tabletop sprinkler case."),
-  S("s03", "sprinkler-chaat-masala", "Sprinkler · Chaat Masala", "चाट मसाला", "chaat masala sprinkler", "Sprinkler", "Sprinkler", 750, ["#ff9a48", "#632808"], "Tangy chaat masala ready to sprinkle over fruit, salads and snacks."),
-  S("s04", "sprinkler-red-chilli", "Sprinkler · Red Chilli Powder", "लाल मिर्च", "red chilli sprinkler", "Sprinkler", "Sprinkler", 520, ["#ff5233", "#6a0a08"], "Bold red chilli powder in a convenient small sprinkler case."),
-  S("s05", "sprinkler-oregano", "Sprinkler · Oregano", "ऑरेगैनो", "oregano sprinkler", "Sprinkler", "Sprinkler", 960, ["#86b86a", "#264419"], "Aromatic oregano in an easy-to-use sprinkler case for pizza and pasta."),
-  S("s06", "sprinkler-asafoetida", "Sprinkler · Asafoetida (Hing)", "हींग", "hing sprinkler", "Sprinkler", "Sprinkler", 3200, ["#ecd695", "#5f4c22"], "Savoury asafoetida (hing) in a handy small sprinkler case."),
-  S("s07", "sprinkler-black-salt", "Sprinkler · Black Salt Powder", "काला नमक", "black salt sprinkler", "Sprinkler", "Sprinkler", 560, ["#d4a6b5", "#4a2431"], "Black salt powder for fruits, chaats and cooling drinks."),
-  S("s08", "sprinkler-digestive-sprinkle", "Sprinkler · Digestive Sprinkle", "पाचक मसाला", "digestive sprinkle", "Sprinkler", "Sprinkler", 680, ["#a8d868", "#33561a"], "Combination of fennel seeds, ajwain, cumin and black salt."),
+  S("s01", "sprinkler-chilli-flakes", "Sprinkler · chilli flakes", "चिली फ्लेक्स", "chilli flakes sprinkler", "Sprinkler", "Sprinkler", 780, ["#ff3a3a", "#721018"], "Crisp red chilli flakes in a handy small sprinkler case for pizza, pasta and street-food."),
+  S("s02", "sprinkler-black-pepper", "Sprinkler · black pepper", "काली मिर्च", "black pepper sprinkler", "Sprinkler", "Sprinkler", 1100, ["#9a9aa8", "#15151b"], "Freshly ground black pepper in a compact tabletop sprinkler case."),
+  S("s03", "sprinkler-chaat-masala", "Sprinkler · chaat masala", "चाट मसाला", "chaat masala sprinkler", "Sprinkler", "Sprinkler", 750, ["#ff9a48", "#632808"], "Tangy chaat masala ready to sprinkle over fruit, salads and snacks."),
+  S("s04", "sprinkler-red-chilli", "Sprinkler · red chilli powder", "लाल मिर्च", "red chilli sprinkler", "Sprinkler", "Sprinkler", 520, ["#ff5233", "#6a0a08"], "Bold red chilli powder in a convenient small sprinkler case."),
+  S("s05", "sprinkler-oregano", "Sprinkler · oregano", "ऑरेगैनो", "oregano sprinkler", "Sprinkler", "Sprinkler", 960, ["#86b86a", "#264419"], "Aromatic oregano in an easy-to-use sprinkler case for pizza and pasta."),
+  S("s06", "sprinkler-asafoetida", "Sprinkler · asafoetida (hing)", "हींग", "hing sprinkler", "Sprinkler", "Sprinkler", 3200, ["#ecd695", "#5f4c22"], "Savoury asafoetida (hing) in a handy small sprinkler case."),
+  S("s07", "sprinkler-black-salt", "Sprinkler · black salt powder", "काला नमक", "black salt sprinkler", "Sprinkler", "Sprinkler", 560, ["#d4a6b5", "#4a2431"], "Black salt powder for fruits, chaats and cooling drinks."),
+  S("s08", "sprinkler-digestive-sprinkle", "Sprinkler · digestive sprinkle", "पाचक मसाला", "digestive sprinkle", "Sprinkler", "Sprinkler", 680, ["#a8d868", "#33561a"], "Combination of fennel seeds, ajwain, cumin and black salt."),
 ];
 
 export const SPICE_BY_ID: Record<string, Spice> = Object.fromEntries(SPICES.map((s) => [s.id, s]));
@@ -166,11 +166,12 @@ const SPRINKLER_JAR_FALLBACK: Record<string, string> = {
   s08: "m13",
 };
 
-/** Video frames extracted from masalaa_no_watermark.mp4 for the Capsule range. */
+/** Video frames & transparent cutouts for the Capsule range. */
 const capsuleImg = (id: string) => {
-  if (id === "c06" || id === "c07" || id === "c08") return "/spices/capsule/capsule-vault.webp";
-  if (id === "c09" || id === "c10") return "/spices/capsule/capsule-standing.webp";
-  return "/spices/capsule/capsule-case-open.webp";
+  if (id === "c06" || id === "c07" || id === "c08") return "/spices/capsule/capsule-vault.webp?v=4";
+  if (id === "c09" || id === "c10") return "/spices/capsule/capsule-standing.webp?v=4";
+  if (id === "c04" || id === "c05") return "/spices/capsule/capsule-case-closed.webp?v=4";
+  return "/spices/capsule/capsule-case-open.webp?v=4";
 };
 
 /** Image paths (all files live in /public/spices as WebP). */
@@ -182,24 +183,24 @@ export const spiceImg = {
   },
   /** Spout refill pouch (the hero/product pouch). */
   pouch: (id: string, size: PackSize = "200g") => {
-    if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp";
+    if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp?v=4";
     if (id.startsWith("s")) return `/spices/spout3/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
     return ver(`/spices/spout3/${id}_${size}.webp`);
   },
   /** Flat stand-up pouch, used for bulk / 1 kg imagery. */
   flatPouch: (id: string, size: PackSize = "1kg") => {
-    if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp";
+    if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp?v=4";
     if (id.startsWith("s")) return `/spices/pouch/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
     return ver(`/spices/pouch/${id}_${size}.webp`);
   },
   box: (id: string, size: PackSize = "200g") => {
-    if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp";
+    if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp?v=4";
     if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
     return ver(`/spices/box/${id}_${size}.webp`);
   },
   /** The box shown for a spice in general (product cards, gallery, details). */
   boxShowcase: (id: string) => {
-    if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp";
+    if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp?v=4";
     if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_200g.webp`;
     return ver(`/spices/box/${id}_${NEW_BOX_SIZE[id] ?? "200g"}.webp`);
   },

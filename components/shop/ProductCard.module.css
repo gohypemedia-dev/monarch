@@ -99,6 +99,15 @@
   transition: transform 0.7s var(--ease-out);
 }
 .media[data-fmt="box"] { inset: 8% 0 7%; }
+.media:not([data-full="true"]) {
+  align-items: center;
+  padding: 0 4%;
+}
+.media:not([data-full="true"]) .img {
+  max-width: 92%;
+  max-height: 100%;
+  object-position: center;
+}
 .media[data-full="true"] {
   inset: 0;
   border-radius: 8px;
