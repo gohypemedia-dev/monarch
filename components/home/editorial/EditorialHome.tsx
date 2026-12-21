@@ -25,10 +25,12 @@ import {
   type SpiceCategoryKey,
 } from "@/data/spices";
 import ScrollMarquee from "@/components/ScrollMarquee";
+import HeroMarquee from "@/components/home/HeroMarquee";
 import PromiseReveal from "@/components/PromiseReveal";
 import FreshZoomReveal from "@/components/FreshZoomReveal";
 import SpiceStory from "@/components/home/SpiceStory";
 import SpiceAtlas from "@/components/storefront/SpiceAtlas";
+import TrustPillars from "@/components/home/TrustPillars";
 import { useReveal } from "./useReveal";
 import styles from "./Editorial.module.css";
 
@@ -36,28 +38,103 @@ import styles from "./Editorial.module.css";
 /* Content: which spices and pictures fill each section.               */
 /* ------------------------------------------------------------------ */
 
-const NEW_IN = ["w06", "w07", "w08", "w01"];
-const BESTSELLERS = ["m01", "m09", "m05", "m02"];
+const NEW_IN = ["w04", "m01", "m02", "w07"];
+const NEW_IN_PACKS: Partial<Record<string, "jar" | "pouch" | "box">> = {
+  w04: "jar",
+  m01: "box",
+  m02: "box",
+  w07: "pouch",
+};
+const BESTSELLERS = ["c01", "m05", "w06", "m06"];
 /** Everything not already featured above, for the "Discover" rail. */
 const DISCOVER = SPICES.filter(spice => !NEW_IN.includes(spice.id) && !BESTSELLERS.includes(spice.id)).slice(0, 12);
 
-/** Ingredient artwork per category (only these spices have art files). */
-const CATEGORY_ART: Record<SpiceCategoryKey, string> = {
-  ground: "m01",
-  whole: "m06",
-  blends: "m05",
-  organic: "w06",
-};
+/** The five flagship ranges from the catalogue, with Capsule front and centre. */
+const FIVE_RANGES: {
+  key: string;
+  title: string;
+  href: string;
+  count: number;
+  unit: string;
+  img: string;
+  art: string;
+  backdrop: string;
+  accent: string;
+  glow: string;
+  fullBleed?: boolean;
+}[] = [
+  {
+    key: "capsule",
+    title: "Capsule",
+    href: "/shop?category=capsule",
+    count: spicesInCategory("capsule").length,
+    unit: "capsules",
+    img: "/spices/capsule/capsule-case-open.webp",
+    art: "m05",
+    backdrop: "#2d1406",
+    accent: "#ff9a48",
+    glow: "#632808",
+    fullBleed: true,
+  },
+  {
+    key: "regal-heritage",
+    title: "Regal Heritage",
+    href: "/shop?category=regal-heritage",
+    count: SPICES.filter(s => s.line === "Heritage").length,
+    unit: "spices",
+    img: spiceImg.box("m01", "1kg"),
+    art: "m01",
+    backdrop: "#5a2a06",
+    accent: "#ffd23a",
+    glow: "#8a4a00",
+  },
+  {
+    key: "organic",
+    title: "Organic",
+    href: "/shop?category=organic",
+    count: spicesInCategory("organic").length,
+    unit: "spices",
+    img: spiceImg.jar("w04"),
+    art: "m02",
+    backdrop: "#1f3a1c",
+    accent: "#98da72",
+    glow: "#22561f",
+  },
+  {
+    key: "blended",
+    title: "Blended",
+    href: "/shop?category=blends",
+    count: spicesInCategory("blends").length,
+    unit: "blends",
+    img: spiceImg.jar("m05"),
+    art: "m05",
+    backdrop: "#3d0a17",
+    accent: "#d98445",
+    glow: "#46200d",
+  },
+  {
+    key: "sprinkler",
+    title: "Sprinkler",
+    href: "/shop?category=sprinkler",
+    count: spicesInCategory("sprinkler").length,
+    unit: "spices",
+    img: spiceImg.box("m02", "100g"),
+    art: "m02",
+    backdrop: "#3a0b08",
+    accent: "#ff5233",
+    glow: "#6a0a08",
+  },
+];
 
 type Tile = { label: string; href: string; img: string; spice: string; art?: string; kind: "jar" | "pouch" | "box" };
 const SHOP_TILES: Tile[] = [
-  { label: "Ground spices", href: categoryHref("ground"), img: spiceImg.jar("m01"), spice: "m01", art: spiceImg.ingredient("m01", "right"), kind: "jar" },
+  { label: "Ground spices", href: categoryHref("ground"), img: spiceImg.box("m01", "1kg"), spice: "m01", art: spiceImg.ingredient("m01", "right"), kind: "box" },
   { label: "Whole spices", href: categoryHref("whole"), img: spiceImg.jar("m06"), spice: "m06", art: spiceImg.ingredient("m06", "right"), kind: "jar" },
   { label: "Masala blends", href: categoryHref("blends"), img: spiceImg.jar("m05"), spice: "m05", art: spiceImg.ingredient("m05", "right"), kind: "jar" },
-  { label: "Organic spices", href: categoryHref("organic"), img: spiceImg.jar("w06"), spice: "w06", art: spiceImg.ingredient("w06", "right"), kind: "jar" },
-  { label: "Glass jars", href: "/shop", img: spiceImg.jar("m09"), spice: "m09", kind: "jar" },
-  { label: "Refill pouches", href: "/shop", img: spiceImg.pouch("m02"), spice: "m02", art: spiceImg.ingredient("m02", "right"), kind: "pouch" },
-  { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m10", kind: "box" },
+  { label: "Organic spices", href: categoryHref("organic"), img: spiceImg.jar("w04"), spice: "w04", art: spiceImg.ingredient("w06", "right"), kind: "jar" },
+  { label: "Glass jars", href: "/shop", img: spiceImg.jar("w04"), spice: "w04", kind: "jar" },
+  { label: "Refill pouches", href: "/shop", img: spiceImg.flatPouch("w07", "1kg"), spice: "w07", art: spiceImg.ingredient("m02", "right"), kind: "pouch" },
+  { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m02", kind: "box" },
   { label: "Chaat & tang", href: "/shop/chaat-masala", img: spiceImg.jar("m10"), spice: "m10", kind: "jar" },
   { label: `All ${SPICES.length} spices`, href: "/shop", img: spiceImg.jar("m03"), spice: "m03", kind: "jar" },
 ];
@@ -169,7 +246,19 @@ function Rail({ label, children, className }: { label: string; children: ReactNo
 /* Sections                                                            */
 /* ------------------------------------------------------------------ */
 
-function ProductGrid({ id, title, ids, lead }: { id: string; title: ReactNode; ids: string[]; lead?: string }) {
+function ProductGrid({
+  id,
+  title,
+  ids,
+  lead,
+  packKinds,
+}: {
+  id: string;
+  title: ReactNode;
+  ids: string[];
+  lead?: string;
+  packKinds?: Partial<Record<string, "jar" | "pouch" | "box">>;
+}) {
   return (
     <section className={styles.section} aria-labelledby={id}>
       <div className={styles.container}>
@@ -177,7 +266,7 @@ function ProductGrid({ id, title, ids, lead }: { id: string; title: ReactNode; i
         <div className={styles.grid4}>
           {ids.map((spiceId, index) => (
             <div key={spiceId} data-reveal style={stagger(index)}>
-              <ProductCard spiceId={spiceId} />
+              <ProductCard spiceId={spiceId} packKind={packKinds?.[spiceId]} />
             </div>
           ))}
         </div>
@@ -189,7 +278,7 @@ function ProductGrid({ id, title, ids, lead }: { id: string; title: ReactNode; i
 
 /** Centre-focused category carousel: the middle card is large, its neighbours recede. */
 function CategoryCarousel() {
-  const count = CATEGORY_ORDER.length;
+  const count = FIVE_RANGES.length;
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
@@ -213,7 +302,9 @@ function CategoryCarousel() {
   return (
     <section className={styles.section} aria-labelledby="ed-categories">
       <div className={styles.container}>
-        <Heading id="ed-categories">Explore the <em>collections</em></Heading>
+        <Heading id="ed-categories" lead="Five signature ranges for home and travel.">
+          Explore the <em>collections</em>
+        </Heading>
       </div>
       <div
         ref={flowRef}
@@ -242,24 +333,22 @@ function CategoryCarousel() {
           }
         }}
       >
-        {CATEGORY_ORDER.map((key, index) => {
+        {FIVE_RANGES.map((range, index) => {
           let offset = index - active;
           if (offset > count / 2) offset -= count;
           if (offset < -count / 2) offset += count;
           const position = offset === 0 ? "center" : Math.abs(offset) === 1 ? "side" : "hidden";
-          const cat = SPICE_CATEGORIES[key];
-          const hero = SPICE_BY_ID[cat.heroSpice];
-          const art = CATEGORY_ART[key];
           return (
             <Link
-              key={key}
-              href={categoryHref(key)}
+              key={range.key}
+              href={range.href}
               className={styles.flowCard}
               data-pos={position}
+              data-full={range.fullBleed ? "true" : undefined}
               tabIndex={position === "hidden" ? -1 : 0}
               aria-hidden={position === "hidden" ? true : undefined}
               draggable={false}
-              style={{ "--offset": offset, "--backdrop": cat.backdrop, "--accent": cat.accent, "--glow": cat.glow } as CSSProperties}
+              style={{ "--offset": offset, "--backdrop": range.backdrop, "--accent": range.accent, "--glow": range.glow } as CSSProperties}
               onClick={event => {
                 if (offset !== 0) {
                   event.preventDefault();
@@ -268,14 +357,14 @@ function CategoryCarousel() {
               }}
             >
               <span className={styles.flowGlow} aria-hidden="true" />
-              <Image src={spiceImg.ingredient(art, "right")} alt="" width={560} height={560} className={styles.flowArtBack} draggable={false} />
-              <Image src={spiceImg.jar(hero.id)} alt="" width={428} height={720} unoptimized className={styles.flowJar} draggable={false} />
-              <Image src={spiceImg.ingredient(art, "left")} alt="" width={560} height={560} className={styles.flowArtFront} draggable={false} />
+              <Image src={spiceImg.ingredient(range.art, "right")} alt="" width={560} height={560} className={styles.flowArtBack} draggable={false} />
+              <Image src={range.img} alt={range.title} width={428} height={720} unoptimized className={styles.flowJar} draggable={false} />
+              <Image src={spiceImg.ingredient(range.art, "left")} alt="" width={560} height={560} className={styles.flowArtFront} draggable={false} />
               <span className={styles.flowShade} aria-hidden="true" />
               <span className={styles.flowCopy}>
-                <span className={styles.flowTitle}>{cat.navName}</span>
+                <span className={styles.flowTitle}>{range.title}</span>
                 <span className={styles.flowMeta}>
-                  {spicesInCategory(key).length} spices <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
+                  {range.count} {range.unit} <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
                 </span>
               </span>
             </Link>
@@ -289,12 +378,12 @@ function CategoryCarousel() {
         </button>
       </div>
       <div className={styles.dots} data-paused={paused ? "true" : undefined}>
-        {CATEGORY_ORDER.map((key, index) => (
+        {FIVE_RANGES.map((range, index) => (
           <button
-            key={key}
+            key={range.key}
             type="button"
             className={styles.dot}
-            aria-label={`Show ${SPICE_CATEGORIES[key].navName}`}
+            aria-label={`Show ${range.title}`}
             aria-current={index === active ? "true" : undefined}
             onClick={() => setActive(index)}
             onAnimationEnd={() => {
@@ -425,7 +514,9 @@ export default function EditorialHome() {
   useReveal();
   return (
     <div className={styles.page}>
-      <ProductGrid id="ed-new" title={<>New <em>arrivals</em></>} ids={NEW_IN} />
+      {/* Slim marquee band between the hero film and New arrivals. */}
+      <HeroMarquee />
+      <ProductGrid id="ed-new" title={<>New <em>arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
       <CategoryCarousel />
       <ProductGrid id="ed-best" title={<>Our <em>bestsellers</em></>} ids={BESTSELLERS} />
       {/* Video text animation: "ORGANIC" cut out over the film, zooming open. */}
@@ -439,6 +530,8 @@ export default function EditorialHome() {
       <SpiceAtlas />
       {/* Paragraph animation: the promise lights up word by word. */}
       <PromiseReveal />
+      {/* Trust made visible: FSSAI Registered, trademark, Governance, Compliance & Quality. */}
+      <TrustPillars />
       <ShopByCategory />
       <ShopByFlavour />
       <CookedAndLoved />

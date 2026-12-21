@@ -259,6 +259,11 @@ export function defaultPack(role: Role, spice: Spice, kind?: PackKind): Pack {
     const match = packs.find(pack => pack.sizeKey === featured);
     if (match) return match;
   }
+  // Show the updated 1 kg Cinnamon pouch design by default for w07.
+  if (kind === "pouch" && spice.id === "w07") {
+    const match = packs.find(pack => pack.sizeKey === "1kg");
+    if (match) return match;
+  }
   const preferred: Record<Role, string[]> = {
     customer: ["pouch-200g", "jar", "box-200g"],
     retailer: ["c-pouch-200g", "c-jar", "c-box-200g"],

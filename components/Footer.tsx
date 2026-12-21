@@ -44,12 +44,9 @@ const COLUMNS = [
     title: "Discover",
     links: [
       { name: "About us", href: "/about-us" },
-      { name: "Our story", href: "/#our-story" },
       { name: "Spice guide", href: "/#spice-atlas" },
       { name: "New in", href: "/#ed-new" },
-      { name: "Bestsellers", href: "/#ed-best" },
       { name: "Shop by flavour", href: "/#ed-flavour" },
-      { name: "Reviews", href: "/#ed-loved" },
     ],
   },
 ];

@@ -14,10 +14,12 @@ import { SPICE_CATEGORIES } from "@/data/spices";
 import s from "./SpiceGuide.module.css";
 
 const categoryNames: Record<GuideCategory, string> = {
+  capsule: SPICE_CATEGORIES.capsule.navName,
   ground: SPICE_CATEGORIES.ground.navName,
   whole: SPICE_CATEGORIES.whole.navName,
   blends: SPICE_CATEGORIES.blends.navName,
   organic: SPICE_CATEGORIES.organic.navName,
+  sprinkler: SPICE_CATEGORIES.sprinkler.navName,
 };
 
 export default function PremiumCommodityPage({

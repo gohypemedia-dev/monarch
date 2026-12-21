@@ -63,8 +63,8 @@
   position: relative;
   border-radius: 8px;
   background:
-    radial-gradient(62% 54% at 50% 44%, color-mix(in srgb, var(--tint) 16%, #fff) 0%, transparent 72%),
-    linear-gradient(180deg, color-mix(in srgb, var(--tint) 11%, #fffdf9) 0%, #f8f5ef 100%);
+    radial-gradient(65% 58% at 50% 45%, color-mix(in srgb, var(--tint) 18%, #f7f1e6) 0%, transparent 74%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tint) 14%, #f4ede1) 0%, #ede4d5 100%);
 }
 .stage {
   position: relative;
@@ -91,24 +91,39 @@
 
 .media {
   position: absolute;
-  inset: 9% 0 10%;
+  inset: 5% 0 6%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   pointer-events: none;
   transition: transform 0.7s var(--ease-out);
 }
-.media[data-fmt="box"] { inset: 14% 0 10%; }
+.media[data-fmt="box"] { inset: 8% 0 7%; }
+.media[data-full="true"] {
+  inset: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.media[data-full="true"] .img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 .img {
   height: 100%;
   width: auto;
-  max-width: 82%;
+  max-width: 86%;
   object-fit: contain;
   object-position: bottom;
   transform-origin: 50% 100%;
+  filter: drop-shadow(0 12px 18px rgba(43, 7, 17, 0.18));
   transition: transform 0.7s var(--ease-out);
-  animation: img-in 0.45s var(--ease-out) backwards;
   user-select: none;
+}
+.media[data-full="true"] .img {
+  filter: none;
 }
 @keyframes img-in {
   from { opacity: 0; transform: translate3d(0, 3%, 0); }
@@ -167,7 +182,7 @@
   font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.25;
   letter-spacing: 0;
   text-transform: none;
   color: #241015;
@@ -175,6 +190,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  padding-bottom: 2px;
 }
 .name a { transition: color 0.3s; }
 .name a:hover { color: var(--maroon); }
@@ -189,7 +205,8 @@
   overflow: hidden;
   white-space: nowrap;
   font-size: 12.5px;
-  line-height: 1.4;
+  line-height: 1.5;
+  padding-bottom: 2px;
   color: #8b7a6c;
 }
 .dot {
@@ -214,13 +231,13 @@
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  height: 28px;
+  min-height: 30px;
   margin: 0;
-  padding: 0 8px 0 10px;
+  padding: 4px 10px 4px 12px;
   border-radius: var(--radius-sm, 7px);
   font-size: 12.5px;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.25;
   color: var(--ink);
 }
 .chip {
@@ -232,7 +249,7 @@
 .chip:hover { border-color: rgba(43, 7, 17, 0.28); background: #fff; }
 .chip[aria-expanded="true"] { border-color: var(--maroon); background: #fff; }
 .chip:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
-.chipText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chipText { min-width: 0; white-space: nowrap; }
 .chev { flex: none; color: #8b7a6c; transition: transform 0.3s var(--ease-out); }
 .chip[aria-expanded="true"] .chev { transform: rotate(180deg); }
 

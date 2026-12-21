@@ -22,10 +22,12 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
 
 /** Ingredient artwork that frames each category's hero jar. */
 const ART: Record<SpiceCategoryKey, { back: string; front: string; caption: string }> = {
+  capsule: { back: spiceImg.ingredient("m05", "right"), front: spiceImg.ingredient("m05", "left"), caption: "Travel capsules" },
   ground: { back: spiceImg.ingredient("m02", "right"), front: spiceImg.ingredient("m01", "left"), caption: "Powders" },
   whole: { back: spiceImg.ingredient("m06", "right"), front: spiceImg.ingredient("m06", "left"), caption: "Seeds & pods" },
   blends: { back: spiceImg.ingredient("m05", "right"), front: spiceImg.ingredient("m05", "left"), caption: "Masalas" },
   organic: { back: spiceImg.ingredient("w06", "right"), front: spiceImg.ingredient("w06", "left"), caption: "Organic line" },
+  sprinkler: { back: spiceImg.ingredient("m02", "right"), front: spiceImg.ingredient("m02", "left"), caption: "Sprinklers" },
 };
 
 /** Everyday kitchen spices for the quick-pick row. */

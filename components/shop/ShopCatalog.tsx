@@ -7,12 +7,18 @@ import { useCart } from "../cart/CartProvider";
 import { PACK_GROUP_LABEL, ROLES, SHIPPING, defaultPack, packPrice, type PackKind } from "@/data/shop";
 import { SPICES, type SpiceLine, type SpiceType } from "@/data/spices";
 
-type Line = "all" | SpiceLine;
+type Collection = "all" | SpiceLine | "Blended";
 type Type = "all" | SpiceType;
 type Sort = "featured" | "name" | "price-asc" | "price-desc";
 
-const FEATURED_ORDER = ["m01", "m02", "m05", "m06", "m09", "w06"];
-const TYPE_LABEL: Record<SpiceType, string> = { Powder: "Powder", Whole: "Whole", Blend: "Blend" };
+const FEATURED_ORDER = ["c01", "w04", "m01", "m02", "w07", "m05", "m06", "w06"];
+const DEFAULT_PACK_KIND: Partial<Record<string, PackKind>> = {
+  m01: "box",
+  m02: "box",
+  w07: "pouch",
+  w04: "jar",
+};
+const TYPE_LABEL: Record<SpiceType, string> = { Powder: "Powder", Whole: "Whole", Blend: "Blend", Capsule: "Capsule", Sprinkler: "Sprinkler" };
 
 function Chips<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { id: T; label: string }[]; onChange: (value: T) => void }) {
   return (
@@ -39,7 +45,7 @@ function Chips<T extends string>({ label, value, options, onChange }: { label: s
 export default function ShopCatalog() {
   const { role, money } = useCart();
   const buyer = ROLES[role];
-  const [line, setLine] = useState<Line>("all");
+  const [line, setLine] = useState<Collection>("all");
   const [type, setType] = useState<Type>("all");
   const [pack, setPack] = useState<"all" | PackKind>("all");
   const [sort, setSort] = useState<Sort>("featured");
@@ -53,11 +59,14 @@ export default function ShopCatalog() {
     const q = params.get("q");
     if (q) setQuery(q);
     if (category === "organic") setLine("Organic");
+    if (category === "capsule") setLine("Capsule");
+    if (category === "sprinkler") setLine("Sprinkler");
+    if (category === "regal-heritage" || category === "heritage") setLine("Heritage");
     if (category === "ground") { setLine("Heritage"); setType("Powder"); }
     if (category === "whole") { setLine("Heritage"); setType("Whole"); }
-    if (category === "blends") { setLine("Heritage"); setType("Blend"); }
+    if (category === "blends") setLine("Blended");
     const typeParam = params.get("type");
-    if (typeParam === "Powder" || typeParam === "Whole" || typeParam === "Blend") setType(typeParam);
+    if (typeParam === "Powder" || typeParam === "Whole" || typeParam === "Blend" || typeParam === "Capsule" || typeParam === "Sprinkler") setType(typeParam);
     const packParam = params.get("pack");
     if (packParam === "jar" || packParam === "pouch" || packParam === "box" || packParam === "bulk") setPack(packParam);
   }, []);
@@ -73,7 +82,7 @@ export default function ShopCatalog() {
     const term = query.trim().toLowerCase();
     const list = SPICES.filter(
       spice =>
-        (line === "all" || spice.line === line) &&
+        (line === "all" || (line === "Blended" ? spice.type === "Blend" : spice.line === line)) &&
         (type === "all" || spice.type === type) &&
         (!term || `${spice.name} ${spice.hi} ${spice.hiLatin}`.toLowerCase().includes(term)),
     );
@@ -98,7 +107,19 @@ export default function ShopCatalog() {
 
   const filters: ReactNode = (
     <div className="space-y-7">
-      <Chips label="Collection" value={line} onChange={setLine} options={[{ id: "all", label: "All" }, { id: "Heritage", label: "Heritage" }, { id: "Organic", label: "Organic" }]} />
+      <Chips
+        label="Collection"
+        value={line}
+        onChange={setLine}
+        options={[
+          { id: "all", label: "All" },
+          { id: "Capsule", label: "Capsule" },
+          { id: "Heritage", label: "Regal Heritage" },
+          { id: "Organic", label: "Organic" },
+          { id: "Blended", label: "Blended" },
+          { id: "Sprinkler", label: "Sprinkler" },
+        ]}
+      />
       <Chips label="Type" value={type} onChange={setType} options={[{ id: "all", label: "All" }, ...(Object.keys(TYPE_LABEL) as SpiceType[]).map(id => ({ id, label: TYPE_LABEL[id] }))]} />
       <Chips
         label="Shop by pack"
@@ -115,11 +136,68 @@ export default function ShopCatalog() {
   return (
     <section className="pt-10 sm:pt-14 pb-[var(--section-space)]" aria-labelledby="shop-heading">
       <div className="site-container">
-        <div className="section-header !mb-8">
-          <div>
-            <h1 id="shop-heading" className="section-title">Shop the <em>spice collection.</em></h1>
-            <p className="section-lead">Pure, aromatic spices, from Regal Heritage classics to Organic essentials, freshly packed in glass jars, refill pouches and boxes.</p>
-          </div>
+        <div className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto">
+          <h1 id="shop-heading" className="section-title">
+            {line === "all" ? (
+              <>Shop the <em>spice collection.</em></>
+            ) : (
+              <>{line === "Heritage" ? "Regal Heritage" : line} <em>collection.</em></>
+            )}
+          </h1>
+          <p className="section-lead mx-auto">
+            Pure Indian spices, packed fresh for home and travel.
+          </p>
+          {activeFilters > 0 && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2" aria-label="Active filters">
+              {line !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setLine("all")}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2b0711] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                >
+                  {line === "Heritage" ? "Regal Heritage" : line}
+                  <X size={12} aria-hidden="true" />
+                </button>
+              )}
+              {type !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setType("all")}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2b0711] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                >
+                  {TYPE_LABEL[type]}
+                  <X size={12} aria-hidden="true" />
+                </button>
+              )}
+              {pack !== "all" && (
+                <button
+                  type="button"
+                  onClick={() => setPack("all")}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2b0711] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                >
+                  {PACK_GROUP_LABEL[role][pack] ?? pack}
+                  <X size={12} aria-hidden="true" />
+                </button>
+              )}
+              {query.trim() !== "" && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2b0711] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                >
+                  &ldquo;{query.trim()}&rdquo;
+                  <X size={12} aria-hidden="true" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-xs font-medium text-[#75675d] underline underline-offset-4 hover:text-[#2b0711] cursor-pointer ml-1"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-8 lg:gap-10 items-start">
@@ -154,7 +232,7 @@ export default function ShopCatalog() {
                 <select
                   value={sort}
                   onChange={event => setSort(event.target.value as Sort)}
-                  className="h-10 w-[128px] sm:w-auto pl-3 sm:pl-3.5 pr-7 sm:pr-9 [border-radius:var(--radius)] bg-white text-[13.5px] font-medium text-[#30241e] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#2b0711] cursor-pointer"
+                  className="h-10 min-w-[172px] pl-3 sm:pl-3.5 pr-8 sm:pr-10 [border-radius:var(--radius)] bg-white text-[13.5px] font-medium text-[#30241e] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#2b0711] cursor-pointer"
                 >
                   <option value="featured">Featured</option>
                   <option value="name">A to Z</option>
@@ -176,7 +254,7 @@ export default function ShopCatalog() {
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 min-[85rem]:grid-cols-4 gap-2.5 sm:gap-4 xl:gap-5">
-                {visible.map(spice => <ProductCard key={spice.id} spiceId={spice.id} packKind={packKind} />)}
+                {visible.map(spice => <ProductCard key={spice.id} spiceId={spice.id} packKind={packKind ?? DEFAULT_PACK_KIND[spice.id]} />)}
               </div>
             )}
 

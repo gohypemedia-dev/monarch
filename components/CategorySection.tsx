@@ -22,10 +22,12 @@ interface CategorySectionProps {
 }
 
 const CATEGORY_HINDI: Record<SpiceCategoryKey, string> = {
+  capsule: "कैप्सूल मसाले",
   ground: "पिसे मसाले",
   whole: "साबुत मसाले",
   blends: "शाही मसाले",
   organic: "जैविक मसाले",
+  sprinkler: "स्प्रिंकलर मसाले",
 };
 
 const COLLECTIONS = CATEGORY_ORDER.map((key) => {

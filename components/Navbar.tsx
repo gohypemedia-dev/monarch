@@ -36,11 +36,10 @@ const PACK_LINKS = [
   { name: "Boxes", note: "50 g to 1 kg", href: "/shop?pack=box" },
 ];
 
-/* Three top-level items: "Shop" opens the menu, then New in and About.
-   Packaging, quality and contact live in the footer and mobile menu. */
+/* Two top-level items: "Shop" (links to all spices), then New in.
+   About, packaging, quality and contact live in the footer and mobile menu. */
 const NAV_LINKS = [
   { name: "New in", href: "/#ed-new" },
-  { name: "About", href: "/about-us" },
 ];
 
 const MOBILE_EXTRA_LINKS = [

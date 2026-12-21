@@ -20,9 +20,9 @@ export const BRAND = {
   pdfCrest: "/spices/brand/pdf-crest.jpg",
 } as const;
 
-export type SpiceLine = "Heritage" | "Organic";
-export type SpiceType = "Powder" | "Whole" | "Blend";
-export type SpiceCategoryKey = "ground" | "whole" | "blends" | "organic";
+export type SpiceLine = "Heritage" | "Organic" | "Capsule" | "Sprinkler";
+export type SpiceType = "Powder" | "Whole" | "Blend" | "Capsule" | "Sprinkler";
+export type SpiceCategoryKey = "capsule" | "ground" | "whole" | "blends" | "organic" | "sprinkler";
 export type PackFormat = "jar" | "pouch" | "box";
 export type PackSize = "50g" | "100g" | "200g" | "500g" | "1kg";
 
@@ -62,7 +62,18 @@ const S = (
   pricePerKg,
   colors,
   note,
-  category: line === "Organic" ? "organic" : type === "Powder" ? "ground" : type === "Whole" ? "whole" : "blends",
+  category:
+    line === "Capsule"
+      ? "capsule"
+      : line === "Sprinkler"
+        ? "sprinkler"
+        : line === "Organic"
+          ? "organic"
+          : type === "Powder"
+            ? "ground"
+            : type === "Whole"
+              ? "whole"
+              : "blends",
 });
 
 export const SPICES: Spice[] = [
@@ -89,6 +100,26 @@ export const SPICES: Spice[] = [
   S("w06", "organic-green-cardamom", "Organic Green Cardamom", "इलायची", "elaichi", "Organic", "Whole", 4200, ["#98da72", "#22561f"], "Fragrant organic green cardamom pods, sweet and floral, for chai, sweets and biryani."),
   S("w07", "organic-cinnamon", "Organic Cinnamon – Dalchini Sticks", "दालचीनी", "dalchini", "Organic", "Whole", 960, ["#da9560", "#52280f"], "Organic cinnamon sticks with a sweet, woody warmth for sweet and savoury cooking."),
   S("w08", "organic-clove", "Organic Clove", "लौंग", "laung", "Organic", "Whole", 2400, ["#a8654a", "#2e140c"], "Organic whole cloves, intensely aromatic with a warm, numbing sweetness."),
+  // Capsule Range — Set A (Indian Tangy & Digestive) & Set B (Spicy & Continental)
+  S("c01", "capsule-tangi-twist", "Capsule 01 · Tangi Twist (Chaat Masala)", "चाट मसाला", "chaat masala capsule", "Capsule", "Capsule", 750, ["#ff9a48", "#632808"], "Set A · Wellness & Chatpata: Tangy, digestive and fruit-friendly. Best for fruits, juices, salads, chaat and sprouts."),
+  S("c02", "capsule-roasted-earth", "Capsule 02 · Roasted Earth (Roasted Cumin)", "भुना जीरा", "roasted cumin capsule", "Capsule", "Capsule", 680, ["#dcb982", "#5a3d1d"], "Set A · Wellness & Chatpata: Warm roasted cumin powder in a travel-ready capsule."),
+  S("c03", "capsule-darbaar-crystal", "Capsule 03 · Darbaar Crystal (Black Salt)", "काला नमक", "black salt capsule", "Capsule", "Capsule", 560, ["#d4a6b5", "#4a2431"], "Set A · Wellness & Chatpata: Tangy black salt powder for fruits, juices, salads and nimbu paani."),
+  S("c04", "capsule-mango-zest", "Capsule 04 · Mango Zest (Amchur Powder)", "अमचूर", "amchur capsule", "Capsule", "Capsule", 620, ["#dedb72", "#4e5016"], "Set A · Wellness & Chatpata: Bright dry mango tang in a pocket-sized capsule."),
+  S("c05", "capsule-black-gold", "Capsule 05 · Black Gold (Black Pepper)", "काली मिर्च", "black pepper capsule", "Capsule", "Capsule", 1100, ["#9a9aa8", "#15151b"], "Set A · Wellness & Chatpata: Bold black pepper powder for salads, juices and everyday travel."),
+  S("c06", "capsule-fire-dust", "Capsule 06 · Fire Dust (Red Chilli)", "लाल मिर्च", "red chilli capsule", "Capsule", "Capsule", 520, ["#ff5233", "#6a0a08"], "Set B · Spice & Herb: Spicy savoury continental street-food style. Best for sandwiches, pasta, pizza and fries."),
+  S("c07", "capsule-flame-flakes", "Capsule 07 · Flame Flakes (Chilli Flakes)", "चिली फ्लेक्स", "chilli flakes capsule", "Capsule", "Capsule", 780, ["#ff3a3a", "#721018"], "Set B · Spice & Herb: Crisp chilli flakes in a compact capsule for pizza, pasta and street food."),
+  S("c08", "capsule-mediterranean-garden", "Capsule 08 · Mediterranean Garden (Oregano)", "ऑरेगैनो", "oregano capsule", "Capsule", "Capsule", 960, ["#86b86a", "#264419"], "Set B · Spice & Herb: Fragrant oregano herb blend in a travel-ready capsule."),
+  S("c09", "capsule-royal-blend", "Capsule 09 · Royal Blend (Garam Masala)", "गरम मसाला", "garam masala capsule", "Capsule", "Capsule", 900, ["#d98445", "#46200d"], "Set B · Spice & Herb: Signature garam masala in a pocket-sized capsule for travellers."),
+  S("c10", "capsule-liquid-gold", "Capsule 10 · Liquid Gold (Turmeric)", "हल्दी", "turmeric capsule", "Capsule", "Capsule", 360, ["#ffd23a", "#8a4a00"], "Set B · Spice & Herb: Pure golden turmeric in a compact travel capsule."),
+  // Sprinkler Range — Plastic Small Case
+  S("s01", "sprinkler-chilli-flakes", "Sprinkler · Chilli Flakes", "चिली फ्लेक्स", "chilli flakes sprinkler", "Sprinkler", "Sprinkler", 780, ["#ff3a3a", "#721018"], "Crisp red chilli flakes in a handy small sprinkler case for pizza, pasta and street-food."),
+  S("s02", "sprinkler-black-pepper", "Sprinkler · Black Pepper", "काली मिर्च", "black pepper sprinkler", "Sprinkler", "Sprinkler", 1100, ["#9a9aa8", "#15151b"], "Freshly ground black pepper in a compact tabletop sprinkler case."),
+  S("s03", "sprinkler-chaat-masala", "Sprinkler · Chaat Masala", "चाट मसाला", "chaat masala sprinkler", "Sprinkler", "Sprinkler", 750, ["#ff9a48", "#632808"], "Tangy chaat masala ready to sprinkle over fruit, salads and snacks."),
+  S("s04", "sprinkler-red-chilli", "Sprinkler · Red Chilli Powder", "लाल मिर्च", "red chilli sprinkler", "Sprinkler", "Sprinkler", 520, ["#ff5233", "#6a0a08"], "Bold red chilli powder in a convenient small sprinkler case."),
+  S("s05", "sprinkler-oregano", "Sprinkler · Oregano", "ऑरेगैनो", "oregano sprinkler", "Sprinkler", "Sprinkler", 960, ["#86b86a", "#264419"], "Aromatic oregano in an easy-to-use sprinkler case for pizza and pasta."),
+  S("s06", "sprinkler-asafoetida", "Sprinkler · Asafoetida (Hing)", "हींग", "hing sprinkler", "Sprinkler", "Sprinkler", 3200, ["#ecd695", "#5f4c22"], "Savoury asafoetida (hing) in a handy small sprinkler case."),
+  S("s07", "sprinkler-black-salt", "Sprinkler · Black Salt Powder", "काला नमक", "black salt sprinkler", "Sprinkler", "Sprinkler", 560, ["#d4a6b5", "#4a2431"], "Black salt powder for fruits, chaats and cooling drinks."),
+  S("s08", "sprinkler-digestive-sprinkle", "Sprinkler · Digestive Sprinkle", "पाचक मसाला", "digestive sprinkle", "Sprinkler", "Sprinkler", 680, ["#a8d868", "#33561a"], "Combination of fennel seeds, ajwain, cumin and black salt."),
 ];
 
 export const SPICE_BY_ID: Record<string, Spice> = Object.fromEntries(SPICES.map((s) => [s.id, s]));
@@ -100,6 +131,7 @@ export const PACK_SIZE_KG: Record<PackSize, number> = { "50g": 0.05, "100g": 0.1
 /** Spices whose new box design so far exists in one size only. That size is
  *  used wherever a box stands for the spice in general (cards, gallery). */
 const NEW_BOX_SIZE: Partial<Record<string, PackSize>> = {
+  m01: "1kg",
   m02: "100g",
 };
 
@@ -108,23 +140,76 @@ export const featuredBoxSize = (id: string): PackSize | undefined => NEW_BOX_SIZ
 
 /** Spices with a back-of-box photo. */
 const BOX_BACK: Record<string, string> = {
-  m02: "/spices/box/m02_100g_back.webp",
+  m01: "/spices/box/m01_1kg_back.webp?v=3",
+  m02: "/spices/box/m02_100g_back.webp?v=3",
 };
 
-/** Image paths (files live in /public/spices). */
+/** Cache-bust query for the WebPs replaced in-place with updated cutouts. */
+const IMG_VER: Record<string, string> = {
+  "/spices/jar/w04.webp": "?v=3",
+  "/spices/box/m01_1kg.webp": "?v=3",
+  "/spices/box/m02_100g.webp": "?v=3",
+  "/spices/pouch/w07_1kg.webp": "?v=3",
+  "/spices/spout3/w07_1kg.webp": "?v=3",
+};
+const ver = (path: string) => `${path}${IMG_VER[path] ?? ""}`;
+
+/** Fallback original jar artwork for Sprinkler items until dedicated sprinkler photos are added. */
+const SPRINKLER_JAR_FALLBACK: Record<string, string> = {
+  s01: "m02",
+  s02: "m06",
+  s03: "m10",
+  s04: "m02",
+  s05: "m14",
+  s06: "m11",
+  s07: "m08",
+  s08: "m13",
+};
+
+/** Video frames extracted from masalaa_no_watermark.mp4 for the Capsule range. */
+const capsuleImg = (id: string) => {
+  if (id === "c06" || id === "c07" || id === "c08") return "/spices/capsule/capsule-vault.webp";
+  if (id === "c09" || id === "c10") return "/spices/capsule/capsule-standing.webp";
+  return "/spices/capsule/capsule-case-open.webp";
+};
+
+/** Image paths (all files live in /public/spices as WebP). */
 export const spiceImg = {
-  jar: (id: string) => `/spices/jar/${id}.webp`,
+  jar: (id: string) => {
+    if (id.startsWith("c")) return capsuleImg(id);
+    if (id.startsWith("s")) return `/spices/jar/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}.webp`;
+    return ver(`/spices/jar/${id}.webp`);
+  },
   /** Spout refill pouch (the hero/product pouch). */
-  pouch: (id: string, size: PackSize = "200g") => `/spices/spout3/${id}_${size}.webp`,
+  pouch: (id: string, size: PackSize = "200g") => {
+    if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp";
+    if (id.startsWith("s")) return `/spices/spout3/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
+    return ver(`/spices/spout3/${id}_${size}.webp`);
+  },
   /** Flat stand-up pouch, used for bulk / 1 kg imagery. */
-  flatPouch: (id: string, size: PackSize = "1kg") => `/spices/pouch/${id}_${size}.webp`,
-  box: (id: string, size: PackSize = "200g") => `/spices/box/${id}_${size}.webp`,
+  flatPouch: (id: string, size: PackSize = "1kg") => {
+    if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp";
+    if (id.startsWith("s")) return `/spices/pouch/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
+    return ver(`/spices/pouch/${id}_${size}.webp`);
+  },
+  box: (id: string, size: PackSize = "200g") => {
+    if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp";
+    if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
+    return ver(`/spices/box/${id}_${size}.webp`);
+  },
   /** The box shown for a spice in general (product cards, gallery, details). */
-  boxShowcase: (id: string) => `/spices/box/${id}_${NEW_BOX_SIZE[id] ?? "200g"}.webp`,
+  boxShowcase: (id: string) => {
+    if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp";
+    if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_200g.webp`;
+    return ver(`/spices/box/${id}_${NEW_BOX_SIZE[id] ?? "200g"}.webp`);
+  },
   /** Back-of-box photo, for spices that have one (shown in the product gallery). */
   boxBack: (id: string): string | undefined => BOX_BACK[id],
   plate: (name: ProcessPlate) => `/spices/plates/${name}.webp`,
-  ingredient: (id: string, side: "left" | "right") => `/spices/ingredients/${id}_${side}.webp`,
+  ingredient: (id: string, side: "left" | "right") => {
+    const safeId = id.startsWith("c") ? "m05" : id.startsWith("s") ? (SPRINKLER_JAR_FALLBACK[id] ?? "m02") : id;
+    return `/spices/ingredients/${safeId}_${side}.webp`;
+  },
 };
 
 export type ProcessPlate = "source" | "clean" | "dry" | "grind" | "test" | "pack" | "governance" | "compliance" | "quality";
@@ -156,6 +241,18 @@ export interface SpiceCategory {
 }
 
 export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
+  capsule: {
+    key: "capsule",
+    slug: "capsule-spices",
+    navName: "Capsule",
+    eyebrow: "Signature Travel Range · Capsule",
+    title: "Easy-to-carry capsule spices for travellers",
+    subtitle: "Our signature pocket-sized capsule range in two curated sets: Set A (Wellness & Chatpata) and Set B (Spicy & Continental), built for flavour anywhere.",
+    heroSpice: "c01",
+    accent: "#ff9a48",
+    glow: "#632808",
+    backdrop: "#2d1406",
+  },
   ground: {
     key: "ground",
     slug: "ground-spices",
@@ -204,10 +301,22 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
     glow: "#22561f",
     backdrop: "#1f3a1c",
   },
+  sprinkler: {
+    key: "sprinkler",
+    slug: "sprinkler-spices",
+    navName: "Sprinkler",
+    eyebrow: "Tabletop & Travel · Sprinkler",
+    title: "Ready-to-sprinkle spices in a compact case",
+    subtitle: "Chilli flakes, black pepper, chaat masala, oregano, asafoetida, black salt and digestive sprinkle in a convenient small sprinkler case.",
+    heroSpice: "s01",
+    accent: "#ff5233",
+    glow: "#6a0a08",
+    backdrop: "#3a0b08",
+  },
 };
 
-export const CATEGORY_ORDER: SpiceCategoryKey[] = ["ground", "whole", "blends", "organic"];
-export const categoryHref = (key: SpiceCategoryKey) => `/${SPICE_CATEGORIES[key].slug}`;
+export const CATEGORY_ORDER: SpiceCategoryKey[] = ["capsule", "ground", "whole", "blends", "organic", "sprinkler"];
+export const categoryHref = (key: SpiceCategoryKey) => `/shop?category=${key}`;
 export const spicesInCategory = (key: SpiceCategoryKey) => SPICES.filter((s) => s.category === key);
 
 /* ---------------- Packaging formats ---------------- */

@@ -32,6 +32,43 @@ const TRADE_FAQ: Pair = [
 ];
 
 export const categoryEditorial: Record<SpiceCategoryKey, CategoryEditorial> = {
+  capsule: {
+    title: "Pocket-sized.",
+    emphasis: "Signature spices for travellers.",
+    intro: "Our Capsule range puts Monarch Flavor in a compact, capsule-shaped case—available in Set A (Wellness & Chatpata) and Set B (Spice & Herb).",
+    storyTitle: "From kitchen shelf",
+    storyEmphasis: "to everywhere you go.",
+    story: "Whether you are on a flight, at a hotel, or enjoying street food on the move, our 10 curated capsules bring authentic Indian tangy, digestive and continental flavours in a spill-free travel case.",
+    storyEnd: "Choose Set A for fruits, juices, salads and chaat, or Set B for sandwiches, pasta, pizza and fries.",
+    image: spiceImg.plate("pack"),
+    imageAlt: "Capsule range travel spice cases",
+    pack: "/spices/capsule/capsule-case-open.webp",
+    packName: "Monarch Flavor Capsule Range",
+    basics: [
+      ["Set A · Wellness & Chatpata.", "Tangi Twist (Chaat Masala), Roasted Earth (Roasted Cumin), Darbaar Crystal (Black Salt), Mango Zest (Amchur) and Black Gold (Black Pepper)."],
+      ["Set B · Spice & Herb.", "Fire Dust (Red Chilli), Flame Flakes (Chilli Flakes), Mediterranean Garden (Oregano), Royal Blend (Garam Masala) and Liquid Gold (Turmeric)."],
+    ],
+    storage: STORAGE,
+    faqs: [TRADE_FAQ],
+  },
+  sprinkler: {
+    title: "Ready to sprinkle.",
+    emphasis: "Instant flavour on the table.",
+    intro: "Our Sprinkler range comes in a handy small plastic case designed for quick seasoning at the dining table or on the go.",
+    storyTitle: "Everyday convenience,",
+    storyEmphasis: "sealed fresh.",
+    story: "From chilli flakes and oregano to chaat masala, black pepper, hing, black salt and digestive sprinkle, every case is portioned for effortless everyday use.",
+    storyEnd: "Keep a Sprinkler case on your desk, dining table or in your bag for instant seasoning.",
+    image: spiceImg.plate("clean"),
+    imageAlt: "Sprinkler range spices",
+    pack: spiceImg.jar("s01"),
+    packName: "Monarch Flavor Sprinkler Range",
+    basics: [
+      ["Seven everyday staples.", "Chilli Flakes, Black Pepper, Chaat Masala, Red Chilli, Oregano, Asafoetida (Hing), Black Salt and Digestive Sprinkle."],
+    ],
+    storage: STORAGE,
+    faqs: [TRADE_FAQ],
+  },
   ground: {
     title: "Finely milled.",
     emphasis: "Full of colour and aroma.",

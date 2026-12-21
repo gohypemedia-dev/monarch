@@ -20,6 +20,8 @@ const USES = {
   Powder: "Curries, gravies, marinades and dry masalas",
   Whole: "Tempering, dry roasting, pickles and grinding",
   Blend: "Finishing curries, chaats, snacks and dals",
+  Capsule: "Easy-to-carry travel seasoning for fruits, chaats, pasta and snacks",
+  Sprinkler: "Instant tabletop seasoning for pizzas, pastas, salads and street food",
 } as const;
 
 export default function CategoryGuide({ category, onQuote }: { category: GuideCategory; onQuote: (name?: string) => void }) {
