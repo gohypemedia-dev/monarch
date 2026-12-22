@@ -188,34 +188,45 @@
 
 .name {
   margin: 0;
+  min-width: 0;
   font-family: var(--font-heading);
   font-size: 17px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.1;
   letter-spacing: 0;
   text-transform: none;
   color: #241015;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  display: block;
+  white-space: nowrap;
   overflow: hidden;
-  padding-bottom: 2px;
+  text-overflow: ellipsis;
+  padding-bottom: 0;
 }
 .name a { transition: color 0.3s; }
 .name a:hover { color: var(--maroon); }
 .name a:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; border-radius: 3px; }
 
+.metaRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  margin-top: -2px;
+}
+
 .meta {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 3px 0 0;
+  margin: 0;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 12.5px;
-  line-height: 1.5;
-  padding-bottom: 2px;
+  line-height: 1.4;
+  padding-bottom: 0;
   color: #8b7a6c;
 }
 .dot {
@@ -229,24 +240,25 @@
 
 /* ---------- Pack chip and picker ---------- */
 .packRow {
-  position: relative;
-  margin-top: auto;
-  padding-top: 10px;
+  position: static;
+  flex: none;
+  margin-top: 0;
+  padding-top: 0;
   min-width: 0;
 }
 .chip,
 .trade {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   max-width: 100%;
-  min-height: 30px;
+  min-height: 28px;
   margin: 0;
-  padding: 4px 10px 4px 12px;
+  padding: 3px 8px 3px 10px;
   border-radius: var(--radius-sm, 7px);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--ink);
 }
 .chip {
@@ -356,7 +368,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 12px;
+  margin-top: auto;
+  padding-top: 10px;
 }
 .priceBox { min-width: 0; }
 .price {
@@ -384,21 +397,30 @@
 .stepper {
   flex: none;
   height: 34px;
-  min-width: 76px;
   border-radius: var(--radius-sm, 7px);
   font-size: 14.5px;
   font-weight: 500;
 }
-.add {
-  padding: 0 16px;
-  border: 1px solid var(--maroon);
-  background: #fff;
-  color: var(--maroon);
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(43, 7, 17, 0.06);
-  transition: background-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+.stepper {
+  min-width: 76px;
 }
-.add:hover { background: #fbf4f4; box-shadow: 0 4px 12px -6px rgba(43, 7, 17, 0.35); }
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 118px;
+  padding: 0 16px;
+  white-space: nowrap;
+  font-size: 13px;
+  border: 1px solid #6c2238;
+  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%) !important;
+  color: #ffffff !important;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(43, 7, 17, 0.16);
+  transition: filter 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+}
+.add:hover { filter: brightness(1.08); box-shadow: 0 6px 14px -6px rgba(43, 7, 17, 0.45); }
 .add:active { transform: scale(0.96); }
 .add:focus-visible,
 .stepBtn:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 2px; }
@@ -440,8 +462,9 @@
   .meta { font-size: 13px; }
   .price { font-size: 17.5px; }
   .unit { font-size: 12px; }
-  .add, .stepper { height: 36px; min-width: 84px; }
-  .stepper { grid-template-columns: 30px minmax(24px, auto) 30px; }
+  .add, .stepper { height: 36px; }
+  .add { min-width: 132px; padding: 0 18px; }
+  .stepper { min-width: 84px; grid-template-columns: 30px minmax(24px, auto) 30px; }
   .media { inset: 10% 0 10%; }
 }
 
@@ -458,8 +481,9 @@
   .name { font-size: 16px; }
   .meta { font-size: 12px; }
   .chip, .trade { font-size: 12px; padding: 0 6px 0 8px; }
-  .add, .stepper { min-width: 58px; height: 32px; font-size: 13.5px; }
-  .add { padding: 0 10px; }
+  .add, .stepper { height: 32px; font-size: 13.5px; }
+  .add { min-width: 96px; padding: 0 10px; font-size: 12px; }
+  .stepper { min-width: 58px; grid-template-columns: 24px minmax(18px, auto) 24px; }
   .trade { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; height: 40px; }
   .stepper { grid-template-columns: 24px minmax(18px, auto) 24px; }
   .price { font-size: 15px; }

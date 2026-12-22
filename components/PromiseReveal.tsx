@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef } from "react";
 import { loadHeroMotion } from "./heroMotion";
+import FssaiMark from "./FssaiMark";
 import styles from "./PromiseReveal.module.css";
 
 type Token =
@@ -223,8 +224,21 @@ export default function PromiseReveal() {
         {/* Proof points close the stage, so the pinned frame ends on substance
             rather than an empty band before the next section. */}
         <ul className={styles.proof} aria-label="What the promise means">
-          {PROOF.map(point => (
-            <li key={point}><span aria-hidden="true" className={styles.tick} />{point}</li>
+          {PROOF.map((point, index) => (
+            <li key={point}>
+              {index === 0 ? (
+                <>
+                  <span aria-hidden="true" className={styles.tick} />
+                  <FssaiMark height={17} chip />
+                  <span>Registered</span>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true" className={styles.tick} />
+                  {point}
+                </>
+              )}
+            </li>
           ))}
         </ul>
       </div>

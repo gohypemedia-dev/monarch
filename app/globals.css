@@ -31,10 +31,10 @@
   --section-space: clamp(72px, 8vw, 120px);
   --header-gap: clamp(32px, 4vw, 56px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --nav-h: 64px;
+  --nav-h: 72px;
 }
 @media (min-width: 768px) {
-  :root { --nav-h: 76px; }
+  :root { --nav-h: 92px; }
 }
 /* In-page links land below the sticky navigation bar. */
 section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
@@ -63,10 +63,9 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
    modules read them directly and Tailwind does not scan those files. */
 @theme static {
   /* SITE FONTS: the only place fonts are chosen. Every component uses these
-     variables, so changing a font here changes it everywhere.
-     Headings: Times New Roman. All other text: Telegraf, then Garet. */
-  --font-heading: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
-  --font-sans: "Telegraf", "Garet", "Helvetica Neue", Arial, sans-serif;
+     variables, so changing a font here changes it everywhere. */
+  --font-heading: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: var(--font-heading);
   --font-display: var(--font-heading);
   --font-body: var(--font-sans);
@@ -392,9 +391,9 @@ h1, h2, h3, h4 {
 .section-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(32px, 3.6vw, 52px);
+  font-size: 30px;
   font-weight: 500;
-  line-height: 1.08;
+  line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;

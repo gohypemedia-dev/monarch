@@ -292,7 +292,7 @@ function CategoryCarousel() {
   const paused = hovered || !inView;
 
   return (
-    <section className={styles.section} aria-labelledby="ed-categories">
+    <section className={`${styles.section} ${styles.collectionsSection}`} aria-labelledby="ed-categories">
       <div className={styles.container}>
         <Heading id="ed-categories" lead="Five signature ranges for home and travel.">
           Explore The <em>Collections</em>
@@ -407,26 +407,124 @@ function DiscoverRail() {
 }
 
 function ShopByCategory() {
+  const count = SHOP_TILES.length;
+  const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [inView, setInView] = useState(false);
+  const flowRef = useRef<HTMLDivElement>(null);
+  const swipe = useRef({ x: 0, moved: false });
+
+  useEffect(() => {
+    const flow = flowRef.current;
+    if (!flow) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(flow);
+    return () => observer.disconnect();
+  }, []);
+
+  const go = (dir: 1 | -1) => setActive(current => (current + dir + count) % count);
+  const paused = hovered || !inView;
+
   return (
     <section className={`${styles.section} ${styles.endPad}`} aria-labelledby="ed-shop">
       <div className={styles.container}>
         <Heading id="ed-shop">Shop By <em>Category</em></Heading>
-        <ul className={styles.tiles}>
-          {SHOP_TILES.map((tile, index) => (
-            <li key={tile.label} data-reveal style={stagger(index % 3)}>
-              <Link href={tile.href} className={styles.tile} style={tint(SPICE_BY_ID[tile.spice])}>
-                <span className={styles.tileMedia}>
-                  <span className={styles.tileHalo} aria-hidden="true" />
-                  {tile.art && (
-                    <Image src={tile.art} alt="" width={560} height={560} className={styles.tileArt} />
-                  )}
-                  <Image src={tile.img} alt="" fill unoptimized sizes="(max-width: 767px) 45vw, 30vw" className={styles.tileImg} data-kind={tile.kind} />
+      </div>
+      <div
+        ref={flowRef}
+        className={`${styles.flow} ${styles.flowPortrait}`}
+        data-reveal
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        onPointerDown={event => {
+          swipe.current = { x: event.clientX, moved: false };
+        }}
+        onPointerUp={event => {
+          const dx = event.clientX - swipe.current.x;
+          if (Math.abs(dx) > 40) {
+            swipe.current.moved = true;
+            go(dx < 0 ? 1 : -1);
+          }
+        }}
+        onClickCapture={event => {
+          if (swipe.current.moved) {
+            event.preventDefault();
+            event.stopPropagation();
+            swipe.current.moved = false;
+          }
+        }}
+      >
+        {SHOP_TILES.map((tile, index) => {
+          let offset = index - active;
+          if (offset > count / 2) offset -= count;
+          if (offset < -count / 2) offset += count;
+          const position =
+            offset === 0
+              ? "center"
+              : Math.abs(offset) === 1
+                ? "side"
+                : Math.abs(offset) === 2
+                  ? "far"
+                  : "hidden";
+          const spice = SPICE_BY_ID[tile.spice];
+          const backdrop = spice?.colors[1] ?? "#5c1b2f";
+          const accent = spice?.colors[0] ?? "#e3bd78";
+
+          return (
+            <Link
+              key={tile.label}
+              href={tile.href}
+              className={styles.flowCard}
+              data-pos={position}
+              tabIndex={position === "hidden" ? -1 : 0}
+              aria-hidden={position === "hidden" ? true : undefined}
+              draggable={false}
+              style={{ "--offset": offset, "--backdrop": backdrop, "--accent": accent, "--glow": accent } as CSSProperties}
+              onClick={event => {
+                if (offset !== 0) {
+                  event.preventDefault();
+                  setActive(index);
+                }
+              }}
+            >
+              <span className={styles.flowGlow} aria-hidden="true" />
+              {tile.art && (
+                <Image src={tile.art} alt="" width={560} height={560} className={styles.flowArtBack} draggable={false} />
+              )}
+              <Image src={tile.img} alt={tile.label} width={428} height={720} unoptimized className={styles.flowJar} draggable={false} />
+              <span className={styles.flowShade} aria-hidden="true" />
+              <span className={styles.flowCopy}>
+                <span className={styles.flowTitle}>{tile.label}</span>
+                <span className={styles.flowMeta}>
+                  Explore <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
                 </span>
-                <span className={styles.tileLabel}>{tile.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+              </span>
+            </Link>
+          );
+        })}
+        <button type="button" className={`${styles.flowArrow} ${styles.flowPrev}`} onClick={() => go(-1)} aria-label="Previous category">
+          <ChevronLeft size={22} strokeWidth={2} aria-hidden="true" />
+        </button>
+        <button type="button" className={`${styles.flowArrow} ${styles.flowNext}`} onClick={() => go(1)} aria-label="Next category">
+          <ChevronRight size={22} strokeWidth={2} aria-hidden="true" />
+        </button>
+      </div>
+      <div className={styles.dots} data-paused={paused ? "true" : undefined}>
+        {SHOP_TILES.map((tile, index) => (
+          <button
+            key={tile.label}
+            type="button"
+            className={styles.dot}
+            aria-label={`Show ${tile.label}`}
+            aria-current={index === active ? "true" : undefined}
+            onClick={() => setActive(index)}
+            onAnimationEnd={() => {
+              if (index === active) go(1);
+            }}
+          />
+        ))}
       </div>
     </section>
   );
@@ -506,10 +604,10 @@ export default function EditorialHome() {
   useReveal();
   return (
     <div className={styles.page}>
-      {/* Slim marquee band between the hero film and New arrivals. */}
+      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
+      {/* Slim marquee band below New Arrivals. */}
       <HeroMarquee />
       <CategoryCarousel />
-      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
       <ProductGrid id="ed-best" title={<>Our <em>Bestsellers</em></>} ids={BESTSELLERS} />
       {/* Video text animation: "ORGANIC" cut out over the film, zooming open. */}
       <FreshZoomReveal />

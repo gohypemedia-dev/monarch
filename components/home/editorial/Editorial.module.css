@@ -26,6 +26,41 @@
 .section {
   padding-block: clamp(56px, 6vw, 96px) 0;
 }
+.collectionsSection {
+  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
+  padding-bottom: clamp(56px, 6vw, 96px);
+  color: #fdfcfa;
+}
+.collectionsSection .title {
+  color: #fdfcfa;
+}
+.collectionsSection .title em {
+  color: var(--gold);
+}
+.collectionsSection .lead {
+  color: rgba(253, 252, 250, 0.8);
+}
+.collectionsSection .flowArrow {
+  background: #fdfcfa;
+  color: #812b44;
+}
+.collectionsSection .flowArrow:hover,
+.collectionsSection .flowArrow:focus-visible {
+  background: var(--gold);
+  color: #24060e;
+}
+.collectionsSection .dot {
+  background: rgba(253, 252, 250, 0.25);
+}
+.collectionsSection .dot:hover {
+  background: rgba(253, 252, 250, 0.45);
+}
+.collectionsSection .dot[aria-current="true"] {
+  background: rgba(253, 252, 250, 0.28);
+}
+.collectionsSection .dot[aria-current="true"]::after {
+  background: var(--gold);
+}
 .endPad {
   padding-bottom: clamp(64px, 7vw, 110px);
 }
@@ -63,17 +98,19 @@
   height: 40px;
   padding: 0 16px;
   border-radius: var(--radius, 10px);
-  background: #fff;
+  background: var(--maroon);
   font-size: 14px;
   font-weight: 500;
-  color: var(--maroon);
+  color: #fff;
   box-shadow: var(--shadow-xs), inset 0 0 0 1px rgba(43, 7, 17, 0.08);
   transition:
     gap 0.4s var(--ease-out),
+    background-color 0.25s ease,
     box-shadow 0.3s;
 }
 .viewAll:hover {
   gap: 12px;
+  background: var(--maroon-hover);
   box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(43, 7, 17, 0.1);
 }
 .viewAll:focus-visible {
@@ -109,6 +146,41 @@
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
+}
+.flowPortrait {
+  --card-w: clamp(210px, 22.5vw, 325px);
+  --gap: clamp(14px, 1.4vw, 24px);
+  --side-scale: 0.82;
+  --far-scale: 0.68;
+  height: calc(var(--card-w) * 1.35);
+}
+.flowPortrait .flowCard[data-pos="side"] {
+  z-index: 2;
+  transform: translateX(calc(-50% + var(--offset) * (0.91 * var(--card-w) + var(--gap)))) scale(var(--side-scale));
+}
+.flowPortrait .flowCard[data-pos="far"] {
+  z-index: 1;
+  transform: translateX(calc(-50% + (var(--offset) / 2) * (1.66 * var(--card-w) + 2 * var(--gap)))) scale(var(--far-scale));
+  filter: brightness(0.72) saturate(0.86);
+  cursor: pointer;
+}
+.flowPortrait .flowCard[data-pos="far"]:hover {
+  filter: brightness(0.88);
+}
+.flowPortrait .flowCard[data-pos="center"] {
+  z-index: 3;
+}
+.flowPortrait .flowJar {
+  top: 8%;
+  height: 68%;
+  max-width: 78%;
+  object-fit: contain;
+}
+.flowPortrait .flowPrev {
+  left: clamp(12px, 2vw, 28px);
+}
+.flowPortrait .flowNext {
+  right: clamp(12px, 2vw, 28px);
 }
 .flowCard {
   position: absolute;
@@ -298,6 +370,11 @@
     --card-w: 80vw;
     --step: 66vw;
     --side-scale: 0.7;
+  }
+  .flowPortrait {
+    --card-w: 62vw;
+    --step: 56vw;
+    --side-scale: 0.74;
   }
   .flowArrow {
     width: 40px;
@@ -503,7 +580,7 @@
 }
 .tileImg {
   object-fit: contain;
-  padding: 16% 18% 14%;
+  padding: 24% 25% 20%;
   transition: transform 1.1s var(--ease-out);
 }
 .tileImg[data-kind="box"] {

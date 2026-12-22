@@ -27,14 +27,14 @@
   height: 40px;
   padding: 0 16px;
   border-radius: var(--radius, 10px);
-  background: #fff;
+  background: var(--maroon);
   font-size: 14px;
   font-weight: 500;
-  color: var(--maroon);
+  color: #fff;
   box-shadow: var(--shadow-xs), inset 0 0 0 1px rgba(43, 7, 17, 0.08);
-  transition: gap 0.4s var(--ease-out), box-shadow 0.3s;
+  transition: gap 0.4s var(--ease-out), background-color 0.25s ease, box-shadow 0.3s;
 }
-.viewAll:hover { gap: 12px; box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(43, 7, 17, 0.1); }
+.viewAll:hover { gap: 12px; background: var(--maroon-hover); box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(43, 7, 17, 0.1); }
 .viewAll:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
 
 .toolbar {

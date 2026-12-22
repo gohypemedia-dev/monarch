@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, ShoppingBag, UserRound, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import styles from "./Navbar.module.css";
 import { useCart } from "./cart/CartProvider";
-import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/spices";
+import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, type SpiceCategoryKey, categoryHref, spiceImg, spicesInCategory } from "@/data/spices";
 import { CURRENCY_ORDER, isCurrency } from "@/data/shop";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
@@ -36,9 +36,10 @@ const PACK_LINKS = [
   { name: "Boxes", note: "50 g to 1 kg", href: "/shop?pack=box" },
 ];
 
-/* Two top-level items: "Shop" (links to all spices), then New in.
+/* Top-level items: "Shop" (links to all spices), Categories, then New in.
    About, packaging, quality and contact live in the footer and mobile menu. */
 const NAV_LINKS = [
+  { name: "Categories", href: "/categories" },
   { name: "New in", href: "/#ed-new" },
 ];
 
@@ -70,6 +71,7 @@ export default function Navbar(_props: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSpicesOpen, setMobileSpicesOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<SpiceCategoryKey>(CATEGORY_ORDER[0]);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -136,18 +138,159 @@ export default function Navbar(_props: NavbarProps) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" />
         <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-8">
           {/* Brand: left on small screens, centred between links and icons on desktop */}
-          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group flex items-center gap-2.5 sm:gap-3 shrink-0 xl:order-2 xl:justify-self-center">
-            <Image src={BRAND.crest} alt="" width={420} height={243} priority className="h-8 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]" />
-            <span className="hidden min-[380px]:flex flex-col leading-none">
-              <b className="font-serif font-semibold text-[13px] min-[420px]:text-[14px] sm:text-[17px] tracking-[0.05em] min-[420px]:tracking-[0.1em] sm:tracking-[0.12em] text-[#fdfcfa] whitespace-nowrap">MONARCH FLAVOR<sup className="text-[0.5em] ml-0.5">™</sup></b>
-              <small className="hidden sm:block mt-1 text-[11px] italic tracking-wide text-[#fdfcfa]/80 whitespace-nowrap">{BRAND.tagline}</small>
-            </span>
+          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group inline-flex items-center justify-center shrink-0 xl:order-2 xl:justify-self-center transition-transform duration-300 hover:scale-[1.03]">
+            <Image
+              src="/spices/brand/navbar-logo-darkbg.png?v=2"
+              alt={`${BRAND.packLine} — ${BRAND.tagline}`}
+              width={961}
+              height={646}
+              priority
+              className="h-16 sm:h-[76px] md:h-[84px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
+            />
           </Link>
 
           {/* Desktop links, on the left */}
           <nav aria-label="Main" className="hidden xl:flex xl:order-1 items-center justify-start gap-6 min-[1440px]:gap-8">
             <Link href="/shop" className={linkClass(spicesActive)}>Shop</Link>
-            {NAV_LINKS.map(link => (
+            <div className="relative group/cat">
+              <Link
+                href="/categories"
+                className={`${linkClass(isActive("/categories") || SPICE_LINKS.slice(1).some(link => pathname === link.href))} inline-flex items-center gap-1.5`}
+                aria-haspopup="true"
+              >
+                Categories
+                <ChevronDown size={15} className="transition-transform duration-200 group-hover/cat:rotate-180 group-focus-within/cat:rotate-180" aria-hidden="true" />
+              </Link>
+              <div className="pointer-events-none opacity-0 translate-y-2 group-hover/cat:pointer-events-auto group-hover/cat:opacity-100 group-hover/cat:translate-y-0 group-focus-within/cat:pointer-events-auto group-focus-within/cat:opacity-100 group-focus-within/cat:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-3 z-50">
+                <div className="flex rounded-2xl bg-[#fdfcfa] text-[#1c1a16] shadow-[0_28px_70px_-14px_rgba(25,10,16,0.42)] ring-1 ring-[#812b44]/15 overflow-hidden">
+                  {/* Left: category list */}
+                  <div className="w-60 bg-[#f6ede4] border-r border-[#812b44]/10 p-3 flex flex-col justify-between">
+                    <div>
+                      <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#812b44]/65">
+                        Browse Categories
+                      </p>
+                      <div className="space-y-1">
+                        {CATEGORY_ORDER.map(key => {
+                          const cat = SPICE_CATEGORIES[key];
+                          const href = categoryHref(key);
+                          const isSelected = activeCategory === key;
+                          const isCurrent = pathname === href;
+                          const itemCount = spicesInCategory(key).length;
+                          return (
+                            <Link
+                              key={key}
+                              href={href}
+                              onMouseEnter={() => setActiveCategory(key)}
+                              onFocus={() => setActiveCategory(key)}
+                              className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[14px] font-medium transition-all ${
+                                isSelected
+                                  ? "bg-[#fdfcfa] text-[#812b44] shadow-[0_6px_18px_-6px_rgba(129,43,68,0.22)] ring-1 ring-[#812b44]/12"
+                                  : isCurrent
+                                    ? "text-[#812b44] hover:bg-[#fdfcfa]/70"
+                                    : "text-[#1c1a16] hover:bg-[#fdfcfa]/70 hover:text-[#812b44]"
+                              }`}
+                            >
+                              <span className="flex items-center gap-2.5 min-w-0">
+                                <span
+                                  className="w-7 h-7 rounded-lg shrink-0 grid place-items-center overflow-hidden bg-white ring-1 ring-black/5 p-0.5"
+                                  aria-hidden="true"
+                                >
+                                  <Image
+                                    src={spiceImg.jar(cat.heroSpice)}
+                                    alt=""
+                                    width={28}
+                                    height={28}
+                                    unoptimized
+                                    className="w-full h-full object-contain"
+                                  />
+                                </span>
+                                <span className="truncate">{sentenceCase(cat.navName)}</span>
+                              </span>
+                              <span className="flex items-center gap-1 shrink-0">
+                                <span className={`text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${isSelected ? "bg-[#812b44]/10 text-[#812b44]" : "text-[#75675d]"}`}>
+                                  {itemCount}
+                                </span>
+                                <ChevronRight
+                                  size={14}
+                                  className={`transition-transform duration-150 ${isSelected ? "text-[#812b44] translate-x-0.5" : "opacity-30"}`}
+                                  aria-hidden="true"
+                                />
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-[#812b44]/10">
+                      <Link
+                        href="/categories"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold text-[#812b44] hover:bg-[#fdfcfa] transition-colors"
+                      >
+                        <span>Explore all categories</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Right: visual 2-column grid of spices in hovered category */}
+                  <div className="w-[540px] p-5 flex flex-col bg-[#fdfcfa]">
+                    <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#812b44]/10">
+                      <div>
+                        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#812b44]/70">
+                          {SPICE_CATEGORIES[activeCategory].eyebrow}
+                        </p>
+                        <p className="text-[18px] font-semibold text-[#1c1a16] leading-tight mt-0.5">
+                          {sentenceCase(SPICE_CATEGORIES[activeCategory].navName)}
+                        </p>
+                      </div>
+                      <Link
+                        href={categoryHref(activeCategory)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#812b44] text-white text-[12px] font-medium hover:bg-[#5f1c30] transition-colors whitespace-nowrap"
+                      >
+                        View all
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </Link>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 max-h-[340px] overflow-y-auto pr-1">
+                      {spicesInCategory(activeCategory).map(spice => (
+                        <Link
+                          key={spice.id}
+                          href={`/shop/${spice.slug}`}
+                          className="group/item flex items-center gap-3 p-2 rounded-xl border border-transparent hover:border-[#812b44]/15 hover:bg-[#faf4ec] transition-all"
+                        >
+                          <span
+                            className="w-11 h-11 rounded-xl shrink-0 grid place-items-center overflow-hidden p-1 ring-1 ring-black/5"
+                            style={{
+                              background: `radial-gradient(circle at 50% 45%, ${spice.colors[0]}28, #faf4ec)`,
+                            }}
+                            aria-hidden="true"
+                          >
+                            <Image
+                              src={spiceImg.jar(spice.id)}
+                              alt=""
+                              width={44}
+                              height={44}
+                              unoptimized
+                              className="w-full h-full object-contain transition-transform duration-200 group-hover/item:scale-105"
+                            />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[13.5px] font-medium text-[#1c1a16] group-hover/item:text-[#812b44] truncate">
+                              {spice.name.replace(/ – .*$/, "")}
+                            </span>
+                            <span className="block text-[11.5px] text-[#75675d] truncate" lang="hi">
+                              {spice.hi} · {spice.type}
+                            </span>
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {NAV_LINKS.filter(link => link.href !== "/categories").map(link => (
               <Link key={link.href} href={link.href} className={linkClass(isActive(link.href))}>{link.name}</Link>
             ))}
           </nav>
@@ -198,7 +341,7 @@ export default function Navbar(_props: NavbarProps) {
         <div className={styles.panel}>
           <div className={styles.drawerHeader}>
             <Link href="/" aria-label={`${BRAND.name} home`} onClick={event => { setMenuOpen(false); homeLinkClick(event); }}>
-              <Image src={BRAND.lockup} alt={`${BRAND.packLine}, ${BRAND.tagline}`} width={820} height={676} className={styles.drawerLogo} />
+              <Image src="/spices/brand/navbar-logo.png?v=2" alt={`${BRAND.packLine}, ${BRAND.tagline}`} width={961} height={646} className={styles.drawerLogo} />
             </Link>
             <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
           </div>

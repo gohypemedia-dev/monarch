@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ChevronDown, Heart, Leaf, Minus, Plus } from "lucide-react";
+import { Check, ChevronDown, Heart, Leaf, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "../cart/CartProvider";
 import { useFavourites } from "./useFavourites";
 import {
@@ -183,78 +183,81 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
 
       <div className={styles.body} data-spice-details>
         <h3 className={styles.name}>
-          <Link href={href} draggable={false}>{spice.name}</Link>
+          <Link href={href} draggable={false} title={spice.name}>{spice.name}</Link>
         </h3>
-        <p className={styles.meta}>
-          <span lang="hi">{spice.hi}</span>
-          <span aria-hidden="true" className={styles.dot} />
-          {spice.type}
-        </p>
 
-        <div className={styles.packRow} ref={wrapRef}>
-          {customer ? (
-            <>
-              <button
-                ref={chipRef}
-                type="button"
-                className={styles.chip}
-                aria-expanded={open}
-                aria-controls={popId}
-                aria-label={`Pack: ${packName}. Change pack`}
-                onClick={openPicker}
-              >
-                <span className={styles.chipText}>{packName}</span>
-                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" className={styles.chev} />
-              </button>
-              {open && (
-                <div id={popId} className={styles.pop} role="group" aria-label={`Choose a pack of ${spice.name}`}>
-                  <div className={styles.seg} role="radiogroup" aria-label="Pack format">
-                    {FORMAT_ORDER.map(format => (
-                      <button
-                        key={format}
-                        type="button"
-                        role="radio"
-                        aria-checked={tabFormat === format}
-                        className={styles.segBtn}
-                        onClick={() => {
-                          setTabFormat(format);
-                          if (format === "jar") pick("jar", "200g");
-                        }}
-                      >
-                        {FORMAT_INFO[format].short}
-                      </button>
-                    ))}
-                  </div>
-                  <div className={styles.sizes} role="radiogroup" aria-label={`${FORMAT_INFO[tabFormat].label} sizes`}>
-                    {FORMAT_INFO[tabFormat].sizes.map(size => {
-                      const optionId = customerPackId(tabFormat, size);
-                      const current = optionId === pack.id;
-                      return (
+        <div className={styles.metaRow}>
+          <p className={styles.meta}>
+            <span lang="hi">{spice.hi}</span>
+            <span aria-hidden="true" className={styles.dot} />
+            {spice.type}
+          </p>
+
+          <div className={styles.packRow} ref={wrapRef}>
+            {customer ? (
+              <>
+                <button
+                  ref={chipRef}
+                  type="button"
+                  className={styles.chip}
+                  aria-expanded={open}
+                  aria-controls={popId}
+                  aria-label={`Pack: ${packName}. Change pack`}
+                  onClick={openPicker}
+                >
+                  <span className={styles.chipText}>{packName}</span>
+                  <ChevronDown size={13} strokeWidth={2} aria-hidden="true" className={styles.chev} />
+                </button>
+                {open && (
+                  <div id={popId} className={styles.pop} role="group" aria-label={`Choose a pack of ${spice.name}`}>
+                    <div className={styles.seg} role="radiogroup" aria-label="Pack format">
+                      {FORMAT_ORDER.map(format => (
                         <button
-                          key={size}
+                          key={format}
                           type="button"
                           role="radio"
-                          aria-checked={current}
-                          className={styles.size}
-                          onClick={() => pick(tabFormat, size)}
+                          aria-checked={tabFormat === format}
+                          className={styles.segBtn}
+                          onClick={() => {
+                            setTabFormat(format);
+                            if (format === "jar") pick("jar", "200g");
+                          }}
                         >
-                          <span className={styles.sizeName}>{PACK_SIZE_LABEL[size]}</span>
-                          <span className={styles.sizePrice}>{money(priceOf(spice, tabFormat, size))}</span>
-                          {current && <Check size={12} strokeWidth={2.4} aria-hidden="true" className={styles.sizeCheck} />}
+                          {FORMAT_INFO[format].short}
                         </button>
-                      );
-                    })}
+                      ))}
+                    </div>
+                    <div className={styles.sizes} role="radiogroup" aria-label={`${FORMAT_INFO[tabFormat].label} sizes`}>
+                      {FORMAT_INFO[tabFormat].sizes.map(size => {
+                        const optionId = customerPackId(tabFormat, size);
+                        const current = optionId === pack.id;
+                        return (
+                          <button
+                            key={size}
+                            type="button"
+                            role="radio"
+                            aria-checked={current}
+                            className={styles.size}
+                            onClick={() => pick(tabFormat, size)}
+                          >
+                            <span className={styles.sizeName}>{PACK_SIZE_LABEL[size]}</span>
+                            <span className={styles.sizePrice}>{money(priceOf(spice, tabFormat, size))}</span>
+                            {current && <Check size={12} strokeWidth={2.4} aria-hidden="true" className={styles.sizeCheck} />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className={styles.popNote}>{FORMAT_INFO[tabFormat].label}</p>
                   </div>
-                  <p className={styles.popNote}>{FORMAT_INFO[tabFormat].label}</p>
-                </div>
-              )}
-            </>
-          ) : (
-            <p className={styles.trade} title={`${pack.label}, ${pack.size}`}>
-              <span className={styles.chipText}>{packName}</span>
-              {min > 1 && <span className={styles.min}>Min {min} {packWord(pack, min)}</span>}
-            </p>
-          )}
+                )}
+              </>
+            ) : (
+              <p className={styles.trade} title={`${pack.label}, ${pack.size}`}>
+                <span className={styles.chipText}>{packName}</span>
+                {min > 1 && <span className={styles.min}>Min {min} {packWord(pack, min)}</span>}
+              </p>
+            )}
+          </div>
         </div>
 
         <div className={styles.buy}>
@@ -293,7 +296,8 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
               onClick={add}
               aria-label={`Add ${min > 1 ? `${min} ${packWord(pack, min)} of ` : ""}${spice.name}, ${packName}, to ${target}`}
             >
-              Add
+              <ShoppingBag size={15} strokeWidth={2} aria-hidden="true" />
+              <span>Buy Now</span>
             </button>
           )}
         </div>

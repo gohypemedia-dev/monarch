@@ -166,7 +166,7 @@ export default function SpiceStory() {
           <Image data-depth="1" src={spiceImg.ingredient("m05", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 24vw, 36vw" className={`${styles.decor} ${styles.decorBottomRight} spice-drift`} style={{ animationDelay: "-3s" }} />
           <Letters as="h2" className={styles.statement}>{ABOUT.headline}</Letters>
           <p data-fade className={styles.body}>{ABOUT.story[0]}</p>
-          <Image data-fade src={BRAND.crest} alt="" width={420} height={243} className={styles.mark} />
+          <Image data-fade src="/spices/brand/navbar-logo.png" alt="Monarch Flavor" width={965} height={650} className={styles.mark} />
         </div>
 
         {/* 2 · Giant words */}
