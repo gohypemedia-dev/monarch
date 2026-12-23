@@ -182,6 +182,17 @@
 .flowPortrait .flowNext {
   right: clamp(12px, 2vw, 28px);
 }
+.flowPortrait .flowMeta {
+  margin-top: 4px;
+  padding: 6px 20px;
+  border: 1px solid #812b44;
+  border-radius: var(--radius-sm, 7px);
+  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
+  color: #fdfcfa;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(20, 3, 8, 0.35);
+}
 .flowCard {
   position: absolute;
   top: 0;
@@ -366,19 +377,62 @@
 }
 
 @media (max-width: 767px) {
+  .collectionsSection {
+    padding-block: 44px;
+  }
+  .collectionsSection .head {
+    margin-bottom: 22px;
+  }
   .flow {
-    --card-w: 80vw;
-    --step: 66vw;
-    --side-scale: 0.7;
+    --card-w: 72vw;
+    --step: 62vw;
+    --side-scale: 0.72;
+    height: calc(var(--card-w) * 0.85);
   }
   .flowPortrait {
     --card-w: 62vw;
     --step: 56vw;
     --side-scale: 0.74;
+    height: calc(var(--card-w) * 1.35);
+  }
+  .flow:not(.flowPortrait) .flowJar {
+    top: 6%;
+    height: 60%;
+  }
+  .flow:not(.flowPortrait) .flowCopy {
+    bottom: 14px;
+    gap: 4px;
+  }
+  .flow:not(.flowPortrait) .flowTitle {
+    font-size: 20px;
   }
   .flowArrow {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
+  }
+  .flowPrev {
+    left: 8px;
+  }
+  .flowNext {
+    right: 8px;
+  }
+  .dots {
+    gap: 6px;
+    margin-top: 20px;
+    padding-inline: 16px;
+  }
+  .dot {
+    width: 18px;
+    height: 4px;
+  }
+  .dot[aria-current="true"] {
+    width: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .more {
+    margin-bottom: 40px;
   }
 }
 
@@ -610,7 +664,29 @@
 }
 @media (max-width: 767px) {
   .flavourRail {
-    --per: 1.5;
+    --per: 1;
+    --gap: 16px;
+    --arrow-top: 40%;
+  }
+  .flavourRail .railArrow {
+    width: 36px;
+    height: 36px;
+  }
+  .flavourRail .railPrev {
+    left: -12px;
+  }
+  .flavourRail .railNext {
+    right: -12px;
+  }
+  .flavourRail .flavourMedia {
+    border-radius: 14px;
+    margin-bottom: 6px;
+  }
+  .flavourRail .flavourLabel {
+    font-size: 19px;
+  }
+  .flavourRail .flavourSub {
+    font-size: 13px;
   }
 }
 .flavour {
@@ -658,68 +734,73 @@
   margin-top: clamp(56px, 6vw, 96px);
   padding-block: clamp(56px, 6vw, 96px);
   background: var(--maroon-light);
+  overflow: hidden;
 }
 .page > .loved:last-child {
   padding-bottom: clamp(56px, 6vw, 96px);
 }
-.lovedRail {
-  --per: 3;
-  --arrow-top: 50%;
+.lovedMarquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 18px;
 }
-@media (max-width: 1023px) {
-  .lovedRail {
-    --per: 2;
-  }
-}
-@media (max-width: 599px) {
-  .lovedRail {
-    --per: 1.12;
-  }
-}
-.lovedRail .railItem {
+.lovedTrack {
   display: flex;
+  gap: 20px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: lovedScroll 34s linear infinite;
 }
-/* Centre the reviews when there are fewer than fill a row. */
-.lovedRail .railItem:first-child {
-  margin-inline-start: auto;
+.lovedMarquee:hover .lovedTrack,
+.lovedMarquee:focus-within .lovedTrack {
+  animation-play-state: paused;
 }
-.lovedRail .railItem:last-child {
-  margin-inline-end: auto;
+@keyframes lovedScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lovedTrack {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    padding-inline: var(--gutter);
+  }
+}
+.lovedItem {
+  display: flex;
+  flex: none;
+  width: clamp(265px, 28vw, 350px);
 }
 .review {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  min-height: 310px;
+  gap: 14px;
   margin: 0;
-  padding: clamp(24px, 2.6vw, 34px) clamp(20px, 2.2vw, 30px);
+  padding: 40px 26px;
   border-radius: 14px;
   background: #fff;
   box-shadow: var(--shadow-card);
   text-align: center;
   transition:
-    transform 0.6s var(--ease-out),
-    box-shadow 0.6s ease;
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s ease;
 }
 .review:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-hover);
-}
-.avatar {
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  overflow: hidden;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tint) 45%, #fff), var(--primary-light));
-}
-.avatar img {
-  width: auto;
-  height: 78%;
-  margin-top: 14%;
 }
 .reviewWho {
   display: flex;
@@ -728,8 +809,8 @@
 }
 .reviewName {
   font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 600;
   color: var(--ink);
 }
 .reviewFor {
@@ -746,9 +827,9 @@
   fill: var(--gold);
 }
 .reviewQuote {
-  margin: 4px 0 0;
-  font-size: 15px;
-  line-height: 1.7;
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--ink-muted);
 }
 .reviewQuote p {

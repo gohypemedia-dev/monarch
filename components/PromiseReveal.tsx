@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
+import { ClipboardCheck, Leaf, Recycle } from "lucide-react";
 import { loadHeroMotion } from "./heroMotion";
 import FssaiMark from "./FssaiMark";
 import styles from "./PromiseReveal.module.css";
@@ -228,14 +229,15 @@ export default function PromiseReveal() {
             <li key={point}>
               {index === 0 ? (
                 <>
-                  <span aria-hidden="true" className={styles.tick} />
                   <FssaiMark height={17} chip />
                   <span>Registered</span>
                 </>
               ) : (
                 <>
-                  <span aria-hidden="true" className={styles.tick} />
-                  {point}
+                  {index === 1 && <ClipboardCheck size={16} strokeWidth={1.9} className="shrink-0 text-[#812b44]" aria-hidden="true" />}
+                  {index === 2 && <Leaf size={16} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
+                  {index === 3 && <Recycle size={16} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
+                  <span>{point}</span>
                 </>
               )}
             </li>

@@ -36,11 +36,11 @@ export const metadata: Metadata = {
   applicationName: "Monarch Flavor",
   icons: {
     icon: [
-      { url: "/favicon.png?v=4", type: "image/png" },
-      { url: "/favicon.ico?v=4" },
+      { url: "/favicon.png?v=5", type: "image/png" },
+      { url: "/favicon.ico?v=5" },
     ],
-    shortcut: "/favicon.ico?v=4",
-    apple: "/favicon.png?v=4",
+    shortcut: "/favicon.ico?v=5",
+    apple: "/favicon.png?v=5",
   },
 };
 
@@ -61,10 +61,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/favicon.png?v=4" type="image/png" sizes="64x64" />
-        <link rel="icon" href="/favicon.ico?v=4" sizes="any" />
-        <link rel="shortcut icon" href="/favicon.ico?v=4" />
-        <link rel="apple-touch-icon" href="/favicon.png?v=4" />
+        <link rel="icon" href="/favicon.png?v=5" type="image/png" sizes="64x64" />
+        <link rel="icon" href="/favicon.ico?v=5" sizes="any" />
+        <link rel="shortcut icon" href="/favicon.ico?v=5" />
+        <link rel="apple-touch-icon" href="/favicon.png?v=5" />
       </head>
       <body
         className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#812b44] selection:text-white font-sans"

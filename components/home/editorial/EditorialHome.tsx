@@ -172,7 +172,7 @@ function ViewAll({ href, children = "View all spices" }: { href: string; childre
   return (
     <div className={styles.more} data-reveal>
       <Link href={href} className={styles.viewAll}>
-        {children} <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        {children}
       </Link>
     </div>
   );
@@ -204,6 +204,15 @@ function Rail({ label, children, className }: { label: string; children: ReactNo
   const page = (dir: 1 | -1) => {
     const track = trackRef.current;
     if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    if (dir === -1 && track.scrollLeft <= 4) {
+      track.scrollTo({ left: max, behavior: "smooth" });
+      return;
+    }
+    if (dir === 1 && track.scrollLeft >= max - 4) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
     track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior: "smooth" });
   };
 
@@ -213,7 +222,6 @@ function Rail({ label, children, className }: { label: string; children: ReactNo
         type="button"
         className={`${styles.railArrow} ${styles.railPrev}`}
         onClick={() => page(-1)}
-        disabled={edges.start}
         aria-label={`Scroll ${label} back`}
       >
         <ChevronLeft size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -225,7 +233,6 @@ function Rail({ label, children, className }: { label: string; children: ReactNo
         type="button"
         className={`${styles.railArrow} ${styles.railNext}`}
         onClick={() => page(1)}
-        disabled={edges.end}
         aria-label={`Scroll ${label} forward`}
       >
         <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -497,9 +504,7 @@ function ShopByCategory() {
               <span className={styles.flowShade} aria-hidden="true" />
               <span className={styles.flowCopy}>
                 <span className={styles.flowTitle}>{tile.label}</span>
-                <span className={styles.flowMeta}>
-                  Explore <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
-                </span>
+                <span className={styles.flowMeta}>View</span>
               </span>
             </Link>
           );
@@ -557,22 +562,29 @@ function ShopByFlavour() {
 }
 
 function CookedAndLoved() {
+  const shortQuote = (quote: string) => quote.split(/(?<=[.!?])\s+/)[0] ?? quote;
+  const items = [...TESTIMONIALS, ...TESTIMONIALS];
   return (
     <section className={`${styles.section} ${styles.loved}`} aria-labelledby="ed-loved">
       <div className={styles.container}>
         <Heading id="ed-loved" lead="Chosen by home cooks, chefs and travellers everywhere.">
-          In Demand <em>Everywhere</em>
+          Trusted <em>Reviews</em>
         </Heading>
-        <Rail label="reviews" className={styles.lovedRail}>
-          {TESTIMONIALS.map((voice, index) => {
-            const meta = VOICE_META[index % VOICE_META.length];
+      </div>
+      <div className={styles.lovedMarquee}>
+        <ul className={styles.lovedTrack} aria-label="Customer reviews">
+          {items.map((voice, index) => {
+            const origIndex = index % TESTIMONIALS.length;
+            const meta = VOICE_META[origIndex % VOICE_META.length];
             const spice = SPICE_BY_ID[meta.spice];
+            const duplicate = index >= TESTIMONIALS.length;
             return (
-              <li key={voice.name} className={styles.railItem} data-reveal style={stagger(index % 3)}>
+              <li
+                key={`${voice.name}-${index}`}
+                className={styles.lovedItem}
+                aria-hidden={duplicate ? true : undefined}
+              >
                 <figure className={styles.review}>
-                  <span className={styles.avatar} style={tint(spice)}>
-                    <Image src={spiceImg.jar(spice.id)} alt="" width={428} height={720} unoptimized />
-                  </span>
                   <figcaption className={styles.reviewWho}>
                     <span className={styles.reviewName}>{voice.name}</span>
                     <span className={styles.reviewFor}>for {shortName(spice)} · {voice.place}</span>
@@ -583,13 +595,13 @@ function CookedAndLoved() {
                     ))}
                   </span>
                   <blockquote className={styles.reviewQuote}>
-                    <p>&ldquo;{voice.quote}&rdquo;</p>
+                    <p>&ldquo;{shortQuote(voice.quote)}&rdquo;</p>
                   </blockquote>
                 </figure>
               </li>
             );
           })}
-        </Rail>
+        </ul>
       </div>
     </section>
   );

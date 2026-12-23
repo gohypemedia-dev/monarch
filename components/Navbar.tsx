@@ -140,12 +140,12 @@ export default function Navbar(_props: NavbarProps) {
           {/* Brand: left on small screens, centred between links and icons on desktop */}
           <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group inline-flex items-center justify-center shrink-0 xl:order-2 xl:justify-self-center transition-transform duration-300 hover:scale-[1.03]">
             <Image
-              src="/spices/brand/navbar-logo-darkbg.png?v=2"
+              src="/spices/brand/navbar-compact-logo-darkbg.png"
               alt={`${BRAND.packLine} — ${BRAND.tagline}`}
               width={961}
-              height={646}
+              height={468}
               priority
-              className="h-16 sm:h-[76px] md:h-[84px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
+              className="h-14 sm:h-[68px] md:h-[76px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
             />
           </Link>
 
@@ -341,7 +341,7 @@ export default function Navbar(_props: NavbarProps) {
         <div className={styles.panel}>
           <div className={styles.drawerHeader}>
             <Link href="/" aria-label={`${BRAND.name} home`} onClick={event => { setMenuOpen(false); homeLinkClick(event); }}>
-              <Image src="/spices/brand/navbar-logo.png?v=2" alt={`${BRAND.packLine}, ${BRAND.tagline}`} width={961} height={646} className={styles.drawerLogo} />
+              <Image src="/spices/brand/navbar-compact-logo.png" alt={`${BRAND.packLine}, ${BRAND.tagline}`} width={961} height={468} className={styles.drawerLogo} />
             </Link>
             <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
           </div>

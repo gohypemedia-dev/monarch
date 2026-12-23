@@ -55,20 +55,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: calc(min(30vw, 220px) + 36px);
-  padding-bottom: calc(min(34vw, 250px) + 40px);
+  padding-top: calc(min(26vw, 115px) + 52px);
+  padding-bottom: calc(min(28vw, 125px) + 48px);
   text-align: center;
 }
 .statement {
   position: relative;
   z-index: 1;
-  max-width: 22ch;
+  max-width: 18ch;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(30px, 8vw, 46px);
+  font-size: clamp(26px, 7.2vw, 38px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.14;
   letter-spacing: -0.012em;
+}
+@media (max-width: 767px) {
+  .decorTopLeft { top: 14px; left: 4vw; width: min(25vw, 108px); }
+  .decorBottomRight { right: 4vw; bottom: 16px; width: min(27vw, 116px); }
+  .decorTopRight { top: 14px; right: 4vw; width: min(25vw, 108px); }
 }
 .concept .body { text-align: center; }
 .mark {
@@ -272,11 +277,12 @@
 /* ======== Phones and portrait tablets: the sideways story, laid out for tall screens ======== */
 @media (max-width: 767px), (max-width: 1180px) and (orientation: portrait) {
   /* 1 · Concept: the statement fills the screen; smaller corner spices */
-  .story[data-horizontal] .concept { width: 100vw; padding: 0 7vw; }
-  .story[data-horizontal] .statement { max-width: 86vw; font-size: clamp(26px, 7.6vw, 54px); }
-  .story[data-horizontal] .concept .body { max-width: 36ch; font-size: clamp(13px, 1.9vw, 16px); }
-  .story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 10px); left: 3vw; width: min(30vw, 15vh); }
-  .story[data-horizontal] .decorBottomRight { right: 3vw; bottom: 3vh; width: min(36vw, 18vh); }
+  .story[data-horizontal] .concept { width: 100vw; padding: calc(var(--nav-h) + 96px) 7vw 110px; }
+  .story[data-horizontal] .statement { max-width: 86vw; font-size: clamp(23px, 6.4vw, 48px); }
+  .story[data-horizontal] .concept .body { max-width: 36ch; margin-top: 14px; font-size: clamp(13px, 1.9vw, 16px); }
+  .story[data-horizontal] .mark { width: 88px; margin-top: 16px; }
+  .story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 6px); left: 3vw; width: min(23vw, 11vh); }
+  .story[data-horizontal] .decorBottomRight { right: 3vw; bottom: 2vh; width: min(28vw, 14vh); }
 
   /* 2 · Giant words sized to the phone's width */
   .story[data-horizontal] .words { width: 112vw; padding-left: 8vw; }

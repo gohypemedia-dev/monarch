@@ -44,9 +44,10 @@ export default function SpiceStory() {
       media.add(
         {
           motion: "(prefers-reduced-motion: no-preference)",
+          mobile: "(max-width: 767px)",
         },
         context => {
-          const { motion } = context.conditions as { motion: boolean };
+          const { motion, mobile } = context.conditions as { motion: boolean; mobile: boolean };
           // Reduced motion: the plain vertical story, with nothing animated.
           if (!motion) return;
           const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", section);
@@ -70,7 +71,7 @@ export default function SpiceStory() {
               pin: true,
               start: "top top",
               end: () => `+=${distance()}`,
-              scrub: 1.2, // the track eases after the wheel for a softer glide
+              scrub: mobile ? 0.35 : 1.2, // tighter tracking on touch screens, soft glide on desktop
               anticipatePin: 1,
               invalidateOnRefresh: true,
               // Declaring a priority makes ScrollTrigger refresh every trigger
@@ -119,9 +120,10 @@ export default function SpiceStory() {
           gsap.utils.toArray<HTMLElement>("[data-depth]", section).forEach(item => {
             const depth = Number(item.dataset.depth);
             const panel = item.closest("[data-panel]")!;
+            const drift = mobile ? 0.06 : 0.22;
             gsap.fromTo(item,
-              { x: () => window.innerWidth * 0.22 * depth, rotation: -6 * depth },
-              { x: () => -window.innerWidth * 0.22 * depth, rotation: 6 * depth, ease: "none", scrollTrigger: inside(panel, { scrub: true }) },
+              { x: () => window.innerWidth * drift * depth, rotation: -6 * depth },
+              { x: () => -window.innerWidth * drift * depth, rotation: 6 * depth, ease: "none", scrollTrigger: inside(panel, { scrub: true }) },
             );
           });
 

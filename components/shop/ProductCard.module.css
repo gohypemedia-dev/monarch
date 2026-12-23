@@ -476,18 +476,47 @@
 }
 
 /* ---------- Narrow cards (2-up on phones) ---------- */
-@container (max-width: 185px) {
-  .body { padding: 10px 5px 4px; }
-  .name { font-size: 16px; }
-  .meta { font-size: 12px; }
-  .chip, .trade { font-size: 12px; padding: 0 6px 0 8px; }
-  .add, .stepper { height: 32px; font-size: 13.5px; }
-  .add { min-width: 96px; padding: 0 10px; font-size: 12px; }
-  .stepper { min-width: 58px; grid-template-columns: 24px minmax(18px, auto) 24px; }
+@media (max-width: 639px) {
+  .card { padding: 6px; }
+  .media:not([data-full="true"]),
+  .media[data-fmt="box"]:not([data-full="true"]) {
+    inset: 22% 0 6%;
+  }
+  .badge {
+    top: 6px;
+    left: 6px;
+    height: 20px;
+    padding: 0 7px 0 6px;
+    font-size: 10.5px;
+  }
+  .body { padding: 10px 6px 6px; gap: 6px; }
+  .name { font-size: 15px; line-height: 1.25; }
+  .metaRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 0;
+  }
+  .meta { width: 100%; font-size: 12px; }
+  .packRow { width: 100%; }
+  .chip { min-height: 26px; font-size: 11.5px; padding: 2px 8px; }
+  .buy {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 6px;
+  }
+  .priceBox {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .price { font-size: 15.5px; }
+  .unit { margin: 0; font-size: 11px; }
+  .add, .stepper { width: 100%; min-width: 0; height: 34px; font-size: 12.5px; }
+  .stepper { grid-template-columns: 32px 1fr 32px; }
   .trade { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; height: 40px; }
-  .stepper { grid-template-columns: 24px minmax(18px, auto) 24px; }
-  .price { font-size: 15px; }
-  .unit { font-size: 11px; }
   .fav { width: 30px; height: 30px; }
   .sizes { grid-template-columns: 1fr 1fr; }
 }
