@@ -8,7 +8,7 @@ import { spiceImg } from "@/data/spices";
 
 const LETTERS = ["O", "R", "G", "A", "N", "I", "C"];
 
-const VIDEO_SRC = "/spices/fresh-hero.mp4";
+const VIDEO_SRC = "/Untitled_Scene_clean%20(1).mp4";
 const VIDEO_POSTER = "/spices/ingredients/fresh_product_frame.png";
 
 /** Whole spices that bob around the word, drifting outwards as the zoom starts. */

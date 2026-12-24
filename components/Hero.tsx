@@ -301,7 +301,7 @@ export default function Hero({ filterProduct }: HeroProps) {
       >
         <video
           className={styles.video}
-          src="/masalaa_no_watermark.mp4"
+          src="/masala2.mp4"
           autoPlay
           muted
           loop
