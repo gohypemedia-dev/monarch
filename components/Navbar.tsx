@@ -69,22 +69,39 @@ export default function Navbar(_props: NavbarProps) {
   const cart = useCart();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [inHero, setInHero] = useState(pathname === "/");
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSpicesOpen, setMobileSpicesOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<SpiceCategoryKey>(CATEGORY_ORDER[0]);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    const onResize = () => { if (window.innerWidth >= 1280) setMenuOpen(false); };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const check = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (pathname !== "/") {
+        setInHero(false);
+        return;
+      }
+      const hero = document.querySelector("main section");
+      if (hero) {
+        setInHero(hero.getBoundingClientRect().bottom > 96);
+      } else {
+        setInHero(y < Math.max(480, window.innerHeight - 100));
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1280) setMenuOpen(false);
+      check();
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", check);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [pathname]);
 
   // Native modal keeps focus inside the menu and restores it on close.
   useEffect(() => {
@@ -103,14 +120,15 @@ export default function Navbar(_props: NavbarProps) {
     };
   }, [menuOpen]);
 
+  const overHero = pathname === "/" && inHero;
   const isActive = (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(`${href}/`));
   const spicesActive = pathname.startsWith("/shop") || SPICE_LINKS.some(link => pathname === link.href);
   const linkClass = (active: boolean) =>
-    `relative py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#fdfcfa] after:transition-transform after:duration-300 ${
-      active ? "text-white after:scale-x-100" : "text-[#fdfcfa]/85 hover:text-white after:scale-x-0 hover:after:scale-x-100"
+    `relative py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 ${
+      overHero
+        ? `after:bg-[#fdfcfa] ${active ? "text-white after:scale-x-100" : "text-[#fdfcfa]/90 hover:text-white after:scale-x-0 hover:after:scale-x-100"}`
+        : `after:bg-[#812b44] ${active ? "text-[#812b44] after:scale-x-100" : "text-[#812b44]/85 hover:text-[#812b44] after:scale-x-0 hover:after:scale-x-100"}`
     }`;
-
-  const overHero = pathname === "/" && !scrolled;
 
   return (
     <>
@@ -132,20 +150,25 @@ export default function Navbar(_props: NavbarProps) {
       </div>
 
       <header
-        className={`monarch-nav sticky top-0 z-50 w-full text-white transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(20,0,5,0.55)]" : ""}`}
-        style={{ background: overHero ? "transparent" : "linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%)", transition: "background .3s" }}
+        data-over-hero={overHero ? "true" : undefined}
+        className={`monarch-nav sticky top-0 z-50 w-full transition-[background-color,color,box-shadow,border-color] duration-300 ${
+          overHero
+            ? "border-b border-transparent text-[#fdfcfa]"
+            : `border-b border-[#812b44]/10 text-[#812b44] ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(43,7,17,0.16)]" : ""}`
+        }`}
+        style={{ background: overHero ? "transparent" : "#fdfcfa" }}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" />
         <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-8">
           {/* Brand: left on small screens, centred between links and icons on desktop */}
           <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group inline-flex items-center justify-center shrink-0 xl:order-2 xl:justify-self-center transition-transform duration-300 hover:scale-[1.03]">
             <Image
-              src="/spices/brand/navbar-compact-logo-darkbg.png"
+              src={overHero ? "/spices/brand/navbar-compact-logo-darkbg.png" : "/spices/brand/navbar-compact-logo.png"}
               alt={`${BRAND.packLine} — ${BRAND.tagline}`}
               width={961}
               height={468}
               priority
-              className="h-14 sm:h-[68px] md:h-[76px] w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)]"
+              className={`h-14 sm:h-[68px] md:h-[76px] w-auto object-contain ${overHero ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""}`}
             />
           </Link>
 
@@ -298,7 +321,13 @@ export default function Navbar(_props: NavbarProps) {
           {/* Actions */}
           <div className="ml-auto xl:ml-0 xl:order-3 xl:justify-self-end flex items-center gap-0.5 sm:gap-2 shrink-0">
             <SearchCommand />
-            <Link href="/account" aria-label="My account" className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors hover:bg-white/10 ${isActive("/account") ? "text-[#fdfcfa]" : "text-[#fdfcfa]"}`}>
+            <Link
+              href="/account"
+              aria-label="My account"
+              className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors ${
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#812b44] hover:bg-[#812b44]/10"
+              }`}
+            >
               <UserRound size={21} strokeWidth={1.7} />
             </Link>
             <button
@@ -306,11 +335,17 @@ export default function Navbar(_props: NavbarProps) {
               onClick={cart.open}
               aria-label={`Open cart, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
               aria-haspopup="dialog"
-              className="relative grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#fdfcfa] hover:bg-white/10 transition-colors cursor-pointer"
+              className={`relative grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#812b44] hover:bg-[#812b44]/10"
+              }`}
             >
               <ShoppingBag size={21} strokeWidth={1.7} />
               {cart.ready && cart.lines.length > 0 && (
-                <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-[#fdfcfa] text-[#812b44] text-[10px] font-semibold tabular-nums leading-none">
+                <span
+                  className={`absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full text-[10px] font-semibold tabular-nums leading-none ${
+                    overHero ? "bg-[#fdfcfa] text-[#812b44]" : "bg-[#812b44] text-[#fdfcfa]"
+                  }`}
+                >
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
               )}
@@ -321,7 +356,9 @@ export default function Navbar(_props: NavbarProps) {
               aria-label="Open menu"
               aria-haspopup="dialog"
               aria-controls="mobile-navigation"
-              className="xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#fdfcfa] hover:bg-white/10 transition-colors cursor-pointer"
+              className={`xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#812b44] hover:bg-[#812b44]/10"
+              }`}
             >
               <Menu size={22} />
             </button>

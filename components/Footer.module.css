@@ -1,13 +1,10 @@
 .footer {
   position: relative;
   width: 100%;
-  /* Same deep maroon as the navigation bar, with a soft gold glow up top. */
-  background:
-    radial-gradient(70% 55% at 50% 0%, rgba(250,248,245, 0.10), transparent 70%),
-    linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
-  color: #f9f6f2;
+  background: #fdfcfa;
+  color: #241015;
   overflow: clip;
-  border-top: 1px solid rgba(250,248,245, 0.22);
+  border-top: 1px solid rgba(129, 43, 68, 0.14);
   font-family: var(--font-sans);
 }
 
@@ -50,19 +47,19 @@
   font-size: 17px;
   font-style: italic;
   line-height: 1.45;
-  color: rgba(249, 246, 242, 0.86);
+  color: rgba(36, 16, 21, 0.8);
 }
 
 .inlineLink {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(227, 189, 120, 0.45);
+  text-decoration-color: rgba(129, 43, 68, 0.35);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
 
 .inlineLink:hover {
-  color: #e3bd78;
+  color: #812b44;
 }
 
 .fssai {
@@ -92,7 +89,7 @@
   width: 100%;
   max-width: 240px;
   margin: 0 0 16px;
-  background: linear-gradient(90deg, #fdfcfa 0%, rgba(250,248,245, 0.28) 100%);
+  background: linear-gradient(90deg, #cf9b1f 0%, rgba(207, 155, 31, 0.25) 100%);
 }
 
 .label {
@@ -100,7 +97,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  color: #e3bd78;
+  color: #812b44;
 }
 
 .value {
@@ -108,7 +105,7 @@
   font-size: 15px;
   font-weight: 500;
   line-height: 1.65;
-  color: #f9f6f2;
+  color: #241015;
 }
 
 .muted {
@@ -116,7 +113,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.65;
-  color: rgba(249,246,242, 0.8);
+  color: #75675d;
 }
 
 .list {
@@ -137,7 +134,7 @@
   font-size: 15px;
   font-weight: 400;
   line-height: 1.65;
-  color: rgba(249,246,242, 0.94);
+  color: rgba(36, 16, 21, 0.88);
   background: none;
   border: 0;
   padding: 2px 0;
@@ -149,7 +146,7 @@
 
 .link:hover,
 .linkButton:hover {
-  color: #e3bd78;
+  color: #812b44;
   transform: translateX(3px);
 }
 
@@ -157,7 +154,7 @@
 .linkButton:focus-visible,
 .inlineLink:focus-visible,
 .legal a:focus-visible {
-  outline: 2px solid #fdfcfa;
+  outline: 2px solid #812b44;
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -204,7 +201,7 @@
     radial-gradient(circle at 30% 40%, rgba(240, 164, 58, 0.95) 0 1.6px, rgba(227, 189, 120, 0.5) 2.6px, transparent 4.2px) 0 0 / 0.42em 0.5em,
     radial-gradient(circle at 70% 65%, rgba(227, 189, 120, 0.95) 0 1.2px, rgba(227, 189, 120, 0.35) 2.2px, transparent 3.4px) 0 0 / 0.61em 0.73em,
     radial-gradient(circle at 50% 50%, rgba(255, 236, 190, 1) 0 0.9px, rgba(240, 164, 58, 0.4) 1.8px, transparent 2.8px) 0 0 / 0.29em 0.37em,
-    linear-gradient(180deg, #f9f6f2 0%, #fdfcfa 58%, #812b44 100%);
+    linear-gradient(180deg, #812b44 0%, #6c2238 62%, #cf9b1f 100%);
   animation: letterSparkle 10s linear infinite;
   animation-delay: calc(var(--i, 0) * -0.83s); /* each letter at a different point */
   -webkit-background-clip: text;
@@ -233,14 +230,14 @@
   align-items: center;
   gap: 6px;
   padding: 4px 9px;
-  border: 1px solid rgba(250, 248, 245, 0.2);
+  border: 1px solid rgba(129, 43, 68, 0.18);
   border-radius: var(--radius-sm);
   font-size: 12px;
-  color: rgba(249, 246, 242, 0.82);
+  color: #5b4c45;
 }
 .pay li svg {
   flex-shrink: 0;
-  color: var(--gold, #e3bd78);
+  color: #cf9b1f;
 }
 
 .legal {
@@ -254,7 +251,7 @@
 }
 
 .legal a:hover {
-  color: #e3bd78;
+  color: #812b44;
 }
 
 .bottomBar {
@@ -264,9 +261,9 @@
   align-items: center;
   gap: 12px 24px;
   padding-top: 18px;
-  border-top: 1px solid rgba(250,248,245, 0.22);
+  border-top: 1px solid rgba(129, 43, 68, 0.14);
   font-size: 12px;
-  color: rgba(249,246,242, 0.72);
+  color: #75675d;
 }
 
 @media (max-width: 1100px) {

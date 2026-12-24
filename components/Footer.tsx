@@ -113,7 +113,7 @@ export default function Footer(_props: FooterProps) {
           <div className={`${styles.col} ${styles.brandCol}`}>
             <Link href="/" className={styles.logoLink} aria-label="Monarch Flavor home" onClick={homeLinkClick}>
               <Image
-                src="/spices/brand/navbar-logo-darkbg.png?v=2"
+                src="/spices/brand/navbar-logo.png?v=2"
                 alt="Monarch Flavor Everywhere, The Regal Taste of Bharat"
                 width={961}
                 height={646}

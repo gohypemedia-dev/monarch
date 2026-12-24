@@ -310,25 +310,9 @@ export default function Hero({ filterProduct }: HeroProps) {
           tabIndex={-1}
         />
         <span className={styles.videoShade} aria-hidden="true" />
-        <div className={styles.videoContent}>
-          <div className={styles.videoMeta}>
-            <FssaiMark height={18} chip />
-            <span>Registered</span>
-            <span className={styles.videoDot} aria-hidden="true" />
-            <span>{BRAND.tm}</span>
-          </div>
-          <h1 className={styles.videoTitle}>
-            Rooted in heritage, Defined by <em>Excellence.</em>
-          </h1>
-          <div className={styles.videoActions}>
-            <Link href="/shop?category=capsule" className={styles.videoCtaPrimary}>
-              Explore Capsule
-            </Link>
-            <Link href="/shop" className={styles.videoCtaSecondary}>
-              Shop all spices
-            </Link>
-          </div>
-        </div>
+        <h1 className="sr-only">
+          {BRAND.name} — Rooted in heritage, Defined by Excellence.
+        </h1>
       </section>
     );
   }

@@ -337,7 +337,7 @@ export default function SearchCommand() {
         aria-label="Search spices"
         aria-haspopup="dialog"
         aria-controls={sheetId}
-        className="xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-[#fdfcfa] hover:bg-white/10 transition-colors cursor-pointer"
+        className="xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-current hover:bg-current/10 transition-colors cursor-pointer"
       >
         <Search size={21} strokeWidth={1.7} />
       </button>
