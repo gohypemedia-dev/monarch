@@ -49,10 +49,10 @@ export default function AccountView() {
           <div className="mt-8 grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] gap-8 items-start">
             <aside className="space-y-4">
               <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-6 shadow-[var(--shadow-card)]">
-                <span className="grid place-items-center w-12 h-12 rounded-full bg-[#812b44]/8 text-[#812b44]"><UserRound size={22} /></span>
+                <span className="grid place-items-center w-12 h-12 rounded-full bg-[#B65A3C]/8 text-[#B65A3C]"><UserRound size={22} /></span>
                 <p className="mt-4 font-serif text-2xl text-[#1f1a16] break-all">{details?.name || account.user.id}</p>
                 <p className="text-sm text-[#75675d] break-all">{account.user.id}</p>
-                <button type="button" onClick={account.signOut} className="mt-5 inline-flex items-center gap-2 text-sm text-[#812b44] hover:underline underline-offset-4 cursor-pointer">
+                <button type="button" onClick={account.signOut} className="mt-5 inline-flex items-center gap-2 text-sm text-[#B65A3C] hover:underline underline-offset-4 cursor-pointer">
                   <LogOut size={15} /> Sign out
                 </button>
               </div>
@@ -73,10 +73,10 @@ export default function AccountView() {
               <OrderList orders={orders} />
             ) : (
               <div className="rounded-[var(--radius-lg)] bg-white border border-[#dedad3] p-8 shadow-[var(--shadow-card)] text-center">
-                <span className="inline-grid place-items-center w-14 h-14 rounded-full bg-[#812b44]/8 text-[#812b44]"><Package size={24} /></span>
+                <span className="inline-grid place-items-center w-14 h-14 rounded-full bg-[#B65A3C]/8 text-[#B65A3C]"><Package size={24} /></span>
                 <p className="mt-4 font-serif text-2xl text-[#1f1a16]">No orders yet.</p>
                 <p className="mt-1 text-sm text-[#75675d]">Orders you place on this device will appear here.</p>
-                <Link href="/shop" className="mt-5 inline-flex px-6 py-3 rounded-[var(--radius)] bg-[#812b44] hover:bg-[#5f1c30] text-white text-sm font-semibold transition-colors">Shop spices</Link>
+                <Link href="/shop" className="mt-5 inline-flex px-6 py-3 rounded-[var(--radius)] bg-[#B65A3C] hover:bg-[#8E432B] text-white text-sm font-semibold transition-colors">Shop spices</Link>
               </div>
             )}
           </div>

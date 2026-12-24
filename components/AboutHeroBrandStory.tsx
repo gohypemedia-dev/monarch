@@ -69,7 +69,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             className="font-serif font-medium text-[clamp(30px,6.5vw,84px)] leading-[1.08] tracking-tight text-[#1c1a16] break-words"
           >
             <span>About</span>{" "}
-            <span className="text-[#812b44]">Monarch Flavor</span>
+            <span className="text-[#B65A3C]">Monarch Flavor</span>
           </h1>
         </div>
 
@@ -83,7 +83,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           <div className="relative">
             <span
               aria-hidden="true"
-              className="absolute -top-6 -left-3 font-serif text-[90px] leading-none text-[#812b44]/10 select-none pointer-events-none"
+              className="absolute -top-6 -left-3 font-serif text-[90px] leading-none text-[#B65A3C]/10 select-none pointer-events-none"
             >
               &ldquo;
             </span>
@@ -225,7 +225,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           ══════════════════════════════════════════════════════ */}
       <div className="relative bg-[#fdfcfa] border-t border-[#d9d4cc]/60 overflow-hidden">
         {/* Ambient background decorations */}
-        <div className="absolute top-20 left-[-80px] w-[340px] h-[340px] rounded-full bg-[#812b44]/[0.03] blur-3xl pointer-events-none" />
+        <div className="absolute top-20 left-[-80px] w-[340px] h-[340px] rounded-full bg-[#B65A3C]/[0.03] blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 right-[-60px] w-[280px] h-[280px] rounded-full bg-[#fdfcfa]/[0.07] blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-16 py-20 sm:py-32">
@@ -234,7 +234,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
           <div data-reveal data-delay="0" className="text-center max-w-3xl mx-auto mb-20 sm:mb-28">
             <h2 className="font-serif font-medium text-[clamp(34px,4.5vw,58px)] leading-[1.1] tracking-tight text-[#1c1a16] mb-6">
               The Monarch Crest &amp;{" "}
-              <span className="text-[#812b44]">the taste of Bharat</span>
+              <span className="text-[#B65A3C]">the taste of Bharat</span>
             </h2>
             <p className="text-[16px] sm:text-[18px] text-[#55524a] leading-[1.9] font-sans">
               Our emblem is a{" "}
@@ -254,7 +254,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             >
               {/* Decorative ring behind logo */}
               <div className="relative mb-8">
-                <div className="absolute inset-0 rounded-full bg-[#812b44]/[0.06] scale-[1.35] blur-2xl transition-all duration-700 group-hover:scale-[1.5] group-hover:bg-[#812b44]/[0.1]" />
+                <div className="absolute inset-0 rounded-full bg-[#B65A3C]/[0.06] scale-[1.35] blur-2xl transition-all duration-700 group-hover:scale-[1.5] group-hover:bg-[#B65A3C]/[0.1]" />
                 <div className="relative w-[220px] h-[220px] sm:w-[260px] sm:h-[260px] rounded-full border border-[#d9d4cc] bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-[var(--shadow-card)] transition-all duration-500 group-hover:shadow-[var(--shadow-card-hover)] group-hover:-translate-y-1">
                   <Image
                     src={BRAND.crest}
@@ -266,10 +266,10 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
                   />
                 </div>
                 {/* Thin orbit ring */}
-                <div className="absolute inset-[-12px] rounded-full border border-dashed border-[#812b44]/20 transition-all duration-700 group-hover:border-[#812b44]/40" />
+                <div className="absolute inset-[-12px] rounded-full border border-dashed border-[#B65A3C]/20 transition-all duration-700 group-hover:border-[#B65A3C]/40" />
               </div>
 
-              <span className="text-[11px] sm:text-xs font-medium text-[#812b44] font-sans block">
+              <span className="text-[11px] sm:text-xs font-medium text-[#B65A3C] font-sans block">
                 Monarch Flavor&trade; &bull; Crest
               </span>
               <p className="text-xs sm:text-[13px] text-neutral-500 font-sans mt-1.5">
@@ -282,19 +282,19 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               <p className="text-[16px] sm:text-[18px] text-[#55524a] leading-[1.9] font-sans">
                 <strong className="text-[#1c1a16] font-semibold">{BRAND.name}</strong> was born with a simple
                 vision: to make the timeless richness of Indian spices accessible in{" "}
-                <strong className="text-[#812b44] font-semibold">every kitchen</strong>, from everyday homes to
+                <strong className="text-[#B65A3C] font-semibold">every kitchen</strong>, from everyday homes to
                 professional kitchens and{" "}
-                <strong className="text-[#812b44] font-semibold">international markets</strong>. {ABOUT.story[1]}
+                <strong className="text-[#B65A3C] font-semibold">international markets</strong>. {ABOUT.story[1]}
               </p>
 
               {/* Two Symbol Callouts */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-7 border-t border-[#d9d4cc]">
                 {/* Vine & Leaves */}
                 <div className="group/card relative p-5 rounded-[var(--radius-lg)] bg-white border border-[#d9d4cc]/80 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#812b44] to-[#812b44]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#B65A3C] to-[#B65A3C]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                   <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-7 h-7 rounded-[var(--radius-sm)] bg-[#812b44]/10 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-3.5 h-3.5 text-[#812b44]" />
+                    <div className="w-7 h-7 rounded-[var(--radius-sm)] bg-[#B65A3C]/10 flex items-center justify-center shrink-0">
+                      <Sparkles className="w-3.5 h-3.5 text-[#B65A3C]" />
                     </div>
                     <h3 className="font-serif font-medium text-sm sm:text-base text-[#1c1a16]">
                       Pure and aromatic
@@ -307,10 +307,10 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
 
                 {/* Sprouting Leaf */}
                 <div className="group/card relative p-5 rounded-[var(--radius-lg)] bg-white border border-[#d9d4cc]/80 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#812b44] to-[#812b44]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute top-0 left-0 w-full h-[2px] rounded-t-[var(--radius-lg)] bg-gradient-to-r from-[#B65A3C] to-[#B65A3C]/0 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                   <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-7 h-7 rounded-[var(--radius-sm)] bg-[#812b44]/10 flex items-center justify-center shrink-0">
-                      <Package className="w-3.5 h-3.5 text-[#812b44]" />
+                    <div className="w-7 h-7 rounded-[var(--radius-sm)] bg-[#B65A3C]/10 flex items-center justify-center shrink-0">
+                      <Package className="w-3.5 h-3.5 text-[#B65A3C]" />
                     </div>
                     <h3 className="font-serif font-medium text-sm sm:text-base text-[#1c1a16]">
                       Monarch Flavor Everywhere

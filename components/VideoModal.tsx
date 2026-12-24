@@ -21,7 +21,7 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
         {/* Top Header */}
         <div className="px-6 py-4 flex items-center justify-between border-b border-white/10 text-white">
           <div className="flex items-center gap-2 text-sm font-semibold">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#812b44] animate-ping" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#B65A3C] animate-ping" />
             <span>Monarch Flavor · From Source to Shelf</span>
           </div>
           <button
@@ -53,7 +53,7 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
           </div>
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-full bg-[#812b44] text-white text-xs font-semibold hover:bg-[#5f1c30] shrink-0"
+            className="px-5 py-2 rounded-full bg-[#B65A3C] text-white text-xs font-semibold hover:bg-[#8E432B] shrink-0"
           >
             Close
           </button>

@@ -6,7 +6,6 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
-import Preloader from "@/components/Preloader";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#812b44",
+  themeColor: "#B65A3C",
   viewportFit: "cover",
 };
 
@@ -67,10 +66,9 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png?v=5" />
       </head>
       <body
-        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#812b44] selection:text-white font-sans"
+        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#B65A3C] selection:text-white font-sans"
         suppressHydrationWarning
       >
-        <Preloader />
         <Suspense fallback={null}>
           <ScrollToTop />
           <SmoothScroll />

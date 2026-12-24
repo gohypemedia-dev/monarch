@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#812b44] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#B65A3C] selection:text-white">
       {/* Top Navbar */}
       <Navbar onOpenQuoteModal={handleOpenQuoteModal} />
 

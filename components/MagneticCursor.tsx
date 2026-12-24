@@ -86,21 +86,21 @@ export default function MagneticCursor() {
           isVisible ? "opacity-100" : "opacity-0"
         } ${
           isHovered
-            ? "w-20 h-20 border-2 border-[#812b44]/85 bg-[#812b44]/15 scale-110 shadow-[0_0_32px_rgba(43, 7, 17, 0.35)] backdrop-blur-xs"
+            ? "w-20 h-20 border-2 border-[#B65A3C]/85 bg-[#B65A3C]/15 scale-110 shadow-[0_0_32px_rgba(43, 7, 17, 0.35)] backdrop-blur-xs"
             : isClicked
-            ? "w-12 h-12 border-2 border-[#812b44] bg-[#812b44]/25 scale-90"
-            : "w-14 h-14 border-2 border-[#812b44]/50 bg-[#812b44]/8 shadow-[0_0_18px_rgba(43, 7, 17, 0.18)] backdrop-blur-[2px]"
+            ? "w-12 h-12 border-2 border-[#B65A3C] bg-[#B65A3C]/25 scale-90"
+            : "w-14 h-14 border-2 border-[#B65A3C]/50 bg-[#B65A3C]/8 shadow-[0_0_18px_rgba(43, 7, 17, 0.18)] backdrop-blur-[2px]"
         }`}
         style={{
           transitionProperty: "width, height, background-color, border-color, transform, opacity, box-shadow",
         }}
       />
 
-      {/* Inner Dot - Increased size in Vivid Maroon (#812b44) with luminous halo */}
+      {/* Inner Dot - Increased size in Vivid Maroon (#B65A3C) with luminous halo */}
       <div
         ref={cursorDotRef}
         aria-hidden="true"
-        className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full bg-[#812b44] shadow-[0_0_16px_rgba(43, 7, 17, 0.95)] transition-all duration-150 hidden md:block will-change-transform ${
+        className={`fixed top-0 left-0 z-[9999] pointer-events-none rounded-full bg-[#B65A3C] shadow-[0_0_16px_rgba(43, 7, 17, 0.95)] transition-all duration-150 hidden md:block will-change-transform ${
           isVisible ? "opacity-100" : "opacity-0"
         } ${isHovered ? "w-5 h-5 scale-110 shadow-[0_0_24px_rgba(43, 7, 17, 1)]" : "w-3.5 h-3.5"}`}
       />

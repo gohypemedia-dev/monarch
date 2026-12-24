@@ -26,6 +26,9 @@
 .section {
   padding-block: clamp(56px, 6vw, 96px) 0;
 }
+.tightTop {
+  padding-top: clamp(48px, 5.5vw, 80px);
+}
 .collectionsSection {
   background: var(--bg-cream);
   padding-bottom: clamp(56px, 6vw, 96px);
@@ -43,15 +46,15 @@
 
 .head {
   margin-bottom: clamp(28px, 3vw, 44px);
-  text-align: center;
+  text-align: left;
 }
 /* Type comes from the site's own .section-title / .section-lead (globals.css);
-   these only centre them and keep anchors clear of the sticky navbar. */
+   these align them left and keep anchors clear of the sticky navbar. */
 .title {
   scroll-margin-top: calc(var(--nav-h) + 40px);
 }
 .lead {
-  margin-inline: auto;
+  margin-inline: 0;
 }
 
 .more {
@@ -63,13 +66,16 @@
 .viewAll {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 8px;
   height: 40px;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: var(--radius, 10px);
   background: var(--maroon);
   font-size: 14px;
   font-weight: 500;
+  line-height: 1;
   color: #fff;
   box-shadow: var(--shadow-xs), inset 0 0 0 1px rgba(43, 7, 17, 0.08);
   transition:
@@ -154,9 +160,9 @@
 .flowPortrait .flowMeta {
   margin-top: 4px;
   padding: 6px 20px;
-  border: 1px solid #812b44;
+  border: 1px solid #B65A3C;
   border-radius: var(--radius-sm, 7px);
-  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
+  background: linear-gradient(100deg, #B65A3C 0%, #9A4A30 55%, #B65A3C 100%);
   color: #fdfcfa;
   font-size: 13px;
   font-weight: 500;
@@ -300,9 +306,9 @@
   justify-content: center;
   margin-top: 4px;
   padding: 6px 18px;
-  border: 1px solid #812b44;
+  border: 1px solid #B65A3C;
   border-radius: var(--radius-sm, 7px);
-  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
+  background: linear-gradient(100deg, #B65A3C 0%, #9A4A30 55%, #B65A3C 100%);
   color: #fdfcfa;
   font-size: 13px;
   font-weight: 500;
@@ -637,8 +643,13 @@
 
 /* ---------- Shop by flavour ---------- */
 .flavourRail {
-  --per: 3;
-  --arrow-top: 42%;
+  --per: 4;
+  --arrow-top: 40%;
+}
+@media (max-width: 1023px) {
+  .flavourRail {
+    --per: 3;
+  }
 }
 @media (max-width: 767px) {
   .flavourRail {
@@ -677,9 +688,9 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 0.86;
+  aspect-ratio: 1 / 0.82;
   overflow: hidden;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   border-radius: 14px;
   background:
     radial-gradient(80% 80% at 50% 50%, color-mix(in srgb, var(--tint) 40%, var(--maroon-light)), color-mix(in srgb, var(--deep) 20%, var(--primary-light)));
@@ -688,7 +699,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 78%;
+  width: 76%;
   height: auto;
   transform: translate(-50%, -50%);
   transition: transform 1.2s var(--ease-out);
@@ -698,7 +709,7 @@
 }
 .flavourLabel {
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--ink);
 }
@@ -764,10 +775,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 310px;
-  gap: 14px;
+  min-height: 210px;
+  gap: 10px;
   margin: 0;
-  padding: 40px 26px;
+  padding: 24px 24px;
   border-radius: 14px;
   background: #fff;
   box-shadow: var(--shadow-card);

@@ -387,7 +387,7 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
     heroSpice: "m05",
     accent: "#d98445",
     glow: "#46200d",
-    backdrop: "#6c2238",
+    backdrop: "#9A4A30",
   },
   organic: {
     key: "organic",

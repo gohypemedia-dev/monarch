@@ -4,7 +4,7 @@
   background: #fdfcfa;
   color: #241015;
   overflow: clip;
-  border-top: 1px solid rgba(129, 43, 68, 0.14);
+  border-top: 1px solid rgba(182, 90, 60, 0.14);
   font-family: var(--font-sans);
 }
 
@@ -53,13 +53,13 @@
 .inlineLink {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(129, 43, 68, 0.35);
+  text-decoration-color: rgba(182, 90, 60, 0.35);
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
 }
 
 .inlineLink:hover {
-  color: #812b44;
+  color: #B65A3C;
 }
 
 .fssai {
@@ -97,7 +97,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  color: #812b44;
+  color: #B65A3C;
 }
 
 .value {
@@ -146,7 +146,7 @@
 
 .link:hover,
 .linkButton:hover {
-  color: #812b44;
+  color: #B65A3C;
   transform: translateX(3px);
 }
 
@@ -154,7 +154,7 @@
 .linkButton:focus-visible,
 .inlineLink:focus-visible,
 .legal a:focus-visible {
-  outline: 2px solid #812b44;
+  outline: 2px solid #B65A3C;
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -201,7 +201,7 @@
     radial-gradient(circle at 30% 40%, rgba(240, 164, 58, 0.95) 0 1.6px, rgba(227, 189, 120, 0.5) 2.6px, transparent 4.2px) 0 0 / 0.42em 0.5em,
     radial-gradient(circle at 70% 65%, rgba(227, 189, 120, 0.95) 0 1.2px, rgba(227, 189, 120, 0.35) 2.2px, transparent 3.4px) 0 0 / 0.61em 0.73em,
     radial-gradient(circle at 50% 50%, rgba(255, 236, 190, 1) 0 0.9px, rgba(240, 164, 58, 0.4) 1.8px, transparent 2.8px) 0 0 / 0.29em 0.37em,
-    linear-gradient(180deg, #812b44 0%, #6c2238 62%, #cf9b1f 100%);
+    linear-gradient(180deg, #B65A3C 0%, #9A4A30 62%, #cf9b1f 100%);
   animation: letterSparkle 10s linear infinite;
   animation-delay: calc(var(--i, 0) * -0.83s); /* each letter at a different point */
   -webkit-background-clip: text;
@@ -232,7 +232,7 @@
   height: 28px;
   padding: 0 9px;
   background: #fff;
-  border: 1px solid rgba(129, 43, 68, 0.16);
+  border: 1px solid rgba(182, 90, 60, 0.16);
   border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 500;
@@ -253,7 +253,7 @@
 }
 
 .legal a:hover {
-  color: #812b44;
+  color: #B65A3C;
 }
 
 .bottomBar {
@@ -263,7 +263,7 @@
   align-items: center;
   gap: 12px 24px;
   padding-top: 18px;
-  border-top: 1px solid rgba(129, 43, 68, 0.14);
+  border-top: 1px solid rgba(182, 90, 60, 0.14);
   font-size: 12px;
   color: #75675d;
 }

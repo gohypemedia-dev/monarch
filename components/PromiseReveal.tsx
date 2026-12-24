@@ -229,14 +229,14 @@ export default function PromiseReveal() {
             <li key={point}>
               {index === 0 ? (
                 <>
-                  <FssaiMark height={17} chip />
+                  <FssaiMark height={21} chip />
                   <span>Registered</span>
                 </>
               ) : (
                 <>
-                  {index === 1 && <ClipboardCheck size={16} strokeWidth={1.9} className="shrink-0 text-[#812b44]" aria-hidden="true" />}
-                  {index === 2 && <Leaf size={16} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
-                  {index === 3 && <Recycle size={16} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
+                  {index === 1 && <ClipboardCheck size={20} strokeWidth={1.9} className="shrink-0 text-[#B65A3C]" aria-hidden="true" />}
+                  {index === 2 && <Leaf size={20} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
+                  {index === 3 && <Recycle size={20} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
                   <span>{point}</span>
                 </>
               )}

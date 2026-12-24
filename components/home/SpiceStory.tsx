@@ -184,7 +184,7 @@ export default function SpiceStory() {
         {/* 3 · Photo */}
         <div data-panel className={`${styles.panel} ${styles.photoPanel}`}>
           <div data-photo className={styles.photo}>
-            <Image src="/spices/plates/journey-source.webp" alt="Whole turmeric, chillies, cinnamon, star anise and cardamom laid out at source" fill sizes="(min-width: 1024px) 34vw, (min-width: 640px) 560px, 100vw" className={styles.photoImage} />
+            <Image src="/spices/plates/journey-source-jar.webp?v=2" alt="Sealed Monarch Flavor Organic Red Chilli Powder glass jar surrounded by whole turmeric, chillies, cinnamon, star anise and cardamom" fill unoptimized sizes="(min-width: 1024px) 34vw, (min-width: 640px) 560px, 100vw" className={styles.photoImage} />
           </div>
           <div className={styles.caption}>
             <Letters as="h3" className={styles.captionTitle}>From source to sealed jar</Letters>

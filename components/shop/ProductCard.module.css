@@ -417,8 +417,8 @@
   padding: 0 16px;
   white-space: nowrap;
   font-size: 13px;
-  border: 1px solid #6c2238;
-  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%) !important;
+  border: 1px solid #9A4A30;
+  background: linear-gradient(100deg, #B65A3C 0%, #9A4A30 55%, #B65A3C 100%) !important;
   color: #ffffff !important;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(43, 7, 17, 0.16);

@@ -101,7 +101,7 @@ const FIVE_RANGES: {
     tag: "Chef’s choice",
     img: spiceImg.jar("m05"),
     art: "m05",
-    backdrop: "#6c2238",
+    backdrop: "#9A4A30",
     accent: "#d98445",
     glow: "#46200d",
   },
@@ -155,7 +155,7 @@ const VOICE_META = [
 
 const shortName = (spice: Spice) => spice.name.replace(/ – .*$/, "");
 const tint = (spice: Spice | undefined) =>
-  ({ "--tint": spice?.colors[0] ?? "#e3bd78", "--deep": spice?.colors[1] ?? "#812b44" }) as CSSProperties;
+  ({ "--tint": spice?.colors[0] ?? "#e3bd78", "--deep": spice?.colors[1] ?? "#B65A3C" }) as CSSProperties;
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Section heading in the site's own style (globals.css .section-title / .section-lead). */
@@ -168,7 +168,7 @@ function Heading({ id, children, lead }: { id: string; children: ReactNode; lead
   );
 }
 
-function ViewAll({ href, children = "View all spices" }: { href: string; children?: ReactNode }) {
+function ViewAll({ href, children = "View all Spices" }: { href: string; children?: ReactNode }) {
   return (
     <div className={styles.more} data-reveal>
       <Link href={href} className={styles.viewAll}>
@@ -431,7 +431,7 @@ function ShopByCategory() {
   const paused = hovered || !inView;
 
   return (
-    <section className={`${styles.section} ${styles.endPad}`} aria-labelledby="ed-shop">
+    <section className={`${styles.section} ${styles.tightTop} ${styles.endPad}`} aria-labelledby="ed-shop">
       <div className={styles.container}>
         <Heading id="ed-shop">Shop By <em>Category</em></Heading>
       </div>

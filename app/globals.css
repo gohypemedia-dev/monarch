@@ -2,12 +2,12 @@
 
 :root {
   
-  --primary: #812b44;
-  --primary-hover: #5f1c30;
+  --primary: #B65A3C;
+  --primary-hover: #8E432B;
   --primary-light: #f6ede4;
-  --maroon: #812b44;
-  --maroon-dark: #5f1c30;
-  --maroon-hover: #5f1c30;
+  --maroon: #B65A3C;
+  --maroon-dark: #8E432B;
+  --maroon-hover: #8E432B;
   --maroon-light: #faf4ec;
   /* Palette: off-white surfaces, maroon red as the only accent. */
   /* Intro palette: deep burgundy with gold and cream. Gold is the accent:
@@ -40,12 +40,12 @@
 section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 @theme {
-  --color-primary: #812b44;
-  --color-primary-dark: #5f1c30;
+  --color-primary: #B65A3C;
+  --color-primary-dark: #8E432B;
   --color-primary-light: #f6ede4;
-  --color-maroon: #812b44;
-  --color-maroon-dark: #5f1c30;
-  --color-maroon-hover: #5f1c30;
+  --color-maroon: #B65A3C;
+  --color-maroon-dark: #8E432B;
+  --color-maroon-hover: #8E432B;
   --color-maroon-light: #faf4ec;
   --color-gold: #e3bd78;
   --color-gold-dark: #9c6d26;
@@ -55,8 +55,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
   --color-primary-foreground: #ffffff;
   --color-foreground: #1f1a16;
   --color-background: #fdfcfa;
-  --color-ring: #812b44;
-  --color-burgundy: #812b44;
+  --color-ring: #B65A3C;
+  --color-burgundy: #B65A3C;
 }
 
 /* "static" makes Tailwind always output these variables, because the CSS
@@ -316,7 +316,7 @@ h1, h2, h3, h4 {
 }
 
 .luxury-gradient-text {
-  background: linear-gradient(135deg, #5f1c30 0%, #812b44 50%, #812b44 100%);
+  background: linear-gradient(135deg, #8E432B 0%, #B65A3C 50%, #B65A3C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -339,21 +339,21 @@ h1, h2, h3, h4 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #812b44;
+  background: #B65A3C;
   border: 2px solid #fdfcfa;
   border-radius: 9999px;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5f1c30;
+  background: #8E432B;
   background-clip: padding-box;
 }
 
 /* Firefox uses the standard properties instead. */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: #812b44 #fdfcfa;
+    scrollbar-color: #B65A3C #fdfcfa;
   }
 }
 
@@ -391,7 +391,7 @@ h1, h2, h3, h4 {
 .section-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: 0.02em;
@@ -487,7 +487,7 @@ h1, h2, h3, h4 {
   background: var(--bg-cream);
   box-shadow: -24px 0 60px rgb(38 10 10 / 18%);
 }
-.cart-drawer :is(a, button):focus-visible { outline: 2px solid #812b44; outline-offset: 3px; }
+.cart-drawer :is(a, button):focus-visible { outline: 2px solid #B65A3C; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .cart-drawer, .cart-drawer::backdrop { transition: none; }
 }
