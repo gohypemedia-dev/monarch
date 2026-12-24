@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
-import { Banknote, CreditCard, Landmark, Smartphone, type LucideIcon } from "lucide-react";
+import { Banknote, Landmark } from "lucide-react";
 import Link from "next/link";
 import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, categoryHref } from "@/data/spices";
 import { PAY_METHODS } from "@/data/shop";
@@ -51,13 +51,54 @@ const COLUMNS = [
   },
 ];
 
-const PAY_ICONS: Record<"upi" | "card" | "netbanking" | "cod", LucideIcon> = {
-  upi: Smartphone,
-  card: CreditCard,
-  netbanking: Landmark,
-  cod: Banknote,
-};
-const PAYMENTS = (["upi", "card", "netbanking", "cod"] as const).map(key => ({ label: PAY_METHODS[key].label, Icon: PAY_ICONS[key] }));
+function UpiBadgeIcon() {
+  return (
+    <svg width="36" height="14" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+      <text x="2" y="18" fill="#5F5F5F" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="16" fontStyle="italic" letterSpacing="-0.5">UPI</text>
+      <path d="M40 5L47 12L40 19L43 12L40 5Z" fill="#097939" />
+      <path d="M46 5L53 12L46 19L49 12L46 5Z" fill="#ED752E" />
+    </svg>
+  );
+}
+
+function VisaBadgeIcon() {
+  return (
+    <svg width="34" height="14" viewBox="0 0 56 20" fill="none" aria-hidden="true">
+      <text x="3" y="16" fill="#1A1F71" fontFamily="Arial, sans-serif" fontWeight="900" fontSize="16" fontStyle="italic" letterSpacing="0.5">VISA</text>
+      <path d="M2 4H10L7 8L2 4Z" fill="#F7B600" />
+    </svg>
+  );
+}
+
+function MastercardBadgeIcon() {
+  return (
+    <svg width="26" height="16" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+      <circle cx="13" cy="11" r="8.5" fill="#EB001B" />
+      <circle cx="23" cy="11" r="8.5" fill="#F79E1B" />
+      <path d="M18 4.35a8.5 8.5 0 0 1 0 13.3 8.5 8.5 0 0 1 0-13.3Z" fill="#FF5F00" />
+    </svg>
+  );
+}
+
+function RupayBadgeIcon() {
+  return (
+    <svg width="46" height="14" viewBox="0 0 74 22" fill="none" aria-hidden="true">
+      <text x="1" y="16" fill="#1B3F8B" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="14" fontStyle="italic">Ru</text>
+      <text x="20" y="16" fill="#F37021" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="14" fontStyle="italic">Pay</text>
+      <path d="M52 5L58 11L52 17L54.5 11L52 5Z" fill="#097939" />
+      <path d="M57 5L63 11L57 17L59.5 11L57 5Z" fill="#F37021" />
+    </svg>
+  );
+}
+
+const PAYMENT_BADGES: { key: string; label: string; ariaLabel: string; icon: React.ReactNode }[] = [
+  { key: "upi", label: "", ariaLabel: "UPI", icon: <UpiBadgeIcon /> },
+  { key: "visa", label: "", ariaLabel: "Visa", icon: <VisaBadgeIcon /> },
+  { key: "mastercard", label: "", ariaLabel: "Mastercard", icon: <MastercardBadgeIcon /> },
+  { key: "rupay", label: "", ariaLabel: "RuPay", icon: <RupayBadgeIcon /> },
+  { key: "netbanking", label: PAY_METHODS.netbanking.label, ariaLabel: PAY_METHODS.netbanking.label, icon: <Landmark size={14} strokeWidth={1.9} className="text-[#1B3F8B]" aria-hidden="true" /> },
+  { key: "cod", label: PAY_METHODS.cod.label, ariaLabel: PAY_METHODS.cod.label, icon: <Banknote size={14} strokeWidth={1.9} className="text-[#2c6127]" aria-hidden="true" /> },
+];
 
 export default function Footer(_props: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
@@ -171,9 +212,9 @@ export default function Footer(_props: FooterProps) {
         <div className={styles.bottomBar}>
           <span>&copy; 2026 {BRAND.legalName}. All rights reserved.</span>
           <ul className={styles.pay} aria-label="Ways to pay">
-            {PAYMENTS.map(({ label, Icon }) => (
-              <li key={label}>
-                <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+            {PAYMENT_BADGES.map(({ key, label, ariaLabel, icon }) => (
+              <li key={key} aria-label={ariaLabel} title={ariaLabel}>
+                {icon}
                 {label}
               </li>
             ))}

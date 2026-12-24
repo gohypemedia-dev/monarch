@@ -27,39 +27,8 @@
   padding-block: clamp(56px, 6vw, 96px) 0;
 }
 .collectionsSection {
-  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
+  background: var(--bg-cream);
   padding-bottom: clamp(56px, 6vw, 96px);
-  color: #fdfcfa;
-}
-.collectionsSection .title {
-  color: #fdfcfa;
-}
-.collectionsSection .title em {
-  color: var(--gold);
-}
-.collectionsSection .lead {
-  color: rgba(253, 252, 250, 0.8);
-}
-.collectionsSection .flowArrow {
-  background: #fdfcfa;
-  color: #812b44;
-}
-.collectionsSection .flowArrow:hover,
-.collectionsSection .flowArrow:focus-visible {
-  background: var(--gold);
-  color: #24060e;
-}
-.collectionsSection .dot {
-  background: rgba(253, 252, 250, 0.25);
-}
-.collectionsSection .dot:hover {
-  background: rgba(253, 252, 250, 0.45);
-}
-.collectionsSection .dot[aria-current="true"] {
-  background: rgba(253, 252, 250, 0.28);
-}
-.collectionsSection .dot[aria-current="true"]::after {
-  background: var(--gold);
 }
 .endPad {
   padding-bottom: clamp(64px, 7vw, 110px);

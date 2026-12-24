@@ -184,7 +184,7 @@ export default function PromiseReveal() {
     <section ref={sectionRef} className={styles.section} aria-labelledby="promise-heading">
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.inner}>
-          <h2 id="promise-heading" className="section-title">The promise</h2>
+          <h2 id="promise-heading" className={`section-title ${styles.heading}`}>The promise</h2>
 
           <p className={styles.copy}>
             {TOKENS.map((token, idx) => {

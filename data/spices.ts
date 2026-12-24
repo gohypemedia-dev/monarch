@@ -92,6 +92,31 @@ export const SPICES: Spice[] = [
   S("m13", "carom-seeds", "Carom seeds", "अजवाइन", "ajwain", "Heritage", "Whole", 520, ["#c4966a", "#452e17"], "Sharp, thyme-like seeds. A classic in parathas, snacks and digestive blends."),
   S("m14", "fennel-seeds", "Fennel seeds", "सौंफ", "saunf", "Heritage", "Whole", 560, ["#a8d868", "#33561a"], "Sweet, cooling and aromatic. Used in curries, pickles and as an after-meal freshener."),
   S("m15", "coriander-seeds", "Coriander seeds", "साबुत धनिया", "sabut dhania", "Heritage", "Whole", 280, ["#d8c080", "#54421c"], "Whole coriander with a bright, floral-citrus note. Ideal for dry roasting and grinding."),
+  S("m16", "black-salt-powder", "Black salt powder", "काला नमक", "kala namak", "Heritage", "Powder", 420, ["#b5869a", "#4a2431"], "Tangy, mineral-rich black salt finely milled for chaats, fruits, raitas and cooling drinks."),
+  S("m17", "black-cardamom-powder", "Black cardamom powder", "काली इलायची", "kaali elaichi", "Heritage", "Powder", 2800, ["#8c6d53", "#362316"], "Smoky, camphor-warm black cardamom powder for rich biryanis, curries and slow-cooked gravies."),
+  S("m18", "cinnamon-powder", "Cinnamon powder", "दालचीनी पाउडर", "dalchini powder", "Heritage", "Powder", 920, ["#da9560", "#52280f"], "Sweet, woody cinnamon finely ground for baking, chai, desserts and aromatic masalas."),
+  S("m19", "amchur-powder", "Amchur – dry mango powder", "अमचूर", "amchur", "Heritage", "Powder", 540, ["#dedb72", "#4e5016"], "Bright, tangy sun-dried green mango powder for chaats, stuffed parathas and curries."),
+  S("m20", "red-chilli-whole", "Red chilli – whole", "साबुत लाल मिर्च", "sabut lal mirch", "Heritage", "Whole", 480, ["#ff5233", "#6a0a08"], "Sun-dried whole red chillies for crisp oil tempering, chutneys and slow-simmered gravies."),
+  S("m21", "cinnamon-sticks", "Cinnamon – dalchini sticks", "दालचीनी", "dalchini", "Heritage", "Whole", 860, ["#da9560", "#52280f"], "Fragrant whole cinnamon bark rolls with sweet warmth for pulao, curries and spiced teas."),
+  S("m22", "green-cardamom", "Green cardamom – elaichi", "इलायची", "elaichi", "Heritage", "Whole", 3600, ["#98da72", "#22561f"], "Plump, aromatic green cardamom pods with sweet floral notes for chai, sweets and biryani."),
+  S("m23", "clove", "Clove – laung", "लौंग", "laung", "Heritage", "Whole", 2100, ["#a8654a", "#2e140c"], "Whole hand-sorted cloves with intense, warm clove-oil aroma for tempering and garam masala."),
+  S("m24", "bay-leaf", "Bay leaf – tej patta", "तेज पत्ता", "tej patta", "Heritage", "Whole", 440, ["#98b473", "#364b21"], "Crisp, aromatic Indian bay leaves that infuse stocks, biryanis and curries with herbal depth."),
+  S("m25", "kasuri-methi", "Kasuri methi", "कसूरी मेथी", "kasuri methi", "Heritage", "Whole", 680, ["#8db368", "#2d4c1c"], "Sun-dried fenugreek leaves with an unmistakable savoury, nutty finish for curries and dals."),
+  S("m26", "garam-masala-whole", "Garam masala – whole", "साबुत गरम मसाला", "sabut garam masala", "Heritage", "Blend", 950, ["#d98445", "#46200d"], "Balanced whole-spice blend of cinnamon, cardamom, cloves, peppercorns and bay leaf."),
+  S("m27", "yellow-mustard-seeds", "Yellow mustard seeds", "पीली सरसों", "peeli sarson", "Heritage", "Whole", 320, ["#f0c75e", "#705310"], "Mild, nutty yellow mustard seeds ideal for Bengali curries, pickles and light tempering."),
+  // Blended Range — Signature Spice Blends
+  S("b01", "magic-masala", "Magic masala – chatpata masala", "मैजिक मसाला", "magic masala", "Heritage", "Blend", 780, ["#ff7b3a", "#7a2308"], "Zesty, chatpata all-purpose masala blend that lifts everyday sabzis, noodles, fries and snacks."),
+  S("b02", "omelette-masala", "Omelette masala", "ऑमलेट मसाला", "omelette masala", "Heritage", "Blend", 740, ["#e69d38", "#6d420c"], "Aromatic peppery-savoury blend crafted for fluffy omelettes, bhurji, and egg toast."),
+  S("b03", "spicy-pakoda-masala", "Spicy pakoda masala", "पकोड़ा मसाला", "pakoda masala", "Heritage", "Blend", 720, ["#e85c2a", "#6e1c08"], "Crisp, bold spice mix with ajwain, chilli and tangy notes for golden pakodas and fritters."),
+  S("b04", "nimbu-paani-masala", "Nimbu paani masala", "नींबू पानी मसाला", "nimbu paani masala", "Heritage", "Blend", 640, ["#d4b23f", "#66520e"], "Refreshing black-salt, roasted cumin and citrus-friendly spice blend for shikanji and coolers."),
+  S("b05", "peri-peri-masala", "Peri peri masala", "पेरी पेरी मसाला", "peri peri masala", "Heritage", "Blend", 860, ["#e63928", "#6b0d08"], "Fiery, tangy chilli-garlic seasoning for fries, grilled corn, wraps and roasted veggies."),
+  S("b06", "biryani-masala", "Biryani masala", "बिरयानी मसाला", "biryani masala", "Heritage", "Blend", 980, ["#d97834", "#5c2708"], "Royal whole-spice biryani blend with cardamom, mace, nutmeg and cloves for fragrant layered rice."),
+  S("b07", "kitchen-king-masala", "Kitchen king masala", "किचन किंग मसाला", "kitchen king masala", "Heritage", "Blend", 820, ["#e09a38", "#6b420a"], "Versatile everyday curry blend that brings balanced warmth and richness to paneer and vegetable gravies."),
+  S("b08", "sabzi-masala", "Sabzi masala", "सब्जी मसाला", "sabzi masala", "Heritage", "Blend", 760, ["#8f9e42", "#424a12"], "Homestyle dry-spice blend tailored for everyday seasonal vegetables, bhindi and aloo-gobhi."),
+  S("b09", "chole-masala", "Chole masala", "छोले मसाला", "chole masala", "Heritage", "Blend", 840, ["#8c4d2b", "#3d1b0a"], "Tangy, dark-roasted spice blend with anardana and amchur for authentic Punjabi chole."),
+  S("b10", "rajma-masala", "Rajma masala", "राजमा मसाला", "rajma masala", "Heritage", "Blend", 820, ["#b33622", "#4f1208"], "Warm, comforting tomato-friendly spice blend crafted for slow-simmered North Indian rajma."),
+  S("b11", "pau-bhaji-masala", "Pau bhaji masala", "पाव भाजी मसाला", "pau bhaji masala", "Heritage", "Blend", 860, ["#d94e26", "#5e1808"], "Rich, buttery street-style spice blend for vibrant Mumbai pau bhaji and tawa pulao."),
+  S("b12", "chai-masala", "Chai masala", "चाय मसाला", "chai masala", "Heritage", "Blend", 1120, ["#c97332", "#522508"], "Warming ginger, cardamom, cinnamon and clove blend for a fragrant cup of masala chai."),
   S("w01", "organic-turmeric", "Organic turmeric", "हल्दी", "haldi", "Organic", "Powder", 520, ["#ffd23a", "#8a4a00"], "Organic turmeric with a vivid golden-yellow colour and a clean, earthy aroma."),
   S("w02", "organic-cumin", "Organic cumin", "जीरा", "jeera", "Organic", "Whole", 780, ["#cdb07c", "#463419"], "Organic whole cumin seeds, warm and nutty, for tempering and grinding."),
   S("w03", "organic-black-pepper", "Organic black pepper", "काली मिर्च", "kali mirch", "Organic", "Whole", 1400, ["#9a9aa8", "#15151b"], "Organic peppercorns with a bold bite and a deep, woody aroma."),
@@ -100,6 +125,10 @@ export const SPICES: Spice[] = [
   S("w06", "organic-green-cardamom", "Organic green cardamom", "इलायची", "elaichi", "Organic", "Whole", 4200, ["#98da72", "#22561f"], "Fragrant organic green cardamom pods, sweet and floral, for chai, sweets and biryani."),
   S("w07", "organic-cinnamon", "Organic cinnamon – dalchini sticks", "दालचीनी", "dalchini", "Organic", "Whole", 960, ["#da9560", "#52280f"], "Organic cinnamon sticks with a sweet, woody warmth for sweet and savoury cooking."),
   S("w08", "organic-clove", "Organic clove", "लौंग", "laung", "Organic", "Whole", 2400, ["#a8654a", "#2e140c"], "Organic whole cloves, intensely aromatic with a warm, numbing sweetness."),
+  S("w09", "organic-coriander-powder", "Organic coriander powder", "धनिया", "organic dhania", "Organic", "Powder", 420, ["#d4d45e", "#4a5316"], "Organic coriander powder with bright citrusy-sweet aroma for everyday curries and dals."),
+  S("w10", "organic-red-chilli-whole", "Organic red chilli – whole", "साबुत लाल मिर्च", "organic sabut lal mirch", "Organic", "Whole", 640, ["#ff5a36", "#700c08"], "Sun-dried organic whole red chillies for crisp oil tempering and slow-simmered gravies."),
+  S("w11", "organic-coriander-seeds", "Organic coriander seeds", "साबुत धनिया", "organic sabut dhania", "Organic", "Whole", 390, ["#d8c080", "#54421c"], "Organic whole coriander seeds with a floral, citrusy note for dry roasting and grinding."),
+  S("w12", "organic-garam-masala", "Organic garam masala", "गरम मसाला", "organic garam masala", "Organic", "Blend", 1150, ["#d98445", "#46200d"], "Organic finishing blend of warm whole spices, milled fresh for rich aroma."),
   // Capsule Range — Indian Tangy & Digestive & Spicy & Continental
   S(
     "c01",
@@ -180,6 +209,43 @@ const SPRINKLER_JAR_FALLBACK: Record<string, string> = {
   s08: "m13",
 };
 
+/** Regal Heritage 100 g box mockups generated from public/Regal Heritage Box 100g mockup. */
+const RH_BOX_IDS = new Set([
+  "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10",
+  "m12", "m13", "m14", "m15", "m16", "m17", "m18", "m19", "m20", "m21",
+  "m22", "m23", "m24", "m25", "m26", "m27",
+]);
+
+const NEW_RH_FALLBACK: Record<string, string> = {
+  m16: "m08",
+  m17: "m05",
+  m18: "w07",
+  m19: "w05",
+  m20: "m02",
+  m21: "w07",
+  m22: "w06",
+  m23: "w08",
+  m24: "m14",
+  m25: "m12",
+  m26: "m05",
+  m27: "m07",
+};
+
+const ORG_BOX_IDS = new Set([
+  "w01", "w02", "w03", "w04", "w05", "w08", "w09", "w10", "w11", "w12",
+]);
+
+const NEW_ORG_FALLBACK: Record<string, string> = {
+  w09: "m03",
+  w10: "m02",
+  w11: "m15",
+  w12: "m05",
+};
+
+const BLENDED_BOX_IDS = new Set([
+  "b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10", "b11", "b12",
+]);
+
 /** Video frames & transparent cutouts for the Capsule range. */
 const capsuleImg = (id: string) => {
   if (id === "c02") return "/spices/capsule/capsule-vault.webp?v=4";
@@ -191,36 +257,57 @@ export const spiceImg = {
   jar: (id: string) => {
     if (id.startsWith("c")) return capsuleImg(id);
     if (id.startsWith("s")) return `/spices/jar/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}.webp`;
+    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
+    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
     return ver(`/spices/jar/${id}.webp`);
   },
   /** Spout refill pouch (the hero/product pouch). */
   pouch: (id: string, size: PackSize = "200g") => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp?v=4";
     if (id.startsWith("s")) return `/spices/spout3/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
+    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
+    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
     return ver(`/spices/spout3/${id}_${size}.webp`);
   },
   /** Flat stand-up pouch, used for bulk / 1 kg imagery. */
   flatPouch: (id: string, size: PackSize = "1kg") => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp?v=4";
     if (id.startsWith("s")) return `/spices/pouch/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
+    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
+    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
     return ver(`/spices/pouch/${id}_${size}.webp`);
   },
   box: (id: string, size: PackSize = "200g") => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp?v=4";
     if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
+    if (RH_BOX_IDS.has(id)) return `/spices/box/rh_${id}.webp`;
+    if (ORG_BOX_IDS.has(id)) return `/spices/box/org_${id}.webp`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
     return ver(`/spices/box/${id}_${size}.webp`);
   },
   /** The box shown for a spice in general (product cards, gallery, details). */
   boxShowcase: (id: string) => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp?v=4";
     if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_200g.webp`;
+    if (RH_BOX_IDS.has(id)) return `/spices/box/rh_${id}.webp`;
+    if (ORG_BOX_IDS.has(id)) return `/spices/box/org_${id}.webp`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
     return ver(`/spices/box/${id}_${NEW_BOX_SIZE[id] ?? "200g"}.webp`);
   },
   /** Back-of-box photo, for spices that have one (shown in the product gallery). */
   boxBack: (id: string): string | undefined => BOX_BACK[id],
   plate: (name: ProcessPlate) => `/spices/plates/${name}.webp`,
   ingredient: (id: string, side: "left" | "right") => {
-    const safeId = id.startsWith("c") ? "m05" : id.startsWith("s") ? (SPRINKLER_JAR_FALLBACK[id] ?? "m02") : id;
+    const safeId = id.startsWith("c")
+      ? "m05"
+      : id.startsWith("s")
+        ? (SPRINKLER_JAR_FALLBACK[id] ?? "m02")
+        : BLENDED_BOX_IDS.has(id)
+          ? "m05"
+          : (NEW_RH_FALLBACK[id] ?? NEW_ORG_FALLBACK[id] ?? id);
     return `/spices/ingredients/${safeId}_${side}.webp`;
   },
 };

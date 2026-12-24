@@ -99,6 +99,8 @@ export default function ShopCatalog() {
       spice =>
         (line === "all" || (line === "Blended" ? spice.type === "Blend" : spice.line === line)) &&
         (type === "all" || spice.type === type) &&
+        !(line === "Heritage" && spice.id.startsWith("b")) &&
+        !(line === "Heritage" && packKind === "box" && spice.id === "m11") &&
         (!packKind || line === "Capsule" || spice.line !== "Capsule") &&
         (!term || `${spice.name} ${spice.hi} ${spice.hiLatin}`.toLowerCase().includes(term)),
     );

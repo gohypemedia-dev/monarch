@@ -124,7 +124,7 @@ export default function Navbar(_props: NavbarProps) {
   const isActive = (href: string) => (href.startsWith("/#") ? false : pathname === href || pathname.startsWith(`${href}/`));
   const spicesActive = pathname.startsWith("/shop") || SPICE_LINKS.some(link => pathname === link.href);
   const linkClass = (active: boolean) =>
-    `relative py-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 ${
+    `relative py-2 text-[14px] font-medium uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 ${
       overHero
         ? `after:bg-[#fdfcfa] ${active ? "text-white after:scale-x-100" : "text-[#fdfcfa]/90 hover:text-white after:scale-x-0 hover:after:scale-x-100"}`
         : `after:bg-[#812b44] ${active ? "text-[#812b44] after:scale-x-100" : "text-[#812b44]/85 hover:text-[#812b44] after:scale-x-0 hover:after:scale-x-100"}`
