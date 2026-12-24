@@ -97,10 +97,11 @@ export default function ShopCatalog() {
     const term = query.trim().toLowerCase();
     const list = SPICES.filter(
       spice =>
-        (line === "all" || (line === "Blended" ? spice.type === "Blend" : spice.line === line)) &&
+        (line === "all" || (line === "Blended" ? spice.id.startsWith("b") : spice.line === line)) &&
         (type === "all" || spice.type === type) &&
         !(line === "Heritage" && spice.id.startsWith("b")) &&
-        !(line === "Heritage" && packKind === "box" && spice.id === "m11") &&
+        !(line === "Heritage" && spice.id === "m11") &&
+        !(line === "Organic" && (spice.id === "w06" || spice.id === "w07")) &&
         (!packKind || line === "Capsule" || spice.line !== "Capsule") &&
         (!term || `${spice.name} ${spice.hi} ${spice.hiLatin}`.toLowerCase().includes(term)),
     );

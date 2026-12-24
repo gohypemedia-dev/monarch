@@ -257,9 +257,11 @@ export const spiceImg = {
   jar: (id: string) => {
     if (id.startsWith("c")) return capsuleImg(id);
     if (id.startsWith("s")) return `/spices/jar/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}.webp`;
+    if (RH_BOX_IDS.has(id)) return `/spices/jar/rh_jar_${id}.webp`;
+    if (ORG_BOX_IDS.has(id)) return `/spices/jar/org_jar_${id}.webp`;
     if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
     if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
-    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/jar/bl_jar_${id}.webp`;
     return ver(`/spices/jar/${id}.webp`);
   },
   /** Spout refill pouch (the hero/product pouch). */
@@ -417,7 +419,8 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
 
 export const CATEGORY_ORDER: SpiceCategoryKey[] = ["capsule", "ground", "whole", "blends", "organic", "sprinkler"];
 export const categoryHref = (key: SpiceCategoryKey) => `/shop?category=${key}`;
-export const spicesInCategory = (key: SpiceCategoryKey) => SPICES.filter((s) => s.category === key);
+export const spicesInCategory = (key: SpiceCategoryKey) =>
+  SPICES.filter((s) => s.category === key && (key !== "organic" || (s.id !== "w06" && s.id !== "w07")));
 
 /* ---------------- Packaging formats ---------------- */
 
