@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import StoreShell from "@/components/shop/StoreShell";
 import ShopCatalog from "@/components/shop/ShopCatalog";
 import { BRAND } from "@/data/spices";
@@ -11,7 +12,9 @@ export const metadata: Metadata = {
 export default function ShopPage() {
   return (
     <StoreShell>
-      <ShopCatalog />
+      <Suspense fallback={null}>
+        <ShopCatalog />
+      </Suspense>
     </StoreShell>
   );
 }

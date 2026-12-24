@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "./ProductCard";
 import { useCart } from "../cart/CartProvider";
@@ -43,6 +44,7 @@ function Chips<T extends string>({ label, value, options, onChange }: { label: s
 }
 
 export default function ShopCatalog() {
+  const searchParams = useSearchParams();
   const { role, money } = useCart();
   const buyer = ROLES[role];
   const [line, setLine] = useState<Collection>("all");
@@ -52,24 +54,37 @@ export default function ShopCatalog() {
   const [query, setQuery] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  // Deep links: /shop?category=organic, ?type=Whole, ?pack=jar
+  // Sync deep links (/shop?category=organic, ?type=Whole, ?pack=jar) on mount and navigation.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const category = params.get("category");
-    const q = params.get("q");
-    if (q) setQuery(q);
-    if (category === "organic") setLine("Organic");
-    if (category === "capsule") setLine("Capsule");
-    if (category === "sprinkler") setLine("Sprinkler");
-    if (category === "regal-heritage" || category === "heritage") setLine("Heritage");
-    if (category === "ground") { setLine("Heritage"); setType("Powder"); }
-    if (category === "whole") { setLine("Heritage"); setType("Whole"); }
-    if (category === "blends") setLine("Blended");
-    const typeParam = params.get("type");
-    if (typeParam === "Powder" || typeParam === "Whole" || typeParam === "Blend" || typeParam === "Capsule" || typeParam === "Sprinkler") setType(typeParam);
-    const packParam = params.get("pack");
-    if (packParam === "jar" || packParam === "pouch" || packParam === "box" || packParam === "bulk") setPack(packParam);
-  }, []);
+    const category = searchParams.get("category");
+    const q = searchParams.get("q") ?? "";
+    const typeParam = searchParams.get("type");
+    const packParam = searchParams.get("pack");
+
+    let nextLine: Collection = "all";
+    let nextType: Type = "all";
+    let nextPack: "all" | PackKind = "all";
+
+    if (category === "organic") nextLine = "Organic";
+    else if (category === "capsule") nextLine = "Capsule";
+    else if (category === "sprinkler") nextLine = "Sprinkler";
+    else if (category === "regal-heritage" || category === "heritage") nextLine = "Heritage";
+    else if (category === "ground") { nextLine = "Heritage"; nextType = "Powder"; }
+    else if (category === "whole") { nextLine = "Heritage"; nextType = "Whole"; }
+    else if (category === "blends" || category === "blended") nextLine = "Blended";
+
+    if (typeParam === "Powder" || typeParam === "Whole" || typeParam === "Blend" || typeParam === "Capsule" || typeParam === "Sprinkler") {
+      nextType = typeParam;
+    }
+    if (packParam === "jar" || packParam === "pouch" || packParam === "box" || packParam === "bulk") {
+      nextPack = packParam;
+    }
+
+    setQuery(q);
+    setLine(nextLine);
+    setType(nextType);
+    setPack(nextPack);
+  }, [searchParams]);
 
   // Pack groups differ per buyer type; reset a choice that no longer exists.
   const packKinds = Object.keys(PACK_GROUP_LABEL[role]) as PackKind[];
@@ -84,6 +99,7 @@ export default function ShopCatalog() {
       spice =>
         (line === "all" || (line === "Blended" ? spice.type === "Blend" : spice.line === line)) &&
         (type === "all" || spice.type === type) &&
+        (!packKind || line === "Capsule" || spice.line !== "Capsule") &&
         (!term || `${spice.name} ${spice.hi} ${spice.hiLatin}`.toLowerCase().includes(term)),
     );
     const price = (id: string) => {
@@ -254,7 +270,14 @@ export default function ShopCatalog() {
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 min-[85rem]:grid-cols-4 gap-2.5 sm:gap-4 xl:gap-5">
-                {visible.map(spice => <ProductCard key={spice.id} spiceId={spice.id} packKind={packKind ?? DEFAULT_PACK_KIND[spice.id]} />)}
+                {visible.map(spice => (
+                  <ProductCard
+                    key={spice.id}
+                    spiceId={spice.id}
+                    packKind={packKind ?? DEFAULT_PACK_KIND[spice.id]}
+                    lockedFormat={packKind === "jar" || packKind === "pouch" || packKind === "box" ? packKind : undefined}
+                  />
+                ))}
               </div>
             )}
 

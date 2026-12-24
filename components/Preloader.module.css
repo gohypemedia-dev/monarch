@@ -4,7 +4,7 @@
    JavaScript never runs, the failsafe animation hides everything. */
 .preloader {
   --burgundy: #812b44;
-  --cream: #f5ede2;
+  --cream: #fdfcfa;
   --gold: #e3bd78;
   position: fixed;
   inset: 0;
@@ -26,8 +26,8 @@
   height: 70vh;
   transform: translate(-50%, 120%);
   border-radius: 999px 999px 0 0;
-  box-shadow: 0 0 0 200vmax var(--gold);
-  outline: 1px solid rgba(129, 43, 68, 0.28);
+  box-shadow: 0 0 0 200vmax var(--cream);
+  outline: 1px solid rgba(129, 43, 68, 0.22);
   outline-offset: 14px;
   will-change: width, height, transform;
 }
@@ -158,8 +158,8 @@
   text-transform: none;
   white-space: nowrap;
   color: var(--burgundy);
-  /* A gold halo cuts the script out of the letters it crosses. */
-  text-shadow: 0 0 2px var(--gold), 0 0 6px var(--gold), 0 0 14px var(--gold), 0 4px 16px rgba(129, 43, 68, 0.22);
+  /* An off-white halo cuts the script out of the letters it crosses. */
+  text-shadow: 0 0 2px var(--cream), 0 0 6px var(--cream), 0 0 14px var(--cream), 0 4px 16px rgba(129, 43, 68, 0.18);
   clip-path: inset(0 100% 0 0);
 }
 

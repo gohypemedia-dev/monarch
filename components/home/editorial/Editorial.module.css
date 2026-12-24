@@ -264,7 +264,9 @@
   left: 50%;
   top: 5%;
   width: auto;
+  max-width: 88%;
   height: 82%;
+  object-fit: contain;
   transform: translateX(-50%);
   filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.45));
   z-index: 1;

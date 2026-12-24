@@ -104,8 +104,11 @@
   padding: 0 4%;
 }
 .media:not([data-full="true"]) .img {
+  width: auto;
+  height: auto;
   max-width: 92%;
   max-height: 100%;
+  object-fit: contain;
   object-position: center;
 }
 .media[data-full="true"] {

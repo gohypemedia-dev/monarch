@@ -37,6 +37,8 @@ type Props = {
   packImageId?: string;
   /** Show and add a particular pack family (e.g. from a "Shop by pack" filter). */
   packKind?: PackKind;
+  /** Restrict the card's pack picker to one format when a pack filter is active. */
+  lockedFormat?: PackFormat;
 };
 
 /**
@@ -45,7 +47,7 @@ type Props = {
  * role; "Add" puts the shown pack in the cart and turns into a stepper bound
  * to that cart line.
  */
-export default function ProductCard({ spiceId, id, packImageId, packKind }: Props) {
+export default function ProductCard({ spiceId, id, packImageId, packKind, lockedFormat }: Props) {
   const cart = useCart();
   const favourites = useFavourites();
   const [choice, setChoice] = useState<string | null>(null);
@@ -54,6 +56,11 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
   const wrapRef = useRef<HTMLDivElement>(null);
   const chipRef = useRef<HTMLButtonElement>(null);
   const popId = useId();
+
+  useEffect(() => {
+    setChoice(null);
+    setOpen(false);
+  }, [packKind, lockedFormat]);
 
   // Close the pack picker on an outside press or Escape.
   useEffect(() => {
@@ -150,7 +157,7 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
       <div className={styles.tile}>
         <Link href={href} className={styles.stage} aria-label={`${spice.name}, view details`}>
           <span aria-hidden="true" className={styles.floor} data-fmt={fmt} />
-          <span className={styles.media} data-fmt={fmt} data-full={spice.id === "c09" || spice.id === "c10" ? "true" : undefined}>
+          <span className={styles.media} data-fmt={fmt}>
             <Image
               key={pack.img}
               id={packImageId}
@@ -210,26 +217,29 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
                 </button>
                 {open && (
                   <div id={popId} className={styles.pop} role="group" aria-label={`Choose a pack of ${spice.name}`}>
-                    <div className={styles.seg} role="radiogroup" aria-label="Pack format">
-                      {FORMAT_ORDER.map(format => (
-                        <button
-                          key={format}
-                          type="button"
-                          role="radio"
-                          aria-checked={tabFormat === format}
-                          className={styles.segBtn}
-                          onClick={() => {
-                            setTabFormat(format);
-                            if (format === "jar") pick("jar", "200g");
-                          }}
-                        >
-                          {FORMAT_INFO[format].short}
-                        </button>
-                      ))}
-                    </div>
-                    <div className={styles.sizes} role="radiogroup" aria-label={`${FORMAT_INFO[tabFormat].label} sizes`}>
-                      {FORMAT_INFO[tabFormat].sizes.map(size => {
-                        const optionId = customerPackId(tabFormat, size);
+                    {!lockedFormat && (
+                      <div className={styles.seg} role="radiogroup" aria-label="Pack format">
+                        {FORMAT_ORDER.map(format => (
+                          <button
+                            key={format}
+                            type="button"
+                            role="radio"
+                            aria-checked={tabFormat === format}
+                            className={styles.segBtn}
+                            onClick={() => {
+                              setTabFormat(format);
+                              if (format === "jar") pick("jar", "200g");
+                            }}
+                          >
+                            {FORMAT_INFO[format].short}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <div className={styles.sizes} role="radiogroup" aria-label={`${FORMAT_INFO[lockedFormat ?? tabFormat].label} sizes`}>
+                      {FORMAT_INFO[lockedFormat ?? tabFormat].sizes.map(size => {
+                        const activeFmt = lockedFormat ?? tabFormat;
+                        const optionId = customerPackId(activeFmt, size);
                         const current = optionId === pack.id;
                         return (
                           <button
@@ -238,16 +248,16 @@ export default function ProductCard({ spiceId, id, packImageId, packKind }: Prop
                             role="radio"
                             aria-checked={current}
                             className={styles.size}
-                            onClick={() => pick(tabFormat, size)}
+                            onClick={() => pick(activeFmt, size)}
                           >
                             <span className={styles.sizeName}>{PACK_SIZE_LABEL[size]}</span>
-                            <span className={styles.sizePrice}>{money(priceOf(spice, tabFormat, size))}</span>
+                            <span className={styles.sizePrice}>{money(priceOf(spice, activeFmt, size))}</span>
                             {current && <Check size={12} strokeWidth={2.4} aria-hidden="true" className={styles.sizeCheck} />}
                           </button>
                         );
                       })}
                     </div>
-                    <p className={styles.popNote}>{FORMAT_INFO[tabFormat].label}</p>
+                    <p className={styles.popNote}>{FORMAT_INFO[lockedFormat ?? tabFormat].label}</p>
                   </div>
                 )}
               </>
