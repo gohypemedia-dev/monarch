@@ -100,17 +100,31 @@ export const SPICES: Spice[] = [
   S("w06", "organic-green-cardamom", "Organic green cardamom", "इलायची", "elaichi", "Organic", "Whole", 4200, ["#98da72", "#22561f"], "Fragrant organic green cardamom pods, sweet and floral, for chai, sweets and biryani."),
   S("w07", "organic-cinnamon", "Organic cinnamon – dalchini sticks", "दालचीनी", "dalchini", "Organic", "Whole", 960, ["#da9560", "#52280f"], "Organic cinnamon sticks with a sweet, woody warmth for sweet and savoury cooking."),
   S("w08", "organic-clove", "Organic clove", "लौंग", "laung", "Organic", "Whole", 2400, ["#a8654a", "#2e140c"], "Organic whole cloves, intensely aromatic with a warm, numbing sweetness."),
-  // Capsule Range — Set A (Indian Tangy & Digestive) & Set B (Spicy & Continental)
-  S("c01", "capsule-tangi-twist", "Capsule 01 · tangi twist (chaat masala)", "चाट मसाला", "chaat masala capsule", "Capsule", "Capsule", 750, ["#ff9a48", "#632808"], "Set A · Wellness & Chatpata: Tangy, digestive and fruit-friendly. Best for fruits, juices, salads, chaat and sprouts."),
-  S("c02", "capsule-roasted-earth", "Capsule 02 · roasted earth (roasted cumin)", "भुना जीरा", "roasted cumin capsule", "Capsule", "Capsule", 680, ["#dcb982", "#5a3d1d"], "Set A · Wellness & Chatpata: Warm roasted cumin powder in a travel-ready capsule."),
-  S("c03", "capsule-darbaar-crystal", "Capsule 03 · darbaar crystal (black salt)", "काला नमक", "black salt capsule", "Capsule", "Capsule", 560, ["#d4a6b5", "#4a2431"], "Set A · Wellness & Chatpata: Tangy black salt powder for fruits, juices, salads and nimbu paani."),
-  S("c04", "capsule-mango-zest", "Capsule 04 · mango zest (amchur powder)", "अमचूर", "amchur capsule", "Capsule", "Capsule", 620, ["#dedb72", "#4e5016"], "Set A · Wellness & Chatpata: Bright dry mango tang in a pocket-sized capsule."),
-  S("c05", "capsule-black-gold", "Capsule 05 · black gold (black pepper)", "काली मिर्च", "black pepper capsule", "Capsule", "Capsule", 1100, ["#9a9aa8", "#15151b"], "Set A · Wellness & Chatpata: Bold black pepper powder for salads, juices and everyday travel."),
-  S("c06", "capsule-fire-dust", "Capsule 06 · fire dust (red chilli)", "लाल मिर्च", "red chilli capsule", "Capsule", "Capsule", 520, ["#ff5233", "#6a0a08"], "Set B · Spice & Herb: Spicy savoury continental street-food style. Best for sandwiches, pasta, pizza and fries."),
-  S("c07", "capsule-flame-flakes", "Capsule 07 · flame flakes (chilli flakes)", "चिली फ्लेक्स", "chilli flakes capsule", "Capsule", "Capsule", 780, ["#ff3a3a", "#721018"], "Set B · Spice & Herb: Crisp chilli flakes in a compact capsule for pizza, pasta and street food."),
-  S("c08", "capsule-mediterranean-garden", "Capsule 08 · mediterranean garden (oregano)", "ऑरेगैनो", "oregano capsule", "Capsule", "Capsule", 960, ["#86b86a", "#264419"], "Set B · Spice & Herb: Fragrant oregano herb blend in a travel-ready capsule."),
-  S("c09", "capsule-royal-blend", "Capsule 09 · royal blend (garam masala)", "गरम मसाला", "garam masala capsule", "Capsule", "Capsule", 900, ["#d98445", "#46200d"], "Set B · Spice & Herb: Signature garam masala in a pocket-sized capsule for travellers."),
-  S("c10", "capsule-liquid-gold", "Capsule 10 · liquid gold (turmeric)", "हल्दी", "turmeric capsule", "Capsule", "Capsule", 360, ["#ffd23a", "#8a4a00"], "Set B · Spice & Herb: Pure golden turmeric in a compact travel capsule."),
+  // Capsule Range — Indian Tangy & Digestive & Spicy & Continental
+  S(
+    "c01",
+    "capsule-indian-tangy-digestive",
+    "Indian Tangy & Digestive",
+    "टैंगी और पाचक सेट",
+    "indian tangy digestive capsule",
+    "Capsule",
+    "Capsule",
+    750,
+    ["#ff9a48", "#632808"],
+    "Wellness & Chatpata Set · Taste Profile: Tangy, Digestive, Refreshing, Fruit-friendly. Best for fruits, juices, salads, chaat, sprouts, cucumber, coconut water. Includes Capsule 01 Tangi Twist (Chaat Masala), Capsule 02 Roasted Earth (Roasted Cumin Powder), Capsule 03 Darbaar Crystal (Black Salt Powder), Capsule 04 Mango Zest (Amchur Powder), and Capsule 05 Black Gold (Black Pepper Powder).",
+  ),
+  S(
+    "c02",
+    "capsule-spicy-continental",
+    "Spicy & Continental",
+    "मसालेदार और कॉन्टिनेंटल सेट",
+    "spicy continental capsule",
+    "Capsule",
+    "Capsule",
+    780,
+    ["#ff5233", "#6a0a08"],
+    "Spice & Herb Set · Taste Profile: Spicy, Savoury, Continental, Street-food style. Best for sandwiches, pasta, pizza, corn cups, wraps, fries. Includes Capsule 06 Fire Dust (Red Chilli Powder), Capsule 07 Flame Flakes (Chilli Flakes), Capsule 08 Mediterranean Garden (Oregano), Capsule 09 Royal Blend (Garam Masala), and Capsule 10 Liquid Gold (Turmeric Powder).",
+  ),
   // Sprinkler Range — Plastic Small Case
   S("s01", "sprinkler-chilli-flakes", "Sprinkler · chilli flakes", "चिली फ्लेक्स", "chilli flakes sprinkler", "Sprinkler", "Sprinkler", 780, ["#ff3a3a", "#721018"], "Crisp red chilli flakes in a handy small sprinkler case for pizza, pasta and street-food."),
   S("s02", "sprinkler-black-pepper", "Sprinkler · black pepper", "काली मिर्च", "black pepper sprinkler", "Sprinkler", "Sprinkler", 1100, ["#9a9aa8", "#15151b"], "Freshly ground black pepper in a compact tabletop sprinkler case."),
@@ -168,9 +182,7 @@ const SPRINKLER_JAR_FALLBACK: Record<string, string> = {
 
 /** Video frames & transparent cutouts for the Capsule range. */
 const capsuleImg = (id: string) => {
-  if (id === "c06" || id === "c07" || id === "c08") return "/spices/capsule/capsule-vault.webp?v=4";
-  if (id === "c09" || id === "c10") return "/spices/capsule/capsule-standing.webp?v=4";
-  if (id === "c04" || id === "c05") return "/spices/capsule/capsule-case-closed.webp?v=4";
+  if (id === "c02") return "/spices/capsule/capsule-vault.webp?v=4";
   return "/spices/capsule/capsule-case-open.webp?v=4";
 };
 

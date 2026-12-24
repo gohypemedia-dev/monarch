@@ -79,7 +79,7 @@ export const spiceMethods: SpiceMethod[] = [
 
 /** Product (spice id) shown beside each method, per collection. */
 export const methodProducts: Record<SpiceCategoryKey, Record<string, string>> = {
-  capsule: { "Tempering (tadka)": "c01", "Dry roasting": "c02", "Bhuna (masala base)": "c09", Finishing: "c01", "Marinades & rubs": "c06" },
+  capsule: { "Tempering (tadka)": "c01", "Dry roasting": "c01", "Bhuna (masala base)": "c02", Finishing: "c01", "Marinades & rubs": "c02" },
   ground: { "Tempering (tadka)": "m09", "Dry roasting": "m08", "Bhuna (masala base)": "m01", Finishing: "m03", "Marinades & rubs": "m02" },
   whole: { "Tempering (tadka)": "m07", "Dry roasting": "m15", "Bhuna (masala base)": "m04", Finishing: "m14", "Marinades & rubs": "m13" },
   blends: { "Tempering (tadka)": "m11", "Dry roasting": "m05", "Bhuna (masala base)": "m05", Finishing: "m10", "Marinades & rubs": "m10" },

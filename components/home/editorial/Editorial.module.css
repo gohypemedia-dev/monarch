@@ -326,9 +326,16 @@
 .flowMeta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 6px 18px;
+  border: 1px solid #812b44;
+  border-radius: var(--radius-sm, 7px);
+  background: linear-gradient(100deg, #812b44 0%, #6c2238 55%, #812b44 100%);
+  color: #fdfcfa;
   font-size: 13px;
-  color: var(--gold);
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(20, 3, 8, 0.35);
   opacity: 0;
   transform: translateY(8px);
   transition:

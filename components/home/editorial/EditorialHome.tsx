@@ -362,9 +362,7 @@ function CategoryCarousel() {
               <span className={styles.flowShade} aria-hidden="true" />
               <span className={styles.flowCopy}>
                 <span className={styles.flowTitle}>{range.title}</span>
-                <span className={styles.flowMeta}>
-                  {range.tag} <ArrowRight size={13} strokeWidth={1.8} aria-hidden="true" />
-                </span>
+                <span className={styles.flowMeta}>{range.tag}</span>
               </span>
             </Link>
           );
