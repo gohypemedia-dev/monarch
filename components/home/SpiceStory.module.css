@@ -43,10 +43,10 @@
 
 .body {
   position: relative;
-  max-width: 36ch;
-  margin: 22px 0 0;
-  font-size: 13.5px;
-  line-height: 1.75;
+  max-width: 560px;
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -62,12 +62,12 @@
 .statement {
   position: relative;
   z-index: 1;
-  max-width: 18ch;
+  max-width: 680px;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(26px, 7.2vw, 38px);
+  font-size: 32px;
   font-weight: 500;
-  line-height: 1.14;
+  line-height: 1.25;
   letter-spacing: -0.012em;
 }
 @media (max-width: 767px) {
@@ -96,17 +96,50 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(60px, 19vw, 110px);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  font-size: clamp(40px, 4.2vw, 56px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
   white-space: nowrap;
 }
-.word { display: block; }
-.wordIndent { margin-left: 0.45em; }
-.wordIndentMore { margin-left: 0.2em; color: var(--gold-deep, #9c6d26); }
+.typingLine {
+  position: relative;
+  z-index: 1;
+  margin: 10px auto 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #cf9b1f;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+  width: 0;
+  animation:
+    typingReveal 3.6s steps(35, end) infinite alternate,
+    caretBlink 0.75s step-end infinite;
+}
+@keyframes typingReveal {
+  0%, 10% { width: 0; }
+  65%, 100% { width: 27ch; }
+}
+@keyframes caretBlink {
+  0%, 100% { border-color: #cf9b1f; }
+  50% { border-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typingLine {
+    width: auto;
+    border-right: 0;
+    animation: none;
+  }
+}
+.word { display: block; margin: 0; }
+.wordIndent { margin-left: 0; }
+.wordIndentMore { margin-left: 0; color: var(--gold-deep, #cf9b1f); }
 
 /* ---------- 3 · Photo ---------- */
 .photoPanel {
@@ -132,31 +165,37 @@
 .captionTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  color: var(--ink);
 }
 .circle {
   position: relative;
   display: grid;
   place-items: center;
-  width: 150px;
-  height: 150px;
+  width: 156px;
+  height: 156px;
   margin: 18px auto 0;
-  border: 1px solid rgba(42, 10, 18, 0.22);
+  border: 1.5px solid #cf9b1f;
   border-radius: 50%;
+  background: #812b44;
   text-align: center;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   line-height: 1.35;
-  color: var(--ink);
-  transition: background-color 0.4s ease, color 0.4s ease;
+  color: #fffdf9;
+  box-shadow: 0 18px 36px -14px rgba(129, 43, 68, 0.55);
+  transition: background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 .circle:hover {
-  background: var(--accent);
-  color: #fff;
+  background: #5f1c30;
+  transform: scale(1.06);
+  box-shadow: 0 24px 42px -14px rgba(95, 28, 48, 0.65);
 }
 .circleLabel { position: relative; }
 
@@ -180,19 +219,90 @@
 .routeLine {
   display: block;
   font-family: var(--font-heading);
-  font-size: clamp(38px, 11vw, 60px);
-  line-height: 1;
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.18;
   letter-spacing: -0.015em;
+  color: var(--ink);
 }
-.routeScript {
+.routeAccent {
   display: block;
-  margin: -0.18em 0 -0.32em;
+  margin-top: 4px;
   font-family: var(--font-heading);
-  font-size: clamp(44px, 12vw, 70px);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--gold-deep, #9c6d26);
-  transform: rotate(-6deg);
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--gold-deep, #cf9b1f);
+}
+.routeRing {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(56vw, 560px);
+  height: min(56vw, 560px);
+  margin: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(207, 155, 31, 0.32);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: routeSpin 42s linear infinite;
+}
+@keyframes routeSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.routeDecorTopLeft {
+  top: calc(var(--nav-h) + 3vh);
+  left: 4vw;
+  width: min(17vw, 240px);
+}
+.routeDecorLeft {
+  left: 4vw;
+  bottom: 6vh;
+  width: min(19vw, 260px);
+}
+.routeDecorRight {
+  right: 5vw;
+  bottom: 8vh;
+  width: min(15vw, 210px);
+}
+.routeSub {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  margin: 16px auto 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.routeCta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 24px;
+  padding: 0 18px;
+  border-radius: var(--radius, 10px);
+  background: var(--maroon);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: var(--shadow-xs), inset 0 0 0 1px rgba(43, 7, 17, 0.08);
+  transition: gap 0.4s var(--ease-out), background-color 0.25s ease, box-shadow 0.3s;
+}
+.routeCta:hover {
+  background: var(--maroon-hover);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(43, 7, 17, 0.1);
 }
 /* ================= Wide screens: the sideways story ================= */
 .story[data-horizontal] {
@@ -216,80 +326,101 @@
   justify-content: center;
 }
 .story[data-horizontal] .statement {
-  max-width: 46vw;
-  font-size: clamp(34px, 3.4vw, 64px);
+  max-width: 680px;
+  font-size: 32px;
 }
 .story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 2vh); left: 2vw; width: min(22vw, 36vh); }
 .story[data-horizontal] .decorBottomRight { right: 2.5vw; bottom: 4vh; width: min(24vw, 38vh); }
 
 /* 2 · Giant words, staggered, with a spice in the foreground */
 .story[data-horizontal] .words {
-  width: 80vw;
+  width: 38vw;
   min-height: 0;
-  padding-left: 16vw;
+  align-items: center;
+  padding: 0 2vw;
 }
-.story[data-horizontal] .bigWords { font-size: clamp(80px, 19vh, 230px); }
-.story[data-horizontal] .word { margin-left: 2.1em; }
-.story[data-horizontal] .wordIndent { margin-left: 0.6em; }
-.story[data-horizontal] .wordIndentMore { margin-left: 1.3em; }
+.story[data-horizontal] .bigWords { font-size: clamp(40px, 4.2vw, 56px); }
+.story[data-horizontal] .word { margin-left: 0; }
+.story[data-horizontal] .wordIndent { margin-left: 0; }
+.story[data-horizontal] .wordIndentMore { margin-left: 0; }
 /* Sits low on the left, behind the words, so it never hides them. */
 .story[data-horizontal] .decorFloor { right: auto; left: 2vw; bottom: 4vh; width: min(24vw, 40vh); }
 
-/* 3 · Tall photo, caption beside it, round button */
+/* 3 · Photo with caption aligned cleanly directly beneath it */
 .story[data-horizontal] .photoPanel {
-  width: 96vw;
-  display: block;
+  width: 60vw;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3vw;
+  padding-top: var(--nav-h);
+}
+.photoGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 560px;
+}
+.story[data-horizontal] .photoGroup {
+  width: min(40vw, 520px);
+  max-width: 520px;
+  gap: 18px;
 }
 .story[data-horizontal] .photo {
-  position: absolute;
-  left: 0;
-  top: calc(var(--nav-h) + 4vh);
-  width: 34vw;
-  height: calc(92vh - var(--nav-h) - 4vh);
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  height: min(50vh, 420px);
   aspect-ratio: auto;
 }
 .story[data-horizontal] .caption {
-  position: absolute;
-  left: 37vw;
-  bottom: 10vh;
-  width: 25vw;
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: 100%;
+  max-width: none;
 }
-.story[data-horizontal] .captionTitle { font-size: clamp(22px, 1.9vw, 32px); }
+.story[data-horizontal] .captionTitle { font-size: 32px; }
 .story[data-horizontal] .circle {
-  position: absolute;
-  left: 72vw;
-  top: 40vh;
-  width: 168px;
-  height: 168px;
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 156px;
+  height: 156px;
   margin: 0;
+  flex-shrink: 0;
 }
 
 /* 4 · Closing headline, centred on the last screen */
 .story[data-horizontal] .routePanel {
-  width: 100vw;
+  width: 78vw;
   justify-content: center;
   padding-top: var(--nav-h);
 }
-.story[data-horizontal] .routeLine { font-size: clamp(48px, 8.2vh, 104px); }
-.story[data-horizontal] .routeScript { font-size: clamp(56px, 10vh, 124px); }
+.story[data-horizontal] .routeLine,
+.story[data-horizontal] .routeAccent { font-size: clamp(34px, 4vw, 56px); }
 .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 4vw; width: min(20vw, 32vh); }
 
 /* ======== Phones and portrait tablets: the sideways story, laid out for tall screens ======== */
 @media (max-width: 767px), (max-width: 1180px) and (orientation: portrait) {
   /* 1 · Concept: the statement fills the screen; smaller corner spices */
   .story[data-horizontal] .concept { width: 100vw; padding: calc(var(--nav-h) + 96px) 7vw 110px; }
-  .story[data-horizontal] .statement { max-width: 86vw; font-size: clamp(23px, 6.4vw, 48px); }
-  .story[data-horizontal] .concept .body { max-width: 36ch; margin-top: 14px; font-size: clamp(13px, 1.9vw, 16px); }
+  .story[data-horizontal] .statement { max-width: 88vw; font-size: 28px; }
+  .story[data-horizontal] .concept .body { max-width: 88vw; margin-top: 16px; font-size: 16px; }
   .story[data-horizontal] .mark { width: 88px; margin-top: 16px; }
   .story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 6px); left: 3vw; width: min(23vw, 11vh); }
   .story[data-horizontal] .decorBottomRight { right: 3vw; bottom: 2vh; width: min(28vw, 14vh); }
 
   /* 2 · Giant words sized to the phone's width */
-  .story[data-horizontal] .words { width: 112vw; padding-left: 8vw; }
-  .story[data-horizontal] .bigWords { font-size: min(16vh, 19vw); }
-  .story[data-horizontal] .word { margin-left: 0.9em; }
-  .story[data-horizontal] .wordIndent { margin-left: 0.15em; }
-  .story[data-horizontal] .wordIndentMore { margin-left: 0.55em; }
+  .story[data-horizontal] .words { width: 100vw; align-items: center; padding-left: 0; }
+  .story[data-horizontal] .bigWords { font-size: 32px; }
+  .story[data-horizontal] .word { margin-left: 0; }
+  .story[data-horizontal] .wordIndent { margin-left: 0; }
+  .story[data-horizontal] .wordIndentMore { margin-left: 0; }
   .story[data-horizontal] .decorFloor { left: 6vw; bottom: 3vh; width: min(42vw, 22vh); }
 
   /* 3 · Photo fills most of the screen, caption below, round button to the right */
@@ -311,7 +442,7 @@
   .story[data-horizontal] .circle { left: 96vw; top: 38vh; width: 128px; height: 128px; }
 
   /* 4 · Closing headline */
-  .story[data-horizontal] .routeLine { font-size: clamp(34px, 10.5vw, 72px); }
-  .story[data-horizontal] .routeScript { font-size: clamp(40px, 12vw, 84px); }
+  .story[data-horizontal] .routeLine,
+  .story[data-horizontal] .routeAccent { font-size: clamp(26px, 7.5vw, 38px); }
   .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 4vw; width: min(28vw, 13vh); }
 }

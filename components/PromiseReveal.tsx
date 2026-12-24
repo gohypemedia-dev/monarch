@@ -146,13 +146,9 @@ export default function PromiseReveal() {
             onUpdate: () => paint(driver.progress),
             scrollTrigger: {
               trigger: section,
-              pin: stage,
-              pinSpacing: true,
-              anticipatePin: 1,
-              // Pin just below the sticky navigation bar.
-              start: () => `top ${document.querySelector(".monarch-nav")?.getBoundingClientRect().height ?? 0}px`,
-              end: () => `+=${Math.max(window.innerHeight * 1.45, 900)}`,
-              scrub: 0.5,
+              start: "top 82%",
+              end: "bottom 42%",
+              scrub: 0.4,
               invalidateOnRefresh: true,
             },
           });
@@ -221,28 +217,6 @@ export default function PromiseReveal() {
             })}
           </p>
         </div>
-
-        {/* Proof points close the stage, so the pinned frame ends on substance
-            rather than an empty band before the next section. */}
-        <ul className={styles.proof} aria-label="What the promise means">
-          {PROOF.map((point, index) => (
-            <li key={point}>
-              {index === 0 ? (
-                <>
-                  <FssaiMark height={21} chip />
-                  <span>Registered</span>
-                </>
-              ) : (
-                <>
-                  {index === 1 && <ClipboardCheck size={20} strokeWidth={1.9} className="shrink-0 text-[#B65A3C]" aria-hidden="true" />}
-                  {index === 2 && <Leaf size={20} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
-                  {index === 3 && <Recycle size={20} strokeWidth={1.9} className="shrink-0 text-[#2c6127]" aria-hidden="true" />}
-                  <span>{point}</span>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

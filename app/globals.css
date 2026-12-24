@@ -391,7 +391,7 @@ h1, h2, h3, h4 {
 .section-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 26px;
+  font-size: 32px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: 0.02em;
@@ -410,8 +410,8 @@ h1, h2, h3, h4 {
   /* Only the top margin: side margins are left to the layout (e.g. mx-auto
      centres the lead under a centred heading). */
   margin-top: 16px;
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--ink-muted);
 }
 

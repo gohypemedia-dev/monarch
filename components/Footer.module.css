@@ -4,345 +4,433 @@
   background: #fdfcfa;
   color: #241015;
   overflow: clip;
-  border-top: 1px solid rgba(182, 90, 60, 0.14);
+  border-top: 1px solid rgba(182, 90, 60, 0.16);
   font-family: var(--font-sans);
 }
 
 .inner {
-  position: relative;
-  z-index: 1; /* above the sparkle layer */
   width: min(var(--container), calc(100% - 2 * var(--gutter)));
   margin: 0 auto;
-  padding: clamp(56px, 7vw, 96px) 0 clamp(20px, 2.5vw, 32px);
+  padding: clamp(52px, 6.5vw, 84px) 0 clamp(40px, 5vw, 64px);
 }
 
+/* ---------- Centered Brand + Shiny Moving Text ---------- */
+.heroBand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.logoLink {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.logoImage {
+  height: 92px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.motto {
+  margin: 4px 0 clamp(20px, 2.6vw, 30px);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(36, 16, 21, 0.78);
+}
+
+/* Silky smooth animated bronze-gold shimmer sweep on #fdfcfa cream */
+.shinyText {
+  margin: 12px 0 0;
+  padding: 2px 6px;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3.8vw, 54px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  background-image: linear-gradient(
+    90deg,
+    #812b44 0%,
+    #9f4c3f 25%,
+    #cf9b1f 42%,
+    #f6de9b 50%,
+    #cf9b1f 58%,
+    #9f4c3f 75%,
+    #812b44 100%
+  );
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  will-change: background-position;
+  animation: shinySweep 5.5s linear infinite;
+  user-select: none;
+}
+
+@keyframes shinySweep {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shinyText {
+    animation: none;
+    background-position: 50% 50%;
+    color: #b65a3c;
+  }
+}
+
+/* ---------- 4-Column Grid ---------- */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 56px);
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.footer[data-entered="true"] .grid {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3.5vw, 48px);
+  align-items: start;
 }
 
 .col {
   min-width: 0;
 }
 
-/* ---------- Service strip ---------- */
+.label {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #b65a3c;
+  letter-spacing: 0.01em;
+}
 
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 
+.link {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #3d342d;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
 
+.link:hover {
+  color: #b65a3c;
+  transform: translateX(2px);
+}
 
+.subBlock {
+  margin-top: 26px;
+}
 
-.motto {
-  margin: 0 0 16px;
-  max-width: 260px;
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-style: italic;
-  line-height: 1.45;
-  color: rgba(36, 16, 21, 0.8);
+/* ---------- Payments ---------- */
+.payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+}
+
+.payBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid rgba(36, 16, 21, 0.12);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #241015;
+  white-space: nowrap;
+}
+
+/* ---------- Address & Trust ---------- */
+.address {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3d342d;
 }
 
 .inlineLink {
-  color: inherit;
+  color: #b65a3c;
   text-decoration: underline;
   text-decoration-color: rgba(182, 90, 60, 0.35);
-  text-underline-offset: 4px;
-  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
 }
 
 .inlineLink:hover {
-  color: #B65A3C;
+  text-decoration-color: #b65a3c;
 }
 
 .fssai {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.logoLink {
-  display: inline-block;
-  margin-bottom: 16px;
-}
-
-.logoImage {
-  height: 98px;
-  width: auto;
-  object-fit: contain;
-  object-position: left;
-  display: block;
-}
-
-.goldDivider {
-  border: 0;
-  height: 1px;
-  width: 100%;
-  max-width: 240px;
-  margin: 0 0 16px;
-  background: linear-gradient(90deg, #cf9b1f 0%, rgba(207, 155, 31, 0.25) 100%);
-}
-
-.label {
-  margin: 0 0 16px;
-  font-family: var(--font-sans);
-  font-size: 14px;
+  gap: 8px;
+  margin: 12px 0 6px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: #B65A3C;
-}
-
-.value {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.65;
   color: #241015;
 }
 
-.muted {
-  margin: 4px 0 0;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.65;
+.pillars {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
   color: #75675d;
 }
 
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* ---------- Newsletter ---------- */
+.newsSub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #75675d;
+}
+
+.newsForm {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
-.link,
-.linkButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.65;
-  color: rgba(36, 16, 21, 0.88);
-  background: none;
-  border: 0;
-  padding: 2px 0;
-  cursor: pointer;
-  text-align: left;
-  text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.link:hover,
-.linkButton:hover {
-  color: #B65A3C;
-  transform: translateX(3px);
-}
-
-.link:focus-visible,
-.linkButton:focus-visible,
-.inlineLink:focus-visible,
-.legal a:focus-visible {
-  outline: 2px solid #B65A3C;
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-.wordmarkStage {
-  margin-top: clamp(48px, 7vw, 96px);
-  padding-bottom: clamp(14px, 2vw, 24px);
-  overflow: hidden;
-  user-select: none;
-}
-
-.wordmark {
-  margin: 0;
-  width: 100%;
+.newsRow {
   display: flex;
-  justify-content: center;
-  align-items: baseline;
-  white-space: nowrap;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: clamp(40px, 9.6vw, 152px);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  align-items: center;
+  gap: 8px;
 }
 
-.wordSpace {
-  display: inline-block;
-  width: 0.28em;
+.newsInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(36, 16, 21, 0.16);
+  background: #ffffff;
+  font-size: 13px;
+  color: #241015;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.letterSlot {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding: 0.04em 0.005em;
+.newsInput::placeholder {
+  color: #a89a8c;
 }
 
-.letter {
-  display: inline-block;
-  /* Gold sparkles drifting up inside the letters: three layers of tiny glowing
-     dots on different-sized tiles (so they don't read as a grid), over the
-     cream-to-burgundy fill. Clipped to the text like the fill itself. */
-  background:
-    radial-gradient(circle at 30% 40%, rgba(240, 164, 58, 0.95) 0 1.6px, rgba(227, 189, 120, 0.5) 2.6px, transparent 4.2px) 0 0 / 0.42em 0.5em,
-    radial-gradient(circle at 70% 65%, rgba(227, 189, 120, 0.95) 0 1.2px, rgba(227, 189, 120, 0.35) 2.2px, transparent 3.4px) 0 0 / 0.61em 0.73em,
-    radial-gradient(circle at 50% 50%, rgba(255, 236, 190, 1) 0 0.9px, rgba(240, 164, 58, 0.4) 1.8px, transparent 2.8px) 0 0 / 0.29em 0.37em,
-    linear-gradient(180deg, #B65A3C 0%, #9A4A30 62%, #cf9b1f 100%);
-  animation: letterSparkle 10s linear infinite;
-  animation-delay: calc(var(--i, 0) * -0.83s); /* each letter at a different point */
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transform: translate3d(0, 120%, 0);
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 65ms);
-  will-change: transform;
+.newsInput:focus {
+  border-color: #b65a3c;
+  box-shadow: 0 0 0 3px rgba(182, 90, 60, 0.14);
 }
 
-.footer[data-entered="true"] .letter {
-  transform: translate3d(0, 0%, 0);
+.newsBtn {
+  flex: none;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #812b44;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.pay {
-  list-style: none;
+.newsBtn:hover {
+  background: #5f1c30;
+  transform: translateY(-1px);
+}
+
+.newsCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #75675d;
+  cursor: pointer;
+}
+
+.newsCheck input {
+  margin-top: 2px;
+  accent-color: #812b44;
+  flex: none;
+}
+
+.newsError {
   margin: 0;
-  padding: 0;
+  font-size: 12px;
+  color: #a61b29;
+}
+
+.newsOk {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2c6127;
+}
+
+/* ---------- Bottom Legal Bar ---------- */
+.bottomBar {
+  border-top: 1px solid rgba(36, 16, 21, 0.1);
+}
+
+.bottomInner {
+  width: min(var(--container), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto;
+  padding: 18px 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  font-size: 12.5px;
+  color: #75675d;
 }
 
-.pay li {
+.copy {
+  margin: 0;
+}
+
+.copy strong {
+  color: #241015;
+  font-weight: 600;
+}
+
+.bottomRight {
+  margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 9px;
-  background: #fff;
-  border: 1px solid rgba(182, 90, 60, 0.16);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  font-weight: 500;
-  color: #3a2d27;
-}
-.pay li svg {
-  flex-shrink: 0;
+  gap: 10px;
 }
 
-.legal {
-  display: flex;
-  gap: 18px;
-}
-
-.legal a {
+.bottomLink {
   color: inherit;
   text-decoration: none;
 }
 
-.legal a:hover {
-  color: #B65A3C;
+.bottomLink:hover {
+  color: #b65a3c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.bottomBar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px 24px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(182, 90, 60, 0.14);
-  font-size: 12px;
-  color: #75675d;
-}
-
-@media (max-width: 1100px) {
-}
-
-@media (max-width: 960px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 36px 24px;
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .inner {
+    padding: 48px 0 40px;
   }
 
-  .brandCol {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 560px) {
-  /* Brand block full width, link columns side by side in pairs. */
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 18px;
+    gap: 32px 36px;
   }
 
-  .grid > :first-child {
-    grid-column: 1 / -1;
+  .payments {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 36px 0 32px;
   }
 
-  .grid > :last-child {
-    grid-column: 1 / -1;
+  .heroBand {
+    margin-bottom: 32px;
   }
 
-  .grid > :last-child .list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
+  .logoImage {
+    height: 70px;
   }
 
-
-  .bottomBar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  /* Comfortable thumb-sized rows; long items (the email) wrap instead of
-     running into the next column. */
-  .col {
-    min-width: 0;
-  }
-
-  .link,
-  .linkButton {
-    min-height: 40px;
+  .shinyText {
+    font-size: clamp(21px, 6.2vw, 32px);
+    line-height: 1.25;
+    padding: 2px 4px;
     max-width: 100%;
-    font-size: 14.5px;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-    text-align: left;
   }
 
-  .wordmark {
-    font-size: clamp(32px, 10.6vw, 56px);
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .grid,
-  .letter {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .companyCol,
+  .newsCol {
+    grid-column: 1 / -1;
   }
-}
 
-/* Moves each dot layer a whole number of tiles, so the loop is seamless. */
-@keyframes letterSparkle {
-  to { background-position: 0.42em -1em, -0.61em -1.46em, 0.29em -0.74em, 0 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .letter { animation: none; }
+  .companyCol .subBlock {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(36, 16, 21, 0.08);
+  }
+
+  .newsCol {
+    padding-top: 22px;
+    border-top: 1px solid rgba(36, 16, 21, 0.08);
+  }
+
+  .label {
+    margin-bottom: 11px;
+    font-size: 13.5px;
+  }
+
+  .list {
+    gap: 8px;
+  }
+
+  .link {
+    font-size: 13px;
+  }
+
+  .payments {
+    max-width: none;
+  }
+
+  .newsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .newsInput,
+  .newsBtn {
+    flex: none;
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+
+  .bottomInner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 16px 0 22px;
+    font-size: 12px;
+  }
 }

@@ -1,10 +1,11 @@
 .section {
   position: relative;
   overflow: clip;
-  background: var(--bg-cream);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: clamp(18px, 2.6vw, 36px) 0;
+  background: linear-gradient(100deg, #B65A3C 0%, #9A4A30 55%, #B65A3C 100%);
+  color: #fdfcfa;
+  border-top: 1px solid rgb(240 199 94 / 40%);
+  border-bottom: 1px solid rgb(240 199 94 / 40%);
+  padding: clamp(14px, 1.6vw, 20px) 0;
   user-select: none;
   z-index: 11;
 }
@@ -12,7 +13,7 @@
 .rows {
   display: flex;
   flex-direction: column;
-  gap: clamp(4px, 0.8vw, 10px);
+  gap: 0;
 }
 
 .track {
@@ -25,76 +26,49 @@
 .group {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.8vw, 26px);
-  padding-right: clamp(14px, 1.8vw, 26px);
+  gap: clamp(18px, 2.2vw, 32px);
+  padding-right: clamp(18px, 2.2vw, 32px);
   flex-shrink: 0;
 }
 
 .rowTop {
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 4vw, 60px);
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 1.05vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .rowBottom {
-  font-family: var(--font-heading);
-  font-size: clamp(22px, 2.8vw, 42px);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
+  display: none;
 }
 
 .topSolid {
-  color: #18231e;
+  color: #fdfcfa;
+  font-style: normal;
   font-weight: 500;
 }
 
 .topOutline {
-  color: transparent;
-  font-style: italic;
-  font-weight: 500;
-  -webkit-text-stroke: 1.4px #B65A3C;
+  color: #f0c75e;
+  font-style: normal;
+  font-weight: 600;
 }
 
-.bottomSolid {
-  color: #B65A3C;
-  font-weight: 500;
-}
-
+.bottomSolid,
 .bottomOutline {
-  color: transparent;
-  font-weight: 500;
-  -webkit-text-stroke: 1.25px #B65A3C;
+  display: none;
 }
 
 .star {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #B65A3C;
+  color: #e3bd78;
   flex-shrink: 0;
-}
-
-.rowTop .star {
-  width: clamp(12px, 1.3vw, 18px);
-  height: clamp(12px, 1.3vw, 18px);
-}
-
-.rowBottom .star {
-  width: clamp(10px, 1vw, 15px);
-  height: clamp(10px, 1vw, 15px);
-}
-
-@media (max-width: 767px) {
-  .topOutline {
-    -webkit-text-stroke-width: 1px;
-  }
-
-  .bottomOutline {
-    -webkit-text-stroke-width: 0.95px;
-  }
+  width: clamp(10px, 0.9vw, 14px);
+  height: clamp(10px, 0.9vw, 14px);
 }
 
 @media (prefers-reduced-motion: reduce) {

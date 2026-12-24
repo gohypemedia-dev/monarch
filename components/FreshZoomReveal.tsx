@@ -259,12 +259,7 @@ export default function FreshZoomReveal() {
           ))}
         </div>
 
-        <div ref={captionRef} className={styles.caption}>
-          <h2 className={styles.captionTitle}>Freshness sealed</h2>
-          <p className={styles.captionCopy}>
-            Milled for aroma and colour, then sealed in glass jars, refill pouches and boxes to keep their fragrance.
-          </p>
-        </div>
+        <div ref={captionRef} className={styles.caption} hidden aria-hidden="true" />
       </div>
     </section>
   );

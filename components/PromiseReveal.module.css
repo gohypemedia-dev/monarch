@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(32px, 4.5vh, 52px) var(--gutter) clamp(20px, 3vh, 32px);
+  padding: clamp(56px, 7vw, 88px) var(--gutter);
 }
 
 .inner {
@@ -48,12 +48,12 @@
   width: 7px;
   height: 7px;
   transform: rotate(45deg);
-  background: var(--gold-deep, #9c6d26);
+  background: var(--gold-deep, #cf9b1f);
 }
 
 .heading {
-  font-size: 26px !important;
-  font-weight: 700 !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
 }
 
 .copy {
@@ -73,7 +73,7 @@
 }
 
 .accent {
-  color: var(--gold-deep, #9c6d26);
+  color: var(--gold-deep, #cf9b1f);
   font-style: normal;
   font-weight: 400;
   opacity: 0.22;

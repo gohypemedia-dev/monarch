@@ -362,7 +362,6 @@ function CategoryCarousel() {
               <span className={styles.flowShade} aria-hidden="true" />
               <span className={styles.flowCopy}>
                 <span className={styles.flowTitle}>{range.title}</span>
-                <span className={styles.flowMeta}>{range.tag}</span>
               </span>
             </Link>
           );
@@ -502,7 +501,6 @@ function ShopByCategory() {
               <span className={styles.flowShade} aria-hidden="true" />
               <span className={styles.flowCopy}>
                 <span className={styles.flowTitle}>{tile.label}</span>
-                <span className={styles.flowMeta}>View</span>
               </span>
             </Link>
           );
@@ -560,46 +558,96 @@ function ShopByFlavour() {
 }
 
 function CookedAndLoved() {
-  const shortQuote = (quote: string) => quote.split(/(?<=[.!?])\s+/)[0] ?? quote;
-  const items = [...TESTIMONIALS, ...TESTIMONIALS];
+  const trackRef = useRef<HTMLUListElement>(null);
+
+  const slide = (dir: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>("li");
+    const step = card ? card.offsetWidth + 20 : track.clientWidth * 0.8;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (dir === 1 && track.scrollLeft >= maxScroll - 4) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (dir === -1 && track.scrollLeft <= 4) {
+      track.scrollTo({ left: maxScroll, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+  };
+
   return (
     <section className={`${styles.section} ${styles.loved}`} aria-labelledby="ed-loved">
       <div className={styles.container}>
-        <Heading id="ed-loved" lead="Chosen by home cooks, chefs and travellers everywhere.">
-          Trusted <em>Reviews</em>
-        </Heading>
-      </div>
-      <div className={styles.lovedMarquee}>
-        <ul className={styles.lovedTrack} aria-label="Customer reviews">
-          {items.map((voice, index) => {
-            const origIndex = index % TESTIMONIALS.length;
-            const meta = VOICE_META[origIndex % VOICE_META.length];
-            const spice = SPICE_BY_ID[meta.spice];
-            const duplicate = index >= TESTIMONIALS.length;
-            return (
-              <li
-                key={`${voice.name}-${index}`}
-                className={styles.lovedItem}
-                aria-hidden={duplicate ? true : undefined}
-              >
-                <figure className={styles.review}>
-                  <figcaption className={styles.reviewWho}>
-                    <span className={styles.reviewName}>{voice.name}</span>
-                    <span className={styles.reviewFor}>for {shortName(spice)} · {voice.place}</span>
-                  </figcaption>
-                  <span className={styles.stars} role="img" aria-label={`Rated ${meta.rating} out of 5`}>
-                    {Array.from({ length: 5 }, (_, star) => (
-                      <Star key={star} size={14} strokeWidth={1.5} aria-hidden="true" data-on={star < meta.rating ? "true" : undefined} />
-                    ))}
-                  </span>
-                  <blockquote className={styles.reviewQuote}>
-                    <p>&ldquo;{shortQuote(voice.quote)}&rdquo;</p>
-                  </blockquote>
-                </figure>
-              </li>
-            );
-          })}
-        </ul>
+        <div className={styles.lovedHeader}>
+          <h2 id="ed-loved" className={styles.lovedHeading}>
+            Trusted <em>Reviews</em>
+          </h2>
+          <p className={styles.lovedSub}>
+            Chosen by home cooks, chefs and travellers everywhere.
+          </p>
+        </div>
+
+        <div className={styles.lovedCarousel}>
+          <button
+            type="button"
+            className={`${styles.lovedArrow} ${styles.lovedPrev}`}
+            onClick={() => slide(-1)}
+            aria-label="Previous reviews"
+          >
+            <ChevronLeft size={18} strokeWidth={2.2} aria-hidden="true" />
+          </button>
+
+          <ul ref={trackRef} className={styles.lovedTrack} aria-label="Customer reviews">
+            {TESTIMONIALS.map((voice, index) => {
+              const meta = VOICE_META[index % VOICE_META.length];
+              const spice = SPICE_BY_ID[meta.spice];
+              return (
+                <li key={`${voice.name}-${index}`} className={styles.lovedItem}>
+                  <figure className={styles.review}>
+                    <span className={styles.avatar}>
+                      <Image
+                        src={spiceImg.jar(spice.id)}
+                        alt={shortName(spice)}
+                        width={96}
+                        height={140}
+                        unoptimized
+                        className={styles.avatarImg}
+                      />
+                    </span>
+                    <figcaption className={styles.reviewWho}>
+                      <span className={styles.reviewName}>{voice.name}</span>
+                      <span className={styles.reviewFor}>for {shortName(spice)}</span>
+                    </figcaption>
+                    <span className={styles.stars} role="img" aria-label={`Rated ${meta.rating} out of 5`}>
+                      {Array.from({ length: 5 }, (_, star) => (
+                        <Star
+                          key={star}
+                          size={14}
+                          strokeWidth={1.5}
+                          fill={star < meta.rating ? "currentColor" : "none"}
+                          aria-hidden="true"
+                          data-on={star < meta.rating ? "true" : undefined}
+                        />
+                      ))}
+                    </span>
+                    <blockquote className={styles.reviewQuote}>
+                      <p>&ldquo; {voice.quote} &rdquo;</p>
+                    </blockquote>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+
+          <button
+            type="button"
+            className={`${styles.lovedArrow} ${styles.lovedNext}`}
+            onClick={() => slide(1)}
+            aria-label="Next reviews"
+          >
+            <ChevronRight size={18} strokeWidth={2.2} aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </section>
   );

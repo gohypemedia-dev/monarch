@@ -168,27 +168,30 @@ export default function SpiceStory() {
           <Image data-depth="1" src={spiceImg.ingredient("m05", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 24vw, 36vw" className={`${styles.decor} ${styles.decorBottomRight} spice-drift`} style={{ animationDelay: "-3s" }} />
           <Letters as="h2" className={styles.statement}>{ABOUT.headline}</Letters>
           <p data-fade className={styles.body}>{ABOUT.story[0]}</p>
-          <Image data-fade src="/spices/brand/navbar-logo.png" alt="Monarch Flavor" width={965} height={650} className={styles.mark} />
         </div>
 
         {/* 2 · Giant words */}
         <div data-panel className={`${styles.panel} ${styles.words}`}>
-          <p className={styles.bigWords} aria-label="Regal heritage, organic purity">
-            <span data-word className={styles.word}>Regal</span>
-            <span data-word className={`${styles.word} ${styles.wordIndent}`}>Heritage</span>
+          <h2 className={styles.bigWords} aria-label="Regal Heritage & Organic">
+            <span data-word className={styles.word}>Regal Heritage</span>
             <span data-word className={`${styles.word} ${styles.wordIndentMore}`}>&amp; Organic</span>
-          </p>
+          </h2>
+          <p className={styles.typingLine}>Pure, authentic &amp; naturally grown.</p>
           <Image data-depth="0.7" src={spiceImg.ingredient("m01", "left")} alt="" width={620} height={620} sizes="(min-width: 1024px) 24vw, 42vw" className={`${styles.decor} ${styles.decorFloor} spice-bob`} />
         </div>
 
         {/* 3 · Photo */}
         <div data-panel className={`${styles.panel} ${styles.photoPanel}`}>
-          <div data-photo className={styles.photo}>
-            <Image src="/spices/plates/journey-source-jar.webp?v=2" alt="Sealed Monarch Flavor Organic Red Chilli Powder glass jar surrounded by whole turmeric, chillies, cinnamon, star anise and cardamom" fill unoptimized sizes="(min-width: 1024px) 34vw, (min-width: 640px) 560px, 100vw" className={styles.photoImage} />
-          </div>
-          <div className={styles.caption}>
-            <Letters as="h3" className={styles.captionTitle}>From source to sealed jar</Letters>
-            <p data-fade className={styles.body}>{ABOUT.story[2]}</p>
+          <div className={styles.photoGroup}>
+            <div data-photo className={styles.photo}>
+              <Image src="/spices/plates/journey-source.webp" alt="Freshly sourced whole Indian spices ready to be sealed" fill unoptimized sizes="(min-width: 1024px) 34vw, (min-width: 640px) 560px, 100vw" className={styles.photoImage} />
+            </div>
+            <div className={styles.caption}>
+              <Letters as="h3" className={styles.captionTitle}>Sourced whole, packed fresh</Letters>
+              <p data-fade className={styles.body}>
+                Whole cardamom, turmeric, red chillies, cinnamon, star anise and cloves—carefully selected and cleaned for peak aroma before packing.
+              </p>
+            </div>
           </div>
           <Link href="/shop" className={styles.circle} data-fade>
             <span className={styles.circleLabel}>Explore<br />the spices</span>
@@ -197,12 +200,21 @@ export default function SpiceStory() {
 
         {/* 4 · The spice route */}
         <div data-panel className={`${styles.panel} ${styles.routePanel}`}>
+          <span className={styles.routeRing} aria-hidden="true" />
           <Image data-depth="0.8" src={spiceImg.ingredient("w06", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 20vw, 32vw" className={`${styles.decor} ${styles.decorTopRight} spice-sway`} style={{ animationDelay: "-2s", animationDuration: "6.5s" }} />
+          <Image data-depth="0.7" src={spiceImg.ingredient("m05", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 18vw, 30vw" className={`${styles.decor} ${styles.routeDecorTopLeft} spice-drift`} style={{ animationDelay: "-2.5s", animationDuration: "7.5s" }} />
+          <Image data-depth="0.6" src={spiceImg.ingredient("m01", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 18vw, 30vw" className={`${styles.decor} ${styles.routeDecorLeft} spice-bob`} style={{ animationDelay: "-1s", animationDuration: "7s" }} />
+          <Image data-depth="0.9" src={spiceImg.ingredient("m02", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 16vw, 28vw" className={`${styles.decor} ${styles.routeDecorRight} spice-drift`} style={{ animationDelay: "-3.5s", animationDuration: "8s" }} />
           <h3 className={styles.routeTitle}>
-            <Letters className={styles.routeLine}>The taste of Bharat</Letters>
-            <Letters className={styles.routeScript}>yours</Letters>
-            <Letters className={styles.routeLine}>In every kitchen</Letters>
+            <Letters className={styles.routeLine}>The Taste of Bharat</Letters>
+            <Letters className={styles.routeAccent}>In Every Kitchen.</Letters>
           </h3>
+          <p data-fade className={styles.routeSub}>
+            Pure, aromatic Indian spices — from everyday meals to life on the move.
+          </p>
+          <Link href="/shop" className={styles.routeCta} data-fade>
+            Shop All Spices
+          </Link>
         </div>
       </div>
     </section>
