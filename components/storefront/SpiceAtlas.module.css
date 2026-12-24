@@ -15,6 +15,7 @@
   background:
     radial-gradient(110% 70% at 50% 40%, #ffffff 0%, var(--bg-cream) 60%);
 }
+
 .relight {
   position: absolute;
   inset: 0;
@@ -24,13 +25,17 @@
     radial-gradient(48% 42% at 50% 44%, color-mix(in srgb, var(--c) 20%, transparent), transparent 75%),
     radial-gradient(70% 30% at 50% 0%, color-mix(in srgb, var(--c) 8%, transparent), transparent 80%);
 }
-.inner { position: relative; }
+
+.inner {
+  position: relative;
+}
 
 .header {
   display: grid;
   gap: 16px;
   align-items: end;
 }
+
 .lede {
   max-width: 46ch;
   font-size: 16px;
@@ -42,6 +47,7 @@
   position: relative;
   margin-top: clamp(20px, 3vw, 36px);
 }
+
 .stageArea {
   position: relative;
   margin-inline: calc(var(--gutter, 20px) * -1);
@@ -57,6 +63,7 @@
   align-items: center;
   gap: 8px;
 }
+
 .arrow {
   display: grid;
   place-items: center;
@@ -70,7 +77,13 @@
   cursor: pointer;
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
-.arrow:hover { border-color: var(--maroon); box-shadow: var(--shadow-card); transform: translateY(-1px); }
+
+.arrow:hover {
+  border-color: var(--maroon);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+
 .selector {
   display: flex;
   gap: 5px;
@@ -81,7 +94,11 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
 }
-.selector::-webkit-scrollbar { display: none; }
+
+.selector::-webkit-scrollbar {
+  display: none;
+}
+
 .chip {
   flex: none;
   display: inline-flex;
@@ -100,7 +117,11 @@
   cursor: pointer;
   transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.chip:hover { border-color: #c9b597; }
+
+.chip:hover {
+  border-color: #c9b597;
+}
+
 .chipDot {
   width: 9px;
   height: 9px;
@@ -108,13 +129,18 @@
   background: radial-gradient(circle at 35% 35%, var(--chip), var(--chip-deep));
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7);
 }
+
 .chip[aria-selected="true"] {
   background: var(--maroon);
   border-color: var(--maroon);
   color: #f8f1e6;
   box-shadow: 0 8px 18px -10px rgba(43, 7, 17, 0.6);
 }
-.chip[aria-selected="true"] .chipDot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); }
+
+.chip[aria-selected="true"] .chipDot {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
 .chip:focus-visible,
 .arrow:focus-visible,
 .shop:focus-visible,
@@ -130,9 +156,18 @@
   display: grid;
   gap: 16px;
 }
-.tilt { height: 100%; }
-.tilt :global(.mf-tilt__inner) { border-radius: var(--radius-lg); }
-.preserve { transform-style: preserve-3d; }
+
+.tilt {
+  height: 100%;
+}
+
+.tilt :global(.mf-tilt__inner) {
+  border-radius: var(--radius-lg);
+}
+
+.preserve {
+  transform-style: preserve-3d;
+}
 
 .glass,
 .card {
@@ -148,7 +183,11 @@
     0 40px 60px -40px rgba(43, 7, 17, 0.28);
   transform-style: preserve-3d;
 }
-.card > div { transform-style: preserve-3d; }
+
+.card>div {
+  transform-style: preserve-3d;
+}
+
 /* A faint wash of the spice colour in the corner of each knowledge card */
 .card::before {
   content: "";
@@ -166,7 +205,10 @@
   font-weight: 500;
   color: var(--muted);
 }
-.labelGap { margin-top: 22px; }
+
+.labelGap {
+  margin-top: 22px;
+}
 
 /* ---------- Identity card ---------- */
 .name {
@@ -178,6 +220,7 @@
   letter-spacing: -0.01em;
   color: #2a0c10;
 }
+
 .hi {
   margin-top: 8px;
   display: flex;
@@ -186,11 +229,13 @@
   font-size: 20px;
   color: #4a2a22;
 }
+
 .hiLatin {
   font-size: 14px;
   font-style: italic;
   color: var(--muted);
 }
+
 .note {
   margin-top: 12px;
   font-size: 15px;
@@ -206,10 +251,12 @@
   display: grid;
   gap: 14px;
 }
+
 .priceRow {
   display: grid;
   gap: 6px;
 }
+
 .priceLabel {
   margin-right: 8px;
   font-family: var(--font-sans);
@@ -217,6 +264,7 @@
   font-weight: 400;
   color: var(--muted);
 }
+
 .priceValue {
   font-family: var(--font-heading);
   font-size: 30px;
@@ -225,20 +273,24 @@
   color: #2a0c10;
   font-variant-numeric: lining-nums tabular-nums;
 }
+
 .priceNote {
   font-size: 12.5px;
   color: var(--muted);
 }
+
 .actions {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
 }
+
 .shopText {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .shop,
 .add {
   display: inline-flex;
@@ -254,20 +306,35 @@
   cursor: pointer;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
+
 .shop {
   min-width: 0;
   background: var(--maroon);
   color: #f8f1e6;
   box-shadow: 0 10px 20px -12px rgba(43, 7, 17, 0.7);
 }
-.shop:hover { background: #4a0b17; transform: translateY(-1px); }
+
+.shop:hover {
+  background: #4a0b17;
+  transform: translateY(-1px);
+}
+
 .add {
   border: 1px solid #d6c7b0;
   background: #fffdf9;
   color: var(--maroon);
 }
-.add:hover { border-color: var(--maroon); }
-.add[data-added] { background: var(--maroon); border-color: var(--maroon); color: #f8f1e6; }
+
+.add:hover {
+  border-color: var(--maroon);
+}
+
+.add[data-added] {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #f8f1e6;
+}
+
 .quick {
   font-size: 12.5px;
   color: var(--muted);
@@ -280,14 +347,17 @@
   justify-content: space-between;
   gap: 12px;
 }
+
 .scale {
   font-size: 12.5px;
   color: var(--muted);
 }
+
 .radarWrap {
   margin: 6px auto 0;
   max-width: 300px;
 }
+
 .fact {
   margin-top: 8px;
   padding: 16px 18px;
@@ -297,11 +367,13 @@
   box-shadow: var(--shadow-xs);
   transition: background 0.8s var(--ease), border-color 0.8s var(--ease);
 }
+
 .factLabel {
   font-size: 13.5px;
   font-weight: 500;
   color: var(--gold-text);
 }
+
 .factText {
   margin-top: 6px;
   font-family: var(--font-heading);
@@ -315,6 +387,7 @@
   display: grid;
   gap: 16px;
 }
+
 .mapRow {
   margin-top: 6px;
   display: grid;
@@ -323,25 +396,35 @@
   align-items: center;
   transform-style: preserve-3d;
 }
-.mapHold { margin-block: -18px -26px; }
+
+.mapHold {
+  margin-block: -18px -26px;
+}
 
 .regions {
   display: grid;
   gap: 9px;
 }
+
 .regions li {
   display: flex;
   flex-direction: column;
   padding-bottom: 9px;
   border-bottom: 1px solid #efe8dd;
 }
-.regions li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.regions li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 .regionPlace {
   font-family: var(--font-heading);
   font-size: 17px;
   line-height: 1.2;
   color: #2a0c10;
 }
+
 .regionState {
   margin-top: 1px;
   font-size: 12.5px;
@@ -356,18 +439,21 @@
   font-weight: 500;
   color: #2a0c10;
 }
+
 .compoundNote {
   margin-top: 8px;
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--muted);
 }
+
 .chips {
   margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .chips li {
   padding: 6px 12px;
   border-radius: var(--radius-sm);
@@ -384,6 +470,7 @@
   line-height: 1.45;
   color: #2a0c10;
 }
+
 .pairs {
   margin-top: 10px;
   display: grid;
@@ -391,7 +478,11 @@
   gap: 8px;
   transform-style: preserve-3d;
 }
-.pairs li { transform-style: preserve-3d; }
+
+.pairs li {
+  transform-style: preserve-3d;
+}
+
 .pair {
   width: 100%;
   display: flex;
@@ -407,7 +498,12 @@
   transform-style: preserve-3d;
   transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
 }
-.pair:hover { border-color: #e6dac8; background: #faf5ec; }
+
+.pair:hover {
+  border-color: #e6dac8;
+  background: #faf5ec;
+}
+
 .pairJar {
   --depth: 18px;
   display: grid;
@@ -416,44 +512,117 @@
   height: 80px;
   background: radial-gradient(50% 30% at 50% 92%, rgba(60, 26, 8, 0.22), transparent), radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--accent-light) 40%, #fff), transparent 70%);
 }
+
 .pairJar img {
   width: auto;
   height: 74px;
   filter: drop-shadow(0 5px 5px rgba(40, 14, 8, 0.22));
   transition: transform 0.5s var(--ease);
 }
-.pair:hover .pairJar img { transform: translateY(-4px); }
+
+.pair:hover .pairJar img {
+  transform: translateY(-4px);
+}
+
 .pairName {
   font-size: 12.5px;
   line-height: 1.25;
   color: var(--ink);
 }
 
+/* ---------- Mobile: manual horizontal scroll for all atlas cards ---------- */
+@media (max-width: 639px) {
+  .panel {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter, 20px) * -1);
+    padding-inline: var(--gutter, 20px);
+    padding-bottom: 12px;
+    touch-action: pan-x pan-y;
+  }
+  .panel::-webkit-scrollbar {
+    display: none;
+  }
+  .cards {
+    display: contents;
+  }
+  .idCard,
+  .tasteCard,
+  .cards > .tilt {
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
-  .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mapTilt { grid-column: 1 / -1; }
-  .mapRow { grid-template-columns: 190px 1fr; }
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mapTilt {
+    grid-column: 1 / -1;
+  }
+
+  .mapRow {
+    grid-template-columns: 190px 1fr;
+  }
 }
+
 @media (min-width: 1024px) {
-  .header { grid-template-columns: 1fr auto; gap: 48px; }
-  .cards { grid-template-columns: 1.25fr 1fr 1fr; }
-  .mapTilt { grid-column: auto; }
-  .mapRow { grid-template-columns: 200px 1fr; }
-  .selector { justify-content: safe center; }
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+  }
+
+  .cards {
+    grid-template-columns: 1.25fr 1fr 1fr;
+  }
+
+  .mapTilt {
+    grid-column: auto;
+  }
+
+  .mapRow {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .selector {
+    justify-content: safe center;
+  }
 }
 
 /* ---------- Desktop: cards float either side of the platter ---------- */
 @media (min-width: 1280px) {
+
   /* Platter and side cards share one grid row, so the full-width chip rail
      always starts below whichever of them reaches lowest. */
   .atlas {
     display: grid;
     grid-template-columns: clamp(300px, 23vw, 340px) minmax(0, 1fr) clamp(300px, 23vw, 340px);
   }
-  .panel { display: contents; }
-  .stageArea { margin-inline: 0; grid-column: 1 / -1; grid-row: 1; }
+
+  .panel {
+    display: contents;
+  }
+
+  .stageArea {
+    margin-inline: 0;
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
   .idCard,
   .tasteCard {
     position: relative;
@@ -461,15 +630,36 @@
     grid-row: 1;
     align-self: start;
   }
-  .idCard { grid-column: 1; margin-top: 28px; }
-  .tasteCard { grid-column: 3; }
-  .selectorRow { grid-column: 1 / -1; grid-row: 2; margin-top: 20px; }
-  .cards { grid-column: 1 / -1; grid-row: 3; margin-top: 40px; gap: 20px; }
+
+  .idCard {
+    grid-column: 1;
+    margin-top: 28px;
+  }
+
+  .tasteCard {
+    grid-column: 3;
+  }
+
+  .selectorRow {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 20px;
+  }
+
+  .cards {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 40px;
+    gap: 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .chip,
   .arrow,
   .fact,
-  .pairJar img { transition: none; }
+  .pairJar img {
+    transition: none;
+  }
 }
