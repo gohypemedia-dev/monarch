@@ -30,12 +30,10 @@ const BOTTOM_ITEMS: MarqueeItem[] = [
   { text: "Hing", variant: "outline" },
 ];
 
-function FourPointStar() {
+function Separator() {
   return (
-    <span className={styles.star} aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
-        <path d="M12 0C12.9 7.4 16.6 11.1 24 12C16.6 12.9 12.9 16.6 12 24C11.1 16.6 7.4 12.9 0 12C7.4 11.1 11.1 7.4 12 0Z" />
-      </svg>
+    <span className={styles.sep} aria-hidden="true">
+      |
     </span>
   );
 }
@@ -145,7 +143,7 @@ export default function ScrollMarquee() {
                   <span className={item.variant === "solid" ? styles.topSolid : styles.topOutline}>
                     {item.text}
                   </span>
-                  <FourPointStar />
+                  <Separator />
                 </Fragment>
               ))}
             </div>
@@ -160,7 +158,7 @@ export default function ScrollMarquee() {
                   <span className={item.variant === "solid" ? styles.bottomSolid : styles.bottomOutline}>
                     {item.text}
                   </span>
-                  <FourPointStar />
+                  <Separator />
                 </Fragment>
               ))}
             </div>
