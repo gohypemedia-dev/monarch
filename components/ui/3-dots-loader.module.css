@@ -42,7 +42,7 @@
 
 /* Theme reds: brand maroon, a brighter chilli red and a deep wine. */
 .dot1 {
-  background: #B65A3C;
+  background: #902d50;
   animation: dot1Move 2s ease infinite, stackIndex 6s -2s ease infinite;
 }
 .dot2 {
@@ -50,7 +50,7 @@
   animation: dot2Move 2s ease infinite, stackIndex 6s -4s ease infinite;
 }
 .dot3 {
-  background: #B65A3C;
+  background: #902d50;
   animation: dot3Move 2s ease infinite, stackIndex 6s ease infinite;
 }
 

@@ -62,7 +62,12 @@ export default function SpiceStory() {
 
           /* ---- Every screen size: pin and travel sideways ---- */
           section.dataset.horizontal = "";
-          const distance = () => track.scrollWidth - window.innerWidth;
+          const distance = () =>
+            Math.max(
+              0,
+              panels.reduce((sum, p) => sum + p.getBoundingClientRect().width, 0) -
+                document.documentElement.clientWidth,
+            );
           const travel = gsap.to(track, {
             x: () => -distance(),
             ease: "none",
@@ -71,7 +76,7 @@ export default function SpiceStory() {
               pin: true,
               start: "top top",
               end: () => `+=${distance()}`,
-              scrub: mobile ? 0.35 : 1.2, // tighter tracking on touch screens, soft glide on desktop
+              scrub: mobile ? 0.5 : 1.2,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               // Declaring a priority makes ScrollTrigger refresh every trigger
@@ -120,18 +125,18 @@ export default function SpiceStory() {
           gsap.utils.toArray<HTMLElement>("[data-depth]", section).forEach(item => {
             const depth = Number(item.dataset.depth);
             const panel = item.closest("[data-panel]")!;
-            const drift = mobile ? 0.06 : 0.22;
+            const drift = mobile ? 0.05 : 0.22;
             gsap.fromTo(item,
               { x: () => window.innerWidth * drift * depth, rotation: -6 * depth },
               { x: () => -window.innerWidth * drift * depth, rotation: 6 * depth, ease: "none", scrollTrigger: inside(panel, { scrub: true }) },
             );
           });
 
-          // Giant words slide in at different speeds and settle into a stack.
-          gsap.utils.toArray<HTMLElement>("[data-word]", section).forEach((word, i) => {
-            gsap.fromTo(word, { x: () => window.innerWidth * (0.16 + i * 0.12) }, {
+          // Words glide in together and settle cleanly centered.
+          gsap.utils.toArray<HTMLElement>("[data-word]", section).forEach(word => {
+            gsap.fromTo(word, { x: () => window.innerWidth * 0.08 }, {
               x: 0, ease: "none",
-              scrollTrigger: inside(word.closest("[data-panel]")!, { end: "left 15%", scrub: true }),
+              scrollTrigger: inside(word.closest("[data-panel]")!, { end: "left 25%", scrub: true }),
             });
           });
 
@@ -164,20 +169,23 @@ export default function SpiceStory() {
       <div data-track className={styles.track}>
         {/* 1 · Concept */}
         <div data-panel className={`${styles.panel} ${styles.concept}`}>
-          <Image data-depth="0.6" src={spiceImg.ingredient("m02", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 22vw, 32vw" className={`${styles.decor} ${styles.decorTopLeft} spice-sway`} />
-          <Image data-depth="1" src={spiceImg.ingredient("m05", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 24vw, 36vw" className={`${styles.decor} ${styles.decorBottomRight} spice-drift`} style={{ animationDelay: "-3s" }} />
+          <Image data-depth="0.6" src={spiceImg.ingredient("m02", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 20vw, 28vw" className={`${styles.decor} ${styles.decorTopLeft} spice-sway`} />
+          <Image data-depth="0.8" src={spiceImg.ingredient("w06", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 18vw, 26vw" className={`${styles.decor} ${styles.decorTopRight} spice-sway`} style={{ animationDelay: "-2s", animationDuration: "6.5s" }} />
+          <Image data-depth="0.7" src={spiceImg.ingredient("m01", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 18vw, 28vw" className={`${styles.decor} ${styles.decorBottomLeft} spice-bob`} style={{ animationDelay: "-1s", animationDuration: "7s" }} />
+          <Image data-depth="1" src={spiceImg.ingredient("m05", "left")} alt="" width={520} height={520} sizes="(min-width: 1024px) 20vw, 30vw" className={`${styles.decor} ${styles.decorBottomRight} spice-drift`} style={{ animationDelay: "-3s" }} />
           <Letters as="h2" className={styles.statement}>{ABOUT.headline}</Letters>
           <p data-fade className={styles.body}>{ABOUT.story[0]}</p>
         </div>
 
         {/* 2 · Giant words */}
         <div data-panel className={`${styles.panel} ${styles.words}`}>
-          <h2 className={styles.bigWords} aria-label="Regal Heritage & Organic">
-            <span data-word className={styles.word}>Regal Heritage</span>
-            <span data-word className={`${styles.word} ${styles.wordIndentMore}`}>&amp; Organic</span>
-          </h2>
-          <p className={styles.typingLine}>Pure, authentic &amp; naturally grown.</p>
-          <Image data-depth="0.7" src={spiceImg.ingredient("m01", "left")} alt="" width={620} height={620} sizes="(min-width: 1024px) 24vw, 42vw" className={`${styles.decor} ${styles.decorFloor} spice-bob`} />
+          <div className={styles.wordsGroup}>
+            <h2 className={styles.bigWords} aria-label="Regal Heritage & Organic">
+              <Letters className={styles.word}>Regal Heritage</Letters>
+              <Letters className={`${styles.word} ${styles.wordIndentMore}`}>&amp; Organic</Letters>
+            </h2>
+            <p data-fade className={styles.typingLine}>Pure, authentic &amp; naturally grown.</p>
+          </div>
         </div>
 
         {/* 3 · Photo */}
@@ -193,9 +201,6 @@ export default function SpiceStory() {
               </p>
             </div>
           </div>
-          <Link href="/shop" className={styles.circle} data-fade>
-            <span className={styles.circleLabel}>Explore<br />the spices</span>
-          </Link>
         </div>
 
         {/* 4 · The spice route */}

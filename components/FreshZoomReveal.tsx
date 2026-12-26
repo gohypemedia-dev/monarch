@@ -19,8 +19,6 @@ const FLOATERS = [
   { pos: "d", src: spiceImg.ingredient("m02", "right") },
 ];
 
-const CORNERS = ["tl", "tr", "bl", "br"];
-
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 export default function FreshZoomReveal() {
@@ -249,13 +247,6 @@ export default function FreshZoomReveal() {
             >
               <Image src={item.src} alt="" width={560} height={560} className={styles.floaterImg} />
             </span>
-          ))}
-        </div>
-
-        {/* Gilded corner brackets frame the stage, then the video once revealed. */}
-        <div className={styles.frame} aria-hidden="true">
-          {CORNERS.map(corner => (
-            <span key={corner} className={styles.corner} data-corner={corner} />
           ))}
         </div>
 

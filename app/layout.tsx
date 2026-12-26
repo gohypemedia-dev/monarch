@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Roboto } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 
-const roboto = Roboto({
+const swissFallback = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-roboto",
+  display: "swap",
+  variable: "--font-swiss",
 });
 
 // Fonts are set in app/globals.css (@theme: --font-heading, --font-sans).
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#B65A3C",
+  themeColor: "#902d50",
   viewportFit: "cover",
 };
 
@@ -56,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={roboto.variable}
+      className={swissFallback.variable}
       suppressHydrationWarning
     >
       <head>
@@ -66,7 +67,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png?v=5" />
       </head>
       <body
-        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#B65A3C] selection:text-white font-sans"
+        className="min-h-screen bg-[#f8f5f0] text-[#192a20] antialiased selection:bg-[#902d50] selection:text-white font-sans"
         suppressHydrationWarning
       >
         <Suspense fallback={null}>

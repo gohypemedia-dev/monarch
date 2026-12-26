@@ -1,7 +1,7 @@
 /* Page-to-page loading screen (app/loading.tsx), styled like the first-load
    intro in components/Preloader. Pure CSS so it animates before any script. */
 .screen {
-  --burgundy: #B65A3C;
+  --burgundy: #902d50;
   --cream: #fdfcfa;
   --gold: #e3bd78;
   position: relative;

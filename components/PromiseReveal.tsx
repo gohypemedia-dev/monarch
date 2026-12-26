@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 import { ClipboardCheck, Leaf, Recycle } from "lucide-react";
 import { loadHeroMotion } from "./heroMotion";
+import SplitReveal from "./motion/SplitReveal";
 import FssaiMark from "./FssaiMark";
 import styles from "./PromiseReveal.module.css";
 
@@ -115,7 +116,7 @@ export default function PromiseReveal() {
       if (gsapActive || cancelled) return;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
-      const progress = (vh * 0.78 - rect.top) / (vh * 0.55 + rect.height * 0.5);
+      const progress = (vh * 0.85 - rect.top) / (vh * 0.47 + rect.height);
       paint(progress);
     };
 
@@ -137,8 +138,8 @@ export default function PromiseReveal() {
 
         media.add("(min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
           gsapActive = true;
-          const driver = { progress: 0.05 };
-          paint(driver.progress);
+          const driver = { progress: 0 };
+          paint(0);
 
           const tween = gsap.to(driver, {
             progress: 1,
@@ -146,9 +147,10 @@ export default function PromiseReveal() {
             onUpdate: () => paint(driver.progress),
             scrollTrigger: {
               trigger: section,
-              start: "top 82%",
-              end: "bottom 42%",
-              scrub: 0.4,
+              start: "top 85%",
+              end: "bottom 38%",
+              scrub: true,
+              refreshPriority: -1,
               invalidateOnRefresh: true,
             },
           });
@@ -180,7 +182,7 @@ export default function PromiseReveal() {
     <section ref={sectionRef} className={styles.section} aria-labelledby="promise-heading">
       <div ref={stageRef} className={styles.stage}>
         <div className={styles.inner}>
-          <h2 id="promise-heading" className={`section-title ${styles.heading}`}>The promise</h2>
+          <SplitReveal as="h2" id="promise-heading" className={`section-title ${styles.heading}`}>The promise</SplitReveal>
 
           <p className={styles.copy}>
             {TOKENS.map((token, idx) => {

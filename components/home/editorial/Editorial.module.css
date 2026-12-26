@@ -2,6 +2,7 @@
    comes from the theme variables in app/globals.css. */
 
 .page {
+  --band-gap: clamp(56px, 6vw, 84px);
   background: var(--bg-cream);
   color: var(--ink);
 }
@@ -24,23 +25,29 @@
 
 /* ---------- Layout ---------- */
 .section {
-  padding-block: clamp(56px, 6vw, 96px) 0;
+  padding-block: var(--band-gap) 0;
 }
 .tightTop {
-  padding-top: clamp(48px, 5.5vw, 80px);
+  padding-top: var(--band-gap);
 }
 .collectionsSection {
   background: var(--bg-cream);
-  padding-bottom: clamp(56px, 6vw, 96px);
+  padding-block: var(--band-gap) 0;
+}
+.collectionsSection .head {
+  margin-bottom: clamp(24px, 2.6vw, 32px);
+}
+.gridPadBottom {
+  padding-bottom: var(--band-gap);
 }
 .endPad {
-  padding-bottom: clamp(64px, 7vw, 110px);
+  padding-bottom: var(--band-gap);
 }
 .page > .section:last-child {
-  padding-bottom: clamp(64px, 7vw, 110px);
+  padding-bottom: var(--band-gap);
 }
 .container {
-  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  width: min(1380px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
 
@@ -64,6 +71,9 @@
 }
 /* Same button as "View all spices" in the storefront (ProductRail). */
 .viewAll {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -71,22 +81,37 @@
   gap: 8px;
   height: 40px;
   padding: 0 18px;
+  border: 1px solid #902d50;
   border-radius: var(--radius, 10px);
-  background: var(--maroon);
+  background: #902d50;
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
-  color: #fff;
-  box-shadow: var(--shadow-xs), inset 0 0 0 1px rgba(43, 7, 17, 0.08);
+  color: #ffffff;
+  box-shadow: var(--shadow-xs);
   transition:
     gap 0.4s var(--ease-out),
-    background-color 0.25s ease,
-    box-shadow 0.3s;
+    color 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s;
+}
+.viewAll::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .viewAll:hover {
   gap: 12px;
-  background: var(--maroon-hover);
-  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(43, 7, 17, 0.1);
+  color: #902d50;
+  box-shadow: var(--shadow-card);
+}
+.viewAll:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 .viewAll:focus-visible {
   outline: 2px solid var(--gold-deep);
@@ -97,7 +122,7 @@
 .grid4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.6vw, 24px);
+  gap: clamp(8px, 0.9vw, 12px);
   align-items: stretch;
 }
 .grid4 > div {
@@ -113,11 +138,11 @@
 /* Landscape cards: the centre one large, its neighbours smaller and tucked
    behind it, with round arrow buttons outside them. */
 .flow {
-  --card-w: clamp(300px, 36vw, 660px);
+  --card-w: clamp(320px, 41vw, 720px);
   --step: calc(var(--card-w) * 0.74);
-  --side-scale: 0.62;
+  --side-scale: 0.65;
   position: relative;
-  height: calc(var(--card-w) * 0.58);
+  height: calc(var(--card-w) * 0.8);
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -127,7 +152,7 @@
   --gap: clamp(14px, 1.4vw, 24px);
   --side-scale: 0.82;
   --far-scale: 0.68;
-  height: calc(var(--card-w) * 1.35);
+  height: calc(var(--card-w) * 1.32);
 }
 .flowPortrait .flowCard[data-pos="side"] {
   z-index: 2;
@@ -146,10 +171,22 @@
   z-index: 3;
 }
 .flowPortrait .flowJar {
-  top: 8%;
-  height: 68%;
+  top: auto;
+  bottom: clamp(52px, 4.4vw, 62px);
+  height: calc(100% - clamp(86px, 7.6vw, 102px));
   max-width: 78%;
   object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+}
+.flowPortrait .flowCard[data-pos="center"] .flowJar {
+  transform: translateX(-50%) scale(1.03);
+}
+.flowPortrait .flowTitle {
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  line-height: 1.25;
 }
 .flowPortrait .flowPrev {
   left: clamp(12px, 2vw, 28px);
@@ -160,9 +197,9 @@
 .flowPortrait .flowMeta {
   margin-top: 4px;
   padding: 6px 20px;
-  border: 1px solid #B65A3C;
+  border: 1px solid #902d50;
   border-radius: var(--radius-sm, 7px);
-  background: linear-gradient(100deg, #B65A3C 0%, #9A4A30 55%, #B65A3C 100%);
+  background: linear-gradient(100deg, #902d50 0%, #72213e 55%, #902d50 100%);
   color: #fdfcfa;
   font-size: 13px;
   font-weight: 500;
@@ -175,20 +212,24 @@
   width: var(--card-w);
   height: 100%;
   overflow: hidden;
-  border-radius: 10px;
-  background: var(--backdrop);
+  border-radius: 18px;
+  background: #6f203c;
   color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 14px 32px -18px rgba(45, 10, 24, 0.45);
   transform: translateX(calc(-50% + var(--offset) * var(--step))) scale(var(--side-scale));
   transition:
     transform 0.9s var(--ease-out),
     opacity 0.6s ease,
-    filter 0.6s ease;
+    filter 0.6s ease,
+    box-shadow 0.6s ease;
   -webkit-user-drag: none;
 }
 .flowCard[data-pos="center"] {
   z-index: 2;
   transform: translateX(-50%) scale(1);
-  box-shadow: var(--shadow-float);
+  box-shadow: 0 24px 48px -20px rgba(45, 10, 24, 0.58);
 }
 .flowCard[data-pos="side"] {
   z-index: 1;
@@ -211,8 +252,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 70% at 50% 40%, color-mix(in srgb, var(--accent) 50%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--glow) 50%, var(--backdrop)), var(--backdrop));
+    radial-gradient(62% 52% at 50% 42%, rgba(255, 224, 178, 0.16), transparent 70%),
+    linear-gradient(180deg, #983256 0%, #6f203c 58%, #3c0f1f 100%);
 }
 .flowArtBack,
 .flowArtFront,
@@ -237,17 +278,28 @@
 }
 .flowJar {
   left: 50%;
-  top: 5%;
+  top: 6%;
   width: auto;
-  max-width: 88%;
-  height: 82%;
+  max-width: 84%;
+  height: 70%;
   object-fit: contain;
   transform: translateX(-50%);
   filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.45));
   z-index: 1;
 }
+.flow:not(.flowPortrait) .flowJar {
+  top: auto;
+  bottom: clamp(54px, 4.8vw, 66px);
+  height: calc(100% - clamp(90px, 8.2vw, 118px));
+  max-width: 72%;
+  object-position: center bottom;
+  transform-origin: center bottom;
+}
 .flowCard[data-pos="center"] .flowJar {
-  transform: translateX(-50%) translateY(-3%) scale(1.04);
+  transform: translateX(-50%) translateY(-2%) scale(1.03);
+}
+.flow:not(.flowPortrait) .flowCard[data-pos="center"] .flowJar {
+  transform: translateX(-50%) scale(1.02);
 }
 /* Full-bleed film frame (Capsule range): fills the card edge-to-edge. */
 .flowCard[data-full="true"] .flowJar {
@@ -279,15 +331,15 @@
 .flowShade {
   position: absolute;
   inset: auto 0 0;
-  height: 50%;
+  height: 44%;
   z-index: 3;
-  background: linear-gradient(180deg, transparent, rgba(20, 3, 8, 0.85));
+  background: linear-gradient(180deg, transparent 0%, rgba(22, 4, 10, 0.42) 52%, rgba(22, 4, 10, 0.88) 100%);
 }
 .flowCopy {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(16px, 2.2vw, 28px);
+  left: 16px;
+  right: 16px;
+  bottom: clamp(16px, 1.6vw, 20px);
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -297,8 +349,11 @@
 }
 .flowTitle {
   font-family: var(--font-heading);
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: clamp(18px, 1.8vw, 24px);
   font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 .flowMeta {
   display: inline-flex;
@@ -306,9 +361,9 @@
   justify-content: center;
   margin-top: 4px;
   padding: 6px 18px;
-  border: 1px solid #B65A3C;
+  border: 1px solid #902d50;
   border-radius: var(--radius-sm, 7px);
-  background: linear-gradient(100deg, #B65A3C 0%, #9A4A30 55%, #B65A3C 100%);
+  background: linear-gradient(100deg, #902d50 0%, #72213e 55%, #902d50 100%);
   color: #fdfcfa;
   font-size: 13px;
   font-weight: 500;
@@ -362,7 +417,7 @@
 
 @media (max-width: 767px) {
   .collectionsSection {
-    padding-block: 44px;
+    padding-block: var(--band-gap) 0;
   }
   .collectionsSection .head {
     margin-bottom: 22px;
@@ -371,17 +426,19 @@
     --card-w: 72vw;
     --step: 62vw;
     --side-scale: 0.72;
-    height: calc(var(--card-w) * 0.85);
+    height: calc(var(--card-w) * 1.05);
   }
   .flowPortrait {
     --card-w: 62vw;
     --step: 56vw;
     --side-scale: 0.74;
-    height: calc(var(--card-w) * 1.35);
+    height: calc(var(--card-w) * 1.32);
   }
   .flow:not(.flowPortrait) .flowJar {
-    top: 6%;
-    height: 60%;
+    top: auto;
+    bottom: 46px;
+    height: calc(100% - 74px);
+    max-width: 78%;
   }
   .flow:not(.flowPortrait) .flowCopy {
     bottom: 14px;
@@ -416,7 +473,7 @@
 
 @media (max-width: 639px) {
   .more {
-    margin-bottom: 40px;
+    margin-bottom: 0;
   }
 }
 
@@ -641,10 +698,198 @@
   color: var(--gold-deep);
 }
 
+/* ---------- Shop by category: 3-up editorial slider ---------- */
+.catSlider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.catTrack {
+  display: flex;
+  width: 100%;
+  transition: transform 0.75s var(--ease-out);
+  will-change: transform;
+}
+.catSlide {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.catCard {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 3.55;
+  overflow: hidden;
+  background: #6f203c;
+  color: #fff;
+  text-decoration: none;
+}
+.catBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 54% at 50% 42%, rgba(255, 224, 178, 0.16), transparent 72%),
+    linear-gradient(180deg, #983256 0%, #6f203c 58%, #3c0f1f 100%);
+}
+.catImg {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  height: calc(100% - 108px);
+  width: auto;
+  max-width: 72%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.42));
+  pointer-events: none;
+  transition: transform 0.8s var(--ease-out);
+}
+.catCard:hover .catImg {
+  transform: translateX(-50%) scale(1.04);
+}
+.catShade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 36%;
+  background: linear-gradient(180deg, transparent 0%, rgba(22, 4, 10, 0.46) 55%, rgba(22, 4, 10, 0.86) 100%);
+  pointer-events: none;
+}
+.catTitle {
+  position: absolute;
+  left: clamp(16px, 1.8vw, 24px);
+  right: clamp(16px, 1.8vw, 24px);
+  bottom: clamp(32px, 2.8vw, 38px);
+  z-index: 2;
+  font-family: var(--font-heading);
+  font-size: clamp(14px, 1.15vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(26, 6, 12, 0.42);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.3s ease, background-color 0.25s ease;
+}
+.catSlider:hover .catArrow,
+.catArrow:focus-visible {
+  opacity: 1;
+}
+.catArrow:hover {
+  background: rgba(144, 45, 80, 0.88);
+}
+.catPrev { left: 14px; }
+.catNext { right: 14px; }
+
+/* Minimal loading indicator overlaid along bottom center (— • •) */
+.catDots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.catDot {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out), background-color 0.3s ease;
+}
+.catDot:hover {
+  background: rgba(255, 255, 255, 0.78);
+}
+.catDot[aria-selected="true"] {
+  width: 28px;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.catDot[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f0c75e 0%, #fff6da 100%);
+  transform-origin: left center;
+  animation: dotFill 4.5s linear forwards;
+}
+.catDots[data-paused] .catDot::after {
+  animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .catSlide {
+    display: flex;
+    gap: 8px;
+    padding-inline: var(--gutter, 16px);
+    scroll-padding-inline: var(--gutter, 16px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .catSlide::-webkit-scrollbar {
+    display: none;
+  }
+  .catCard {
+    flex: 0 0 82%;
+    aspect-ratio: 3 / 3.4;
+    scroll-snap-align: start;
+  }
+  .catArrow {
+    opacity: 1;
+    width: 34px;
+    height: 34px;
+  }
+  .catPrev {
+    left: calc(var(--gutter, 16px) + 10px);
+  }
+  .catNext {
+    right: 12px;
+  }
+  .catTitle {
+    bottom: 42px;
+  }
+  .catDots {
+    bottom: 16px;
+  }
+}
+
 /* ---------- Shop by flavour ---------- */
 .flavourRail {
   --per: 4;
-  --arrow-top: 40%;
+  --gap: clamp(8px, 0.9vw, 12px);
+  --arrow-top: 42%;
 }
 @media (max-width: 1023px) {
   .flavourRail {
@@ -688,7 +933,7 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 0.82;
+  aspect-ratio: 1 / 1.05;
   overflow: hidden;
   margin-bottom: 6px;
   border-radius: 14px;
@@ -699,8 +944,10 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 76%;
+  width: 82%;
+  max-height: 82%;
   height: auto;
+  object-fit: contain;
   transform: translate(-50%, -50%);
   transition: transform 1.2s var(--ease-out);
 }
@@ -720,13 +967,13 @@
 
 /* ---------- Cooked & loved (testimonials) ---------- */
 .loved {
-  margin-top: clamp(56px, 6vw, 96px);
-  padding-block: clamp(56px, 6.5vw, 88px);
-  background: var(--maroon-light);
+  margin-top: var(--band-gap);
+  padding-block: var(--band-gap);
+  background: #f2e5e9;
   overflow: visible;
 }
 .page > .loved:last-child {
-  padding-bottom: clamp(56px, 6.5vw, 88px);
+  padding-bottom: var(--band-gap);
 }
 .lovedHeader {
   text-align: center;
@@ -744,7 +991,7 @@
 }
 .lovedHeading em {
   font-style: normal;
-  color: var(--gold-deep);
+  color: #902d50;
 }
 .lovedSub {
   margin: 12px 0 0;
@@ -759,7 +1006,7 @@
 }
 .lovedTrack {
   display: flex;
-  gap: 20px;
+  gap: 12px;
   width: 100%;
   margin: 0;
   padding: 6px 2px 12px;
@@ -773,7 +1020,7 @@
 }
 .lovedItem {
   display: flex;
-  flex: 0 0 calc((100% - 60px) / 4);
+  flex: 0 0 calc((100% - 36px) / 4);
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -782,11 +1029,11 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  min-height: 356px;
-  gap: 12px;
+  justify-content: center;
+  min-height: 416px;
+  gap: 8px;
   margin: 0;
-  padding: 34px 24px 32px;
+  padding: 24px 18px 24px;
   border-radius: 14px;
   background: #ffffff;
   text-align: center;
@@ -803,7 +1050,7 @@
   border-radius: 50%;
   overflow: hidden;
   border: 1.5px solid #241015;
-  background: #f8f3ec;
+  background: #f3efe7;
   display: flex;
   align-items: center;
   justify-content: center;

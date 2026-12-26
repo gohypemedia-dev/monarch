@@ -21,6 +21,9 @@ const SHOP_LINKS = [
   { name: "Organic", href: "/shop?category=organic" },
   { name: "Blended", href: "/shop?category=blends" },
   { name: "Sprinkler", href: "/shop?category=sprinkler" },
+];
+
+const PACK_LINKS = [
   { name: "Glass jars", href: "/shop?pack=jar" },
   { name: "Refill pouches", href: "/shop?pack=pouch" },
   { name: "Boxes", href: "/shop?pack=box" },
@@ -123,7 +126,7 @@ export default function Footer(_props: FooterProps) {
           </p>
         </div>
 
-        {/* 4-column editorial layout */}
+        {/* Balanced 5-column editorial layout */}
         <div className={styles.grid}>
           {/* Shop */}
           <nav className={styles.col} aria-label="Shop">
@@ -137,33 +140,31 @@ export default function Footer(_props: FooterProps) {
             </ul>
           </nav>
 
-          {/* Help + Secure Payment */}
-          <div className={styles.col}>
-            <nav aria-label="Customer service">
-              <p className={styles.label}>Customer Service</p>
-              <ul className={styles.list}>
-                {HELP_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={styles.link}>{link.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          {/* By Pack */}
+          <nav className={styles.col} aria-label="By pack">
+            <p className={styles.label}>By Pack</p>
+            <ul className={styles.list}>
+              {PACK_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={styles.link}>{link.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <div className={styles.subBlock}>
-              <p className={styles.label}>Secure Payment</p>
-              <div className={styles.payments} aria-label="Accepted payment methods">
-                {PAYMENT_BADGES.map((badge) => (
-                  <span key={badge.key} className={styles.payBadge} aria-label={badge.ariaLabel} title={badge.ariaLabel}>
-                    {badge.icon}
-                    {badge.label ? <span>{badge.label}</span> : null}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          {/* Help */}
+          <nav className={styles.col} aria-label="Customer service">
+            <p className={styles.label}>Customer Service</p>
+            <ul className={styles.list}>
+              {HELP_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={styles.link}>{link.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-          {/* Company + Office Address + FSSAI / Trademark / Pillars */}
+          {/* Company + Contact */}
           <div className={`${styles.col} ${styles.companyCol}`}>
             <nav aria-label="Company">
               <p className={styles.label}>Company</p>
@@ -177,18 +178,10 @@ export default function Footer(_props: FooterProps) {
             </nav>
 
             <div className={styles.subBlock}>
-              <p className={styles.label}>Office &amp; Trust</p>
+              <p className={styles.label}>Contact</p>
               <p className={styles.address}>
-                {BRAND.legalName}<br />
                 {BRAND.city}<br />
                 <a href={`mailto:${BRAND.email}`} className={styles.inlineLink}>{BRAND.email}</a>
-              </p>
-              <p className={styles.fssai}>
-                <FssaiMark height={20} chip showLicence />
-                <span>Registered</span>
-              </p>
-              <p className={styles.pillars}>
-                {BRAND.tm} · Governance · Compliance · Quality
               </p>
             </div>
           </div>
@@ -236,16 +229,41 @@ export default function Footer(_props: FooterProps) {
         </div>
       </div>
 
-      {/* Bottom legal bar */}
+      {/* Trust & Payment strip — single source, no duplicate info */}
+      <div className={styles.trustBar}>
+        <div className={styles.trustInner}>
+          <div className={styles.trustLeft}>
+            <FssaiMark height={26} />
+            <div className={styles.trustText}>
+              <p className={styles.trustTitle}>
+                {BRAND.compliance}
+                {BRAND.fssaiLicence ? ` · Lic. No. ${BRAND.fssaiLicence}` : ""}
+              </p>
+              <p className={styles.trustSub}>{BRAND.legalName} · {BRAND.city}</p>
+            </div>
+          </div>
+
+          <div className={styles.trustRight}>
+            <div className={styles.payments} aria-label="Accepted payment methods">
+              {PAYMENT_BADGES.map((badge) => (
+                <span key={badge.key} className={styles.payBadge} aria-label={badge.ariaLabel} title={badge.ariaLabel}>
+                  {badge.icon}
+                  {badge.label ? <span>{badge.label}</span> : null}
+                </span>
+              ))}
+            </div>
+            <p className={styles.pillars}>
+              Governance · Compliance · Quality
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom copyright bar */}
       <div className={styles.bottomBar}>
         <div className={styles.bottomInner}>
           <p className={styles.copy}>
-            &copy; {new Date().getFullYear()} <strong>{BRAND.legalName}</strong>. All rights reserved.
-          </p>
-          <p className={styles.bottomRight}>
-            <Link href="/privacy-policy" className={styles.bottomLink}>Privacy policy</Link>
-            <span aria-hidden="true">·</span>
-            <Link href="/shipping-returns" className={styles.bottomLink}>Shipping and returns</Link>
+            &copy; {new Date().getFullYear()} {BRAND.tm}. All rights reserved.
           </p>
         </div>
       </div>

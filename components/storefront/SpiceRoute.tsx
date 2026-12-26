@@ -27,10 +27,10 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 /** Background tone per chapter: maroon for the land, sea-ink for the voyage. */
 const TONES: Record<string, { base: string; glow: string }> = {
   malabar: { base: "#16040a", glow: "rgba(120, 32, 44, 0.55)" },
-  turmeric: { base: "#8E432B", glow: "rgba(214, 150, 40, 0.30)" },
+  turmeric: { base: "#72213e", glow: "rgba(214, 150, 40, 0.30)" },
   searoute: { base: "#06141c", glow: "rgba(40, 104, 120, 0.42)" },
   chilli: { base: "#1c0408", glow: "rgba(190, 40, 34, 0.38)" },
-  today: { base: "#8E432B", glow: "rgba(227, 189, 120, 0.30)" },
+  today: { base: "#72213e", glow: "rgba(227, 189, 120, 0.30)" },
 };
 const toneOf = (key: string) => TONES[key] ?? TONES.today;
 

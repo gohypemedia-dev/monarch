@@ -3,7 +3,7 @@
    so when the arch rises and opens, the real page shows through it. If
    JavaScript never runs, the failsafe animation hides everything. */
 .preloader {
-  --burgundy: #B65A3C;
+  --burgundy: #902d50;
   --cream: #fdfcfa;
   --gold: #e3bd78;
   position: fixed;
@@ -27,7 +27,7 @@
   transform: translate(-50%, 120%);
   border-radius: 999px 999px 0 0;
   box-shadow: 0 0 0 200vmax var(--cream);
-  outline: 1px solid rgba(182, 90, 60, 0.22);
+  outline: 1px solid rgba(144, 45, 80, 0.22);
   outline-offset: 14px;
   will-change: width, height, transform;
 }
@@ -64,7 +64,7 @@
   font-size: clamp(170px, 36vw, 600px);
   line-height: 1;
   white-space: nowrap;
-  color: rgba(182, 90, 60, 0.065);
+  color: rgba(144, 45, 80, 0.065);
   opacity: 0;
 }
 
@@ -72,7 +72,7 @@
 .frame {
   position: absolute;
   inset: clamp(10px, 1.3vw, 18px);
-  border: 1px solid rgba(182, 90, 60, 0.14);
+  border: 1px solid rgba(144, 45, 80, 0.14);
   border-radius: 18px;
   pointer-events: none;
   opacity: 0;
@@ -111,7 +111,7 @@
   font-style: italic;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: rgba(182, 90, 60, 0.88);
+  color: rgba(144, 45, 80, 0.88);
 }
 .sideLeft { left: 12vw; }
 .sideRight { right: 12vw; }
@@ -159,7 +159,7 @@
   white-space: nowrap;
   color: var(--burgundy);
   /* An off-white halo cuts the script out of the letters it crosses. */
-  text-shadow: 0 0 2px var(--cream), 0 0 6px var(--cream), 0 0 14px var(--cream), 0 4px 16px rgba(182, 90, 60, 0.18);
+  text-shadow: 0 0 2px var(--cream), 0 0 6px var(--cream), 0 0 14px var(--cream), 0 4px 16px rgba(144, 45, 80, 0.18);
   clip-path: inset(0 100% 0 0);
 }
 
@@ -170,7 +170,7 @@
   height: clamp(40px, 7vh, 76px);
   margin-top: clamp(76px, 13vh, 130px);
   overflow: hidden;
-  background: rgba(182, 90, 60, 0.16);
+  background: rgba(144, 45, 80, 0.16);
 }
 .bar {
   position: absolute;
@@ -201,11 +201,11 @@
   right: clamp(18px, 3vw, 40px);
   bottom: clamp(18px, 4vh, 40px);
   font-size: 13px;
-  color: rgba(182, 90, 60, 0.78);
+  color: rgba(144, 45, 80, 0.78);
 }
 .skip:hover {
   color: var(--burgundy);
-  background: rgba(182, 90, 60, 0.1);
+  background: rgba(144, 45, 80, 0.1);
 }
 
 @media (max-width: 767px) {

@@ -172,10 +172,10 @@ export default function AboutHeroSection(_props: AboutHeroSectionProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
             {/* Our Mission */}
             <div>
-              <h2 className="font-serif font-medium text-2xl sm:text-3xl lg:text-[34px] text-[#B65A3C] tracking-tight">
+              <h2 className="font-serif font-medium text-2xl sm:text-3xl lg:text-[34px] text-[#902d50] tracking-tight">
                 Our mission
               </h2>
-              <div className="w-full h-[2px] bg-[#B65A3C] mt-2.5 mb-4" />
+              <div className="w-full h-[2px] bg-[#902d50] mt-2.5 mb-4" />
               <p className="font-sans text-[15px] sm:text-base lg:text-[17px] text-[#262820] leading-[1.85]">
                 To make the timeless richness of Indian spices accessible in every kitchen, from everyday homes to professional kitchens and international markets, with pure, aromatic and naturally coloured spices packed fresh.
               </p>
@@ -183,10 +183,10 @@ export default function AboutHeroSection(_props: AboutHeroSectionProps) {
 
             {/* Our Vision */}
             <div>
-              <h2 className="font-serif font-medium text-2xl sm:text-3xl lg:text-[34px] text-[#B65A3C] tracking-tight">
+              <h2 className="font-serif font-medium text-2xl sm:text-3xl lg:text-[34px] text-[#902d50] tracking-tight">
                 Our vision
               </h2>
-              <div className="w-full h-[2px] bg-[#B65A3C] mt-2.5 mb-4" />
+              <div className="w-full h-[2px] bg-[#902d50] mt-2.5 mb-4" />
               <p className="font-sans text-[15px] sm:text-base lg:text-[17px] text-[#262820] leading-[1.85]">
                 To combine India’s centuries-old spice heritage with modern standards of quality, hygiene and packaging, so that each meal carries the authentic taste of Bharat, wherever {BRAND.name} is served.
               </p>

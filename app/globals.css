@@ -2,13 +2,13 @@
 
 :root {
   
-  --primary: #B65A3C;
-  --primary-hover: #8E432B;
-  --primary-light: #f6ede4;
-  --maroon: #B65A3C;
-  --maroon-dark: #8E432B;
-  --maroon-hover: #8E432B;
-  --maroon-light: #faf4ec;
+  --primary: #902d50;
+  --primary-hover: #72213e;
+  --primary-light: #f2e5e9;
+  --maroon: #902d50;
+  --maroon-dark: #72213e;
+  --maroon-hover: #72213e;
+  --maroon-light: #f2e5e9;
   /* Palette: off-white surfaces, maroon red as the only accent. */
   /* Intro palette: deep burgundy with gold and cream. Gold is the accent:
      the light gold on dark surfaces, the deep gold for large text on light. */
@@ -31,22 +31,22 @@
   --section-space: clamp(72px, 8vw, 120px);
   --header-gap: clamp(32px, 4vw, 56px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --nav-h: 72px;
+  --nav-h: 64px;
 }
 @media (min-width: 768px) {
-  :root { --nav-h: 92px; }
+  :root { --nav-h: 72px; }
 }
 /* In-page links land below the sticky navigation bar. */
 section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 @theme {
-  --color-primary: #B65A3C;
-  --color-primary-dark: #8E432B;
-  --color-primary-light: #f6ede4;
-  --color-maroon: #B65A3C;
-  --color-maroon-dark: #8E432B;
-  --color-maroon-hover: #8E432B;
-  --color-maroon-light: #faf4ec;
+  --color-primary: #902d50;
+  --color-primary-dark: #72213e;
+  --color-primary-light: #f2e5e9;
+  --color-maroon: #902d50;
+  --color-maroon-dark: #72213e;
+  --color-maroon-hover: #72213e;
+  --color-maroon-light: #f2e5e9;
   --color-gold: #e3bd78;
   --color-gold-dark: #9c6d26;
   --color-navy: #0e2439;
@@ -55,63 +55,24 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
   --color-primary-foreground: #ffffff;
   --color-foreground: #1f1a16;
   --color-background: #fdfcfa;
-  --color-ring: #B65A3C;
-  --color-burgundy: #B65A3C;
+  --color-ring: #902d50;
+  --color-burgundy: #902d50;
 }
 
 /* "static" makes Tailwind always output these variables, because the CSS
    modules read them directly and Tailwind does not scan those files. */
 @theme static {
-  /* SITE FONTS: the only place fonts are chosen. Every component uses these
-     variables, so changing a font here changes it everywhere. */
-  --font-heading: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: var(--font-roboto), "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: var(--font-heading);
-  --font-display: var(--font-heading);
-  --font-body: var(--font-sans);
-}
-
-/* Telegraf and Garet are not Google Fonts: put the font files in
-   public/fonts/ with these names. local() also uses a copy installed on the
-   visitor's computer. */
-@font-face {
-  font-family: "Telegraf";
-  src: local("Telegraf Regular"), local("Telegraf-Regular"),
-    url("/fonts/Telegraf-Regular.woff2") format("woff2"),
-    url("/fonts/Telegraf-Regular.otf") format("opentype");
-  /* Telegraf ships only Regular and UltraBold. Semibold (600) is mapped to
-     Regular so buttons and labels never fall into the heavy cut; only
-     700+ (used sparingly, e.g. prices) gets UltraBold. */
-  font-weight: 100 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Telegraf";
-  src: local("Telegraf UltraBold"), local("Telegraf-UltraBold"),
-    url("/fonts/Telegraf-UltraBold.woff2") format("woff2"),
-    url("/fonts/Telegraf-UltraBold.otf") format("opentype");
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Garet";
-  src: local("Garet Book"), local("Garet-Book"),
-    url("/fonts/Garet-Book.woff2") format("woff2"),
-    url("/fonts/Garet-Book.otf") format("opentype");
-  font-weight: 100 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Garet";
-  src: local("Garet Heavy"), local("Garet-Heavy"),
-    url("/fonts/Garet-Heavy.woff2") format("woff2"),
-    url("/fonts/Garet-Heavy.otf") format("opentype");
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
+  /* SINGLE-FAMILY SITE FONT (1960s Swiss Grid / Clean): Neue Haas Grotesk.
+     Every font token points to the same stack for 100% visual consistency.
+     Inter (loaded via next/font/google) provides a crisp neo-grotesque web
+     fallback on devices without licensed Neue Haas Grotesk installed. */
+  --font-nhg: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", var(--font-swiss), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-nhg);
+  --font-sans: var(--font-nhg);
+  --font-serif: var(--font-nhg);
+  --font-display: var(--font-nhg);
+  --font-body: var(--font-nhg);
+  --font-mono: var(--font-nhg);
 }
 
 * {
@@ -165,11 +126,20 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .mf-tilt[data-tilting="true"] .mf-tilt__glare { opacity: 1; }
 
 
+html,
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans) !important;
   background-color: var(--bg-cream);
   color: #1a2920;
   overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea,
+optgroup {
+  font-family: inherit;
 }
 
 html { overflow-x: clip; }
@@ -187,23 +157,18 @@ h1 em, h2 em, h3 em, h4 em {
   font-style: normal;
 }
 
-/* Every main heading uses the heading font (Times New Roman), bold,
-   uppercase, evenly spaced. !important stops component styles from
-   switching main headings to another font. */
-/* Headings: the serif in sentence case at a refined weight. Capitals are
-   reserved for priority moments (the brand mark, short badges), set per
-   component, never globally. */
-/* Headings keep exact JSX casing so <SplitReveal> letters stay clean. */
+/* Single-family Swiss Grid section headings in uppercase; product names (h3) keep natural casing. */
 h1,
 h2,
 .section-title {
   font-family: var(--font-heading) !important;
   font-weight: 500;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
+  text-transform: uppercase !important;
 }
 h1 em, h2 em, .section-title em {
   font-weight: inherit !important;
+  text-transform: uppercase !important;
 }
 h3 {
   letter-spacing: 0.01em;
@@ -316,7 +281,7 @@ h1, h2, h3, h4 {
 }
 
 .luxury-gradient-text {
-  background: linear-gradient(135deg, #8E432B 0%, #B65A3C 50%, #B65A3C 100%);
+  background: linear-gradient(135deg, #72213e 0%, #902d50 50%, #902d50 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -339,21 +304,21 @@ h1, h2, h3, h4 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B65A3C;
+  background: #902d50;
   border: 2px solid #fdfcfa;
   border-radius: 9999px;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8E432B;
+  background: #72213e;
   background-clip: padding-box;
 }
 
 /* Firefox uses the standard properties instead. */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: #B65A3C #fdfcfa;
+    scrollbar-color: #902d50 #fdfcfa;
   }
 }
 
@@ -401,7 +366,7 @@ h1, h2, h3, h4 {
 }
 .section-title em,
 .section-title .accent {
-  color: #cf9b1f;
+  color: #902d50;
   font-style: normal;
 }
 
@@ -487,7 +452,7 @@ h1, h2, h3, h4 {
   background: var(--bg-cream);
   box-shadow: -24px 0 60px rgb(38 10 10 / 18%);
 }
-.cart-drawer :is(a, button):focus-visible { outline: 2px solid #B65A3C; outline-offset: 3px; }
+.cart-drawer :is(a, button):focus-visible { outline: 2px solid #902d50; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .cart-drawer, .cart-drawer::backdrop { transition: none; }
 }
@@ -543,4 +508,28 @@ h1, h2, h3, h4 {
   .spice-sway,
   .spice-bob,
   .spice-drift { animation: none; }
+}
+
+/* ---------- Mobile web type scale ---------- */
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1 {
+    font-size: clamp(24px, 6.8vw, 32px);
+    line-height: 1.15;
+  }
+
+  h2,
+  .section-title {
+    font-size: clamp(20px, 5.6vw, 24px);
+    line-height: 1.2;
+  }
+
+  .section-lead {
+    font-size: 16px;
+    line-height: 1.55;
+  }
 }

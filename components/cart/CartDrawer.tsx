@@ -3,11 +3,17 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { Check, Minus, Plus, X } from "lucide-react";
 import { useCart } from "./CartProvider";
-import { ROLES, SHIPPING, maxQty, packWord } from "@/data/shop";
+import { ROLES, maxQty, packWord } from "@/data/shop";
+import styles from "./CartDrawer.module.css";
 
-const FREE_OVER = SHIPPING.standard.freeOver ?? 0;
+const TICKER_MESSAGES = [
+  "Free delivery over ₹999",
+  "Pure & aromatic Indian spices",
+  "Freshly packed in small batches",
+  "FSSAI registered",
+] as const;
 
 export default function CartDrawer() {
   const cart = useCart();
@@ -30,9 +36,9 @@ export default function CartDrawer() {
     };
   }, [cart.isOpen]);
 
-  const remaining = Math.max(0, FREE_OVER - cart.subtotal);
-  const progress = FREE_OVER ? Math.min(100, (cart.subtotal / FREE_OVER) * 100) : 100;
   const noun = buyer.quote ? "quote" : "cart";
+  const count = cart.lines.length;
+  const isEmpty = count === 0;
 
   return (
     <dialog
@@ -45,123 +51,147 @@ export default function CartDrawer() {
         if (event.target === event.currentTarget) cart.close();
       }}
     >
-      <div className="cart-drawer__panel">
-        <header className="flex items-center justify-between gap-4 px-6 py-5 border-b border-[#dedad3]">
-          <div>
-            <h2 className="font-serif text-[28px] leading-none font-medium text-[#1f1a16] lining-nums">
-              Your {noun}
-            </h2>
-            <p className="mt-2 text-sm text-[#75675d]">{cart.lines.length} {cart.lines.length === 1 ? "item" : "items"}</p>
-          </div>
+      <div className={styles.panel}>
+        <header className={styles.header}>
+          <p className={styles.count}>
+            <Check size={15} strokeWidth={2.2} className={styles.checkIcon} aria-hidden="true" />
+            <span>{count} {count === 1 ? "item" : "items"}</span>
+          </p>
           <button
             type="button"
             onClick={cart.close}
             aria-label={`Close ${noun}`}
-            className="grid place-items-center w-11 h-11 rounded-full border border-[#B65A3C]/15 text-[#B65A3C] hover:bg-[#B65A3C]/5 transition-colors cursor-pointer"
+            className={styles.closeBtn}
           >
-            <X size={20} />
+            <span>Close</span>
+            <X size={17} strokeWidth={1.6} aria-hidden="true" />
           </button>
         </header>
 
-        {cart.lines.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 px-8">
-            <span className="grid place-items-center w-16 h-16 rounded-full bg-[#B65A3C]/8 text-[#B65A3C]">
-              <ShoppingBag size={26} />
-            </span>
-            <p className="font-serif text-2xl text-[#1f1a16]">Your {noun} is empty.</p>
-            <p className="text-sm text-[#75675d] max-w-[280px]">{buyer.blurb}</p>
-            <Link href="/shop" onClick={cart.close} className="mt-2 px-6 py-3 rounded-[var(--radius)] shadow-[var(--shadow-card)] bg-[#B65A3C] hover:bg-[#8E432B] text-white text-sm font-semibold transition-colors">
-              Browse spices
-            </Link>
+        {isEmpty ? (
+          <div className={styles.empty}>
+            <p className={styles.emptyText}>Your {noun} is currently empty.</p>
           </div>
         ) : (
-          <>
-            <div className="px-6 pt-4">
-              {role === "customer" ? (
-                <>
-                  <p className="text-[13px] text-[#5d5148]">
-                    {remaining > 0 ? (
-                      <>Add <strong className="text-[#B65A3C]">{money(remaining)}</strong> more for free standard delivery.</>
-                    ) : (
-                      <strong className="text-[#B65A3C]">You have free standard delivery.</strong>
-                    )}
-                  </p>
-                  <div className="mt-2 h-1.5 rounded-full bg-[#e7e4df] overflow-hidden" aria-hidden="true">
-                    <div className="h-full rounded-full bg-[#B65A3C] transition-[width] duration-500" style={{ width: `${progress}%` }} />
-                  </div>
-                </>
-              ) : (
-                <p className="text-[13px] text-[#5d5148]">{buyer.moq}. {buyer.delivery}.</p>
-              )}
-            </div>
-
-            <ul className="flex-1 overflow-y-auto px-6 py-4 space-y-3" data-lenis-prevent>
-              {cart.lines.map(line => (
-                <li key={line.key} className="flex gap-4 p-3 rounded-[var(--radius-lg)] bg-white border border-[#ece8e2] shadow-[var(--shadow-xs)]">
-                  <Link href={`/shop/${line.slug}`} onClick={cart.close} className="relative shrink-0 w-20 h-20 overflow-hidden rounded-[var(--radius)] bg-gradient-to-b from-[#f8f6f2] to-[#ebe9e5]">
-                    <Image src={line.image} alt="" fill sizes="80px" className="object-contain p-1.5" />
-                  </Link>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <Link href={`/shop/${line.slug}`} onClick={cart.close} className="font-serif text-lg leading-tight text-[#1f1a16] hover:text-[#B65A3C] transition-colors">
-                          {line.name}
-                        </Link>
-                        <p className="text-xs text-[#75675d] mt-0.5">{line.variant}</p>
-                        {line.discount > 0 && <p className="text-xs text-[#B65A3C] mt-0.5">{Math.round(line.discount * 100)}% volume discount</p>}
-                      </div>
-                      <p className="text-sm font-semibold text-[#1f1a16] tabular-nums lining-nums whitespace-nowrap">{money(line.lineTotal)}</p>
+          <ul className={styles.list} data-lenis-prevent>
+            {cart.lines.map(line => (
+              <li key={line.key} className={styles.item}>
+                <Link href={`/shop/${line.slug}`} onClick={cart.close} className={styles.thumb}>
+                  <Image src={line.image} alt="" fill sizes="78px" className="object-contain p-1.5" />
+                </Link>
+                <div className={styles.itemBody}>
+                  <div className={styles.itemTop}>
+                    <div className="min-w-0">
+                      <Link href={`/shop/${line.slug}`} onClick={cart.close} className={styles.itemName}>
+                        {line.name}
+                      </Link>
+                      <p className={styles.itemMeta}>{line.variant}</p>
+                      {line.discount > 0 && (
+                        <p className={styles.itemDiscount}>{Math.round(line.discount * 100)}% volume discount</p>
+                      )}
                     </div>
-                    <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-[var(--radius-sm)] border border-[#d9d4cc] bg-white">
-                        <button type="button" aria-label={`Decrease ${line.name}`} onClick={() => cart.setQty(line.key, line.qty - 1)} className="grid place-items-center w-9 h-9 text-[#B65A3C] hover:bg-[#B65A3C]/5 rounded-[var(--radius-sm)] cursor-pointer">
-                          <Minus size={14} />
-                        </button>
-                        <span className="min-w-7 px-1 text-center text-sm tabular-nums lining-nums" aria-live="polite">{line.qty}</span>
-                        <button type="button" aria-label={`Increase ${line.name}`} disabled={line.qty >= maxQty(role)} onClick={() => cart.setQty(line.key, line.qty + 1)} className="grid place-items-center w-9 h-9 text-[#B65A3C] hover:bg-[#B65A3C]/5 rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                          <Plus size={14} />
-                        </button>
-                      </div>
-                      <button type="button" onClick={() => cart.remove(line.key)} className="inline-flex items-center gap-1.5 text-xs text-[#75675d] hover:text-[#B65A3C] transition-colors cursor-pointer">
-                        <Trash2 size={14} /> Remove
+                    <p className={styles.itemPrice}>{money(line.lineTotal)}</p>
+                  </div>
+
+                  <div className={styles.itemBottom}>
+                    <div className={styles.stepper}>
+                      <button
+                        type="button"
+                        aria-label={`Decrease ${line.name}`}
+                        onClick={() => cart.setQty(line.key, line.qty - 1)}
+                        className={styles.stepBtn}
+                      >
+                        <Minus size={13} />
+                      </button>
+                      <span className={styles.stepVal} aria-live="polite">{line.qty}</span>
+                      <button
+                        type="button"
+                        aria-label={`Increase ${line.name}`}
+                        disabled={line.qty >= maxQty(role)}
+                        onClick={() => cart.setQty(line.key, line.qty + 1)}
+                        className={styles.stepBtn}
+                      >
+                        <Plus size={13} />
                       </button>
                     </div>
-                    {line.belowMin && (
-                      <p className="mt-2 text-xs text-[#b42318]">
-                        Minimum {line.min} {packWord(line.pack, line.min)} for this item.{" "}
-                        <button type="button" className="underline underline-offset-2 cursor-pointer" onClick={() => cart.setQty(line.key, line.min)}>Set to {line.min}</button>
-                      </p>
-                    )}
+                    <button type="button" onClick={() => cart.remove(line.key)} className={styles.removeBtn}>
+                      Remove
+                    </button>
                   </div>
-                </li>
-              ))}
-            </ul>
 
-            <footer className="px-6 py-5 border-t border-[#dedad3] bg-[#fdfcfa]">
-              <div className="flex items-baseline justify-between">
-                <span className="text-sm text-[#5d5148]">{buyer.quote ? "Indicative total" : "Subtotal"}</span>
-                <span className="font-serif text-2xl text-[#1f1a16] tabular-nums lining-nums">{money(cart.subtotal)}</span>
-              </div>
-              <p className="text-xs text-[#75675d] mt-1">
-                {role === "customer" ? "MRP, inclusive of all taxes. Delivery is calculated at checkout." : buyer.quote ? "Final pricing is confirmed in your quotation." : "Trade prices before GST. Freight is confirmed with your invoice."}
-              </p>
-              {cart.belowMinimum ? (
-                <p className="mt-4 text-center text-sm text-[#b42318]">Raise items to their minimum to continue.</p>
-              ) : (
-                <Link
-                  href="/checkout"
-                  onClick={cart.close}
-                  className="mt-4 flex items-center justify-center w-full py-3.5 rounded-[var(--radius)] shadow-[var(--shadow-card)] bg-[#B65A3C] hover:bg-[#8E432B] text-white text-[15px] font-semibold transition-colors"
-                >
-                  {buyer.quote ? "Request a quotation" : `Checkout · ${money(cart.subtotal)}`}
-                </Link>
-              )}
-              <button type="button" onClick={cart.close} className="mt-2 w-full py-2.5 text-sm text-[#B65A3C] hover:underline underline-offset-4 cursor-pointer">
-                Continue shopping
-              </button>
-            </footer>
-          </>
+                  {line.belowMin && (
+                    <p className={styles.minNote}>
+                      Minimum {line.min} {packWord(line.pack, line.min)} for this item.{" "}
+                      <button type="button" className={styles.minBtn} onClick={() => cart.setQty(line.key, line.min)}>
+                        Set to {line.min}
+                      </button>
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
+
+        <div className={styles.marquee} aria-label="Store highlights">
+          <div className={styles.marqueeTrack}>
+            {[0, 1].map(copy => (
+              <div key={copy} className={styles.marqueeGroup} aria-hidden={copy === 1 || undefined}>
+                {TICKER_MESSAGES.map(msg => (
+                  <span key={`${copy}-${msg}`} className={styles.marqueeItem}>
+                    <span>{msg}</span>
+                    <span className={styles.marqueeSep} aria-hidden="true">|</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <footer className={styles.footer}>
+          {!isEmpty && (
+            <div className={styles.subtotalBlock}>
+              <div className={styles.subtotalRow}>
+                <span className={styles.subtotalLabel}>{buyer.quote ? "Indicative total" : "Subtotal"}</span>
+                <span className={styles.subtotalValue}>{money(cart.subtotal)}</span>
+              </div>
+              <p className={styles.taxNote}>
+                {role === "customer"
+                  ? "MRP, inclusive of all taxes. Delivery calculated at checkout."
+                  : buyer.quote
+                    ? "Final pricing is confirmed in your quotation."
+                    : "Trade prices before GST. Freight is confirmed with your invoice."}
+              </p>
+            </div>
+          )}
+
+          {isEmpty ? (
+            <button type="button" disabled className={styles.checkoutDisabled}>
+              Checkout
+            </button>
+          ) : cart.belowMinimum ? (
+            <>
+              <p className={styles.minAlert}>Raise items to their minimum to continue.</p>
+              <button type="button" disabled className={styles.checkoutDisabled}>
+                Checkout
+              </button>
+            </>
+          ) : (
+            <Link href="/checkout" onClick={cart.close} className={styles.checkoutBtn}>
+              <span>{buyer.quote ? "Request a quotation" : `Checkout · ${money(cart.subtotal)}`}</span>
+            </Link>
+          )}
+
+          {isEmpty ? (
+            <Link href="/shop" onClick={cart.close} className={styles.secondaryLink}>
+              Browse all spices
+            </Link>
+          ) : (
+            <button type="button" onClick={cart.close} className={styles.secondaryLink}>
+              Continue shopping
+            </button>
+          )}
+        </footer>
       </div>
     </dialog>
   );

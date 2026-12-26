@@ -172,11 +172,6 @@ export default function ProductCard({ spiceId, id, packImageId, packKind, locked
             />
           </span>
         </Link>
-        {organic && (
-          <span className={styles.badge}>
-            <Leaf size={11} strokeWidth={2} aria-hidden="true" /> Organic
-          </span>
-        )}
         <button
           type="button"
           className={styles.fav}
@@ -189,16 +184,17 @@ export default function ProductCard({ spiceId, id, packImageId, packKind, locked
       </div>
 
       <div className={styles.body} data-spice-details>
-        <h3 className={styles.name}>
-          <Link href={href} draggable={false} title={spice.name}>{spice.name}</Link>
-        </h3>
-
-        <div className={styles.metaRow}>
-          <p className={styles.meta}>
-            <span lang="hi">{spice.hi}</span>
-            <span aria-hidden="true" className={styles.dot} />
-            {spice.type}
-          </p>
+        <div className={styles.topRow}>
+          <div className={styles.info}>
+            <h3 className={styles.name}>
+              <Link href={href} draggable={false} title={spice.name}>{spice.name}</Link>
+            </h3>
+            <p className={styles.meta}>
+              <span lang="hi">{spice.hi}</span>
+              <span aria-hidden="true" className={styles.dot} />
+              {spice.type}
+            </p>
+          </div>
 
           <div className={styles.packRow} ref={wrapRef}>
             {customer ? (

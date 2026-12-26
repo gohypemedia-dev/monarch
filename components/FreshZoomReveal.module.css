@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  background: var(--bg-cream);
+  background: #f2e5e9;
   color: #16211c;
   z-index: 10;
 }
@@ -11,17 +11,17 @@
   min-height: 600px;
   overflow: clip;
   isolation: isolate;
-  background: var(--bg-cream);
+  background: #f2e5e9;
 }
 
-/* Multiplying by the page cream turns the pure-white veil into the site background
+/* Multiplying by the blush shade turns the pure-white veil into #f2e5e9
    without letting the video ghost through it. */
 .stage::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: var(--bg-cream);
+  background: #f2e5e9;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -178,7 +178,7 @@
   will-change: opacity;
 }
 
-/* Soft gold glow behind the word so the cream stage is not flat. */
+/* Subtle blush halo behind the word so the stage stays uniform. */
 .decor::before {
   content: "";
   position: absolute;
@@ -187,7 +187,7 @@
   width: min(1100px, 86vw);
   aspect-ratio: 2.6;
   translate: -50% -50%;
-  background: radial-gradient(closest-side, rgba(227, 189, 120, 0.22), rgba(227, 189, 120, 0) 70%);
+  background: radial-gradient(closest-side, rgba(144, 45, 80, 0.06), rgba(144, 45, 80, 0) 70%);
   z-index: -1;
 }
 
@@ -356,52 +356,6 @@
 @keyframes fzrSpin {
   to { transform: rotate(360deg); }
 }
-
-/* ---------- Gilded corner brackets ---------- */
-
-.frame {
-  position: absolute;
-  inset: clamp(12px, 2vw, 24px);
-  z-index: 5;
-  pointer-events: none;
-}
-
-.corner {
-  position: absolute;
-  width: clamp(36px, 4vw, 60px);
-  height: clamp(36px, 4vw, 60px);
-  border-top: 1.5px solid var(--gold-deep);
-  border-left: 1.5px solid var(--gold-deep);
-  opacity: 0.75;
-}
-
-/* Inner line and a small diamond finial give each corner an ornamental feel. */
-.corner::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  width: 55%;
-  height: 55%;
-  border-top: 1px solid var(--gold);
-  border-left: 1px solid var(--gold);
-}
-
-.corner::after {
-  content: "";
-  position: absolute;
-  top: -4.5px;
-  left: -4.5px;
-  width: 8px;
-  height: 8px;
-  background: var(--gold-deep);
-  rotate: 45deg;
-}
-
-.corner[data-corner="tl"] { top: 0; left: 0; }
-.corner[data-corner="tr"] { top: 0; right: 0; transform: scaleX(-1); }
-.corner[data-corner="bl"] { bottom: 0; left: 0; transform: scaleY(-1); }
-.corner[data-corner="br"] { bottom: 0; right: 0; transform: scale(-1); }
 
 @media (max-width: 1023px) {
   .chips { display: none; }

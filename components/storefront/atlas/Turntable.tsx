@@ -31,6 +31,7 @@ const scaleFor = (d: number) => 0.28 + 0.3 * ((d + 1) / 2) + 0.42 * Math.max(0, 
 type Props = {
   index: number;
   onSelect: (index: number) => void;
+  onInteract?: () => void;
 };
 
 /**
@@ -38,7 +39,7 @@ type Props = {
  * jars are flat photographs, so they only ever move along the ellipse
  * (translate + scale, always upright); the plate underneath really turns.
  */
-export default function Turntable({ index, onSelect }: Props) {
+export default function Turntable({ index, onSelect, onInteract }: Props) {
   const rot = useMotionValue(index);
   const reduce = useReducedMotion();
   const control = useRef<AnimationPlaybackControls | null>(null);
@@ -80,6 +81,7 @@ export default function Turntable({ index, onSelect }: Props) {
     if (!d.moved) {
       if (Math.abs(dx) < 6) return;
       d.moved = true;
+      onInteract?.();
       control.current?.stop();
       event.currentTarget.setPointerCapture(event.pointerId);
       event.currentTarget.dataset.dragging = "true";
@@ -98,6 +100,7 @@ export default function Turntable({ index, onSelect }: Props) {
       const fling = Math.max(-2, Math.min(2, rot.getVelocity() * 0.18));
       spinTo(Math.round(r + fling));
     } else if (d.jar !== null && d.jar !== index) {
+      onInteract?.();
       onSelect(d.jar);
     }
   };

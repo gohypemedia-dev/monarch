@@ -73,7 +73,7 @@
 }
 
 .accent {
-  color: var(--gold-deep, #cf9b1f);
+  color: #902d50;
   font-style: normal;
   font-weight: 400;
   opacity: 0.22;

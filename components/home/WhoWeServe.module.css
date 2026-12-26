@@ -8,7 +8,7 @@
   color: #efede9;
   background:
     radial-gradient(ellipse 60% 55% at 78% 62%, rgba(227, 189, 120, 0.1), transparent 70%),
-    linear-gradient(160deg, #9A4A30 0%, #2a0711 58%, #1d050b 100%);
+    linear-gradient(160deg, #72213e 0%, #2a0711 58%, #1d050b 100%);
 }
 
 /* ---------- Role selector ---------- */
@@ -68,7 +68,7 @@
   transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
 }
 .tab[aria-selected="true"] .tabIcon {
-  background: #B65A3C;
+  background: #902d50;
   color: var(--gold);
 }
 
@@ -186,7 +186,7 @@
 .primary {
   border: 1px solid #fdfcfa;
   background: #fdfcfa;
-  color: #B65A3C;
+  color: #902d50;
   box-shadow: var(--shadow-xs);
 }
 .primary:hover { background: #fff; }

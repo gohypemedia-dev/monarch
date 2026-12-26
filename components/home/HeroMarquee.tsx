@@ -12,14 +12,6 @@ const ITEMS = [
   "The Regal Taste of Bharat",
 ];
 
-function Star() {
-  return (
-    <svg className={styles.star} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 0C12.9 7.4 16.6 11.1 24 12C16.6 12.9 12.9 16.6 12 24C11.1 16.6 7.4 12.9 0 12C7.4 11.1 11.1 7.4 12 0Z" />
-    </svg>
-  );
-}
-
 export default function HeroMarquee() {
   return (
     <section className={styles.band} aria-label="Why Monarch Flavor">
@@ -30,7 +22,7 @@ export default function HeroMarquee() {
             {ITEMS.map(item => (
               <Fragment key={item}>
                 <li className={styles.item}>{item}</li>
-                <li aria-hidden="true"><Star /></li>
+                <li className={styles.sep} aria-hidden="true">|</li>
               </Fragment>
             ))}
           </ul>

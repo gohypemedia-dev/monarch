@@ -34,6 +34,11 @@ export default function SpiceAtlas() {
   const uid = useId();
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
+  const [inView, setInView] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const rail = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -45,7 +50,10 @@ export default function SpiceAtlas() {
   const panelId = `${uid}-panel`;
   const n = ENTRIES.length;
 
-  const select = (next: number, focus = false) => {
+  const stopAuto = () => setInteracted(true);
+
+  const select = (next: number, focus = false, byUser = true) => {
+    if (byUser) setInteracted(true);
     const i = ((next % n) + n) % n;
     if (focus) tabs.current[i]?.focus({ preventScroll: true });
     if (i === index) return;
@@ -54,6 +62,37 @@ export default function SpiceAtlas() {
     setDir(delta >= 0 ? 1 : -1);
     setIndex(i);
   };
+
+  // Track visibility so auto-advance runs only while the atlas is on screen.
+  // Reset interaction pause once the user scrolls completely away.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (!entry.isIntersecting) {
+          setInteracted(false);
+          setHovering(false);
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-advance every 1.25s while visible and the user is not interacting.
+  const paused = !inView || hovering || focused || interacted;
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
+      setDir(1);
+      setIndex(curr => (curr + 1) % n);
+    }, 1250);
+    return () => window.clearTimeout(timer);
+  }, [paused, index, n]);
 
   // Keep the active chip in view when the selector scrolls.
   useEffect(() => {
@@ -95,7 +134,13 @@ export default function SpiceAtlas() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="spice-atlas" aria-labelledby={`${uid}-heading`} className={styles.root} style={accent}>
+      <section
+        ref={sectionRef}
+        id="spice-atlas"
+        aria-labelledby={`${uid}-heading`}
+        className={styles.root}
+        style={accent}
+      >
         {/* The whole room re-lights in the selected spice's colour */}
         <AnimatePresence initial={false}>
           <motion.span
@@ -109,7 +154,7 @@ export default function SpiceAtlas() {
           />
         </AnimatePresence>
 
-        <div className={`site-container section-space ${styles.inner}`}>
+        <div className={`site-container ${styles.inner}`}>
           <header className={styles.header}>
             <SplitReveal as="h2" id={`${uid}-heading`} className="section-title">
               The Spice Atlas
@@ -120,9 +165,18 @@ export default function SpiceAtlas() {
             </p>
           </header>
 
-          <div className={styles.atlas}>
+          <div
+            className={styles.atlas}
+            onPointerEnter={event => { if (event.pointerType === "mouse") setHovering(true); }}
+            onPointerLeave={event => { if (event.pointerType === "mouse") setHovering(false); }}
+            onFocusCapture={() => setFocused(true)}
+            onBlurCapture={event => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+            }}
+            onClickCapture={stopAuto}
+          >
             <div ref={stageRef} className={styles.stageArea}>
-              <Turntable index={index} onSelect={i => select(i)} />
+              <Turntable index={index} onSelect={i => select(i)} onInteract={stopAuto} />
             </div>
 
             {/* Selector */}
@@ -130,7 +184,15 @@ export default function SpiceAtlas() {
               <button type="button" className={styles.arrow} onClick={() => select(index - 1)} aria-label={`Previous spice: ${shortName(prev)}`}>
                 <ChevronLeft size={18} aria-hidden="true" />
               </button>
-              <div ref={rail} className={styles.selector} role="tablist" aria-label="Choose a spice" onKeyDown={onKey}>
+              <div
+                ref={rail}
+                className={styles.selector}
+                role="tablist"
+                aria-label="Choose a spice"
+                onKeyDown={onKey}
+                onTouchMove={stopAuto}
+                onWheel={stopAuto}
+              >
                 {ENTRIES.map(({ spice: s }, i) => (
                   <button
                     key={s.id}
@@ -210,7 +272,7 @@ export default function SpiceAtlas() {
               </div>
 
               {/* Knowledge row */}
-              <div className={styles.cards}>
+              <div className={styles.cards} onScroll={stopAuto}>
                 <Tilt max={6} perspective={1000} className={`${styles.tilt} ${styles.mapTilt}`}>
                   <article className={`${styles.card} ${styles.mapCard}`}>
                     <h4 className={styles.label}>Traditionally grown in</h4>

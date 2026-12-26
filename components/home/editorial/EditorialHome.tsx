@@ -30,6 +30,7 @@ import PromiseReveal from "@/components/PromiseReveal";
 import FreshZoomReveal from "@/components/FreshZoomReveal";
 import SpiceStory from "@/components/home/SpiceStory";
 import SpiceAtlas from "@/components/storefront/SpiceAtlas";
+import SplitReveal from "@/components/motion/SplitReveal";
 import { useReveal } from "./useReveal";
 import styles from "./Editorial.module.css";
 
@@ -37,9 +38,9 @@ import styles from "./Editorial.module.css";
 /* Content: which spices and pictures fill each section.               */
 /* ------------------------------------------------------------------ */
 
-const NEW_IN = ["w04", "m01", "m02", "w07"];
+const NEW_IN = ["w09", "m01", "m02", "w07"];
 const NEW_IN_PACKS: Partial<Record<string, "jar" | "pouch" | "box">> = {
-  w04: "jar",
+  w09: "jar",
   m01: "box",
   m02: "box",
   w07: "pouch",
@@ -101,7 +102,7 @@ const FIVE_RANGES: {
     tag: "Chef’s choice",
     img: spiceImg.jar("m05"),
     art: "m05",
-    backdrop: "#9A4A30",
+    backdrop: "#72213e",
     accent: "#d98445",
     glow: "#46200d",
   },
@@ -124,7 +125,7 @@ const SHOP_TILES: Tile[] = [
   { label: "Whole spices", href: categoryHref("whole"), img: spiceImg.jar("m06"), spice: "m06", art: spiceImg.ingredient("m06", "right"), kind: "jar" },
   { label: "Masala blends", href: categoryHref("blends"), img: spiceImg.jar("m05"), spice: "m05", art: spiceImg.ingredient("m05", "right"), kind: "jar" },
   { label: "Organic spices", href: categoryHref("organic"), img: spiceImg.jar("w04"), spice: "w04", art: spiceImg.ingredient("w06", "right"), kind: "jar" },
-  { label: "Glass jars", href: "/shop", img: spiceImg.jar("w04"), spice: "w04", kind: "jar" },
+  { label: "Glass jars", href: "/shop", img: spiceImg.jar("m04"), spice: "m04", kind: "jar" },
   { label: "Refill pouches", href: "/shop", img: spiceImg.flatPouch("w07", "1kg"), spice: "w07", art: spiceImg.ingredient("m02", "right"), kind: "pouch" },
   { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m02", kind: "box" },
   { label: "Chaat & tang", href: "/shop/chaat-masala", img: spiceImg.jar("m10"), spice: "m10", kind: "jar" },
@@ -155,14 +156,14 @@ const VOICE_META = [
 
 const shortName = (spice: Spice) => spice.name.replace(/ – .*$/, "");
 const tint = (spice: Spice | undefined) =>
-  ({ "--tint": spice?.colors[0] ?? "#e3bd78", "--deep": spice?.colors[1] ?? "#B65A3C" }) as CSSProperties;
+  ({ "--tint": spice?.colors[0] ?? "#e3bd78", "--deep": spice?.colors[1] ?? "#902d50" }) as CSSProperties;
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Section heading in the site's own style (globals.css .section-title / .section-lead). */
 function Heading({ id, children, lead }: { id: string; children: ReactNode; lead?: string }) {
   return (
     <header className={styles.head} data-reveal>
-      <h2 id={id} className={`section-title ${styles.title}`}>{children}</h2>
+      <SplitReveal as="h2" id={id} className={`section-title ${styles.title}`}>{children}</SplitReveal>
       {lead && <p className={`section-lead ${styles.lead}`}>{lead}</p>}
     </header>
   );
@@ -251,15 +252,17 @@ function ProductGrid({
   ids,
   lead,
   packKinds,
+  padBottom = false,
 }: {
   id: string;
   title: ReactNode;
   ids: string[];
   lead?: string;
   packKinds?: Partial<Record<string, "jar" | "pouch" | "box">>;
+  padBottom?: boolean;
 }) {
   return (
-    <section className={styles.section} aria-labelledby={id}>
+    <section className={`${styles.section} ${padBottom ? styles.gridPadBottom : ""}`} aria-labelledby={id}>
       <div className={styles.container}>
         <Heading id={id} lead={lead}>{title}</Heading>
         <div className={styles.grid4}>
@@ -301,7 +304,7 @@ function CategoryCarousel() {
   return (
     <section className={`${styles.section} ${styles.collectionsSection}`} aria-labelledby="ed-categories">
       <div className={styles.container}>
-        <Heading id="ed-categories" lead="Five signature ranges for home and travel.">
+        <Heading id="ed-categories">
           Explore The <em>Collections</em>
         </Heading>
       </div>
@@ -356,9 +359,7 @@ function CategoryCarousel() {
               }}
             >
               <span className={styles.flowGlow} aria-hidden="true" />
-              <Image src={spiceImg.ingredient(range.art, "right")} alt="" width={560} height={560} className={styles.flowArtBack} draggable={false} />
               <Image src={range.img} alt={range.title} width={428} height={720} unoptimized className={styles.flowJar} draggable={false} />
-              <Image src={spiceImg.ingredient(range.art, "left")} alt="" width={560} height={560} className={styles.flowArtFront} draggable={false} />
               <span className={styles.flowShade} aria-hidden="true" />
               <span className={styles.flowCopy}>
                 <span className={styles.flowTitle}>{range.title}</span>
@@ -411,32 +412,36 @@ function DiscoverRail() {
 }
 
 function ShopByCategory() {
-  const count = SHOP_TILES.length;
-  const [active, setActive] = useState(0);
+  const pageSize = 3;
+  const pageCount = Math.ceil(SHOP_TILES.length / pageSize);
+  const [page, setPage] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
-  const flowRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const swipe = useRef({ x: 0, moved: false });
 
   useEffect(() => {
-    const flow = flowRef.current;
-    if (!flow) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
-    observer.observe(flow);
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const go = (dir: 1 | -1) => setActive(current => (current + dir + count) % count);
+  const go = (dir: 1 | -1) => setPage(current => (current + dir + pageCount) % pageCount);
   const paused = hovered || !inView;
+  const pages = Array.from({ length: pageCount }, (_, p) =>
+    SHOP_TILES.slice(p * pageSize, p * pageSize + pageSize),
+  );
 
   return (
-    <section className={`${styles.section} ${styles.tightTop} ${styles.endPad}`} aria-labelledby="ed-shop">
+    <section className={`${styles.section} ${styles.tightTop}`} aria-labelledby="ed-shop">
       <div className={styles.container}>
         <Heading id="ed-shop">Shop By <em>Category</em></Heading>
       </div>
       <div
-        ref={flowRef}
-        className={`${styles.flow} ${styles.flowPortrait}`}
+        ref={wrapRef}
+        className={styles.catSlider}
         data-reveal
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -460,72 +465,71 @@ function ShopByCategory() {
           }
         }}
       >
-        {SHOP_TILES.map((tile, index) => {
-          let offset = index - active;
-          if (offset > count / 2) offset -= count;
-          if (offset < -count / 2) offset += count;
-          const position =
-            offset === 0
-              ? "center"
-              : Math.abs(offset) === 1
-                ? "side"
-                : Math.abs(offset) === 2
-                  ? "far"
-                  : "hidden";
-          const spice = SPICE_BY_ID[tile.spice];
-          const backdrop = spice?.colors[1] ?? "#5c1b2f";
-          const accent = spice?.colors[0] ?? "#e3bd78";
+        <div
+          className={styles.catTrack}
+          style={{ transform: `translate3d(-${page * 100}%, 0, 0)` }}
+        >
+          {pages.map((group, pIdx) => (
+            <div key={pIdx} className={styles.catSlide} aria-hidden={pIdx !== page || undefined}>
+              {group.map(tile => (
+                <Link
+                  key={tile.label}
+                  href={tile.href}
+                  className={styles.catCard}
+                  tabIndex={pIdx === page ? 0 : -1}
+                  draggable={false}
+                >
+                  <span className={styles.catBg} aria-hidden="true" />
+                  <Image
+                    src={tile.img}
+                    alt={tile.label}
+                    width={428}
+                    height={720}
+                    unoptimized
+                    className={styles.catImg}
+                    draggable={false}
+                  />
+                  <span className={styles.catShade} aria-hidden="true" />
+                  <span className={styles.catTitle}>{tile.label}</span>
+                </Link>
+              ))}
+            </div>
+          ))}
+        </div>
 
-          return (
-            <Link
-              key={tile.label}
-              href={tile.href}
-              className={styles.flowCard}
-              data-pos={position}
-              tabIndex={position === "hidden" ? -1 : 0}
-              aria-hidden={position === "hidden" ? true : undefined}
-              draggable={false}
-              style={{ "--offset": offset, "--backdrop": backdrop, "--accent": accent, "--glow": accent } as CSSProperties}
-              onClick={event => {
-                if (offset !== 0) {
-                  event.preventDefault();
-                  setActive(index);
-                }
+        <button
+          type="button"
+          className={`${styles.catArrow} ${styles.catPrev}`}
+          onClick={() => go(-1)}
+          aria-label="Previous categories"
+        >
+          <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={`${styles.catArrow} ${styles.catNext}`}
+          onClick={() => go(1)}
+          aria-label="Next categories"
+        >
+          <ChevronRight size={20} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+
+        <div className={styles.catDots} data-paused={paused ? "true" : undefined} role="tablist" aria-label="Category pages">
+          {pages.map((_, pIdx) => (
+            <button
+              key={pIdx}
+              type="button"
+              role="tab"
+              aria-selected={pIdx === page}
+              aria-label={`Show categories page ${pIdx + 1}`}
+              className={styles.catDot}
+              onClick={() => setPage(pIdx)}
+              onAnimationEnd={() => {
+                if (pIdx === page) go(1);
               }}
-            >
-              <span className={styles.flowGlow} aria-hidden="true" />
-              {tile.art && (
-                <Image src={tile.art} alt="" width={560} height={560} className={styles.flowArtBack} draggable={false} />
-              )}
-              <Image src={tile.img} alt={tile.label} width={428} height={720} unoptimized className={styles.flowJar} draggable={false} />
-              <span className={styles.flowShade} aria-hidden="true" />
-              <span className={styles.flowCopy}>
-                <span className={styles.flowTitle}>{tile.label}</span>
-              </span>
-            </Link>
-          );
-        })}
-        <button type="button" className={`${styles.flowArrow} ${styles.flowPrev}`} onClick={() => go(-1)} aria-label="Previous category">
-          <ChevronLeft size={22} strokeWidth={2} aria-hidden="true" />
-        </button>
-        <button type="button" className={`${styles.flowArrow} ${styles.flowNext}`} onClick={() => go(1)} aria-label="Next category">
-          <ChevronRight size={22} strokeWidth={2} aria-hidden="true" />
-        </button>
-      </div>
-      <div className={styles.dots} data-paused={paused ? "true" : undefined}>
-        {SHOP_TILES.map((tile, index) => (
-          <button
-            key={tile.label}
-            type="button"
-            className={styles.dot}
-            aria-label={`Show ${tile.label}`}
-            aria-current={index === active ? "true" : undefined}
-            onClick={() => setActive(index)}
-            onAnimationEnd={() => {
-              if (index === active) go(1);
-            }}
-          />
-        ))}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -564,7 +568,7 @@ function CookedAndLoved() {
     const track = trackRef.current;
     if (!track) return;
     const card = track.querySelector<HTMLElement>("li");
-    const step = card ? card.offsetWidth + 20 : track.clientWidth * 0.8;
+    const step = card ? card.offsetWidth + 12 : track.clientWidth * 0.8;
     const maxScroll = track.scrollWidth - track.clientWidth;
     if (dir === 1 && track.scrollLeft >= maxScroll - 4) {
       track.scrollTo({ left: 0, behavior: "smooth" });
@@ -579,9 +583,9 @@ function CookedAndLoved() {
     <section className={`${styles.section} ${styles.loved}`} aria-labelledby="ed-loved">
       <div className={styles.container}>
         <div className={styles.lovedHeader}>
-          <h2 id="ed-loved" className={styles.lovedHeading}>
+          <SplitReveal as="h2" id="ed-loved" className={styles.lovedHeading}>
             Trusted <em>Reviews</em>
-          </h2>
+          </SplitReveal>
           <p className={styles.lovedSub}>
             Chosen by home cooks, chefs and travellers everywhere.
           </p>
@@ -631,7 +635,7 @@ function CookedAndLoved() {
                       ))}
                     </span>
                     <blockquote className={styles.reviewQuote}>
-                      <p>&ldquo; {voice.quote} &rdquo;</p>
+                      <p>&ldquo;{voice.quote}&rdquo;</p>
                     </blockquote>
                   </figure>
                 </li>
@@ -662,11 +666,11 @@ export default function EditorialHome() {
   useReveal();
   return (
     <div className={styles.page}>
-      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
-      {/* Slim marquee band below New Arrivals. */}
+      {/* Slim marquee band flush below the hero. */}
       <HeroMarquee />
+      <ProductGrid id="ed-new" title={<>New <em>Arrivals</em></>} ids={NEW_IN} packKinds={NEW_IN_PACKS} />
       <CategoryCarousel />
-      <ProductGrid id="ed-best" title={<>Our <em>Bestsellers</em></>} ids={BESTSELLERS} />
+      <ProductGrid id="ed-best" title={<>Our <em>Bestsellers</em></>} ids={BESTSELLERS} padBottom />
       {/* Video text animation: "ORGANIC" cut out over the film, zooming open. */}
       <FreshZoomReveal />
       {/* Scroll animation: two marquee bands that slide with the scroll. */}

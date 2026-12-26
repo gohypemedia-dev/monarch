@@ -6,14 +6,14 @@
   --ink: #1f1a16;
   --muted: #75675d;
   --line: #e6dccd;
-  --maroon: #B65A3C;
+  --maroon: #902d50;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   color: var(--cream);
   background:
     radial-gradient(55% 45% at 12% 0%, rgba(200, 105, 44, 0.28), transparent 70%),
     radial-gradient(45% 40% at 100% 100%, rgba(227, 189, 120, 0.14), transparent 70%),
-    linear-gradient(165deg, #43140f 0%, #B65A3C 48%, #8E432B 100%);
+    linear-gradient(165deg, #43140f 0%, #902d50 48%, #72213e 100%);
   padding-block: var(--section-space, 96px);
 }
 
@@ -89,7 +89,7 @@
   inset: 0;
   background:
     radial-gradient(60% 55% at 50% 46%, color-mix(in srgb, var(--tone) 55%, #fff6e6) 0%, transparent 70%),
-    linear-gradient(160deg, color-mix(in srgb, var(--tone) 92%, #fff) 0%, var(--tone) 45%, color-mix(in srgb, var(--tone) 55%, #B65A3C) 100%);
+    linear-gradient(160deg, color-mix(in srgb, var(--tone) 92%, #fff) 0%, var(--tone) 45%, color-mix(in srgb, var(--tone) 55%, #902d50) 100%);
 }
 .layer {
   position: absolute;
@@ -239,7 +239,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--tone) 70%, #B65A3C);
+  border: 1px solid color-mix(in srgb, var(--tone) 70%, #902d50);
   font-family: var(--font-heading);
   font-size: 13px;
   color: #2a0c10;

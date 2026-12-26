@@ -189,12 +189,10 @@ const BOX_BACK: Record<string, string> = {
 
 /** Cache-bust query for the WebPs replaced in-place with updated cutouts. */
 const IMG_VER: Record<string, string> = {
-  "/spices/jar/w04.webp": "?v=3",
-  "/spices/box/m01_1kg.webp": "?v=3",
-  "/spices/box/m02_100g.webp": "?v=3",
   "/spices/pouch/w07_1kg.webp": "?v=3",
   "/spices/spout3/w07_1kg.webp": "?v=3",
 };
+const MOCKUP_VER = "?v=5";
 const ver = (path: string) => `${path}${IMG_VER[path] ?? ""}`;
 
 /** Fallback original jar artwork for Sprinkler items until dedicated sprinkler photos are added. */
@@ -256,47 +254,56 @@ const capsuleImg = (id: string) => {
 export const spiceImg = {
   jar: (id: string) => {
     if (id.startsWith("c")) return capsuleImg(id);
-    if (id.startsWith("s")) return `/spices/jar/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}.webp`;
-    if (RH_BOX_IDS.has(id)) return `/spices/jar/rh_jar_${id}.webp`;
-    if (ORG_BOX_IDS.has(id)) return `/spices/jar/org_jar_${id}.webp`;
-    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
-    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
-    if (BLENDED_BOX_IDS.has(id)) return `/spices/jar/bl_jar_${id}.webp`;
+    if (id.startsWith("s")) {
+      const fb = SPRINKLER_JAR_FALLBACK[id] ?? "m02";
+      return RH_BOX_IDS.has(fb) ? `/spices/jar/rh_jar_${fb}.webp${MOCKUP_VER}` : `/spices/jar/${fb}.webp`;
+    }
+    if (RH_BOX_IDS.has(id)) return `/spices/jar/rh_jar_${id}.webp${MOCKUP_VER}`;
+    if (ORG_BOX_IDS.has(id)) return `/spices/jar/org_jar_${id}.webp${MOCKUP_VER}`;
+    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp${MOCKUP_VER}`;
+    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp${MOCKUP_VER}`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/jar/bl_jar_${id}.webp${MOCKUP_VER}`;
     return ver(`/spices/jar/${id}.webp`);
   },
   /** Spout refill pouch (the hero/product pouch). */
   pouch: (id: string, size: PackSize = "200g") => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp?v=4";
     if (id.startsWith("s")) return `/spices/spout3/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
-    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
-    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
-    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
+    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp${MOCKUP_VER}`;
+    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp${MOCKUP_VER}`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp${MOCKUP_VER}`;
     return ver(`/spices/spout3/${id}_${size}.webp`);
   },
   /** Flat stand-up pouch, used for bulk / 1 kg imagery. */
   flatPouch: (id: string, size: PackSize = "1kg") => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-case-closed.webp?v=4";
     if (id.startsWith("s")) return `/spices/pouch/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
-    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp`;
-    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp`;
-    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
+    if (id in NEW_RH_FALLBACK) return `/spices/box/rh_${id}.webp${MOCKUP_VER}`;
+    if (id in NEW_ORG_FALLBACK) return `/spices/box/org_${id}.webp${MOCKUP_VER}`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp${MOCKUP_VER}`;
     return ver(`/spices/pouch/${id}_${size}.webp`);
   },
   box: (id: string, size: PackSize = "200g") => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp?v=4";
-    if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_${size}.webp`;
-    if (RH_BOX_IDS.has(id)) return `/spices/box/rh_${id}.webp`;
-    if (ORG_BOX_IDS.has(id)) return `/spices/box/org_${id}.webp`;
-    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
+    if (id.startsWith("s")) {
+      const fb = SPRINKLER_JAR_FALLBACK[id] ?? "m02";
+      return RH_BOX_IDS.has(fb) ? `/spices/box/rh_${fb}.webp${MOCKUP_VER}` : `/spices/box/${fb}_${size}.webp`;
+    }
+    if (RH_BOX_IDS.has(id)) return `/spices/box/rh_${id}.webp${MOCKUP_VER}`;
+    if (ORG_BOX_IDS.has(id)) return `/spices/box/org_${id}.webp${MOCKUP_VER}`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp${MOCKUP_VER}`;
     return ver(`/spices/box/${id}_${size}.webp`);
   },
   /** The box shown for a spice in general (product cards, gallery, details). */
   boxShowcase: (id: string) => {
     if (id.startsWith("c")) return "/spices/capsule/capsule-vault.webp?v=4";
-    if (id.startsWith("s")) return `/spices/box/${SPRINKLER_JAR_FALLBACK[id] ?? "m02"}_200g.webp`;
-    if (RH_BOX_IDS.has(id)) return `/spices/box/rh_${id}.webp`;
-    if (ORG_BOX_IDS.has(id)) return `/spices/box/org_${id}.webp`;
-    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp`;
+    if (id.startsWith("s")) {
+      const fb = SPRINKLER_JAR_FALLBACK[id] ?? "m02";
+      return RH_BOX_IDS.has(fb) ? `/spices/box/rh_${fb}.webp${MOCKUP_VER}` : `/spices/box/${fb}_200g.webp`;
+    }
+    if (RH_BOX_IDS.has(id)) return `/spices/box/rh_${id}.webp${MOCKUP_VER}`;
+    if (ORG_BOX_IDS.has(id)) return `/spices/box/org_${id}.webp${MOCKUP_VER}`;
+    if (BLENDED_BOX_IDS.has(id)) return `/spices/box/bl_${id}.webp${MOCKUP_VER}`;
     return ver(`/spices/box/${id}_${NEW_BOX_SIZE[id] ?? "200g"}.webp`);
   },
   /** Back-of-box photo, for spices that have one (shown in the product gallery). */
@@ -389,7 +396,7 @@ export const SPICE_CATEGORIES: Record<SpiceCategoryKey, SpiceCategory> = {
     heroSpice: "m05",
     accent: "#d98445",
     glow: "#46200d",
-    backdrop: "#9A4A30",
+    backdrop: "#72213e",
   },
   organic: {
     key: "organic",
@@ -501,12 +508,12 @@ export const FAQ = [
 ];
 
 export const TESTIMONIALS = [
-  { name: "Home cook", place: "New Delhi", quote: "The turmeric has a colour and aroma I have not found in supermarket packs. The glass jar looks lovely on my shelf and the refill pouch makes topping up easy." },
-  { name: "Restaurant owner", place: "Gurugram", quote: "Consistent heat and colour batch after batch. The Kashmiri chilli gives our gravies exactly the hue we want without overpowering them." },
-  { name: "Spice store owner", place: "Jaipur", quote: "The garam masala boxes sell out every week. Customers come back asking for it by name, and the cartons look premium on the shelf." },
-  { name: "Distributor", place: "Lucknow", quote: "Every bulk order of red chilli matches the last one in colour and heat. The packing holds up well in transit, so we rarely see damaged stock." },
-  { name: "Home baker", place: "Mumbai", quote: "The organic cardamom pods are plump and so fragrant. My chai and kheer smell wonderful the moment the jar opens." },
-  { name: "Nutritionist", place: "Bengaluru", quote: "I recommend the organic turmeric to my clients. It has a bright colour and clean, earthy taste, and the label is clear and honest." },
+  { name: "Ananya S.", place: "New Delhi", quote: "The turmeric has a colour and aroma I have not found in supermarket packs. The glass jar looks lovely on my shelf and the refill pouch makes topping up easy." },
+  { name: "Rohan K.", place: "Gurugram", quote: "Gives my weekend gravies that rich, vibrant red colour without making the food overly spicy. My whole family noticed the difference." },
+  { name: "Meera P.", place: "Jaipur", quote: "A tiny pinch of this garam masala at the end transforms everyday dal and sabzi. It smells freshly ground every time I open the jar." },
+  { name: "Vikram D.", place: "Lucknow", quote: "Clean, bold heat and bright colour in every tadka. The jar seals tightly so the red chilli stays fresh right down to the last spoon." },
+  { name: "Priya N.", place: "Mumbai", quote: "The organic cardamom pods are plump and so fragrant. My morning chai and kheer smell wonderful the moment the jar opens." },
+  { name: "Kabir M.", place: "Bengaluru", quote: "Switched our kitchen to this organic turmeric for daily cooking and haldi doodh. Bright colour, earthy taste, and a clean label." },
 ];
 
 /** Hero showcase: the four spices that lead the scroll-driven home hero. */

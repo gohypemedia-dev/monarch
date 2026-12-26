@@ -38,7 +38,7 @@ export default function ProductShowcase(_props: ProductShowcaseProps) {
           <Link
             data-section-reveal
             href="/shop"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#B65A3C] text-sm font-semibold text-[#262820] hover:text-[#B65A3C] transition-colors whitespace-nowrap shadow-2xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d9d4cc] bg-white hover:border-[#902d50] text-sm font-semibold text-[#262820] hover:text-[#902d50] transition-colors whitespace-nowrap shadow-2xs"
           >
             <span>Shop all {SPICES.length} spices</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -57,14 +57,14 @@ export default function ProductShowcase(_props: ProductShowcaseProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors duration-200 cursor-pointer inline-flex items-center gap-2 ${
                   isActive
-                    ? "bg-[#B65A3C] text-white"
-                    : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#B65A3C]/50 hover:text-[#B65A3C]"
+                    ? "bg-[#902d50] text-white"
+                    : "bg-white text-[#3d342d] border border-[#d9d4cc] hover:border-[#902d50]/50 hover:text-[#902d50]"
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
-                    isActive ? "bg-white/20 text-white" : "bg-[#f7f4ef] text-[#B65A3C] border border-[#dedad3]"
+                    isActive ? "bg-white/20 text-white" : "bg-[#f7f4ef] text-[#902d50] border border-[#dedad3]"
                   }`}
                 >
                   {tab.count}

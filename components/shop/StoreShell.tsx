@@ -16,7 +16,7 @@ export default function StoreShell({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#B65A3C] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#f8f5f0] selection:bg-[#902d50] selection:text-white">
       <Navbar onOpenQuoteModal={openQuote} />
       <main className="site-sections flex-1">{children}</main>
       <Footer onOpenQuoteModal={openQuote} />

@@ -28,13 +28,13 @@ export default function SmoothScroll() {
           // until then the intro keeps it on so start-up stalls don't make it jump.
           whenIntroOpen().then(() => gsap.ticker.lagSmoothing(0));
 
-          // A slightly quicker lerp keeps wheel scrolling smooth without feeling
-          // like it lags behind the hand; scroll-scrubbed scenes add their own easing.
+          // Slower wheel multiplier and gentler lerp keep scrolling silky and
+          // controlled so sections glide smoothly instead of jumping past.
           const lenis = new Lenis({
-            lerp: 0.1,
+            lerp: 0.065,
             smoothWheel: true,
-            wheelMultiplier: 1,
-            touchMultiplier: 1.5,
+            wheelMultiplier: 0.72,
+            touchMultiplier: 1.1,
             syncTouch: false,
             prevent: (node: HTMLElement) => {
               if (!node) return false;

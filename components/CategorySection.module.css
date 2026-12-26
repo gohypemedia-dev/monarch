@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  background: #B65A3C;
+  background: #902d50;
   color: #efede9;
   isolation: isolate;
   z-index: 10;
@@ -12,7 +12,7 @@
   padding: var(--section-space) var(--gutter);
   background:
     radial-gradient(ellipse at 74% 38%, rgba(227, 189, 120, 0.14), transparent 58%),
-    linear-gradient(155deg, #9A4A30 0%, #24060e 65%, #1a040a 100%);
+    linear-gradient(155deg, #72213e 0%, #24060e 65%, #1a040a 100%);
 }
 
 /* Decorative Corner Spice Cutouts */
@@ -70,7 +70,7 @@
   height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(250,248,245, 0.4);
-  background: #B65A3C;
+  background: #902d50;
   color: #f9f6f2;
   display: grid;
   place-items: center;
@@ -151,8 +151,8 @@
   gap: 10px;
   padding: 13px 24px;
   border-radius: 999px;
-  border: 1px solid #B65A3C;
-  background: #B65A3C;
+  border: 1px solid #902d50;
+  background: #902d50;
   color: #1a040a;
   font-family: var(--font-sans);
   font-size: 14px;
@@ -277,7 +277,7 @@
 }
 
 .tabBtnActive {
-  background: #B65A3C;
+  background: #902d50;
   border-color: #fdfcfa;
   color: #f9f6f2;
 }

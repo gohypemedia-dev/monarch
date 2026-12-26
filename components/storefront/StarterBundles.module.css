@@ -4,7 +4,7 @@
   color: #f6efe3;
   background:
     radial-gradient(70% 60% at 85% 0%, rgba(227, 189, 120, 0.1), transparent 60%),
-    linear-gradient(180deg, #B65A3C 0%, #8E432B 100%);
+    linear-gradient(180deg, #902d50 0%, #72213e 100%);
 }
 .glow {
   position: absolute;
@@ -61,7 +61,7 @@
   transition: background-color 0.3s, color 0.3s;
 }
 .format:hover { color: #fff; }
-.format[aria-pressed="true"] { background: var(--gold); color: #B65A3C; }
+.format[aria-pressed="true"] { background: var(--gold); color: #902d50; }
 .format:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* ---------- Kits ---------- */
@@ -260,7 +260,7 @@
   padding: 0 20px 0 17px;
   border-radius: var(--radius);
   background: var(--gold);
-  color: #B65A3C;
+  color: #902d50;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;

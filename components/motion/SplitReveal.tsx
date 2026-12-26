@@ -82,19 +82,26 @@ export default function SplitReveal({ as: Tag = "span", children, trigger = "scr
         let scrollTrigger: ScrollTrigger | undefined;
         const introRan = Boolean(document.querySelector("[data-preloader]"));
 
-        gsap.set(chars, { opacity: 0, yPercent: 60, rotateX: -50, transformOrigin: "50% 100%" });
+        gsap.set(chars, {
+          opacity: 0,
+          filter: "blur(14px)",
+          yPercent: 30,
+          scaleY: 1.4,
+          transformOrigin: "50% 100%",
+        });
         const play = (wait = 0) => {
           if (played || cancelled) return;
           played = true;
           gsap.to(chars, {
             opacity: 1,
+            filter: "blur(0px)",
             yPercent: 0,
-            rotateX: 0,
-            duration: 0.9,
+            scaleY: 1,
+            duration: 1.45,
             delay: wait,
-            ease: "power3.out",
-            stagger: { amount: Math.min(0.5, chars.length * 0.025), from: "start" },
-            clearProps: "transform",
+            ease: "expo.out",
+            stagger: { amount: Math.min(1.0, chars.length * 0.03), from: "random" },
+            clearProps: "filter,transform",
           });
         };
 

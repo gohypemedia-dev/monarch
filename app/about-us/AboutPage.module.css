@@ -2,7 +2,7 @@
 .journeyInner { max-width:1280px; margin:auto; padding:0 40px; }
 .journeyHeading { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin-bottom:40px; }
 .journeyHeading h2 { font-size:clamp(38px,4.7vw,66px); letter-spacing:-.06em; font-weight: 500; line-height:1.06; }
-.journeyHeading h2 span { color:#B65A3C; }
+.journeyHeading h2 span { color:#902d50; }
 .journeyHeading>p { max-width:330px; font-size:14px; line-height:1.9; color:#77786f; padding-bottom:5px; }
 .originFeature { position:relative; padding-bottom:55px; margin-bottom:15px; }
 .originVisual { position:relative; height:470px; max-width:1056px; margin-inline:auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow:hidden; }

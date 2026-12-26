@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, ChevronRight, Menu, ShoppingBag, UserRound, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Globe, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import styles from "./Navbar.module.css";
 import { useCart } from "./cart/CartProvider";
 import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, type SpiceCategoryKey, categoryHref, spiceImg, spicesInCategory } from "@/data/spices";
-import { CURRENCY_ORDER, isCurrency } from "@/data/shop";
+import { CURRENCIES, CURRENCY_ORDER } from "@/data/shop";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
 import Sparkles from "@/components/motion/Sparkles";
@@ -30,12 +30,6 @@ const SPICE_LINKS = [
   ...CATEGORY_ORDER.map(key => ({ name: sentenceCase(SPICE_CATEGORIES[key].navName), href: categoryHref(key) })),
 ];
 
-const PACK_LINKS = [
-  { name: "Glass jars", note: "200 g, gold-finish lid", href: "/shop?pack=jar" },
-  { name: "Refill pouches", note: "50 g to 1 kg", href: "/shop?pack=pouch" },
-  { name: "Boxes", note: "50 g to 1 kg", href: "/shop?pack=box" },
-];
-
 /* Top-level items: "Shop" (links to all spices), Categories, then New in.
    About, packaging, quality and contact live in the footer and mobile menu. */
 const NAV_LINKS = [
@@ -50,20 +44,144 @@ const MOBILE_EXTRA_LINKS = [
 
 function Selectors({ compact = false }: { compact?: boolean }) {
   const { currency, setCurrency } = useCart();
-  const select = compact
-    ? "h-11 w-full rounded-[var(--radius-sm)] border border-[#B65A3C]/15 bg-white px-3 text-sm text-[#B65A3C]"
-    : "h-7 rounded-full border border-white/15 bg-white/10 pl-3 pr-7 text-xs font-semibold text-[#fdfcfa] focus:outline-none focus:border-[#fdfcfa] cursor-pointer [&>option]:text-[#B65A3C]";
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open || compact) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, compact]);
+
+  if (compact) {
+    return (
+      <div className="block">
+        <span className="block text-[12px] font-medium uppercase tracking-[0.08em] text-[#902d50]/75 mb-2">
+          Currency
+        </span>
+        <button
+          type="button"
+          onClick={() => setOpen(v => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-currency-list"
+          className={styles.currencyTrigger}
+        >
+          <span className="inline-flex items-center gap-2">
+            <Globe size={15} strokeWidth={1.75} className="text-[#902d50]/70 shrink-0" aria-hidden="true" />
+            <span>{currency}</span>
+            {currency !== "AED" && (
+              <span className="text-[13px] font-normal text-[#902d50]/60">
+                {CURRENCIES[currency].symbol.trim()}
+              </span>
+            )}
+          </span>
+          <ChevronDown size={16} className={styles.chevron} data-expanded={open} aria-hidden="true" />
+        </button>
+        <div id="mobile-currency-list" className={styles.accordion} data-expanded={open} inert={!open}>
+          <div className={styles.accordionInner}>
+            <div className={styles.currencyGrid} role="listbox" aria-label="Select currency">
+              {CURRENCY_ORDER.map(option => {
+                const selected = option === currency;
+                const sym = CURRENCIES[option].symbol.trim();
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setCurrency(option);
+                      setOpen(false);
+                    }}
+                    className={styles.currencyOption}
+                    data-active={selected || undefined}
+                  >
+                    <span>{option}</span>
+                    {option !== "AED" && (
+                      <span className={styles.currencySymbol}>{sym}</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <>
-      <label className={compact ? "block" : "inline-flex items-center gap-2"}>
-        <span className={compact ? "block text-xs font-semibold text-[#B65A3C] mb-1.5" : "text-xs text-[#fdfcfa]/75"}>Currency</span>
-        <select value={currency} onChange={event => isCurrency(event.target.value) && setCurrency(event.target.value)} className={select} aria-label="Currency">
-          {CURRENCY_ORDER.map(option => <option key={option} value={option}>{option}</option>)}
-        </select>
-      </label>
-    </>
+    <div ref={wrapRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(v => !v)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-label={`Currency: ${currency}`}
+        className="inline-flex items-center gap-1.5 h-6 rounded-full px-2 text-[#fdfcfa]/85 transition-colors hover:bg-white/10 hover:text-[#fdfcfa] cursor-pointer"
+      >
+        <Globe size={12} strokeWidth={1.75} aria-hidden="true" className="opacity-80 shrink-0" />
+        <span className="text-[11px] font-semibold tracking-[0.08em]">{currency}</span>
+        <ChevronDown
+          size={11}
+          strokeWidth={2}
+          aria-hidden="true"
+          className={`opacity-75 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label="Select currency"
+          className="absolute right-0 top-full mt-2 w-36 rounded-xl bg-[#fdfcfa] p-1.5 shadow-[0_18px_40px_-10px_rgba(25,10,16,0.32)] ring-1 ring-[#902d50]/12 z-[60]"
+        >
+          {CURRENCY_ORDER.map(option => {
+            const selected = option === currency;
+            const sym = CURRENCIES[option].symbol.trim();
+            return (
+              <button
+                key={option}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                onClick={() => {
+                  setCurrency(option);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-[12px] font-medium transition-colors cursor-pointer ${
+                  selected
+                    ? "bg-[#902d50] text-white"
+                    : "text-[#1c1a16] hover:bg-[#f2e5e9] hover:text-[#902d50]"
+                }`}
+              >
+                <span>{option}</span>
+                {option !== "AED" && (
+                  <span className={selected ? "text-white/80" : "text-[#902d50]/60"}>{sym}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
+
+const ANNOUNCEMENTS = [
+  "Uncompromising Quality. Unquestionable Trust.",
+  "Pure in Quality. Firm in Commitment.",
+  "Excellence Is Never Negotiable.",
+] as const;
 
 export default function Navbar(_props: NavbarProps) {
   const cart = useCart();
@@ -73,7 +191,18 @@ export default function Navbar(_props: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSpicesOpen, setMobileSpicesOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<SpiceCategoryKey>(CATEGORY_ORDER[0]);
+  const [announceIdx, setAnnounceIdx] = useState(0);
+  const [announcePaused, setAnnouncePaused] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (announcePaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setAnnounceIdx(prev => (prev + 1) % ANNOUNCEMENTS.length);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [announcePaused]);
 
   useEffect(() => {
     const check = () => {
@@ -127,23 +256,45 @@ export default function Navbar(_props: NavbarProps) {
     `relative py-2 text-[14px] font-medium uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-200 after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-px after:origin-left after:transition-transform after:duration-300 ${
       overHero
         ? `after:bg-[#fdfcfa] ${active ? "text-white after:scale-x-100" : "text-[#fdfcfa]/90 hover:text-white after:scale-x-0 hover:after:scale-x-100"}`
-        : `after:bg-[#B65A3C] ${active ? "text-[#B65A3C] after:scale-x-100" : "text-[#B65A3C]/85 hover:text-[#B65A3C] after:scale-x-0 hover:after:scale-x-100"}`
+        : `after:bg-[#902d50] ${active ? "text-[#902d50] after:scale-x-100" : "text-[#902d50]/85 hover:text-[#902d50] after:scale-x-0 hover:after:scale-x-100"}`
     }`;
 
   return (
     <>
-      {/* Top bar: scrolls away; the main bar below stays pinned. */}
-      <div className="hidden md:block bg-black text-[#fdfcfa] text-xs">
-        <div className="site-container h-9 flex items-center justify-between gap-6">
-          <p className="flex items-center gap-3">
-            <FssaiMark height={17} chip showLicence licenceClassName="text-[#fdfcfa]/80" />
-            <span className="font-semibold text-[#fdfcfa]">Registered</span>
-            <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#fdfcfa]/50" />
-            <span className="text-[#fdfcfa]/85">{BRAND.tm}</span>
-            <i aria-hidden="true" className="w-1 h-1 rounded-full bg-[#fdfcfa]/50" />
-            <span className="text-[#fdfcfa]/75">Governance · Compliance · Quality</span>
+      {/* Top bar: centered ticker on mobile/tablet, 3-column utility strip on desktop. */}
+      <div className="block bg-black text-[#fdfcfa] relative z-[51] -mb-px pb-px border-0">
+        <div className="site-container min-h-8 lg:h-9 py-1.5 lg:py-0 flex items-center justify-center lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+          <div className="hidden lg:flex items-center gap-2.5 min-w-0 justify-self-start">
+            <FssaiMark height={15} chip showLicence licenceClassName="text-[11px] text-[#fdfcfa]/75 font-medium" />
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fdfcfa] whitespace-nowrap">Registered</span>
+            <span aria-hidden="true" className="h-2.5 w-px bg-white/25 shrink-0" />
+            <span className="text-[10.5px] font-medium uppercase tracking-[0.09em] text-[#fdfcfa]/75 whitespace-nowrap">{BRAND.tm}</span>
+          </div>
+
+          <p
+            className="grid w-full lg:w-auto justify-self-center place-items-center text-center text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#fdfcfa]/90 leading-tight overflow-hidden min-h-5"
+            aria-label="Uncompromising Quality. Unquestionable Trust. Pure in Quality. Firm in Commitment. Excellence Is Never Negotiable."
+            onMouseEnter={() => setAnnouncePaused(true)}
+            onMouseLeave={() => setAnnouncePaused(false)}
+          >
+            {ANNOUNCEMENTS.map((word, idx) => {
+              const isActiveWord = idx === announceIdx;
+              const isPrevWord = idx === (announceIdx - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
+              return (
+                <span
+                  key={word}
+                  aria-hidden={!isActiveWord || undefined}
+                  className={`${styles.tickerItem} ${
+                    isActiveWord ? styles.tickerActive : isPrevWord ? styles.tickerExit : styles.tickerEnter
+                  }`}
+                >
+                  {word}
+                </span>
+              );
+            })}
           </p>
-          <div className="flex items-center gap-5">
+
+          <div className="hidden lg:flex items-center justify-self-end shrink-0">
             <Selectors />
           </div>
         </div>
@@ -153,8 +304,8 @@ export default function Navbar(_props: NavbarProps) {
         data-over-hero={overHero ? "true" : undefined}
         className={`monarch-nav sticky top-0 z-50 w-full transition-[background-color,color,box-shadow,border-color] duration-300 ${
           overHero
-            ? "border-b border-transparent text-[#fdfcfa]"
-            : `border-b border-[#B65A3C]/10 text-[#B65A3C] ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(43,7,17,0.16)]" : ""}`
+            ? "border-b-0 text-[#fdfcfa]"
+            : `border-b border-[#902d50]/10 text-[#902d50] ${scrolled ? "shadow-[0_10px_30px_-12px_rgba(43,7,17,0.16)]" : ""}`
         }`}
         style={{ background: overHero ? "transparent" : "#fdfcfa" }}
       >
@@ -168,7 +319,7 @@ export default function Navbar(_props: NavbarProps) {
               width={961}
               height={468}
               priority
-              className={`h-14 sm:h-[68px] md:h-[76px] w-auto object-contain ${overHero ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""}`}
+              className={`h-[58px] sm:h-[62px] md:h-[68px] w-auto object-contain ${overHero ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""}`}
             />
           </Link>
 
@@ -185,11 +336,11 @@ export default function Navbar(_props: NavbarProps) {
                 <ChevronDown size={15} className="transition-transform duration-200 group-hover/cat:rotate-180 group-focus-within/cat:rotate-180" aria-hidden="true" />
               </Link>
               <div className="pointer-events-none opacity-0 translate-y-2 group-hover/cat:pointer-events-auto group-hover/cat:opacity-100 group-hover/cat:translate-y-0 group-focus-within/cat:pointer-events-auto group-focus-within/cat:opacity-100 group-focus-within/cat:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-3 z-50">
-                <div className="flex rounded-2xl bg-[#fdfcfa] text-[#1c1a16] shadow-[0_28px_70px_-14px_rgba(25,10,16,0.42)] ring-1 ring-[#B65A3C]/15 overflow-hidden">
+                <div className="flex rounded-2xl bg-[#fdfcfa] text-[#1c1a16] shadow-[0_28px_70px_-14px_rgba(25,10,16,0.42)] ring-1 ring-[#902d50]/15 overflow-hidden">
                   {/* Left: category list */}
-                  <div className="w-60 bg-[#f6ede4] border-r border-[#B65A3C]/10 p-3 flex flex-col justify-between">
+                  <div className="w-60 bg-[#f6ede4] border-r border-[#902d50]/10 p-3 flex flex-col justify-between">
                     <div>
-                      <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#B65A3C]/65">
+                      <p className="px-3 pb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#902d50]/65">
                         Browse Categories
                       </p>
                       <div className="space-y-1">
@@ -207,10 +358,10 @@ export default function Navbar(_props: NavbarProps) {
                               onFocus={() => setActiveCategory(key)}
                               className={`flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-[14px] font-medium transition-all ${
                                 isSelected
-                                  ? "bg-[#fdfcfa] text-[#B65A3C] shadow-[0_6px_18px_-6px_rgba(182, 90, 60,0.22)] ring-1 ring-[#B65A3C]/12"
+                                  ? "bg-[#fdfcfa] text-[#902d50] shadow-[0_6px_18px_-6px_rgba(144, 45, 80,0.22)] ring-1 ring-[#902d50]/12"
                                   : isCurrent
-                                    ? "text-[#B65A3C] hover:bg-[#fdfcfa]/70"
-                                    : "text-[#1c1a16] hover:bg-[#fdfcfa]/70 hover:text-[#B65A3C]"
+                                    ? "text-[#902d50] hover:bg-[#fdfcfa]/70"
+                                    : "text-[#1c1a16] hover:bg-[#fdfcfa]/70 hover:text-[#902d50]"
                               }`}
                             >
                               <span className="flex items-center gap-2.5 min-w-0">
@@ -230,12 +381,12 @@ export default function Navbar(_props: NavbarProps) {
                                 <span className="truncate">{sentenceCase(cat.navName)}</span>
                               </span>
                               <span className="flex items-center gap-1 shrink-0">
-                                <span className={`text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${isSelected ? "bg-[#B65A3C]/10 text-[#B65A3C]" : "text-[#75675d]"}`}>
+                                <span className={`text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${isSelected ? "bg-[#902d50]/10 text-[#902d50]" : "text-[#75675d]"}`}>
                                   {itemCount}
                                 </span>
                                 <ChevronRight
                                   size={14}
-                                  className={`transition-transform duration-150 ${isSelected ? "text-[#B65A3C] translate-x-0.5" : "opacity-30"}`}
+                                  className={`transition-transform duration-150 ${isSelected ? "text-[#902d50] translate-x-0.5" : "opacity-30"}`}
                                   aria-hidden="true"
                                 />
                               </span>
@@ -244,10 +395,10 @@ export default function Navbar(_props: NavbarProps) {
                         })}
                       </div>
                     </div>
-                    <div className="mt-3 pt-2.5 border-t border-[#B65A3C]/10">
+                    <div className="mt-3 pt-2.5 border-t border-[#902d50]/10">
                       <Link
                         href="/categories"
-                        className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold text-[#B65A3C] hover:bg-[#fdfcfa] transition-colors"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl text-[13px] font-semibold text-[#902d50] hover:bg-[#fdfcfa] transition-colors"
                       >
                         <span>Explore all categories</span>
                         <ArrowUpRight size={15} aria-hidden="true" />
@@ -257,9 +408,9 @@ export default function Navbar(_props: NavbarProps) {
 
                   {/* Right: visual 2-column grid of spices in hovered category */}
                   <div className="w-[540px] p-5 flex flex-col bg-[#fdfcfa]">
-                    <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#B65A3C]/10">
+                    <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-[#902d50]/10">
                       <div>
-                        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#B65A3C]/70">
+                        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#902d50]/70">
                           {SPICE_CATEGORIES[activeCategory].eyebrow}
                         </p>
                         <p className="text-[18px] font-semibold text-[#1c1a16] leading-tight mt-0.5">
@@ -268,7 +419,7 @@ export default function Navbar(_props: NavbarProps) {
                       </div>
                       <Link
                         href={categoryHref(activeCategory)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#B65A3C] text-white text-[12px] font-medium hover:bg-[#8E432B] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#902d50] text-white text-[12px] font-medium hover:bg-[#72213e] transition-colors whitespace-nowrap"
                       >
                         View all
                         <ArrowUpRight size={13} aria-hidden="true" />
@@ -280,7 +431,7 @@ export default function Navbar(_props: NavbarProps) {
                         <Link
                           key={spice.id}
                           href={`/shop/${spice.slug}`}
-                          className="group/item flex items-center gap-3 p-2 rounded-xl border border-transparent hover:border-[#B65A3C]/15 hover:bg-[#faf4ec] transition-all"
+                          className="group/item flex items-center gap-3 p-2 rounded-xl border border-transparent hover:border-[#902d50]/15 hover:bg-[#faf4ec] transition-all"
                         >
                           <span
                             className="w-11 h-11 rounded-xl shrink-0 grid place-items-center overflow-hidden p-1 ring-1 ring-black/5"
@@ -299,7 +450,7 @@ export default function Navbar(_props: NavbarProps) {
                             />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block text-[13.5px] font-medium text-[#1c1a16] group-hover/item:text-[#B65A3C] truncate">
+                            <span className="block text-[13.5px] font-medium text-[#1c1a16] group-hover/item:text-[#902d50] truncate">
                               {spice.name.replace(/ – .*$/, "")}
                             </span>
                             <span className="block text-[11.5px] text-[#75675d] truncate" lang="hi">
@@ -325,7 +476,7 @@ export default function Navbar(_props: NavbarProps) {
               href="/account"
               aria-label="My account"
               className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors ${
-                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#B65A3C] hover:bg-[#B65A3C]/10"
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
               }`}
             >
               <UserRound size={21} strokeWidth={1.7} />
@@ -336,14 +487,14 @@ export default function Navbar(_props: NavbarProps) {
               aria-label={`Open cart, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
               aria-haspopup="dialog"
               className={`relative grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
-                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#B65A3C] hover:bg-[#B65A3C]/10"
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
               }`}
             >
               <ShoppingBag size={21} strokeWidth={1.7} />
               {cart.ready && cart.lines.length > 0 && (
                 <span
                   className={`absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full text-[10px] font-semibold tabular-nums leading-none ${
-                    overHero ? "bg-[#fdfcfa] text-[#B65A3C]" : "bg-[#B65A3C] text-[#fdfcfa]"
+                    overHero ? "bg-[#fdfcfa] text-[#902d50]" : "bg-[#902d50] text-[#fdfcfa]"
                   }`}
                 >
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
@@ -357,7 +508,7 @@ export default function Navbar(_props: NavbarProps) {
               aria-haspopup="dialog"
               aria-controls="mobile-navigation"
               className={`xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
-                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#B65A3C] hover:bg-[#B65A3C]/10"
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
               }`}
             >
               <Menu size={22} />
@@ -383,23 +534,98 @@ export default function Navbar(_props: NavbarProps) {
             <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
           </div>
           <nav className={styles.mobileNav} aria-label="Mobile navigation">
+            <Link
+              href="/shop"
+              className={styles.navLink}
+              data-active={spicesActive || undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              Shop <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
             <div>
-              <button type="button" className={styles.navLink} aria-expanded={mobileSpicesOpen} aria-controls="mobile-spices" onClick={() => setMobileSpicesOpen(value => !value)}>
-                Shop <ChevronDown size={20} className={styles.chevron} data-expanded={mobileSpicesOpen} />
+              <button
+                type="button"
+                className={styles.navLink}
+                data-active={(isActive("/categories") || SPICE_LINKS.slice(1).some(link => pathname === link.href)) || undefined}
+                aria-expanded={mobileSpicesOpen}
+                aria-controls="mobile-categories"
+                onClick={() => setMobileSpicesOpen(value => !value)}
+              >
+                Categories <ChevronDown size={18} className={styles.chevron} data-expanded={mobileSpicesOpen} aria-hidden="true" />
               </button>
-              <div id="mobile-spices" className={styles.accordion} data-expanded={mobileSpicesOpen} inert={!mobileSpicesOpen}>
+              <div id="mobile-categories" className={styles.accordion} data-expanded={mobileSpicesOpen} inert={!mobileSpicesOpen}>
                 <div className={styles.accordionInner}>
                   <div className={styles.categoryLinks}>
-                    {[...SPICE_LINKS, ...PACK_LINKS].map(link => <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={16} aria-hidden="true" /></Link>)}
+                    {CATEGORY_ORDER.map(key => {
+                      const cat = SPICE_CATEGORIES[key];
+                      const href = categoryHref(key);
+                      const itemCount = spicesInCategory(key).length;
+                      const isCurrent = pathname === href;
+                      return (
+                        <Link
+                          key={key}
+                          href={href}
+                          className={styles.categoryItem}
+                          data-active={isCurrent || undefined}
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          <span className={styles.categoryLeft}>
+                            <span className={styles.categoryThumb} aria-hidden="true">
+                              <Image
+                                src={spiceImg.jar(cat.heroSpice)}
+                                alt=""
+                                width={30}
+                                height={30}
+                                unoptimized
+                                className="w-full h-full object-contain"
+                              />
+                            </span>
+                            <span className={styles.categoryName}>{sentenceCase(cat.navName)}</span>
+                          </span>
+                          <span className={styles.categoryRight}>
+                            <span className={styles.categoryCount}>{itemCount}</span>
+                            <ChevronRight size={14} aria-hidden="true" />
+                          </span>
+                        </Link>
+                      );
+                    })}
+                    <Link href="/categories" className={styles.exploreAll} onClick={() => setMenuOpen(false)}>
+                      <span>Explore all categories</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
               </div>
             </div>
-            {[...NAV_LINKS, ...MOBILE_EXTRA_LINKS].map(link => (
-              <Link key={link.href} href={link.href} className={styles.navLink} onClick={() => setMenuOpen(false)}>{link.name}<ArrowUpRight size={19} aria-hidden="true" /></Link>
+            {NAV_LINKS.filter(link => link.href !== "/categories").map(link => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={styles.navLink}
+                data-active={isActive(link.href) || undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.name} <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
             ))}
           </nav>
-          <div className="mt-6 grid grid-cols-1 gap-3">
+
+          <div className={styles.secondaryNav}>
+            {MOBILE_EXTRA_LINKS.map(link => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={styles.secondaryLink}
+                data-active={isActive(link.href) || undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.name}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-[#902d50]/10">
             <Selectors compact />
           </div>
         </div>

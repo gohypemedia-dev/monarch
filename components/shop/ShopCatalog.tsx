@@ -33,7 +33,7 @@ function Chips<T extends string>({ label, value, options, onChange }: { label: s
             role="radio"
             aria-checked={value === option.id}
             onClick={() => onChange(option.id)}
-            className={`px-3 h-[34px] [border-radius:var(--radius-sm)] text-[13.5px] font-medium transition-[background-color,color,box-shadow] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c6d26] ${value === option.id ? "bg-[#B65A3C] text-white shadow-[0_6px_14px_-8px_rgba(43,7,17,0.6)]" : "bg-white text-[#3d342d] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] hover:shadow-[inset_0_0_0_1px_rgba(43,7,17,0.3)] hover:text-[#1f1a16]"}`}
+            className={`px-3 h-[34px] [border-radius:var(--radius-sm)] text-[13.5px] font-medium transition-[background-color,color,box-shadow] duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9c6d26] ${value === option.id ? "bg-[#902d50] text-white shadow-[0_6px_14px_-8px_rgba(43,7,17,0.6)]" : "bg-white text-[#3d342d] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] hover:shadow-[inset_0_0_0_1px_rgba(43,7,17,0.3)] hover:text-[#1f1a16]"}`}
           >
             {option.label}
           </button>
@@ -147,7 +147,7 @@ export default function ShopCatalog() {
         options={[{ id: "all" as const, label: "All" }, ...packKinds.map(id => ({ id, label: PACK_GROUP_LABEL[role][id] ?? id }))]}
       />
       {activeFilters > 0 && (
-        <button type="button" onClick={resetFilters} className="text-[13.5px] font-medium text-[#B65A3C] underline decoration-[#B65A3C]/30 underline-offset-4 hover:decoration-[#B65A3C] cursor-pointer">Clear all filters</button>
+        <button type="button" onClick={resetFilters} className="text-[13.5px] font-medium text-[#902d50] underline decoration-[#902d50]/30 underline-offset-4 hover:decoration-[#902d50] cursor-pointer">Clear all filters</button>
       )}
     </div>
   );
@@ -172,7 +172,7 @@ export default function ShopCatalog() {
                 <button
                   type="button"
                   onClick={() => setLine("all")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B65A3C] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#902d50] text-white text-xs font-medium cursor-pointer hover:bg-[#72213e] transition-colors"
                 >
                   {line === "Heritage" ? "Regal Heritage" : line}
                   <X size={12} aria-hidden="true" />
@@ -182,7 +182,7 @@ export default function ShopCatalog() {
                 <button
                   type="button"
                   onClick={() => setType("all")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B65A3C] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#902d50] text-white text-xs font-medium cursor-pointer hover:bg-[#72213e] transition-colors"
                 >
                   {TYPE_LABEL[type]}
                   <X size={12} aria-hidden="true" />
@@ -192,7 +192,7 @@ export default function ShopCatalog() {
                 <button
                   type="button"
                   onClick={() => setPack("all")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B65A3C] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#902d50] text-white text-xs font-medium cursor-pointer hover:bg-[#72213e] transition-colors"
                 >
                   {PACK_GROUP_LABEL[role][pack] ?? pack}
                   <X size={12} aria-hidden="true" />
@@ -202,7 +202,7 @@ export default function ShopCatalog() {
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B65A3C] text-white text-xs font-medium cursor-pointer hover:bg-[#43101e] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#902d50] text-white text-xs font-medium cursor-pointer hover:bg-[#72213e] transition-colors"
                 >
                   &ldquo;{query.trim()}&rdquo;
                   <X size={12} aria-hidden="true" />
@@ -211,7 +211,7 @@ export default function ShopCatalog() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-xs font-medium text-[#75675d] underline underline-offset-4 hover:text-[#B65A3C] cursor-pointer ml-1"
+                className="text-xs font-medium text-[#75675d] underline underline-offset-4 hover:text-[#902d50] cursor-pointer ml-1"
               >
                 Clear all
               </button>
@@ -221,10 +221,10 @@ export default function ShopCatalog() {
 
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] gap-8 lg:gap-10 items-start">
           {/* Filters: sidebar on desktop, sheet on mobile */}
-          <aside className="hidden lg:block lg:sticky lg:top-24 p-5 bg-white [border-radius:var(--radius-lg)] border border-[#B65A3C]/[0.06] shadow-[var(--shadow-card)]" aria-label="Filters">{filters}</aside>
+          <aside className="hidden lg:block lg:sticky lg:top-24 p-5 bg-white [border-radius:var(--radius-lg)] border border-[#902d50]/[0.06] shadow-[var(--shadow-card)]" aria-label="Filters">{filters}</aside>
 
           <div>
-            <div className="sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:px-0 py-2.5 sm:py-3 bg-[#fdfcfa]/92 backdrop-blur-md border-b border-[#B65A3C]/[0.07]">
+            <div className="sticky top-[var(--nav-h)] z-20 -mx-[var(--gutter)] px-[var(--gutter)] lg:mx-0 lg:px-0 py-2.5 sm:py-3 bg-[#fdfcfa]/92 backdrop-blur-md border-b border-[#902d50]/[0.07]">
               <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -233,7 +233,7 @@ export default function ShopCatalog() {
                 className="lg:hidden relative shrink-0 inline-flex items-center justify-center gap-2 h-10 w-10 sm:w-auto sm:px-3.5 [border-radius:var(--radius)] bg-white text-[13.5px] font-medium text-[#30241e] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] cursor-pointer"
               >
                 <SlidersHorizontal size={16} aria-hidden="true" /> <span className="hidden sm:inline">Filters</span>
-                {activeFilters > 0 && <span className="absolute -top-1.5 -right-1.5 sm:static grid place-items-center min-w-5 h-5 px-1 rounded-full bg-[#B65A3C] text-white text-[11px] font-semibold tabular-nums">{activeFilters}</span>}
+                {activeFilters > 0 && <span className="absolute -top-1.5 -right-1.5 sm:static grid place-items-center min-w-5 h-5 px-1 rounded-full bg-[#902d50] text-white text-[11px] font-semibold tabular-nums">{activeFilters}</span>}
               </button>
               <label className="relative flex-1 min-w-0">
                 <span className="sr-only">Search spices</span>
@@ -243,7 +243,7 @@ export default function ShopCatalog() {
                   value={query}
                   onChange={event => setQuery(event.target.value)}
                   placeholder="Search spices"
-                  className="w-full h-10 pl-9 sm:pl-10 pr-3 sm:pr-4 [border-radius:var(--radius)] bg-white text-sm text-[#30241e] placeholder:text-[#a89a8c] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#B65A3C] transition-shadow"
+                  className="w-full h-10 pl-9 sm:pl-10 pr-3 sm:pr-4 [border-radius:var(--radius)] bg-white text-sm text-[#30241e] placeholder:text-[#a89a8c] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#902d50] transition-shadow"
                 />
               </label>
               <label className="shrink-0">
@@ -251,7 +251,7 @@ export default function ShopCatalog() {
                 <select
                   value={sort}
                   onChange={event => setSort(event.target.value as Sort)}
-                  className="h-10 min-w-[172px] pl-3 sm:pl-3.5 pr-8 sm:pr-10 [border-radius:var(--radius)] bg-white text-[13.5px] font-medium text-[#30241e] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#B65A3C] cursor-pointer"
+                  className="h-10 min-w-[172px] pl-3 sm:pl-3.5 pr-8 sm:pr-10 [border-radius:var(--radius)] bg-white text-[13.5px] font-medium text-[#30241e] shadow-[inset_0_0_0_1px_rgba(43,7,17,0.12)] focus:outline-none focus:shadow-[inset_0_0_0_1.5px_#902d50] cursor-pointer"
                 >
                   <option value="featured">Featured</option>
                   <option value="name">A to Z</option>
@@ -269,10 +269,10 @@ export default function ShopCatalog() {
             {visible.length === 0 ? (
               <div className="py-16 text-center">
                 <p className="font-serif text-[26px] text-[#1f1a16]">No spices match these filters.</p>
-                <button type="button" onClick={resetFilters} className="mt-4 text-sm text-[#B65A3C] underline underline-offset-4 cursor-pointer">Clear filters</button>
+                <button type="button" onClick={resetFilters} className="mt-4 text-sm text-[#902d50] underline underline-offset-4 cursor-pointer">Clear filters</button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 md:grid-cols-3 min-[85rem]:grid-cols-4 gap-2.5 sm:gap-4 xl:gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-3 min-[85rem]:grid-cols-4 gap-2 sm:gap-3 xl:gap-3">
                 {visible.map(spice => (
                   <ProductCard
                     key={spice.id}
@@ -295,10 +295,10 @@ export default function ShopCatalog() {
           <div className="absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto [border-radius:12px_12px_0_0] bg-[#fdfcfa] p-6 shadow-[var(--shadow-float)]" data-lenis-prevent>
             <div className="flex items-center justify-between mb-5">
               <p className="font-serif text-[24px] text-[#1f1a16]">Filters</p>
-              <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters" className="grid place-items-center w-10 h-10 rounded-full bg-white shadow-[var(--shadow-xs)] text-[#B65A3C] cursor-pointer"><X size={18} /></button>
+              <button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters" className="grid place-items-center w-10 h-10 rounded-full bg-white shadow-[var(--shadow-xs)] text-[#902d50] cursor-pointer"><X size={18} /></button>
             </div>
             {filters}
-            <button type="button" onClick={() => setFiltersOpen(false)} className="sticky bottom-0 mt-6 w-full h-12 [border-radius:var(--radius)] bg-[#B65A3C] text-white text-sm font-semibold cursor-pointer shadow-[0_10px_24px_-12px_rgba(43,7,17,0.7)]">
+            <button type="button" onClick={() => setFiltersOpen(false)} className="sticky bottom-0 mt-6 w-full h-12 [border-radius:var(--radius)] bg-[#902d50] text-white text-sm font-semibold cursor-pointer shadow-[0_10px_24px_-12px_rgba(43,7,17,0.7)]">
               Show {visible.length} {visible.length === 1 ? "spice" : "spices"}
             </button>
           </div>

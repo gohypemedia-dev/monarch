@@ -31,7 +31,7 @@ export default function OrderSuccess() {
     <section className="section-space">
       <div className="site-container max-w-[720px]">
         <div className="text-center">
-          <span className="inline-grid place-items-center w-16 h-16 rounded-full bg-[#B65A3C]/10 text-[#B65A3C]"><CheckCircle2 size={32} /></span>
+          <span className="inline-grid place-items-center w-16 h-16 rounded-full bg-[#902d50]/10 text-[#902d50]"><CheckCircle2 size={32} /></span>
           <h1 className="section-title !mt-6">{label}</h1>
           <p className="section-lead mx-auto">Thank you{firstName ? ", " + firstName : ""}. {next}</p>
         </div>
@@ -64,9 +64,9 @@ export default function OrderSuccess() {
         )}
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/shop" className="px-6 py-3 rounded-[var(--radius)] bg-[#B65A3C] hover:bg-[#8E432B] text-white text-sm font-semibold transition-colors">Continue shopping</Link>
-          <Link href="/account" className="px-6 py-3 rounded-[var(--radius)] border border-[#B65A3C] text-[#B65A3C] hover:bg-[#B65A3C]/5 text-sm font-semibold transition-colors">View my orders</Link>
-          <a href={`mailto:${BRAND.email}${order ? `?subject=Order ${order.receipt}` : ""}`} className="px-6 py-3 text-sm font-semibold text-[#B65A3C] hover:underline underline-offset-4">Questions? Email us</a>
+          <Link href="/shop" className="px-6 py-3 rounded-[var(--radius)] bg-[#902d50] hover:bg-[#72213e] text-white text-sm font-semibold transition-colors">Continue shopping</Link>
+          <Link href="/account" className="px-6 py-3 rounded-[var(--radius)] border border-[#902d50] text-[#902d50] hover:bg-[#902d50]/5 text-sm font-semibold transition-colors">View my orders</Link>
+          <a href={`mailto:${BRAND.email}${order ? `?subject=Order ${order.receipt}` : ""}`} className="px-6 py-3 text-sm font-semibold text-[#902d50] hover:underline underline-offset-4">Questions? Email us</a>
         </div>
       </div>
     </section>

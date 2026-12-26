@@ -5,7 +5,7 @@
 .story {
   --ink: #2a0a12;
   --muted: #6d5f57;
-  --accent: #B65A3C;
+  --accent: #902d50;
   --paper: var(--bg-cream);
   position: relative;
   overflow: hidden;
@@ -37,8 +37,8 @@
 /* Cut-outs sit fully inside their panel (never cropped by an edge or the
    sticky navigation), and each panel keeps room for them below/above its text. */
 .decorTopLeft { top: 16px; left: 3vw; width: min(30vw, 220px); }
+.decorBottomLeft { left: 3vw; bottom: 20px; width: min(30vw, 220px); }
 .decorBottomRight { right: 3vw; bottom: 20px; width: min(34vw, 250px); }
-.decorFloor { right: 3vw; bottom: 20px; width: min(40vw, 300px); }
 .decorTopRight { top: 16px; right: 3vw; width: min(30vw, 220px); }
 
 .body {
@@ -71,9 +71,83 @@
   letter-spacing: -0.012em;
 }
 @media (max-width: 767px) {
-  .decorTopLeft { top: 14px; left: 4vw; width: min(25vw, 108px); }
-  .decorBottomRight { right: 4vw; bottom: 16px; width: min(27vw, 116px); }
-  .decorTopRight { top: 14px; right: 4vw; width: min(25vw, 108px); }
+  .panel {
+    padding: 56px var(--gutter);
+  }
+  .decorTopLeft { top: 14px; left: 12px; width: min(19vw, 76px); }
+  .decorTopRight { top: 14px; right: 12px; width: min(19vw, 76px); }
+  .decorBottomLeft { left: 12px; bottom: 14px; width: min(19vw, 76px); }
+  .decorBottomRight { right: 12px; bottom: 14px; width: min(20vw, 80px); }
+  .concept {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .statement {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .body {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .words {
+    padding-block: 48px;
+  }
+  .bigWords {
+    font-size: 24px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .typingLine {
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+    border-right: 0;
+    animation: none;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .photoPanel {
+    padding-block: 48px;
+    gap: 24px;
+  }
+  .photo {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 3.6;
+  }
+  .captionTitle {
+    font-size: 22px;
+    line-height: 1.22;
+  }
+  .routePanel {
+    padding-top: 96px;
+    padding-bottom: 92px;
+  }
+  .routeRing {
+    width: 260px;
+    height: 260px;
+  }
+  .routeDecorTopLeft { top: 14px; left: 12px; width: min(18vw, 72px); }
+  .routeDecorLeft { left: 12px; bottom: 14px; width: min(18vw, 72px); }
+  .routeDecorRight { right: 12px; bottom: 14px; width: min(18vw, 72px); }
+  .routeLine,
+  .routeAccent {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .routeSub {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .routeCta {
+    height: 44px;
+    margin-top: 20px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
 }
 .concept .body { text-align: center; }
 .mark {
@@ -87,9 +161,20 @@
 .words {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  align-items: center;
   justify-content: center;
-  padding-bottom: calc(min(40vw, 300px) + 32px);
+  text-align: center;
+  padding-block: clamp(72px, 12vw, 120px);
+}
+.wordsGroup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 680px);
+  text-align: center;
 }
 .bigWords {
   position: relative;
@@ -100,46 +185,26 @@
   text-align: center;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(40px, 4.2vw, 56px);
+  font-size: clamp(36px, 4.2vw, 56px);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.012em;
   white-space: nowrap;
 }
 .typingLine {
   position: relative;
   z-index: 1;
-  margin: 10px auto 0;
-  overflow: hidden;
-  white-space: nowrap;
-  border-right: 2px solid #cf9b1f;
+  margin: 0 auto;
+  max-width: 100%;
+  text-align: center;
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--muted);
-  width: 0;
-  animation:
-    typingReveal 3.6s steps(35, end) infinite alternate,
-    caretBlink 0.75s step-end infinite;
-}
-@keyframes typingReveal {
-  0%, 10% { width: 0; }
-  65%, 100% { width: 27ch; }
-}
-@keyframes caretBlink {
-  0%, 100% { border-color: #cf9b1f; }
-  50% { border-color: transparent; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .typingLine {
-    width: auto;
-    border-right: 0;
-    animation: none;
-  }
 }
 .word { display: block; margin: 0; }
 .wordIndent { margin-left: 0; }
-.wordIndentMore { margin-left: 0; color: var(--gold-deep, #cf9b1f); }
+.wordIndentMore { margin-left: 0; color: #902d50; }
 
 /* ---------- 3 · Photo ---------- */
 .photoPanel {
@@ -171,33 +236,6 @@
   letter-spacing: -0.012em;
   color: var(--ink);
 }
-.circle {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 156px;
-  height: 156px;
-  margin: 18px auto 0;
-  border: 1.5px solid #cf9b1f;
-  border-radius: 50%;
-  background: #812b44;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: 1.35;
-  color: #fffdf9;
-  box-shadow: 0 18px 36px -14px rgba(129, 43, 68, 0.55);
-  transition: background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
-}
-.circle:hover {
-  background: #5f1c30;
-  transform: scale(1.06);
-  box-shadow: 0 24px 42px -14px rgba(95, 28, 48, 0.65);
-}
-.circleLabel { position: relative; }
 
 /* ---------- 4 · Closing headline ---------- */
 .routePanel {
@@ -233,7 +271,7 @@
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.015em;
-  color: var(--gold-deep, #cf9b1f);
+  color: #902d50;
 }
 .routeRing {
   position: absolute;
@@ -281,6 +319,8 @@
 }
 .routeCta {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -289,20 +329,38 @@
   height: 40px;
   margin-top: 24px;
   padding: 0 18px;
+  border: 1px solid #902d50;
   border-radius: var(--radius, 10px);
-  background: var(--maroon);
-  color: #fff;
+  background: #902d50;
+  color: #ffffff;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
-  box-shadow: var(--shadow-xs), inset 0 0 0 1px rgba(43, 7, 17, 0.08);
-  transition: gap 0.4s var(--ease-out), background-color 0.25s ease, box-shadow 0.3s;
+  box-shadow: var(--shadow-xs);
+  transition:
+    gap 0.4s var(--ease-out),
+    color 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s;
+}
+.routeCta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .routeCta:hover {
-  background: var(--maroon-hover);
-  box-shadow: var(--shadow-card), inset 0 0 0 1px rgba(43, 7, 17, 0.1);
+  color: #902d50;
+  box-shadow: var(--shadow-card);
+}
+.routeCta:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
 }
 /* ================= Wide screens: the sideways story ================= */
 .story[data-horizontal] {
@@ -318,6 +376,7 @@
   flex-shrink: 0;
   height: 100%;
   padding: 0;
+  overflow: clip;
 }
 
 /* 1 · Concept: centred statement, spices hanging into the corners */
@@ -329,31 +388,31 @@
   max-width: 680px;
   font-size: 32px;
 }
-.story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 2vh); left: 2vw; width: min(22vw, 36vh); }
-.story[data-horizontal] .decorBottomRight { right: 2.5vw; bottom: 4vh; width: min(24vw, 38vh); }
+.story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 2vh); left: 2vw; width: min(19vw, 32vh); }
+.story[data-horizontal] .concept .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 2.5vw; width: min(18vw, 30vh); }
+.story[data-horizontal] .decorBottomLeft { left: 2.5vw; bottom: 4vh; width: min(18vw, 30vh); }
+.story[data-horizontal] .decorBottomRight { right: 2.5vw; bottom: 4vh; width: min(20vw, 33vh); }
 
-/* 2 · Giant words, staggered, with a spice in the foreground */
+/* 2 · Giant words, centred with tagline grouped cleanly beneath */
 .story[data-horizontal] .words {
-  width: 38vw;
+  width: 48vw;
   min-height: 0;
   align-items: center;
-  padding: 0 2vw;
+  justify-content: center;
+  padding: 0 3vw;
 }
-.story[data-horizontal] .bigWords { font-size: clamp(40px, 4.2vw, 56px); }
+.story[data-horizontal] .bigWords { font-size: clamp(36px, 4vw, 54px); }
 .story[data-horizontal] .word { margin-left: 0; }
 .story[data-horizontal] .wordIndent { margin-left: 0; }
 .story[data-horizontal] .wordIndentMore { margin-left: 0; }
-/* Sits low on the left, behind the words, so it never hides them. */
-.story[data-horizontal] .decorFloor { right: auto; left: 2vw; bottom: 4vh; width: min(24vw, 40vh); }
 
 /* 3 · Photo with caption aligned cleanly directly beneath it */
 .story[data-horizontal] .photoPanel {
-  width: 60vw;
+  width: 46vw;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 3vw;
   padding-top: var(--nav-h);
 }
 .photoGroup {
@@ -365,7 +424,7 @@
   max-width: 560px;
 }
 .story[data-horizontal] .photoGroup {
-  width: min(40vw, 520px);
+  width: min(38vw, 520px);
   max-width: 520px;
   gap: 18px;
 }
@@ -385,19 +444,10 @@
   max-width: none;
 }
 .story[data-horizontal] .captionTitle { font-size: 32px; }
-.story[data-horizontal] .circle {
-  position: relative;
-  left: auto;
-  top: auto;
-  width: 156px;
-  height: 156px;
-  margin: 0;
-  flex-shrink: 0;
-}
 
-/* 4 · Closing headline, centred on the last screen */
+/* 4 · Closing headline, centred on the full last screen */
 .story[data-horizontal] .routePanel {
-  width: 78vw;
+  width: 100vw;
   justify-content: center;
   padding-top: var(--nav-h);
 }
@@ -405,44 +455,130 @@
 .story[data-horizontal] .routeAccent { font-size: clamp(34px, 4vw, 56px); }
 .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 4vw; width: min(20vw, 32vh); }
 
-/* ======== Phones and portrait tablets: the sideways story, laid out for tall screens ======== */
+/* ======== Phones and portrait tablets: clean 100vw sideways panels ======== */
 @media (max-width: 767px), (max-width: 1180px) and (orientation: portrait) {
-  /* 1 · Concept: the statement fills the screen; smaller corner spices */
-  .story[data-horizontal] .concept { width: 100vw; padding: calc(var(--nav-h) + 96px) 7vw 110px; }
-  .story[data-horizontal] .statement { max-width: 88vw; font-size: 28px; }
-  .story[data-horizontal] .concept .body { max-width: 88vw; margin-top: 16px; font-size: 16px; }
+  .story[data-horizontal] .panel {
+    width: 100vw;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* 1 · Concept */
+  .story[data-horizontal] .concept {
+    width: 100vw;
+    padding: calc(var(--nav-h) + 24px) 24px 28px;
+    justify-content: center;
+  }
+  .story[data-horizontal] .statement {
+    max-width: 100%;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .story[data-horizontal] .concept .body {
+    max-width: 100%;
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
   .story[data-horizontal] .mark { width: 88px; margin-top: 16px; }
-  .story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 6px); left: 3vw; width: min(23vw, 11vh); }
-  .story[data-horizontal] .decorBottomRight { right: 3vw; bottom: 2vh; width: min(28vw, 14vh); }
+  .story[data-horizontal] .decorTopLeft { top: calc(var(--nav-h) + 12px); left: 12px; width: min(18vw, 76px); }
+  .story[data-horizontal] .concept .decorTopRight { top: calc(var(--nav-h) + 12px); right: 12px; width: min(18vw, 76px); }
+  .story[data-horizontal] .decorBottomLeft { left: 12px; bottom: 16px; width: min(18vw, 76px); }
+  .story[data-horizontal] .decorBottomRight { right: 12px; bottom: 16px; width: min(19vw, 80px); }
 
-  /* 2 · Giant words sized to the phone's width */
-  .story[data-horizontal] .words { width: 100vw; align-items: center; padding-left: 0; }
-  .story[data-horizontal] .bigWords { font-size: 32px; }
-  .story[data-horizontal] .word { margin-left: 0; }
-  .story[data-horizontal] .wordIndent { margin-left: 0; }
-  .story[data-horizontal] .wordIndentMore { margin-left: 0; }
-  .story[data-horizontal] .decorFloor { left: 6vw; bottom: 3vh; width: min(42vw, 22vh); }
+  /* 2 · Regal Heritage & Organic */
+  .story[data-horizontal] .words {
+    width: 100vw;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-h) + 24px) 24px 28px;
+  }
+  .story[data-horizontal] .bigWords {
+    font-size: 24px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .story[data-horizontal] .word,
+  .story[data-horizontal] .wordIndent,
+  .story[data-horizontal] .wordIndentMore {
+    margin-left: 0;
+  }
+  .story[data-horizontal] .typingLine {
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
+    border-right: 0;
+    animation: none;
+    font-size: 16px;
+    line-height: 1.55;
+  }
 
-  /* 3 · Photo fills most of the screen, caption below, round button to the right */
-  .story[data-horizontal] .photoPanel { width: 132vw; }
+  /* 3 · Photo & caption stacked cleanly inside 100vw */
+  .story[data-horizontal] .photoPanel {
+    width: 100vw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--nav-h) + 16px) 24px 24px;
+  }
+  .story[data-horizontal] .photoGroup {
+    width: 100%;
+    max-width: 340px;
+    align-items: center;
+    gap: 14px;
+  }
   .story[data-horizontal] .photo {
-    left: 7vw;
-    top: calc(var(--nav-h) + 3vh);
-    width: 78vw;
-    height: 48vh;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: min(44vh, 320px);
+    aspect-ratio: auto;
   }
   .story[data-horizontal] .caption {
-    left: 7vw;
-    top: calc(var(--nav-h) + 54vh);
+    left: auto;
+    top: auto;
     bottom: auto;
-    width: 78vw;
+    width: 100%;
+    text-align: center;
   }
-  .story[data-horizontal] .captionTitle { font-size: clamp(22px, 3.6vw, 32px); }
-  .story[data-horizontal] .caption .body { margin-top: 12px; font-size: 13px; }
-  .story[data-horizontal] .circle { left: 96vw; top: 38vh; width: 128px; height: 128px; }
+  .story[data-horizontal] .captionTitle {
+    font-size: 22px;
+    line-height: 1.22;
+  }
+  .story[data-horizontal] .caption .body {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
 
   /* 4 · Closing headline */
+  .story[data-horizontal] .routePanel {
+    width: 100vw;
+    justify-content: center;
+    padding: calc(var(--nav-h) + 24px) 24px 28px;
+  }
+  .story[data-horizontal] .routeRing {
+    width: 260px;
+    height: 260px;
+  }
   .story[data-horizontal] .routeLine,
-  .story[data-horizontal] .routeAccent { font-size: clamp(26px, 7.5vw, 38px); }
-  .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 2vh); right: 4vw; width: min(28vw, 13vh); }
+  .story[data-horizontal] .routeAccent {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  .story[data-horizontal] .routeSub {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .story[data-horizontal] .routeCta {
+    height: 44px;
+    margin-top: 20px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+  .story[data-horizontal] .decorTopRight { top: calc(var(--nav-h) + 12px); right: 12px; width: min(18vw, 72px); }
+  .story[data-horizontal] .routeDecorTopLeft { top: calc(var(--nav-h) + 12px); left: 12px; width: min(18vw, 72px); }
+  .story[data-horizontal] .routeDecorLeft { left: 12px; bottom: 16px; width: min(18vw, 72px); }
+  .story[data-horizontal] .routeDecorRight { right: 12px; bottom: 16px; width: min(18vw, 72px); }
 }

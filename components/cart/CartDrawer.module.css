@@ -1,0 +1,448 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-cream, #fdfcfa);
+  color: var(--ink, #1f1a16);
+  box-shadow: -24px 0 60px rgb(25 10 16 / 16%);
+}
+
+/* Header bar */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 0 22px;
+  background: #f2e5e9;
+  border-bottom: 1px solid rgb(144 45 80 / 12%);
+  flex-shrink: 0;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #902d50;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkIcon {
+  color: #902d50;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0 8px 10px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #902d50;
+  cursor: pointer;
+  transition: color 200ms ease, opacity 200ms ease;
+}
+
+.closeBtn:hover {
+  color: #72213e;
+  opacity: 0.85;
+}
+
+/* Empty state */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px;
+  background: var(--bg-cream, #fdfcfa);
+}
+
+.emptyText {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 400;
+  color: #5d5148;
+  letter-spacing: -0.005em;
+}
+
+/* Items list */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 22px;
+  list-style: none;
+  background: var(--bg-cream, #fdfcfa);
+}
+
+.item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgb(144 45 80 / 10%);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 78px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: var(--radius, 10px);
+  background: #f3efe7;
+}
+
+.itemBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.itemTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.itemName {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink, #1f1a16);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.itemName:hover {
+  color: #902d50;
+}
+
+.itemMeta {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted, #75675d);
+}
+
+.itemDiscount {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #902d50;
+}
+
+.itemPrice {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink, #1f1a16);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.itemBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(144 45 80 / 20%);
+  border-radius: var(--radius-sm, 7px);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.stepBtn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #902d50;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.stepBtn:hover:not(:disabled) {
+  background: #f2e5e9;
+  color: #72213e;
+}
+
+.stepBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepVal {
+  min-width: 26px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, #1f1a16);
+}
+
+.removeBtn {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted, #75675d);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.removeBtn:hover {
+  color: #902d50;
+}
+
+.minNote {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #b42318;
+}
+
+.minBtn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Marquee strip above footer */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  background: #f2e5e9;
+  border-top: 1px solid rgb(144 45 80 / 12%);
+  border-bottom: 1px solid rgb(144 45 80 / 12%);
+  padding: 10px 0;
+  flex-shrink: 0;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: cartMarquee 26s linear infinite;
+}
+
+.marquee:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeGroup {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #902d50;
+  white-space: nowrap;
+}
+
+.marqueeSep {
+  margin: 0 18px;
+  color: rgb(144 45 80 / 40%);
+}
+
+@keyframes cartMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Footer */
+.footer {
+  padding: 18px 22px max(22px, env(safe-area-inset-bottom));
+  background: #fdfcfa;
+  flex-shrink: 0;
+}
+
+.subtotalBlock {
+  margin-bottom: 14px;
+}
+
+.subtotalRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.subtotalLabel {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #5d5148;
+}
+
+.subtotalValue {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #1f1a16);
+  font-variant-numeric: tabular-nums;
+}
+
+.taxNote {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted, #75675d);
+}
+
+.minAlert {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #b42318;
+}
+
+/* Theme primary CTA — matches ProductHero .cta */
+.checkoutBtn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  overflow: hidden;
+  border: 1px solid #902d50;
+  border-radius: var(--radius, 10px);
+  background: #902d50;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: color 0.55s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s ease;
+}
+
+.checkoutBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.checkoutBtn:hover {
+  color: #902d50;
+}
+
+.checkoutBtn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.checkoutBtn:active {
+  transform: scale(0.98);
+}
+
+.checkoutBtn > span {
+  position: relative;
+  z-index: 1;
+}
+
+.checkoutDisabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  border: 1px solid transparent;
+  border-radius: var(--radius, 10px);
+  background: rgb(144 45 80 / 35%);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: not-allowed;
+}
+
+.secondaryLink {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid rgb(144 45 80 / 35%);
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #902d50;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.secondaryLink:hover {
+  color: #72213e;
+  border-color: #72213e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+  .checkoutBtn,
+  .checkoutBtn::before {
+    transition: none;
+  }
+}
