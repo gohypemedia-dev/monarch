@@ -16,8 +16,8 @@
   gap: 16px;
   min-height: 58px;
   padding: 0 22px;
-  background: #f2e5e9;
-  border-bottom: 1px solid rgb(144 45 80 / 12%);
+  background: #f5eee2;
+  border-bottom: 1px solid rgb(190 140 56 / 38%);
   flex-shrink: 0;
 }
 
@@ -36,7 +36,7 @@
 }
 
 .checkIcon {
-  color: #902d50;
+  color: #b98a36;
   flex-shrink: 0;
 }
 
@@ -197,7 +197,7 @@
 }
 
 .stepBtn:hover:not(:disabled) {
-  background: #f2e5e9;
+  background: #f5eee2;
   color: #72213e;
 }
 
@@ -253,9 +253,9 @@
 .marquee {
   position: relative;
   overflow: hidden;
-  background: #f2e5e9;
-  border-top: 1px solid rgb(144 45 80 / 12%);
-  border-bottom: 1px solid rgb(144 45 80 / 12%);
+  background: #f5eee2;
+  border-top: 1px solid #c89a45;
+  border-bottom: 1px solid #c89a45;
   padding: 10px 0;
   flex-shrink: 0;
 }
@@ -281,8 +281,8 @@
   align-items: center;
   font-family: var(--font-heading);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.09em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #902d50;
   white-space: nowrap;
@@ -290,7 +290,8 @@
 
 .marqueeSep {
   margin: 0 18px;
-  color: rgb(144 45 80 / 40%);
+  font-weight: 600;
+  color: #b88424;
 }
 
 @keyframes cartMarquee {
@@ -374,7 +375,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: #ffffff;
+  background: #f5eee2;
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);

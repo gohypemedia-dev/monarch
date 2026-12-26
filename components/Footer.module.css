@@ -57,13 +57,13 @@
   letter-spacing: -0.012em;
   background-image: linear-gradient(
     90deg,
-    #812b44 0%,
+    #902d50 0%,
     #72213e 25%,
-    #cf9b1f 42%,
-    #f6de9b 50%,
-    #cf9b1f 58%,
+    #c89a45 42%,
+    #f0d797 50%,
+    #c89a45 58%,
     #72213e 75%,
-    #812b44 100%
+    #902d50 100%
   );
   background-size: 200% 100%;
   background-position: 0% 50%;
@@ -266,7 +266,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #ffffff;
+  background: #f5eee2;
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
@@ -313,9 +313,9 @@
 
 /* ---------- Trust & Payment Strip ---------- */
 .trustBar {
-  background: #f2e5e9;
-  border-top: 1px solid rgba(144, 45, 80, 0.22);
-  border-bottom: 1px solid rgba(144, 45, 80, 0.08);
+  background: #f5eee2;
+  border-top: 1px solid #c89a45;
+  border-bottom: 1px solid rgba(190, 140, 56, 0.35);
 }
 
 .trustInner {

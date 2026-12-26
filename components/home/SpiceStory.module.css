@@ -349,7 +349,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #ffffff;
+  background: #f5eee2;
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);

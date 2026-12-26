@@ -44,7 +44,7 @@
     --lift: -6px;
     transition-duration: 0.18s, 0.5s, 0.5s;
     box-shadow: 0 2px 4px rgba(43, 7, 17, 0.06), 0 34px 50px -24px rgba(43, 7, 17, 0.42);
-    border-color: rgba(43, 7, 17, 0.09);
+    border-color: rgba(197, 150, 62, 0.36);
   }
   .card:hover .glare { opacity: 1; }
   /* The pack lifts gently off the tile without ever clipping the top edge. */
@@ -448,7 +448,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #ffffff;
+  background: #f5eee2;
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);

@@ -99,7 +99,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #ffffff;
+  background: #f5eee2;
   transform: scaleX(0);
   transform-origin: right center;
   transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
@@ -969,7 +969,7 @@
 .loved {
   margin-top: var(--band-gap);
   padding-block: var(--band-gap);
-  background: #f2e5e9;
+  background: #f5eee2;
   overflow: visible;
 }
 .page > .loved:last-child {
@@ -1035,9 +1035,11 @@
   margin: 0;
   padding: 24px 18px 24px;
   border-radius: 14px;
+  border: 1px solid rgba(184, 132, 36, 0.3);
+  border-top: 3px solid #c89a45;
   background: #ffffff;
   text-align: center;
-  box-shadow: 0 10px 28px -18px rgba(43, 7, 17, 0.28);
+  box-shadow: 0 10px 28px -18px rgba(43, 7, 17, 0.22);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .review:hover {
@@ -1049,7 +1051,7 @@
   height: 68px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1.5px solid #241015;
+  border: 2px solid #c89a45;
   background: #f3efe7;
   display: flex;
   align-items: center;
@@ -1105,7 +1107,7 @@
   height: 40px;
   border: 0;
   border-radius: 50%;
-  background: #6c2238;
+  background: #902d50;
   color: #ffffff;
   display: grid;
   place-items: center;
@@ -1114,7 +1116,7 @@
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .lovedArrow:hover {
-  background: #812b44;
+  background: #72213e;
   transform: translateY(-50%) scale(1.06);
 }
 .lovedPrev {

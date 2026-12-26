@@ -48,7 +48,7 @@
   width: 7px;
   height: 7px;
   transform: rotate(45deg);
-  background: var(--gold-deep, #cf9b1f);
+  background: var(--gold-deep, #c89a45);
 }
 
 .heading {

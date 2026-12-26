@@ -114,7 +114,7 @@
   transition: background 200ms, color 200ms;
 }
 .categoryItem:hover,
-.categoryItem[data-active="true"] { background: #f2e5e9; color: #902d50; }
+.categoryItem[data-active="true"] { background: #f5eee2; color: #902d50; }
 .categoryLeft { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .categoryThumb {
   width: 34px;
@@ -154,7 +154,7 @@
   text-decoration: none;
   transition: background 200ms;
 }
-.exploreAll:hover { background: #f2e5e9; }
+.exploreAll:hover { background: #f5eee2; }
 .secondaryNav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -177,7 +177,7 @@
   transition: background 200ms, color 200ms;
 }
 .secondaryLink:hover,
-.secondaryLink[data-active="true"] { background: #f2e5e9; color: #72213e; }
+.secondaryLink[data-active="true"] { background: #f5eee2; color: #72213e; }
 .currencyTrigger {
   display: flex;
   align-items: center;
@@ -217,7 +217,7 @@
   cursor: pointer;
   transition: background 200ms, border-color 200ms, color 200ms;
 }
-.currencyOption:hover { background: #f2e5e9; border-color: rgb(144 45 80 / 28%); color: #902d50; }
+.currencyOption:hover { background: #f5eee2; border-color: rgb(144 45 80 / 28%); color: #902d50; }
 .currencyOption[data-active="true"] { background: #902d50; border-color: #902d50; color: #fff; }
 .currencySymbol { font-size: 13px; opacity: 0.65; }
 .currencyOption[data-active="true"] .currencySymbol { opacity: 0.85; }
