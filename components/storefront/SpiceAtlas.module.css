@@ -27,13 +27,13 @@
 
 .inner {
   position: relative;
-  padding-block: clamp(36px, 4vw, 56px);
+  padding-block: clamp(28px, 3vw, 40px);
 }
 
 .header {
   display: grid;
   gap: 12px;
-  align-items: end;
+  align-items: start;
 }
 
 .lede {
@@ -45,7 +45,7 @@
 
 .atlas {
   position: relative;
-  margin-top: clamp(12px, 1.8vw, 22px);
+  margin-top: clamp(16px, 2vw, 24px);
 }
 
 .stageArea {
@@ -728,12 +728,24 @@
     position: relative;
     z-index: 3;
     grid-row: 1;
-    align-self: end;
+    align-self: stretch;
   }
 
   .glass,
   .card {
-    padding: 16px;
+    padding: 18px;
+  }
+
+  .idCard .glass {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tasteCard .glass {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .name {
@@ -768,12 +780,12 @@
   }
 
   .radarWrap {
-    max-width: 192px;
-    margin-top: 0;
+    max-width: 212px;
+    margin-block: auto;
   }
 
   .fact {
-    margin-top: 4px;
+    margin-top: 8px;
     padding: 10px 12px;
   }
 
