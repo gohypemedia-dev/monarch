@@ -347,6 +347,7 @@ function CategoryCarousel() {
               className={styles.flowCard}
               data-pos={position}
               data-full={range.fullBleed ? "true" : undefined}
+              data-landscape={range.key === "capsule" ? "true" : undefined}
               tabIndex={position === "hidden" ? -1 : 0}
               aria-hidden={position === "hidden" ? true : undefined}
               draggable={false}

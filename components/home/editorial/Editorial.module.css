@@ -138,8 +138,8 @@
 /* Landscape cards: the centre one large, its neighbours smaller and tucked
    behind it, with round arrow buttons outside them. */
 .flow {
-  --card-w: clamp(320px, 41vw, 720px);
-  --step: calc(var(--card-w) * 0.74);
+  --card-w: clamp(320px, 38vw, 660px);
+  --step: calc(var(--card-w) * 0.72);
   --side-scale: 0.65;
   position: relative;
   height: calc(var(--card-w) * 0.8);
@@ -301,6 +301,19 @@
 .flow:not(.flowPortrait) .flowCard[data-pos="center"] .flowJar {
   transform: translateX(-50%) scale(1.02);
 }
+.flow:not(.flowPortrait) .flowCard[data-landscape="true"] .flowJar {
+  top: 46%;
+  bottom: auto;
+  width: 82%;
+  max-width: 82%;
+  height: auto;
+  object-position: center;
+  transform-origin: center center;
+  transform: translate(-50%, -50%);
+}
+.flow:not(.flowPortrait) .flowCard[data-landscape="true"][data-pos="center"] .flowJar {
+  transform: translate(-50%, -50%) scale(1.03);
+}
 /* Full-bleed film frame (Capsule range): fills the card edge-to-edge. */
 .flowCard[data-full="true"] .flowJar {
   inset: 0;
@@ -386,8 +399,8 @@
   z-index: 5;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 46px;
+  height: 46px;
   border: 0;
   border-radius: 50%;
   background: var(--primary);
@@ -409,10 +422,10 @@
   outline-offset: 3px;
 }
 .flowPrev {
-  left: max(12px, calc(50% - var(--card-w) * 1.05 - 62px));
+  left: max(20px, calc(50% - var(--card-w) * 1.05 - 56px));
 }
 .flowNext {
-  right: max(12px, calc(50% - var(--card-w) * 1.05 - 62px));
+  right: max(20px, calc(50% - var(--card-w) * 1.05 - 56px));
 }
 
 @media (max-width: 767px) {
