@@ -153,17 +153,17 @@ export default function ShopCatalog() {
   );
 
   return (
-    <section className="pt-10 sm:pt-14 pb-[var(--section-space)]" aria-labelledby="shop-heading">
+    <section className="pt-6 sm:pt-12 pb-[var(--section-space)]" aria-labelledby="shop-heading">
       <div className="site-container">
-        <div className="mb-8 sm:mb-10 text-center max-w-2xl mx-auto">
-          <h1 id="shop-heading" className="section-title">
+        <div className="mb-5 sm:mb-9 text-center max-w-2xl mx-auto">
+          <h1 id="shop-heading" className="section-title text-[clamp(21px,5.8vw,28px)] sm:text-[32px] leading-[1.18] [text-wrap:balance]">
             {line === "all" ? (
               <>Shop The <em>Spice Collection.</em></>
             ) : (
               <>{line === "Heritage" ? "Regal Heritage" : line} <em>Collection.</em></>
             )}
           </h1>
-          <p className="section-lead mx-auto">
+          <p className="mt-2 sm:mt-3.5 text-[14.5px] sm:text-[16px] leading-[1.5] text-[#75675d] max-w-[34ch] sm:max-w-[520px] mx-auto [text-wrap:balance]">
             Pure Indian spices, packed fresh for home and travel.
           </p>
           {activeFilters > 0 && (
