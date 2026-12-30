@@ -104,13 +104,20 @@
 /* Stands perpendicular to the map plane */
 .beamStand {
   position: absolute;
-  left: -4px;
+  left: -3px;
   bottom: 0;
-  width: 8px;
-  height: 78px;
+  width: 6px;
+  height: 46px;
   transform-origin: 50% 100%;
   transform: rotateX(-90deg);
   transform-style: preserve-3d;
+}
+@media (max-width: 639px) {
+  .beamStand {
+    height: 26px;
+    width: 5px;
+    left: -2.5px;
+  }
 }
 .beam {
   position: absolute;

@@ -183,7 +183,7 @@ function Results({
  * Smaller screens: an icon that opens a full-screen search sheet.
  * Ctrl/⌘ K (or "/") opens it from anywhere.
  */
-export default function SearchCommand() {
+export default function SearchCommand({ mode = "all" }: { mode?: "all" | "desktop" | "mobile" }) {
   const router = useRouter();
   const baseId = useId().replace(/:/g, "");
   const isMac = useSyncExternalStore(noop, isMacPlatform, () => false);
@@ -307,6 +307,7 @@ export default function SearchCommand() {
   return (
     <>
       {/* Desktop: compact field that widens over the links while in use */}
+      {mode !== "mobile" && (
       <div ref={fieldRef} className={`${styles.fieldSlot} hidden xl:block`} data-open={panelVisible}>
         <div className={styles.field}>
           <Search size={17} strokeWidth={1.9} className={styles.fieldIcon} aria-hidden="true" />
@@ -329,17 +330,20 @@ export default function SearchCommand() {
           <Results query={query} options={options} active={activeIndex} idPrefix={fieldId} setActive={setActive} onPick={pick} onSuggest={text => { updateQuery(text); inputRef.current?.focus(); }} />
         </div>
       </div>
+      )}
 
       {/* Phones and tablets: icon that opens a full-screen sheet */}
+      {mode !== "desktop" && (
+      <>
       <button
         type="button"
         onClick={() => setSheetOpen(true)}
         aria-label="Search spices"
         aria-haspopup="dialog"
         aria-controls={sheetId}
-        className="xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-current hover:bg-current/10 transition-colors cursor-pointer"
+        className="xl:hidden grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-full text-current hover:bg-current/10 transition-colors cursor-pointer"
       >
-        <Search size={21} strokeWidth={1.7} />
+        <Search size={20} strokeWidth={1.7} />
       </button>
 
       <dialog
@@ -375,6 +379,8 @@ export default function SearchCommand() {
           <Results query={query} options={options} active={activeIndex} idPrefix={sheetId} setActive={setActive} onPick={pick} onSuggest={text => { updateQuery(text); sheetInputRef.current?.focus(); }} />
         </div>
       </dialog>
+      </>
+      )}
     </>
   );
 }

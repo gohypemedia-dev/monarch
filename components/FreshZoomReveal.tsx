@@ -137,7 +137,7 @@ export default function FreshZoomReveal() {
       const navHeight = document.querySelector(".monarch-nav")?.getBoundingClientRect().height ?? 0;
       const zoomProgress = travel > 80
         ? (navHeight - rect.top) / travel
-        : (vh * 0.4 - rect.top) / (vh * 0.65 + rect.height * 0.35);
+        : (vh * 0.72 - rect.top) / (vh * 0.52);
       paintZoom(zoomProgress);
     };
 

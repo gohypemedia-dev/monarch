@@ -48,8 +48,8 @@ export default function SpiceStory() {
         },
         context => {
           const { motion, mobile } = context.conditions as { motion: boolean; mobile: boolean };
-          // Reduced motion: the plain vertical story, with nothing animated.
-          if (!motion) return;
+          // Hidden on mobile, and plain vertical layout for reduced motion.
+          if (!motion || mobile) return;
           const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", section);
           const letterGroups = gsap.utils.toArray<HTMLElement>("[data-letters]", section);
           const hidden = { opacity: 0, filter: "blur(14px)", yPercent: 30, scaleY: 1.4, transformOrigin: "50% 100%" };

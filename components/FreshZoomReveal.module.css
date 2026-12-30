@@ -364,15 +364,16 @@
 
 @media (max-width: 767px) {
   .stage {
-    min-height: 520px;
-    height: 78svh;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
-  .floater { width: clamp(52px, 15vw, 80px); }
-  .floater[data-pos="a"] { top: 22%; left: 4%; }
-  .floater[data-pos="b"] { top: 20%; right: 6%; width: clamp(44px, 12vw, 64px); }
-  .floater[data-pos="c"] { bottom: 26%; left: 10%; }
-  .floater[data-pos="d"] { display: none; }
+  .floater { width: clamp(34px, 10vw, 52px); }
+  .floater[data-pos="a"] { top: 10%; left: 4%; }
+  .floater[data-pos="b"] { top: 10%; right: 4%; width: clamp(30px, 8.8vw, 46px); }
+  .floater[data-pos="c"] { bottom: 10%; left: 4%; }
+  .floater[data-pos="d"] { display: block; top: auto; bottom: 10%; right: 4%; width: clamp(34px, 10vw, 52px); }
 
   .clip {
     width: 150px;
@@ -391,8 +392,8 @@
   }
 
   .word {
-    font-size: clamp(40px, 13vw, 96px);
-    letter-spacing: 0.02em;
+    font-size: clamp(34px, 10.5vw, 66px);
+    letter-spacing: 0.04em;
   }
 
   .caption {
@@ -406,10 +407,24 @@
   }
 }
 
-/* Phones and short screens: no GSAP pin. The section gets extra scroll length and
-   the stage sticks under the navigation bar while the zoom plays through it. */
-@media (prefers-reduced-motion: no-preference) and (max-width: 767px),
-  (prefers-reduced-motion: no-preference) and (max-height: 599px) {
+/* Phones: keep the exact 16:9 landscape frame flush with the rest of the page
+   (no extra sticky scroll gap below the video). */
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .section {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Short desktop/landscape screens: sticky viewport fallback without GSAP pin. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-height: 599px) {
   .section {
     height: calc(100svh - var(--nav-h) + max(130svh, 840px));
   }

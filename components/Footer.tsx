@@ -129,7 +129,7 @@ export default function Footer(_props: FooterProps) {
         {/* Balanced 5-column editorial layout */}
         <div className={styles.grid}>
           {/* Shop */}
-          <nav className={styles.col} aria-label="Shop">
+          <nav className={`${styles.col} ${styles.shopCol}`} aria-label="Shop">
             <p className={styles.label}>Shop</p>
             <ul className={styles.list}>
               {SHOP_LINKS.map((link) => (
@@ -141,7 +141,7 @@ export default function Footer(_props: FooterProps) {
           </nav>
 
           {/* By Pack */}
-          <nav className={styles.col} aria-label="By pack">
+          <nav className={`${styles.col} ${styles.packCol}`} aria-label="By pack">
             <p className={styles.label}>By Pack</p>
             <ul className={styles.list}>
               {PACK_LINKS.map((link) => (
@@ -153,7 +153,7 @@ export default function Footer(_props: FooterProps) {
           </nav>
 
           {/* Help */}
-          <nav className={styles.col} aria-label="Customer service">
+          <nav className={`${styles.col} ${styles.helpCol}`} aria-label="Customer service">
             <p className={styles.label}>Customer Service</p>
             <ul className={styles.list}>
               {HELP_LINKS.map((link) => (
@@ -166,7 +166,7 @@ export default function Footer(_props: FooterProps) {
 
           {/* Company + Contact */}
           <div className={`${styles.col} ${styles.companyCol}`}>
-            <nav aria-label="Company">
+            <nav className={styles.companyNav} aria-label="Company">
               <p className={styles.label}>Company</p>
               <ul className={styles.list}>
                 {COMPANY_LINKS.map((link) => (

@@ -417,10 +417,27 @@
 
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 36px;
+    gap: 28px 28px;
+  }
+
+  .companyCol {
+    display: contents;
+  }
+
+  .shopCol { order: 1; }
+  .helpCol { order: 2; }
+  .packCol { order: 3; }
+  .companyNav { order: 4; }
+  .companyCol .subBlock {
+    order: 5;
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(36, 16, 21, 0.08);
   }
 
   .newsCol {
+    order: 6;
     grid-column: 1 / -1;
   }
 
@@ -443,29 +460,30 @@
   }
 
   .shinyText {
-    font-size: clamp(24px, 7.2vw, 36px);
+    font-size: clamp(23px, 6.6vw, 34px);
     line-height: 1.25;
-    padding: 2px 4px;
+    padding: 2px 6px;
     max-width: 100%;
+    text-wrap: balance;
   }
 
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 20px;
+    gap: 26px 24px;
   }
 
   .newsCol {
+    order: 6;
     grid-column: 1 / -1;
-  }
-
-  .companyCol .subBlock {
-    margin-top: 20px;
     padding-top: 20px;
     border-top: 1px solid rgba(36, 16, 21, 0.08);
   }
 
-  .newsCol {
-    padding-top: 22px;
+  .companyCol .subBlock {
+    order: 5;
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding-top: 20px;
     border-top: 1px solid rgba(36, 16, 21, 0.08);
   }
 

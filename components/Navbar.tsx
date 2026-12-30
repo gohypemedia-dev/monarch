@@ -208,7 +208,7 @@ export default function Navbar(_props: NavbarProps) {
     const check = () => {
       const y = window.scrollY;
       setScrolled(y > 8);
-      if (pathname !== "/") {
+      if (pathname !== "/" || window.innerWidth < 768) {
         setInHero(false);
         return;
       }
@@ -310,16 +310,33 @@ export default function Navbar(_props: NavbarProps) {
         style={{ background: overHero ? "transparent" : "#fdfcfa" }}
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" />
-        <div className="site-container relative z-[1] h-[var(--nav-h)] flex items-center gap-3 sm:gap-4 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-8">
-          {/* Brand: left on small screens, centred between links and icons on desktop */}
-          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group inline-flex items-center justify-center shrink-0 xl:order-2 xl:justify-self-center transition-transform duration-300 hover:scale-[1.03]">
+        <div className="site-container relative z-[1] h-[var(--nav-h)] grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 xl:gap-8">
+          {/* Mobile left controls: hamburger menu + search */}
+          <div className="flex xl:hidden order-1 justify-self-start items-center gap-0.5 sm:gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-controls="mobile-navigation"
+              className={`grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
+              }`}
+            >
+              <Menu size={21} strokeWidth={1.8} />
+            </button>
+            <SearchCommand mode="mobile" />
+          </div>
+
+          {/* Brand: centred on mobile, tablet and desktop */}
+          <Link href="/" aria-label={`${BRAND.name} home`} onClick={homeLinkClick} className="group order-2 justify-self-center inline-flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-[1.03]">
             <Image
               src={overHero ? "/spices/brand/navbar-compact-logo-darkbg.png" : "/spices/brand/navbar-compact-logo.png"}
               alt={`${BRAND.packLine} — ${BRAND.tagline}`}
               width={961}
               height={468}
               priority
-              className={`h-[58px] sm:h-[62px] md:h-[68px] w-auto object-contain ${overHero ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""}`}
+              className={`h-[50px] sm:h-[58px] md:h-[64px] xl:h-[68px] w-auto object-contain ${overHero ? "drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]" : ""}`}
             />
           </Link>
 
@@ -470,48 +487,36 @@ export default function Navbar(_props: NavbarProps) {
           </nav>
 
           {/* Actions */}
-          <div className="ml-auto xl:ml-0 xl:order-3 xl:justify-self-end flex items-center gap-0.5 sm:gap-2 shrink-0">
-            <SearchCommand />
+          <div className="order-3 justify-self-end flex items-center gap-0.5 sm:gap-2 shrink-0">
+            <SearchCommand mode="desktop" />
             <Link
               href="/account"
               aria-label="My account"
-              className={`hidden sm:grid place-items-center w-11 h-11 rounded-full transition-colors ${
+              className={`grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-full transition-colors ${
                 overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
               }`}
             >
-              <UserRound size={21} strokeWidth={1.7} />
+              <UserRound size={20} strokeWidth={1.7} />
             </Link>
             <button
               type="button"
               onClick={cart.open}
               aria-label={`Open cart, ${cart.lines.length} ${cart.lines.length === 1 ? "item" : "items"}`}
               aria-haspopup="dialog"
-              className={`relative grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+              className={`relative grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
                 overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
               }`}
             >
-              <ShoppingBag size={21} strokeWidth={1.7} />
+              <ShoppingBag size={20} strokeWidth={1.7} />
               {cart.ready && cart.lines.length > 0 && (
                 <span
-                  className={`absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full text-[10px] font-semibold tabular-nums leading-none ${
+                  className={`absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full text-[10px] font-semibold tabular-nums leading-none ${
                     overHero ? "bg-[#fdfcfa] text-[#902d50]" : "bg-[#902d50] text-[#fdfcfa]"
                   }`}
                 >
                   {cart.lines.length > 99 ? "99+" : cart.lines.length}
                 </span>
               )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-              aria-haspopup="dialog"
-              aria-controls="mobile-navigation"
-              className={`xl:hidden grid place-items-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
-                overHero ? "text-[#fdfcfa] hover:bg-white/15" : "text-[#902d50] hover:bg-[#902d50]/10"
-              }`}
-            >
-              <Menu size={22} />
             </button>
           </div>
         </div>
@@ -528,10 +533,13 @@ export default function Navbar(_props: NavbarProps) {
       >
         <div className={styles.panel}>
           <div className={styles.drawerHeader}>
-            <Link href="/" aria-label={`${BRAND.name} home`} onClick={event => { setMenuOpen(false); homeLinkClick(event); }}>
+            <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+              <X size={20} strokeWidth={1.8} />
+            </button>
+            <Link href="/" aria-label={`${BRAND.name} home`} className={styles.drawerLogoLink} onClick={event => { setMenuOpen(false); homeLinkClick(event); }}>
               <Image src="/spices/brand/navbar-compact-logo.png" alt={`${BRAND.packLine}, ${BRAND.tagline}`} width={961} height={468} className={styles.drawerLogo} />
             </Link>
-            <button type="button" autoFocus className={styles.close} aria-label="Close menu" onClick={() => setMenuOpen(false)}><X size={22} /></button>
+            <span aria-hidden="true" className={styles.drawerSpacer} />
           </div>
           <nav className={styles.mobileNav} aria-label="Mobile navigation">
             <Link
@@ -610,23 +618,25 @@ export default function Navbar(_props: NavbarProps) {
             ))}
           </nav>
 
-          <div className={styles.secondaryNav}>
-            {MOBILE_EXTRA_LINKS.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={styles.secondaryLink}
-                data-active={isActive(link.href) || undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.name}
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
+          <div className={styles.drawerFooter}>
+            <div className={styles.secondaryNav}>
+              {MOBILE_EXTRA_LINKS.map(link => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={styles.secondaryLink}
+                  data-active={isActive(link.href) || undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.name}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
 
-          <div className="mt-4 pt-4 border-t border-[#902d50]/10">
-            <Selectors compact />
+            <div className={styles.drawerCurrency}>
+              <Selectors compact />
+            </div>
           </div>
         </div>
       </dialog>

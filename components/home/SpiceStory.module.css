@@ -13,6 +13,12 @@
   color: var(--ink);
 }
 
+@media (max-width: 767px) {
+  .story {
+    display: none;
+  }
+}
+
 .track {
   position: relative;
   z-index: 1; /* above the sparkle layer */

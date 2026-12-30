@@ -69,9 +69,9 @@ const FIVE_RANGES: {
     tag: "Travel favourite",
     img: "/spices/capsule/capsule-case-open.webp?v=4",
     art: "m05",
-    backdrop: "#2d1406",
-    accent: "#ff9a48",
-    glow: "#632808",
+    backdrop: "#7a4209",
+    accent: "#f0b95a",
+    glow: "#c9852f",
   },
   {
     key: "regal-heritage",
@@ -80,9 +80,9 @@ const FIVE_RANGES: {
     tag: "Kitchen classic",
     img: spiceImg.box("m01", "1kg"),
     art: "m01",
-    backdrop: "#5a2a06",
-    accent: "#ffd23a",
-    glow: "#8a4a00",
+    backdrop: "#8a4b06",
+    accent: "#f5c956",
+    glow: "#d8911a",
   },
   {
     key: "organic",
@@ -91,9 +91,9 @@ const FIVE_RANGES: {
     tag: "Naturally pure",
     img: spiceImg.jar("w04"),
     art: "m02",
-    backdrop: "#1f3a1c",
-    accent: "#98da72",
-    glow: "#22561f",
+    backdrop: "#1e461b",
+    accent: "#7ec070",
+    glow: "#3f7d3a",
   },
   {
     key: "blended",
@@ -102,9 +102,9 @@ const FIVE_RANGES: {
     tag: "Chef’s choice",
     img: spiceImg.jar("m05"),
     art: "m05",
-    backdrop: "#72213e",
-    accent: "#d98445",
-    glow: "#46200d",
+    backdrop: "#6a1c10",
+    accent: "#e3815b",
+    glow: "#b8422b",
   },
   {
     key: "sprinkler",
@@ -113,23 +113,33 @@ const FIVE_RANGES: {
     tag: "Everyday staple",
     img: spiceImg.box("m02", "100g"),
     art: "m02",
-    backdrop: "#3a0b08",
-    accent: "#ff5233",
-    glow: "#6a0a08",
+    backdrop: "#6e0f1e",
+    accent: "#eb666f",
+    glow: "#c0263b",
   },
 ];
 
-type Tile = { label: string; href: string; img: string; spice: string; art?: string; kind: "jar" | "pouch" | "box" };
+type Tile = {
+  label: string;
+  href: string;
+  img: string;
+  spice: string;
+  art?: string;
+  kind: "jar" | "pouch" | "box";
+  bg: string;
+  hi: string;
+  bot: string;
+};
 const SHOP_TILES: Tile[] = [
-  { label: "Ground spices", href: categoryHref("ground"), img: spiceImg.box("m01", "1kg"), spice: "m01", art: spiceImg.ingredient("m01", "right"), kind: "box" },
-  { label: "Whole spices", href: categoryHref("whole"), img: spiceImg.jar("m06"), spice: "m06", art: spiceImg.ingredient("m06", "right"), kind: "jar" },
-  { label: "Masala blends", href: categoryHref("blends"), img: spiceImg.jar("m05"), spice: "m05", art: spiceImg.ingredient("m05", "right"), kind: "jar" },
-  { label: "Organic spices", href: categoryHref("organic"), img: spiceImg.jar("w04"), spice: "w04", art: spiceImg.ingredient("w06", "right"), kind: "jar" },
-  { label: "Glass jars", href: "/shop", img: spiceImg.jar("m04"), spice: "m04", kind: "jar" },
-  { label: "Refill pouches", href: "/shop", img: spiceImg.flatPouch("w07", "1kg"), spice: "w07", art: spiceImg.ingredient("m02", "right"), kind: "pouch" },
-  { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m02", kind: "box" },
-  { label: "Chaat & tang", href: "/shop/chaat-masala", img: spiceImg.jar("m10"), spice: "m10", kind: "jar" },
-  { label: "All spices", href: "/shop", img: spiceImg.jar("m03"), spice: "m03", kind: "jar" },
+  { label: "Ground spices", href: categoryHref("ground"), img: spiceImg.box("m01", "1kg"), spice: "m01", art: spiceImg.ingredient("m01", "right"), kind: "box", bg: "#d8911a", hi: "#f5c956", bot: "#8a4b06" },
+  { label: "Whole spices", href: categoryHref("whole"), img: spiceImg.jar("m06"), spice: "m06", art: spiceImg.ingredient("m06", "right"), kind: "jar", bg: "#7a5b3e", hi: "#b38e66", bot: "#3d2918" },
+  { label: "Masala blends", href: categoryHref("blends"), img: spiceImg.jar("m05"), spice: "m05", art: spiceImg.ingredient("m05", "right"), kind: "jar", bg: "#b84b2c", hi: "#e38258", bot: "#632010" },
+  { label: "Organic spices", href: categoryHref("organic"), img: spiceImg.jar("w04"), spice: "w04", art: spiceImg.ingredient("w06", "right"), kind: "jar", bg: "#3f7d3a", hi: "#7bc06f", bot: "#1e461b" },
+  { label: "Glass jars", href: "/shop", img: spiceImg.jar("m04"), spice: "m04", kind: "jar", bg: "#5d8a42", hi: "#95bf73", bot: "#2c481c" },
+  { label: "Refill pouches", href: "/shop", img: spiceImg.flatPouch("w07", "1kg"), spice: "w07", art: spiceImg.ingredient("m02", "right"), kind: "pouch", bg: "#c0732e", hi: "#e6a45b", bot: "#6a350d" },
+  { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m02", kind: "box", bg: "#c0263b", hi: "#eb666f", bot: "#6d0f1e" },
+  { label: "Chaat & tang", href: "/shop/chaat-masala", img: spiceImg.jar("m10"), spice: "m10", kind: "jar", bg: "#d16d1c", hi: "#f2a44c", bot: "#783507" },
+  { label: "All spices", href: "/shop", img: spiceImg.jar("m03"), spice: "m03", kind: "jar", bg: "#9c2f56", hi: "#d26488", bot: "#511229" },
 ];
 
 const FLAVOURS = [
@@ -479,6 +489,7 @@ function ShopByCategory() {
                   className={styles.catCard}
                   tabIndex={pIdx === page ? 0 : -1}
                   draggable={false}
+                  style={{ "--tile-bg": tile.bg, "--tile-hi": tile.hi, "--tile-bot": tile.bot } as CSSProperties}
                 >
                   <span className={styles.catBg} aria-hidden="true" />
                   <Image
@@ -585,10 +596,10 @@ function CookedAndLoved() {
       <div className={styles.container}>
         <div className={styles.lovedHeader}>
           <SplitReveal as="h2" id="ed-loved" className={styles.lovedHeading}>
-            Trusted <em>Reviews</em>
+            Customer <em>Reviews</em>
           </SplitReveal>
           <p className={styles.lovedSub}>
-            Chosen by home cooks, chefs and travellers everywhere.
+            Loved by home cooks, chefs and travellers.
           </p>
         </div>
 

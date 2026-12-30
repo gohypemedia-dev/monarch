@@ -82,7 +82,7 @@ export default function SpiceAtlas() {
     return () => observer.disconnect();
   }, []);
 
-  // Auto-advance every 1.25s while visible and the user is not interacting.
+  // Auto-advance every 1.75s while visible and the user is not interacting.
   const paused = !inView || hovering || focused || interacted;
   useEffect(() => {
     if (paused) return;
@@ -90,7 +90,7 @@ export default function SpiceAtlas() {
     const timer = window.setTimeout(() => {
       setDir(1);
       setIndex(curr => (curr + 1) % n);
-    }, 1250);
+    }, 1750);
     return () => window.clearTimeout(timer);
   }, [paused, index, n]);
 
@@ -297,7 +297,7 @@ export default function SpiceAtlas() {
                   </article>
                 </Tilt>
 
-                <Tilt max={6} perspective={1000} className={styles.tilt}>
+                <Tilt max={6} perspective={1000} className={`${styles.tilt} ${styles.compoundTilt}`}>
                   <article className={styles.card}>
                     <AnimatePresence mode="wait" initial={false} custom={dir}>
                       <motion.div key={spice.id} variants={group} initial="enter" animate="center" exit="exit" custom={dir}>
@@ -313,7 +313,7 @@ export default function SpiceAtlas() {
                   </article>
                 </Tilt>
 
-                <Tilt max={6} perspective={1000} className={styles.tilt}>
+                <Tilt max={6} perspective={1000} className={`${styles.tilt} ${styles.tipTilt}`}>
                   <article className={styles.card}>
                     <AnimatePresence mode="wait" initial={false} custom={dir}>
                       <motion.div key={spice.id} variants={group} initial="enter" animate="center" exit="exit" custom={dir}>

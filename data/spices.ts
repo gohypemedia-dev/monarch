@@ -6,7 +6,7 @@ export const BRAND = {
   legalName: "Monarch Flavor Private Limited",
   tm: "Monarch Flavor™",
   tagline: "The Regal Taste of Bharat",
-  motto: "Rooted in heritage. Defined by excellence.",
+  motto: "Rooted In Heritage. Defined By Excellence.",
   packLine: "Monarch Flavor Everywhere",
   city: "New Delhi, India",
   email: "info@monarchflavor.com",

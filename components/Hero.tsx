@@ -295,8 +295,7 @@ export default function Hero({ filterProduct }: HeroProps) {
     return (
       <section
         id="home"
-        className={styles.hero}
-        style={{ marginTop: "calc(var(--nav-h) * -1)", height: "max(100svh, 640px)" }}
+        className={`${styles.hero} ${styles.videoHero}`}
         aria-label={`${BRAND.name}: ${BRAND.tagline}`}
       >
         <video

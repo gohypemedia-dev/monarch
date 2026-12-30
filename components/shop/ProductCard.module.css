@@ -228,12 +228,10 @@
 }
 
 .meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  display: block;
   margin: 0;
   min-width: 0;
-  flex: 1;
+  width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -243,9 +241,11 @@
   color: #8b7a6c;
 }
 .dot {
-  flex: none;
+  display: inline-block;
+  vertical-align: middle;
   width: 3px;
   height: 3px;
+  margin: 0 6px;
   border-radius: 50%;
   background: currentColor;
   opacity: 0.6;
@@ -532,28 +532,36 @@
   .body { padding: 10px 10px 12px; gap: 10px; }
   .topRow {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
   }
-  .name { font-size: 15px; line-height: 1.25; }
-  .meta { width: 100%; font-size: 12px; }
+  .info { width: 100%; min-width: 0; }
+  .name {
+    font-size: 14.5px;
+    line-height: 1.25;
+    min-height: calc(1.25em * 2);
+  }
+  .meta { width: 100%; font-size: 11.5px; }
   .packRow { width: 100%; }
   .chip { min-height: 30px; font-size: 12px; padding: 3px 8px; }
   .buy {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    margin-top: auto;
     padding-top: 0;
   }
   .priceBox {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
+    min-width: 0;
   }
-  .price { font-size: 16px; }
-  .unit { margin: 0; font-size: 12px; }
-  .add, .stepper { width: 100%; min-width: 0; height: 38px; font-size: 14px; }
+  .price { font-size: 16px; white-space: nowrap; }
+  .unit { margin: 0; font-size: 11px; white-space: nowrap; }
+  .add, .stepper { width: 100%; min-width: 0; height: 38px; font-size: 13.5px; }
   .sizePrice, .popNote { font-size: 12px; }
   .stepper { grid-template-columns: 32px 1fr 32px; }
   .trade { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; height: 40px; }

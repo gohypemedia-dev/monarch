@@ -117,9 +117,14 @@
     font-size: 12.5px;
   }
 
+  .heading {
+    font-size: clamp(20px, 5.6vw, 24px) !important;
+    line-height: 1.2;
+  }
+
   .copy {
-    font-size: clamp(24px, 6.2vw, 34px);
-    line-height: 1.32;
+    font-size: clamp(19px, 5vw, 24px);
+    line-height: 1.38;
   }
 }
 
