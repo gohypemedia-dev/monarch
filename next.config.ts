@@ -4,7 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   images: {
     dangerouslyAllowSVG: true,
-    // Image quality levels in use across the site (Next.js only serves listed ones).
+    // Already-optimized WebP assets in /public/spices; keep single output format
+    // and long TTL so Vercel Hobby stays well within image optimization limits.
+    formats: ["image/webp"],
+    minimumCacheTTL: 2678400,
     qualities: [75, 95],
     localPatterns: [
       {
@@ -20,6 +23,22 @@ const nextConfig: NextConfig = {
         hostname: "**",
       },
     ],
+  },
+  async headers() {
+    const immutable = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=31536000, immutable",
+      },
+    ];
+    return [
+      { source: "/spices/:path*", headers: immutable },
+      { source: "/brand/:path*", headers: immutable },
+      { source: "/:path*.mp4", headers: immutable },
+      { source: "/favicon.ico", headers: immutable },
+      { source: "/favicon.png", headers: immutable },
+      { source: "/icon.png", headers: immutable },
+    ];
   },
   experimental: {
     agentFeedback: true,

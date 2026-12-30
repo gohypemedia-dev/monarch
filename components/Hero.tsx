@@ -301,6 +301,8 @@ export default function Hero({ filterProduct }: HeroProps) {
         <video
           className={styles.video}
           src="/masala2.mp4"
+          poster="/spices/hero-poster.webp"
+          preload="metadata"
           autoPlay
           muted
           loop

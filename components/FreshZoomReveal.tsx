@@ -214,7 +214,7 @@ export default function FreshZoomReveal() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-label="Monarch Flavor Turmeric Powder packaging surrounded by orbiting whole Indian spices"
             className={styles.photo}
           />
