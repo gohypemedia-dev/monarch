@@ -73,12 +73,29 @@ export default function Hero({ filterProduct }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const jarSlot = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const range = useRef<{ start: number; end: number } | null>(null);
   const driver = useRef<BurstDriver>({ value: 0, px: 0, py: 0 });
   // The WebGL cloud only runs alongside the scroll choreography.
   const [motion, setMotion] = useState(false);
+  const [heroSrc, setHeroSrc] = useState<string | undefined>(undefined);
 
   const isSingleProduct = Boolean(filterProduct);
+
+  // Pick a lightweight hardware-decoded stream for phones and 720p for desktop.
+  useEffect(() => {
+    if (isSingleProduct) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    setHeroSrc(isMobile ? "/masala2-mobile.mp4" : "/masala2.mp4");
+  }, [isSingleProduct]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !heroSrc) return;
+    v.muted = true;
+    v.play().catch(() => { /* Autoplay blocked: poster stays visible. */ });
+  }, [heroSrc]);
   const activeProducts = useMemo(() => filterProduct ? [heroScene(SPICE_CATEGORIES[filterProduct].heroSpice)] : PRODUCTS, [filterProduct]);
   const palettes = useMemo(() => activeProducts.map(p => [p.tint, p.deep] as [string, string]), [activeProducts]);
 
@@ -299,14 +316,17 @@ export default function Hero({ filterProduct }: HeroProps) {
         aria-label={`${BRAND.name}: ${BRAND.tagline}`}
       >
         <video
+          ref={videoRef}
           className={styles.video}
-          src="/masala2.mp4"
+          src={heroSrc}
           poster="/spices/hero-poster.webp"
-          preload="metadata"
+          preload="auto"
           autoPlay
           muted
           loop
           playsInline
+          disablePictureInPicture
+          disableRemotePlayback
           aria-hidden="true"
           tabIndex={-1}
         />
