@@ -78,7 +78,7 @@ export default function ShippingReturnsPage() {
                 <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#30241e]">Delivery for Home Customers</h2>
               </div>
               <p>
-                Glass jars, refill pouches and boxes are packed to protect both the pack and the spice inside, then sent to your door anywhere we deliver in India.
+                Jars, refill pouches and boxes are packed to protect both the pack and the spice inside, then sent to your door anywhere we deliver in India.
               </p>
               <ul className="list-disc pl-5 space-y-2 text-[#554740]">
                 <li><strong>Standard delivery:</strong> 3 to 6 working days, ₹60. Free on orders of ₹999 and above.</li>

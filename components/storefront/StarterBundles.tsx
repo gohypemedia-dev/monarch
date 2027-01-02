@@ -51,7 +51,7 @@ const KITS: Kit[] = [
 ];
 
 const KIT_FORMATS: PackFormat[] = ["jar", "pouch", "box"];
-const FORMAT_PLURAL: Record<PackFormat, string> = { jar: "Glass jars", pouch: "Refill pouches", box: "Boxes" };
+const FORMAT_PLURAL: Record<PackFormat, string> = { jar: "Jars", pouch: "Refill pouches", box: "Boxes" };
 
 type Line = { spice: Spice; pack: Pack; qty: number; total: number };
 

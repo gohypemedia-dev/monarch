@@ -265,8 +265,8 @@ export default function Navbar(_props: NavbarProps) {
       <div className="block bg-black text-[#fdfcfa] relative z-[51] -mb-px pb-px border-0">
         <div className="site-container min-h-8 lg:h-9 py-1.5 lg:py-0 flex items-center justify-center lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
           <div className="hidden lg:flex items-center gap-2.5 min-w-0 justify-self-start">
-            <FssaiMark height={15} chip showLicence licenceClassName="text-[11px] text-[#fdfcfa]/75 font-medium" />
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fdfcfa] whitespace-nowrap">Registered</span>
+            <FssaiMark height={15} chip />
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fdfcfa] whitespace-nowrap">FSSAI Licence No. 13326009000402</span>
             <span aria-hidden="true" className="h-2.5 w-px bg-white/25 shrink-0" />
             <span className="text-[10.5px] font-medium uppercase tracking-[0.09em] text-[#fdfcfa]/75 whitespace-nowrap">{BRAND.tm}</span>
           </div>

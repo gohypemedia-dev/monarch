@@ -16,7 +16,7 @@ import quality from "./Quality.module.css";
 /* ---------------- Trust strip ---------------- */
 
 const TRUST = [
-  { icon: BadgeCheck, title: "FSSAI Registered", copy: BRAND.fssaiLicence ? `Lic. No. ${BRAND.fssaiLicence}` : "Food-safety compliant production", fssai: true },
+  { icon: BadgeCheck, title: "FSSAI Licence No. 13326009000402", copy: "Food-safety compliant production", fssai: true },
   { icon: ClipboardCheck, title: "Batch quality checks", copy: "Purity, colour and aroma verified" },
   { icon: Boxes, title: "Three pack formats", copy: "Glass jar, refill pouch and box" },
   { icon: Truck, title: "Pan-India delivery", copy: "Sealed fresh and shipped to your door" },
@@ -153,7 +153,7 @@ export function PackagingSection() {
                 ))}
               </ul>
               <Link href={`/shop?pack=${format.key}`} className="group mt-auto pt-4 md:pt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#902d50] underline decoration-[#902d50]/25 underline-offset-[6px] hover:decoration-[#902d50] transition-colors">
-                Shop {format.key === "box" ? "boxes" : format.key === "jar" ? "glass jars" : "refill pouches"}
+                Shop {format.key === "box" ? "boxes" : format.key === "jar" ? "jars" : "refill pouches"}
                 <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
               </Link>
             </Rise>
@@ -189,7 +189,7 @@ export function QualitySection() {
               <span aria-hidden="true" className={quality.photoShade} />
               <div className={quality.badge}>
                 <FssaiMark height={24} />
-                <p className={quality.badgeText}><strong>Registered</strong><span>{BRAND.city}</span></p>
+                <p className={quality.badgeText}><strong>FSSAI Licence No. 13326009000402</strong><span>{BRAND.city}</span></p>
               </div>
             </div>
 

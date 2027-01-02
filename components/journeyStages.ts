@@ -18,13 +18,13 @@ export const JOURNEY_STAGES = [
   {
     name: "Grind & Test", title: "Milled for aroma. Checked for purity.",
     copy: "Spices are milled to protect their essential oils, colour and fragrance. Moisture, purity, colour, aroma and safety are then verified for each batch before it is packed.",
-    tags: ["Milled for aroma", "Batch testing", "FSSAI Registered"],
+    tags: ["Milled for aroma", "Batch testing", "FSSAI Licence No. 13326009000402"],
     image: "/spices/plates/journey-grind.webp", alt: "Freshly milled turmeric and red chilli spice powders",
   },
   {
     name: "Pack", title: "Sealed fresh, for every kitchen and shelf.",
-    copy: "Finally, spices are sealed in glass jars, refill pouches and boxes to help retain their fragrance and character, then packed into cartons, bulk sacks or private-label packs for retail, wholesale and export.",
-    tags: ["Glass jars", "Refill pouches & boxes", "Retail to export"],
-    image: "/spices/plates/journey-pack.webp", alt: "Monarch Flavor spices packed in glass jars",
+    copy: "Finally, spices are sealed in jars, refill pouches and boxes to help retain their fragrance and character, then packed into cartons, bulk sacks or private-label packs for retail, wholesale and export.",
+    tags: ["Jars", "Refill pouches & boxes", "Retail to export"],
+    image: "/spices/plates/journey-pack.webp", alt: "Monarch Flavor spices packed in jars",
   },
 ];

@@ -224,7 +224,7 @@ export default function AboutHeroSection(_props: AboutHeroSectionProps) {
           <div className={styles.quoteStrip}>
             <div>
               <h2>Bring the taste of Bharat home.</h2>
-              <p>Glass jars, refill pouches and boxes, sealed fresh and delivered to your door.</p>
+              <p>Jars, refill pouches and boxes, sealed fresh and delivered to your door.</p>
             </div>
             <Link href="/shop">
               Shop the spices <ArrowRight size={18} />

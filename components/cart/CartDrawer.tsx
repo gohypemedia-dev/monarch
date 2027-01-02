@@ -12,7 +12,7 @@ const TICKER_MESSAGES = [
   "Free delivery over ₹999",
   "Pure & aromatic Indian spices",
   "Freshly packed in small batches",
-  "FSSAI registered",
+  "FSSAI Licence No. 13326009000402",
 ] as const;
 
 export default function CartDrawer() {

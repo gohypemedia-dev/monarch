@@ -48,7 +48,7 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
               Source • Clean • Dry • Grind • Test • Pack
             </h4>
             <p className="text-xs text-stone-400 mt-1">
-              Every batch is cleaned, dried to the right moisture, milled for aroma and colour, and checked for purity before it is sealed in glass jars, refill pouches and boxes.
+              Every batch is cleaned, dried to the right moisture, milled for aroma and colour, and checked for purity before it is sealed in jars, refill pouches and boxes.
             </p>
           </div>
           <button

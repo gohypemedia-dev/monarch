@@ -182,7 +182,7 @@ export default function ContactSection({ onOpenQuoteModal }: ContactSectionProps
               {[
                 { Icon: Headphones, title: "Need help?", desc: "We're here to assist you" },
                 { Icon: Zap, title: "Clear next steps", desc: "Availability, pricing and samples" },
-                { Icon: ShieldCheck, title: "FSSAI registered", desc: "Food-safety compliant, batch by batch" },
+                { Icon: ShieldCheck, title: "FSSAI Licence No. 13326009000402", desc: "Food-safety compliant, batch by batch" },
               ].map(({ Icon, title, desc }, i, arr) => (
                 <div
                   key={title}

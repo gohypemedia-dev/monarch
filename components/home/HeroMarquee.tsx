@@ -7,7 +7,7 @@ const ITEMS = [
   "Loved by homes, chefs & travellers",
   "Monarch Flavor Everywhere",
   "100% pure & aromatic",
-  "FSSAI registered",
+  "FSSAI Licence No. 13326009000402",
   "Pan-India & global reach",
   "The Regal Taste of Bharat",
 ];

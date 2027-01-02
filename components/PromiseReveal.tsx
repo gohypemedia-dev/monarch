@@ -28,7 +28,7 @@ const CHUNKS: PhraseChunk[] = [
       bg: "#f7e3de",
     },
   },
-  { text: "glass jars, refill pouches and boxes to keep its fragrance. Nothing here is" },
+  { text: "jars, refill pouches and boxes to keep its fragrance. Nothing here is" },
   { text: "artificial,", accent: true },
   { text: "nothing is" },
   { text: "diluted,", accent: true },
@@ -37,7 +37,7 @@ const CHUNKS: PhraseChunk[] = [
 ];
 
 const PROOF = [
-  "FSSAI registered",
+  "FSSAI Licence No. 13326009000402",
   "Checked batch by batch before packing",
   "No added fillers or artificial colours",
   "Refill pouches, less plastic",

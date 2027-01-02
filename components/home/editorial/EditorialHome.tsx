@@ -135,7 +135,7 @@ const SHOP_TILES: Tile[] = [
   { label: "Whole spices", href: categoryHref("whole"), img: spiceImg.jar("m06"), spice: "m06", art: spiceImg.ingredient("m06", "right"), kind: "jar", bg: "#7a5b3e", hi: "#b38e66", bot: "#3d2918" },
   { label: "Masala blends", href: categoryHref("blends"), img: spiceImg.jar("m05"), spice: "m05", art: spiceImg.ingredient("m05", "right"), kind: "jar", bg: "#b84b2c", hi: "#e38258", bot: "#632010" },
   { label: "Organic spices", href: categoryHref("organic"), img: spiceImg.jar("w04"), spice: "w04", art: spiceImg.ingredient("w06", "right"), kind: "jar", bg: "#3f7d3a", hi: "#7bc06f", bot: "#1e461b" },
-  { label: "Glass jars", href: "/shop", img: spiceImg.jar("m04"), spice: "m04", kind: "jar", bg: "#5d8a42", hi: "#95bf73", bot: "#2c481c" },
+  { label: "Jars", href: "/shop", img: spiceImg.jar("m04"), spice: "m04", kind: "jar", bg: "#5d8a42", hi: "#95bf73", bot: "#2c481c" },
   { label: "Refill pouches", href: "/shop", img: spiceImg.flatPouch("w07", "1kg"), spice: "w07", art: spiceImg.ingredient("m02", "right"), kind: "pouch", bg: "#c0732e", hi: "#e6a45b", bot: "#6a350d" },
   { label: "Retail boxes", href: "/shop", img: spiceImg.boxShowcase("m02"), spice: "m02", kind: "box", bg: "#c0263b", hi: "#eb666f", bot: "#6d0f1e" },
   { label: "Chaat & tang", href: "/shop/chaat-masala", img: spiceImg.jar("m10"), spice: "m10", kind: "jar", bg: "#d16d1c", hi: "#f2a44c", bot: "#783507" },

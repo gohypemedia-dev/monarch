@@ -7,7 +7,7 @@ const category = SPICE_CATEGORIES.ground;
 
 export const metadata: Metadata = {
   title: `${category.navName} | ${BRAND.name} – ${BRAND.tagline}`,
-  description: `${category.subtitle} Explore ${spicesInCategory("ground").map((s) => s.name).join(", ")} in glass jars, refill pouches and boxes.`,
+  description: `${category.subtitle} Explore ${spicesInCategory("ground").map((s) => s.name).join(", ")} in jars, refill pouches and boxes.`,
 };
 
 export default function GroundSpicesPage() {

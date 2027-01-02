@@ -6,7 +6,7 @@ import { BRAND } from "@/data/spices";
 
 export const metadata: Metadata = {
   title: `Shop Spices Online | ${BRAND.name} – ${BRAND.tagline}`,
-  description: `Buy ${BRAND.name} turmeric, chilli, garam masala, whole spices and organic spices online in refill pouches, glass jars and boxes. Free delivery over ₹999.`,
+  description: `Buy ${BRAND.name} turmeric, chilli, garam masala, whole spices and organic spices online in refill pouches, jars and boxes. Free delivery over ₹999.`,
 };
 
 export default function ShopPage() {

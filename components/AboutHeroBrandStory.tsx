@@ -98,7 +98,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
             <strong className="font-semibold text-[#1c1a16]">
               pure, aromatic and natural Indian spices
             </strong>
-            , carefully selected, freshly packed and delivered in premium glass jars, refill pouches and boxes
+            , carefully selected, freshly packed and delivered in premium jars, refill pouches and boxes
             straight to your kitchen.
           </p>
         </div>
@@ -214,7 +214,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
               ))}
             </div>
             <p className="text-xs sm:text-sm text-white/95 font-sans font-medium text-center lg:text-right shrink-0">
-              Glass jars, refill pouches and boxes for every kitchen, shelf and shipment.
+              Jars, refill pouches and boxes for every kitchen, shelf and shipment.
             </p>
           </div>
         </div>
@@ -317,7 +317,7 @@ export default function AboutHeroBrandStory(_props: AboutHeroBrandStoryProps = {
                     </h3>
                   </div>
                   <p className="text-xs sm:text-[13px] text-neutral-600 leading-relaxed font-sans">
-                    One regal standard across glass jars, refill pouches and boxes, from home kitchens to export markets.
+                    One regal standard across jars, refill pouches and boxes, from home kitchens to export markets.
                   </p>
                 </div>
               </div>

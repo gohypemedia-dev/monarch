@@ -92,7 +92,7 @@ export default function CompanyPhilosophy() {
           <figure className={styles.photo}>
             <Image
               src="/spices/plates/journey-pack.webp"
-              alt="Monarch Flavor turmeric, red chilli, coriander, cumin and black pepper in glass jars"
+              alt="Monarch Flavor turmeric, red chilli, coriander, cumin and black pepper in jars"
               width={960}
               height={720}
               sizes="(min-width: 1024px) 620px, 92vw"

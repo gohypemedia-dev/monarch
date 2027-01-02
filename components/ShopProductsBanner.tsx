@@ -122,7 +122,7 @@ export default function ShopProductsBanner() {
         {/* Spice stage background */}
         <Image
           src={spiceImg.plate("pack")}
-          alt="Monarch Flavor glass jars of turmeric, red chilli, coriander, cumin and black pepper"
+          alt="Monarch Flavor jars of turmeric, red chilli, coriander, cumin and black pepper"
           fill
           priority
           sizes="(max-width: 1440px) 100vw, 1440px"

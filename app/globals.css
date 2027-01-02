@@ -32,6 +32,8 @@
   --header-gap: clamp(32px, 4vw, 56px);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-h: 64px;
+  --font-heading: var(--font-eb-garamond, "EB Garamond"), "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Mona-sans", var(--font-mona-sans, "Mona Sans"), "FF Modern", Helvetica, Arial, sans-serif;
 }
 @media (min-width: 768px) {
   :root { --nav-h: 72px; }
@@ -62,17 +64,12 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 /* "static" makes Tailwind always output these variables, because the CSS
    modules read them directly and Tailwind does not scan those files. */
 @theme static {
-  /* SINGLE-FAMILY SITE FONT (1960s Swiss Grid / Clean): Neue Haas Grotesk.
-     Every font token points to the same stack for 100% visual consistency.
-     Inter (loaded via next/font/google) provides a crisp neo-grotesque web
-     fallback on devices without licensed Neue Haas Grotesk installed. */
-  --font-nhg: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk Text Pro", "Neue Haas Grotesk", var(--font-swiss), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-heading: var(--font-nhg);
-  --font-sans: var(--font-nhg);
-  --font-serif: var(--font-nhg);
-  --font-display: var(--font-nhg);
-  --font-body: var(--font-nhg);
-  --font-mono: var(--font-nhg);
+  --font-heading: var(--font-eb-garamond, "EB Garamond"), "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Mona-sans", var(--font-mona-sans, "Mona Sans"), "FF Modern", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-heading);
+  --font-display: var(--font-heading);
+  --font-body: var(--font-sans);
+  --font-mono: var(--font-sans);
 }
 
 * {
@@ -157,11 +154,19 @@ h1 em, h2 em, h3 em, h4 em {
   font-style: normal;
 }
 
-/* Single-family Swiss Grid section headings in uppercase; product names (h3) keep natural casing. */
+/* All headings use FF Modern; h1, h2 and .section-title stay uppercase while h3–h6 keep their casing. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title {
+  font-family: var(--font-heading) !important;
+}
 h1,
 h2,
 .section-title {
-  font-family: var(--font-heading) !important;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase !important;

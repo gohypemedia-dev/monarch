@@ -64,13 +64,13 @@ const COMMON_BULLETS = [
   { title: "Selected for aroma and colour", desc: "Every lot is chosen for its aroma, colour, texture and flavour profile before it reaches our cleaning line." },
   { title: "No fillers, no artificial colour", desc: "Pure spice only. No added fillers or artificial colours, and no compromise on ingredient integrity." },
   { title: "Batch tested", desc: "Moisture, purity, colour, aroma and safety are verified for each batch before it is packed." },
-  { title: "Three pack formats", desc: "Glass jars, refill pouches from 50 g to 1 kg, and retail boxes, plus cartons, bulk sacks and private label for trade." },
+  { title: "Three pack formats", desc: "Jars, refill pouches from 50 g to 1 kg, and retail boxes, plus cartons, bulk sacks and private label for trade." },
 ];
 
 const metrics = (count: number, typeLabel: string) => [
   { value: `${count} spices`, label: "In this collection", sub: typeLabel },
   { value: "3 formats", label: "Jar · Pouch · Box", sub: "50 g to 1 kg" },
-  { value: "FSSAI", label: "Registered", sub: "Food-safety compliant" },
+  { value: "FSSAI", label: "Licence No. 13326009000402", sub: "Food-safety compliant" },
   { value: "4 buyers", label: "Home to export", sub: "Retail, wholesale, export" },
 ];
 

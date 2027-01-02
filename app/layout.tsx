@@ -1,18 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Inter } from "next/font/google";
+import { EB_Garamond, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollToTop from "@/components/ScrollToTop";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 
-const swissFallback = Inter({
+const monaSans = Mona_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-swiss",
+  variable: "--font-mona-sans",
+});
+
+const ebGaramond = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-eb-garamond",
 });
 
 // Fonts are set in app/globals.css (@theme: --font-heading, --font-sans).
@@ -20,7 +28,7 @@ const swissFallback = Inter({
 export const metadata: Metadata = {
   title: "Monarch Flavor™ | The Regal Taste of Bharat — Premium Indian Spices",
   description:
-    "Monarch Flavor™ premium Indian spices in glass jars, refill pouches and boxes, delivered to your kitchen. Regal Heritage and Organic collections. FSSAI Registered.",
+    "Monarch Flavor™ premium Indian spices in jars, refill pouches and boxes, delivered to your kitchen. Regal Heritage and Organic collections. FSSAI Licence No. 13326009000402.",
   keywords: [
     "Monarch Flavor",
     "Indian spices",
@@ -30,7 +38,7 @@ export const metadata: Metadata = {
     "garam masala",
     "whole spices",
     "buy spices online India",
-    "spices in glass jars",
+    "spices in jars",
     "spice refill pouches",
   ],
   applicationName: "Monarch Flavor",
@@ -57,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={swissFallback.variable}
+      className={`${monaSans.variable} ${ebGaramond.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -12,9 +12,9 @@ export const BRAND = {
   email: "info@monarchflavor.com",
   phone: "", // Phone and WhatsApp to be added.
   founded: "November 2026",
-  compliance: "FSSAI Registered",
+  compliance: "FSSAI Licence No. 13326009000402",
   // 14-digit FSSAI licence or registration number, shown next to the FSSAI logo once filled in.
-  fssaiLicence: "",
+  fssaiLicence: "13326009000402",
   crest: "/spices/brand/crest.webp",
   lockup: "/spices/brand/lockup.webp",
   pdfCrest: "/spices/brand/pdf-crest.jpg",
@@ -440,7 +440,7 @@ export const FORMATS = [
 /* ---------------- Buyer types ---------------- */
 
 export const BUYERS = [
-  { key: "customer", name: "Customer", label: "Home cooks", blurb: "Buy for your kitchen. Jars, refill pouches and boxes, delivered to your door.", moq: "No minimum order", packs: "Glass jars, refill pouches and boxes", img: spiceImg.jar("m01") },
+  { key: "customer", name: "Customer", label: "Home cooks", blurb: "Buy for your kitchen. Jars, refill pouches and boxes, delivered to your door.", moq: "No minimum order", packs: "Jars, refill pouches and boxes", img: spiceImg.jar("m01") },
   { key: "retailer", name: "Retailer", label: "Retailers", blurb: "Stock your shelf. Cartons of ready-to-sell packs at trade prices with a GST invoice.", moq: "Min. 2 cartons per item", packs: "Cartons of 12 jars, pouches or boxes", img: spiceImg.box("m05", "200g") },
   { key: "wholesaler", name: "Wholesaler", label: "Wholesalers", blurb: "Bulk sacks and master cartons with volume pricing for distributors and institutions.", moq: "Min. 50 kg per item", packs: "5, 10 and 25 kg sacks · master cartons of 24", img: spiceImg.pouch("m02", "1kg") },
   { key: "exporter", name: "Exporter", label: "Exporters", blurb: "Export-grade bulk and private-label supply with documentation. Priced by quotation.", moq: "Min. 500 kg per item", packs: "25 kg bulk bags · 40 × 500 g cartons · private label", img: spiceImg.box("m09", "1kg") },
@@ -467,12 +467,12 @@ export const PROMISE = [
   { title: "Quality first", copy: "We select spices for their aroma, colour, texture and flavour profile." },
   { title: "Purity you can trust", copy: "No added fillers or artificial colours, and no compromise on ingredient integrity." },
   { title: "Health-conscious choices", copy: "Our Organic range is created for customers who want naturally cultivated spices." },
-  { title: "Freshness preserved", copy: "Spices are packed in glass jars, refill pouches and boxes to help retain their fragrance and character." },
+  { title: "Freshness preserved", copy: "Spices are packed in jars, refill pouches and boxes to help retain their fragrance and character." },
   { title: "Made for your kitchen", copy: "From everyday dal to festive feasts, every pack is made for home cooking." },
 ];
 
 export const TRUST = [
-  { title: "FSSAI Registered", copy: "Food-safety compliant production" },
+  { title: "FSSAI Licence No. 13326009000402", copy: "Food-safety compliant production" },
   { title: "Batch quality checks", copy: "Purity, colour and aroma verified" },
   { title: "Three pack formats", copy: "Jar, refill pouch and box" },
   { title: "Pan-India delivery", copy: "Sealed fresh and shipped to your door" },
@@ -481,7 +481,7 @@ export const TRUST = [
 export const ABOUT = {
   headline: "Monarch Flavor brings the Regal taste of Bharat to kitchens at home and abroad.",
   intro: [
-    "Founded in November 2026 by two corporate leaders who share a firm belief in quality, purity and healthy living, we offer pure, aromatic and natural Indian spices. They are carefully selected, freshly packed and delivered in premium glass jars, refill pouches and boxes, straight to your kitchen.",
+    "Founded in November 2026 by two corporate leaders who share a firm belief in quality, purity and healthy living, we offer pure, aromatic and natural Indian spices. They are carefully selected, freshly packed and delivered in premium jars, refill pouches and boxes, straight to your kitchen.",
     "Our range includes Regal Heritage and Organic spices for those who value authenticity, wellness and uncompromising flavour.",
   ],
   story: [
@@ -493,14 +493,14 @@ export const ABOUT = {
     { title: "Regal Heritage spices", copy: "Classic Indian spices and blends inspired by traditional regional recipes, royal kitchens and time-honoured culinary practices.", img: spiceImg.jar("m05") },
     { title: "Organic spices", copy: "Naturally cultivated spices, produced with a focus on cleaner and more mindful farming practices.", img: spiceImg.jar("w01") },
     { title: "Pure and natural spices", copy: "Single-origin spices and carefully crafted blends with rich aroma, natural colour and authentic taste.", img: spiceImg.jar("m06") },
-    { title: "Freshly packed products", copy: "Convenient glass jars, refill pouches and boxes designed to protect freshness, aroma and quality.", img: spiceImg.jar("m03") },
+    { title: "Freshly packed products", copy: "Convenient jars, refill pouches and boxes designed to protect freshness, aroma and quality.", img: spiceImg.jar("m03") },
   ],
   wellness: "Indian spices are valued not only for their flavour but also for naturally occurring plant compounds, such as curcumin in turmeric, piperine in black pepper and cuminaldehyde in cumin. Spices such as turmeric, cumin, coriander and fennel are traditionally associated with digestive wellness and antioxidant-rich cooking.",
   wellnessNote: "General information only. It is not medical advice.",
 };
 
 export const FAQ = [
-  { q: "Are Monarch Flavor spices FSSAI registered?", a: "Yes. Monarch Flavor Private Limited is FSSAI Registered, and every batch is checked for moisture, purity, colour, aroma and safety before it is packed." },
+  { q: "Are Monarch Flavor spices FSSAI licensed?", a: "Yes. Monarch Flavor Private Limited holds FSSAI Licence No. 13326009000402, and every batch is checked for moisture, purity, colour, aroma and safety before it is packed." },
   { q: "Which pack formats are available?", a: "Every spice comes in a 200 g glass jar, a refill pouch (50 g, 100 g, 200 g, 500 g and 1 kg) and a box (50 g to 1 kg). Refill pouches let you top up your jar with less plastic." },
   { q: "What is the difference between the Heritage and Organic ranges?", a: "Regal Heritage spices are classic Indian spices and blends inspired by regional recipes and royal kitchens. The Organic range is naturally cultivated with a focus on cleaner, more mindful farming practices." },
   { q: "Do your spices contain fillers or artificial colours?", a: "No. We add no fillers and no artificial colours, and we make no compromise on ingredient integrity." },

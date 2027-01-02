@@ -334,7 +334,7 @@ export default function QuoteModal({
                 {/* Trust Reassurance */}
                 <div className="flex items-center justify-center gap-1.5 text-[11px] text-stone-400 text-center">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#902d50]" />
-                  <span>FSSAI registered · We reply by email with availability and pricing</span>
+                  <span>FSSAI Licence No. 13326009000402 · We reply by email with availability and pricing</span>
                 </div>
               </div>
             </form>

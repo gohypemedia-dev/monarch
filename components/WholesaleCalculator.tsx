@@ -22,7 +22,7 @@ const PRODUCTS = CATEGORY_ORDER.map(key => {
     jar: spiceImg.jar(category.heroSpice),
     rate: Math.round(avgPerKg * 0.6 * USD_PER_INR * 1000),
     varieties: spices.map(spice => `${spice.name} (${spice.hi})`),
-    processes: ["Refill pouches (master carton of 24)", "Glass jars (carton of 12)", "Boxes (carton of 12)", "Bulk sacks", "Private-label retail packs"],
+    processes: ["Refill pouches (master carton of 24)", "Jars (carton of 12)", "Boxes (carton of 12)", "Bulk sacks", "Private-label retail packs"],
     grades: key === "organic" ? ["Organic collection", "Export grade", "Private label"] : ["Regal Heritage", "Export grade", "Private label"],
   };
 });

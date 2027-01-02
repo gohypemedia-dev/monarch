@@ -171,7 +171,7 @@ export default function ProductRail() {
             <h2 id="collection-title" className="section-title">
               Every spice, <em>packed your way</em>
             </h2>
-            <p className={styles.lead}>Glass jars, refill pouches and boxes, priced for the way you buy.</p>
+            <p className={styles.lead}>Jars, refill pouches and boxes, priced for the way you buy.</p>
           </div>
           <Link href="/shop" className={styles.viewAll}>
             View all {SPICES.length} spices <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />

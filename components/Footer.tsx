@@ -24,7 +24,7 @@ const SHOP_LINKS = [
 ];
 
 const PACK_LINKS = [
-  { name: "Glass jars", href: "/shop?pack=jar" },
+  { name: "Jars", href: "/shop?pack=jar" },
   { name: "Refill pouches", href: "/shop?pack=pouch" },
   { name: "Boxes", href: "/shop?pack=box" },
 ];
@@ -237,7 +237,6 @@ export default function Footer(_props: FooterProps) {
             <div className={styles.trustText}>
               <p className={styles.trustTitle}>
                 {BRAND.compliance}
-                {BRAND.fssaiLicence ? ` · Lic. No. ${BRAND.fssaiLicence}` : ""}
               </p>
               <p className={styles.trustSub}>{BRAND.legalName} · {BRAND.city}</p>
             </div>

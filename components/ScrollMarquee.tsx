@@ -14,7 +14,7 @@ const TOP_ITEMS: MarqueeItem[] = [
   { text: "Freshly milled", variant: "solid" },
   { text: "Zero fillers. Zero dyes.", variant: "outline" },
   { text: "Rooted in heritage", variant: "solid" },
-  { text: "FSSAI registered", variant: "outline" },
+  { text: "FSSAI Licence No. 13326009000402", variant: "outline" },
 ];
 
 const BOTTOM_ITEMS: MarqueeItem[] = [

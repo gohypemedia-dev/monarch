@@ -736,7 +736,7 @@ export default function ProductHero({ spiceId }: { spiceId: string }) {
 
         <ul className={styles.assure}>
           <li><Truck size={16} aria-hidden="true" />{deliveryNote}</li>
-          <li><FssaiMark height={18} />Registered{BRAND.fssaiLicence ? ` · Lic. No. ${BRAND.fssaiLicence}` : ""} · no fillers or artificial colours</li>
+          <li><FssaiMark height={18} />FSSAI Licence No. 13326009000402 · no fillers or artificial colours</li>
         </ul>
       </div>
 
