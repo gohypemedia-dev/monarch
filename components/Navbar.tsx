@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, ChevronRight, Globe, Menu, ShoppingBag, UserRound, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import styles from "./Navbar.module.css";
 import { useCart } from "./cart/CartProvider";
 import { BRAND, CATEGORY_ORDER, SPICE_CATEGORIES, type SpiceCategoryKey, categoryHref, spiceImg, spicesInCategory } from "@/data/spices";
-import { CURRENCIES, CURRENCY_ORDER } from "@/data/shop";
+import { CURRENCIES, CURRENCY_ORDER, type Currency } from "@/data/shop";
 import FssaiMark from "@/components/FssaiMark";
 import { homeLinkClick } from "./heroMotion";
 import Sparkles from "@/components/motion/Sparkles";
@@ -42,6 +42,88 @@ const MOBILE_EXTRA_LINKS = [
   { name: "My account", href: "/account" },
 ];
 
+function CountryFlag({ code, className = "" }: { code: Currency; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      aria-hidden="true"
+      className={`w-4 h-[11px] rounded-[2px] shrink-0 ring-1 ring-black/15 ${className}`}
+    >
+      {code === "INR" && (
+        <>
+          <rect width="24" height="5.33" y="0" fill="#FF9933" />
+          <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+          <rect width="24" height="5.33" y="10.67" fill="#138808" />
+          <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" strokeWidth="0.7" />
+          <circle cx="12" cy="8" r="0.6" fill="#000080" />
+        </>
+      )}
+      {code === "USD" && (
+        <>
+          <rect width="24" height="16" fill="#FFFFFF" />
+          <rect width="24" height="2.3" y="0" fill="#B22234" />
+          <rect width="24" height="2.3" y="4.6" fill="#B22234" />
+          <rect width="24" height="2.3" y="9.2" fill="#B22234" />
+          <rect width="24" height="2.3" y="13.7" fill="#B22234" />
+          <rect width="11" height="8.8" fill="#3C3B6E" />
+          <circle cx="3" cy="2.5" r="0.6" fill="#FFFFFF" />
+          <circle cx="6" cy="2.5" r="0.6" fill="#FFFFFF" />
+          <circle cx="9" cy="2.5" r="0.6" fill="#FFFFFF" />
+          <circle cx="4.5" cy="4.6" r="0.6" fill="#FFFFFF" />
+          <circle cx="7.5" cy="4.6" r="0.6" fill="#FFFFFF" />
+          <circle cx="3" cy="6.7" r="0.6" fill="#FFFFFF" />
+          <circle cx="6" cy="6.7" r="0.6" fill="#FFFFFF" />
+          <circle cx="9" cy="6.7" r="0.6" fill="#FFFFFF" />
+        </>
+      )}
+      {code === "AED" && (
+        <>
+          <rect width="18" height="5.33" x="6" y="0" fill="#00732F" />
+          <rect width="18" height="5.34" x="6" y="5.33" fill="#FFFFFF" />
+          <rect width="18" height="5.33" x="6" y="10.67" fill="#000000" />
+          <rect width="6" height="16" x="0" y="0" fill="#FF0000" />
+        </>
+      )}
+      {code === "GBP" && (
+        <>
+          <rect width="24" height="16" fill="#012169" />
+          <path d="M0 0 L24 16 M24 0 L0 16" stroke="#FFFFFF" strokeWidth="3" />
+          <path d="M0 0 L24 16 M24 0 L0 16" stroke="#C8102E" strokeWidth="1.4" />
+          <path d="M12 0 V16 M0 8 H24" stroke="#FFFFFF" strokeWidth="4.6" />
+          <path d="M12 0 V16 M0 8 H24" stroke="#C8102E" strokeWidth="2.6" />
+        </>
+      )}
+      {code === "EUR" && (
+        <>
+          <rect width="24" height="16" fill="#003399" />
+          <circle cx="12" cy="3.5" r="0.7" fill="#FFCC00" />
+          <circle cx="15.2" cy="4.8" r="0.7" fill="#FFCC00" />
+          <circle cx="16.5" cy="8" r="0.7" fill="#FFCC00" />
+          <circle cx="15.2" cy="11.2" r="0.7" fill="#FFCC00" />
+          <circle cx="12" cy="12.5" r="0.7" fill="#FFCC00" />
+          <circle cx="8.8" cy="11.2" r="0.7" fill="#FFCC00" />
+          <circle cx="7.5" cy="8" r="0.7" fill="#FFCC00" />
+          <circle cx="8.8" cy="4.8" r="0.7" fill="#FFCC00" />
+        </>
+      )}
+      {code === "AUD" && (
+        <>
+          <rect width="24" height="16" fill="#00008B" />
+          <path d="M0 0 L11 8 M11 0 L0 8" stroke="#FFFFFF" strokeWidth="1.8" />
+          <path d="M0 0 L11 8 M11 0 L0 8" stroke="#FF0000" strokeWidth="0.9" />
+          <path d="M5.5 0 V8 M0 4 H11" stroke="#FFFFFF" strokeWidth="2.6" />
+          <path d="M5.5 0 V8 M0 4 H11" stroke="#FF0000" strokeWidth="1.4" />
+          <circle cx="5.5" cy="12" r="1.2" fill="#FFFFFF" />
+          <circle cx="18" cy="4" r="0.8" fill="#FFFFFF" />
+          <circle cx="20.5" cy="7" r="0.8" fill="#FFFFFF" />
+          <circle cx="16" cy="8.5" r="0.8" fill="#FFFFFF" />
+          <circle cx="18.5" cy="12" r="0.9" fill="#FFFFFF" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function Selectors({ compact = false }: { compact?: boolean }) {
   const { currency, setCurrency } = useCart();
   const [open, setOpen] = useState(false);
@@ -67,7 +149,7 @@ function Selectors({ compact = false }: { compact?: boolean }) {
     return (
       <div className="block">
         <span className="block text-[12px] font-medium uppercase tracking-[0.08em] text-[#902d50]/75 mb-2">
-          Currency
+          Country
         </span>
         <button
           type="button"
@@ -77,22 +159,20 @@ function Selectors({ compact = false }: { compact?: boolean }) {
           className={styles.currencyTrigger}
         >
           <span className="inline-flex items-center gap-2">
-            <Globe size={15} strokeWidth={1.75} className="text-[#902d50]/70 shrink-0" aria-hidden="true" />
-            <span>{currency}</span>
-            {currency !== "AED" && (
-              <span className="text-[13px] font-normal text-[#902d50]/60">
-                {CURRENCIES[currency].symbol.trim()}
-              </span>
-            )}
+            <CountryFlag code={currency} />
+            <span>{CURRENCIES[currency].country}</span>
+            <span className="text-[13px] font-normal text-[#902d50]/60">
+              {currency}
+            </span>
           </span>
           <ChevronDown size={16} className={styles.chevron} data-expanded={open} aria-hidden="true" />
         </button>
         <div id="mobile-currency-list" className={styles.accordion} data-expanded={open} inert={!open}>
           <div className={styles.accordionInner}>
-            <div className={styles.currencyGrid} role="listbox" aria-label="Select currency">
+            <div className={styles.currencyGrid} role="listbox" aria-label="Select country">
               {CURRENCY_ORDER.map(option => {
                 const selected = option === currency;
-                const sym = CURRENCIES[option].symbol.trim();
+                const { country } = CURRENCIES[option];
                 return (
                   <button
                     key={option}
@@ -106,10 +186,11 @@ function Selectors({ compact = false }: { compact?: boolean }) {
                     className={styles.currencyOption}
                     data-active={selected || undefined}
                   >
-                    <span>{option}</span>
-                    {option !== "AED" && (
-                      <span className={styles.currencySymbol}>{sym}</span>
-                    )}
+                    <span className="inline-flex items-center gap-1.5 min-w-0">
+                      <CountryFlag code={option} />
+                      <span className="truncate">{country}</span>
+                    </span>
+                    <span className={styles.currencySymbol}>{option}</span>
                   </button>
                 );
               })}
@@ -127,11 +208,11 @@ function Selectors({ compact = false }: { compact?: boolean }) {
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-label={`Currency: ${currency}`}
+        aria-label={`Country: ${CURRENCIES[currency].country} (${currency})`}
         className="inline-flex items-center gap-1.5 h-6 rounded-full px-2 text-[#fdfcfa]/85 transition-colors hover:bg-white/10 hover:text-[#fdfcfa] cursor-pointer"
       >
-        <Globe size={12} strokeWidth={1.75} aria-hidden="true" className="opacity-80 shrink-0" />
-        <span className="text-[11px] font-semibold tracking-[0.08em]">{currency}</span>
+        <CountryFlag code={currency} />
+        <span className="text-[11px] font-semibold tracking-[0.06em]">{CURRENCIES[currency].country}</span>
         <ChevronDown
           size={11}
           strokeWidth={2}
@@ -142,12 +223,13 @@ function Selectors({ compact = false }: { compact?: boolean }) {
       {open && (
         <div
           role="listbox"
-          aria-label="Select currency"
-          className="absolute right-0 top-full mt-2 w-36 rounded-xl bg-[#fdfcfa] p-1.5 shadow-[0_18px_40px_-10px_rgba(25,10,16,0.32)] ring-1 ring-[#902d50]/12 z-[60]"
+          aria-label="Select country"
+          className="absolute right-0 top-full mt-2 w-48 rounded-xl bg-[#fdfcfa] p-1.5 shadow-[0_18px_40px_-10px_rgba(25,10,16,0.32)] ring-1 ring-[#902d50]/12 z-[60]"
         >
           {CURRENCY_ORDER.map(option => {
             const selected = option === currency;
-            const sym = CURRENCIES[option].symbol.trim();
+            const { country, symbol } = CURRENCIES[option];
+            const sym = symbol.trim();
             return (
               <button
                 key={option}
@@ -164,10 +246,13 @@ function Selectors({ compact = false }: { compact?: boolean }) {
                     : "text-[#1c1a16] hover:bg-[#f2e5e9] hover:text-[#902d50]"
                 }`}
               >
-                <span>{option}</span>
-                {option !== "AED" && (
-                  <span className={selected ? "text-white/80" : "text-[#902d50]/60"}>{sym}</span>
-                )}
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <CountryFlag code={option} />
+                  <span className="truncate">{country}</span>
+                </span>
+                <span className={selected ? "text-white/80" : "text-[#902d50]/65"}>
+                  {option}{option !== "AED" ? ` · ${sym}` : ""}
+                </span>
               </button>
             );
           })}
@@ -191,18 +276,7 @@ export default function Navbar(_props: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSpicesOpen, setMobileSpicesOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<SpiceCategoryKey>(CATEGORY_ORDER[0]);
-  const [announceIdx, setAnnounceIdx] = useState(0);
-  const [announcePaused, setAnnouncePaused] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    if (announcePaused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setAnnounceIdx(prev => (prev + 1) % ANNOUNCEMENTS.length);
-    }, 4200);
-    return () => window.clearInterval(id);
-  }, [announcePaused]);
 
   useEffect(() => {
     const check = () => {
@@ -261,40 +335,10 @@ export default function Navbar(_props: NavbarProps) {
 
   return (
     <>
-      {/* Top bar: centered ticker on mobile/tablet, 3-column utility strip on desktop. */}
+      {/* Top bar: currency selector on right. */}
       <div className="block bg-black text-[#fdfcfa] relative z-[51] -mb-px pb-px border-0">
-        <div className="site-container min-h-8 lg:h-9 py-1.5 lg:py-0 flex items-center justify-center lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-          <div className="hidden lg:flex items-center gap-2.5 min-w-0 justify-self-start">
-            <FssaiMark height={15} chip />
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fdfcfa] whitespace-nowrap">FSSAI Licence No. 13326009000402</span>
-            <span aria-hidden="true" className="h-2.5 w-px bg-white/25 shrink-0" />
-            <span className="text-[10.5px] font-medium uppercase tracking-[0.09em] text-[#fdfcfa]/75 whitespace-nowrap">{BRAND.tm}</span>
-          </div>
-
-          <p
-            className="grid w-full lg:w-auto justify-self-center place-items-center text-center text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.05em] sm:tracking-[0.12em] text-[#fdfcfa]/90 leading-tight overflow-hidden min-h-5"
-            aria-label="Uncompromising Quality. Unquestionable Trust. Pure in Quality. Firm in Commitment. Excellence Is Never Negotiable."
-            onMouseEnter={() => setAnnouncePaused(true)}
-            onMouseLeave={() => setAnnouncePaused(false)}
-          >
-            {ANNOUNCEMENTS.map((word, idx) => {
-              const isActiveWord = idx === announceIdx;
-              const isPrevWord = idx === (announceIdx - 1 + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length;
-              return (
-                <span
-                  key={word}
-                  aria-hidden={!isActiveWord || undefined}
-                  className={`${styles.tickerItem} ${
-                    isActiveWord ? styles.tickerActive : isPrevWord ? styles.tickerExit : styles.tickerEnter
-                  }`}
-                >
-                  {word}
-                </span>
-              );
-            })}
-          </p>
-
-          <div className="hidden lg:flex items-center justify-self-end shrink-0">
+        <div className="site-container min-h-8 lg:h-9 py-1.5 lg:py-0 flex items-center justify-end lg:gap-6">
+          <div className="hidden lg:flex items-center shrink-0">
             <Selectors />
           </div>
         </div>

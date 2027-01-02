@@ -108,13 +108,13 @@ export const PAY_METHODS: Record<PayMethod, { label: string; sub: string; online
 
 /* ---------------- Currency (display only; payments are charged in INR) ---------------- */
 
-export const CURRENCIES: Record<Currency, { symbol: string; rate: number; locale: string; decimals: number }> = {
-  INR: { symbol: "₹", rate: 1, locale: "en-IN", decimals: 0 },
-  USD: { symbol: "$", rate: 0.012, locale: "en-US", decimals: 2 },
-  AED: { symbol: "AED ", rate: 0.044, locale: "en-AE", decimals: 2 },
-  GBP: { symbol: "£", rate: 0.0095, locale: "en-GB", decimals: 2 },
-  EUR: { symbol: "€", rate: 0.011, locale: "de-DE", decimals: 2 },
-  AUD: { symbol: "A$", rate: 0.018, locale: "en-AU", decimals: 2 },
+export const CURRENCIES: Record<Currency, { symbol: string; rate: number; locale: string; decimals: number; country: string }> = {
+  INR: { symbol: "₹", rate: 1, locale: "en-IN", decimals: 0, country: "India" },
+  USD: { symbol: "$", rate: 0.012, locale: "en-US", decimals: 2, country: "United States" },
+  AED: { symbol: "AED ", rate: 0.044, locale: "en-AE", decimals: 2, country: "UAE" },
+  GBP: { symbol: "£", rate: 0.0095, locale: "en-GB", decimals: 2, country: "United Kingdom" },
+  EUR: { symbol: "€", rate: 0.011, locale: "de-DE", decimals: 2, country: "Europe" },
+  AUD: { symbol: "A$", rate: 0.018, locale: "en-AU", decimals: 2, country: "Australia" },
 };
 
 export const CURRENCY_ORDER = Object.keys(CURRENCIES) as Currency[];
